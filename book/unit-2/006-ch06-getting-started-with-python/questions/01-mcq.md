@@ -188,7 +188,7 @@
 
 **Q44.** `=` in `x = 5` is called the: (a) equality operator (b) assignment operator (c) comparison (d) punctuator only *(E · 6.6)*
 
-**Answer.** (b) assignment operator. *Why:* equality is tested with `==` (Chapter 7).
+**Answer.** (b) assignment operator. *Why:* equality is tested with `==` (Chapter 8).
 
 ## Variables (6.7)
 

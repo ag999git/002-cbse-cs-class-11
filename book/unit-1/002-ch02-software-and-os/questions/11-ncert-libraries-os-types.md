@@ -22,7 +22,7 @@
 
 **Q5.** What is a software library? Name three Python libraries in the syllabus. *(M · 2.2–2.5)*
 
-**Answer.** Ready-made tested code; math, random, statistics (Chapter 15).
+**Answer.** Ready-made tested code; math, random, statistics (Chapter 16).
 
 **Q6.** Give two advantages of using a library. *(M · 2.2–2.5)*
 

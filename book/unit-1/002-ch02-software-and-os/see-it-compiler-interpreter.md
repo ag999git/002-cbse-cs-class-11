@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
 2. **A correct program.** Both give the same output. The compiler translated once and made a file that runs again and
    again; the interpreter translates every time.
 3. **Dividing by 0.** The grammar is correct, so the compiler cannot see a problem; the error appears only when line 4
-   runs, in both. Such errors are called **run-time errors** (Chapter 8).
+   runs, in both. Such errors are called **run-time errors** (Chapter 11).
 4. **A name with no value.** The compiler reports the spelling error in line 4 and runs nothing; the interpreter stops at
    line 2 and never sees line 4.
 5. **Memory.** After compiling, the compiler is not needed to run the file; the interpreter must stay in memory the

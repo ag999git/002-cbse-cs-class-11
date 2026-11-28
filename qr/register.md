@@ -17,7 +17,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0105 | Sometimes asked | EPROM and flash | 1.6 | **What happens to your unsaved homework when the power goes?** | unit-1/001-ch01-computer-system-organisation/sometimes-asked-types-of-rom-ram.md |
 | 0106 | See it | Inside the computer | 1.6 | **Where do your photos stay when the phone is switched off?** | unit-1/001-ch01-computer-system-organisation/see-it-inside-the-computer.md |
 | 0107 | Beyond syllabus | Memory hierarchy | 1.6 | **Why does a computer need so many kinds of memory?** | unit-1/001-ch01-computer-system-organisation/beyond-memory-hierarchy.md |
-| 0108 | Challenge | Units of memory | 1.7 | **How many paise are there in ₹5?** | unit-1/001-ch01-computer-system-organisation/challenge-units-of-memory.md |
+| 0108 | Challenge | Units of memory | 1.7 | **How many MB is a 2 GB film?** | unit-1/001-ch01-computer-system-organisation/challenge-units-of-memory.md |
 | 0109 | Practice | 350 more questions | Questions with answers | These questions are for **learning** | unit-1/001-ch01-computer-system-organisation/questions/index.md |
 | 0110 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/001-ch01-computer-system-organisation/flashcards.md |
 | 0201 | Index | All online pages | Start | **Your phone is the real example in every section | unit-1/002-ch02-software-and-os/index.md |
@@ -25,7 +25,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0203 | Explained | The airport in full | 2.5 | **Music is playing, Maps is guiding you | unit-1/002-ch02-software-and-os/explained-airport-part-by-part.md |
 | 0204 | Explained | Utilities on a phone | 2.2 | *Cyber link (Chapter 18):* an antivirus | unit-1/002-ch02-software-and-os/explained-utilities-on-your-phone.md |
 | 0205 | Step by step | Installing a printer | 2.2 | *Where the analogy stops:* a remote's code set | unit-1/002-ch02-software-and-os/step-by-step-installing-a-printer.md |
-| 0206 | Helps you understand | Kinds of applications | 2.3 | **A replica jersey or one with your name on it?** | unit-1/002-ch02-software-and-os/helps-kinds-of-application-software.md |
+| 0206 | Helps you understand | Kinds of applications | 2.3 | **Made for everyone, or made for one organisation?** | unit-1/002-ch02-software-and-os/helps-kinds-of-application-software.md |
 | 0207 | See it | Translators at work | 2.4 | **Translators.** An **assembler** | unit-1/002-ch02-software-and-os/see-it-compiler-interpreter.md |
 | 0208 | Challenge | Six-command robot | 2.4 | **Common mistake.** "An interpreter also makes | unit-1/002-ch02-software-and-os/challenge-robot-six-commands.md |
 | 0209 | Sometimes asked | Linker and loader | 2.4 | **Answer.** A compiler. *Why:* it translates the whole program | unit-1/002-ch02-software-and-os/sometimes-asked-source-to-running-program.md |
@@ -64,7 +64,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0506 | Practice | Five-step practice | 5.5 | **A student who is not confident | unit-2/005-ch05-problem-solving/practice-five-step-method.md |
 | 0507 | See it | Dry-run player | 5.5 | **The worked examples are numbered | unit-2/005-ch05-problem-solving/see-it-dry-run-player.md |
 | 0508 | Practical | 22 practical charts | 5.5 | *The string, list and dictionary programs | unit-2/005-ch05-problem-solving/practical-flowcharts.md |
-| 0509 | Explained | Pseudocode to Python | 5.6 | **Pseudocode is like Hinglish:** | unit-2/005-ch05-problem-solving/explained-pseudocode-to-python.md |
+| 0509 | Explained | Pseudocode to Python | 5.6 | **Who reads pseudocode?** | unit-2/005-ch05-problem-solving/explained-pseudocode-to-python.md |
 | 0510 | Practice | Trace tables | 5.7 | **The cricket scorer writes | unit-2/005-ch05-problem-solving/practice-trace-tables.md |
 | 0511 | Step by step | Halving search | 5.8 | **How halving finds M | unit-2/005-ch05-problem-solving/step-by-step-halving-search.md |
 | 0512 | Explained | Four prime tests | 5.8 | **Why the shorter methods are still right.** | unit-2/005-ch05-problem-solving/explained-prime-tests.md |

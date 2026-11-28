@@ -122,7 +122,7 @@ def mcq():
         ('Which utility is NOT needed on a phone?', ['backup', 'antivirus', 'defragmenter', 'cleanup'], 2, 'phones use flash memory, with no moving parts', 'M', '2.2'),
         ('A device driver is needed because:', ['the OS cannot know every device\'s own signals', 'devices have no power', 'it is an antivirus', 'it speeds up the CPU'], 0, 'each model needs its own exact signals', 'M', '2.2'),
         ('The universal remote in the book stands for:', ['the operating system', 'a device driver', 'a compiler', 'a utility'], 0, 'the remote is the OS; each brand\'s code set is a driver', 'H', '2.2'),
-        ('Customised software is made for:', ['everyone', 'one organisation\'s needs', 'games only', 'the OS'], 1, 'like a jersey printed with your name', 'E', '2.3'),
+        ('Customised software is made for:', ['everyone', 'one organisation\'s needs', 'games only', 'the OS'], 1, "made to fit one organisation's own work, such as a school's fee app", 'E', '2.3'),
         ('Which can a computer work without?', ['the OS', 'application software', 'drivers', 'system software'], 1, 'it cannot work without system software', 'E', '2.3'),
         ('Machine language is written in:', ['English', 'short codes', '0s and 1s', 'Python'], 2, 'the CPU understands only 0s and 1s', 'E', '2.4'),
         ('ADD, LOAD and STORE are:', ['machine code', 'assembly codes', 'Python keywords', 'OS commands'], 1, 'short codes for machine instructions', 'E', '2.4'),
@@ -142,7 +142,7 @@ def mcq():
         ('Which interface needs commands to be remembered?', ['GUI', 'touch', 'command (CUI)', 'voice'], 2, 'commands must be typed exactly', 'E', '2.6'),
         ('Pinching to zoom is:', ['gesture', 'touch', 'voice', 'GUI'], 1, 'it is done on the touchscreen', 'M', '2.6'),
         ('Which interface helps a person who cannot see?', ['touch only', 'voice', 'GUI', 'gesture'], 1, 'speaking and listening need no sight', 'E', '2.6'),
-        ('Which is malware that pretends to be useful?', ['virus', 'trojan', 'adware', 'utility'], 1, 'like the Trojan horse; Chapter 18', 'M', '2.2'),
+        ('Which is malware that pretends to be useful?', ['virus', 'trojan', 'adware', 'utility'], 1, 'like the Trojan horse; Chapter 19', 'M', '2.2'),
         ('The best defence against ransomware is:', ['a faster CPU', 'a recent backup', 'a bigger screen', 'a new driver'], 1, 'restore the files and pay nobody', 'M', '2.2'),
     ]
     for stem, opts, k, why, d, s in hand:
@@ -309,7 +309,7 @@ def cases():
             ('**Case: the game studio.** A studio writes a game in C++. (i) Which translator? (ii) Why does it run fast? (iii) Do players need the translator?', '(i) A compiler. (ii) It is translated once into machine code. (iii) No: only the object (executable) file.'),
             ('**Case: the busy airport.** (i) Which part is the OS? (ii) What do planes waiting for one runway show? (iii) A second runway opens: what is that in a phone?', '(i) Air-traffic control. (ii) Programs taking turns on the CPU (process management). (iii) A second CPU core.'),
             ('**Case: the video call.** A caller in a uniform says Dadi is under "digital arrest". (i) Is this real? (ii) What should the family do? (iii) Where should they report it?', '(i) No: there is no such thing. (ii) Hang up; never pay or share OTPs. (iii) Chakshu on sancharsaathi.gov.in; if money was paid, 1930 and cybercrime.gov.in.'),
-            ('**Case: the accessible lab.** A student who cannot see joins the computer lab. (i) Which interface helps most? (ii) Name a software aid. (iii) Which chapter discusses this?', '(i) Voice. (ii) A screen reader. (iii) Chapter 19 (technology and society).')]
+            ('**Case: the accessible lab.** A student who cannot see joins the computer lab. (i) Which interface helps most? (ii) Name a software aid. (iii) Which chapter discusses this?', '(i) Voice. (ii) A screen reader. (iii) Chapter 20 (technology and society).')]
     ok(len(rows) == 8)
     items = [(q + tag('M', '2.1–2.6'), a) for q, a in rows]
     page('07-case-study.md', 'Case studies', 'Each case has three parts.', [('Case studies', items)], 8)
@@ -351,7 +351,7 @@ def extra():
             ('How does a computer understand a program written in a high-level language? (NCERT style)', 'A translator (compiler or interpreter) turns it into machine language, which the CPU runs.'),
             ('Can a computer have RAM but no secondary storage and still have software installed? (NCERT style)', 'Software could be loaded into RAM, but it is lost when the power goes off; installing needs secondary storage.'),
             ('Why is system software needed even when no application is open?', 'It keeps running the hardware, devices, memory and security, and waits for the user.'),
-            ('What is a software library? Name three Python libraries in the syllabus.', 'Ready-made tested code; math, random, statistics (Chapter 15).'),
+            ('What is a software library? Name three Python libraries in the syllabus.', 'Ready-made tested code; math, random, statistics (Chapter 16).'),
             ('Give two advantages of using a library.', 'Saves writing code again; tested code has fewer bugs.'),
             ('What is a real-time OS? Give an example.', 'One that must answer within a fixed short time every time; a car\'s airbag controller.'),
             ('What is a multi-user OS? Give an example.', 'Many users share one computer through their own accounts; a railway reservation server.'),

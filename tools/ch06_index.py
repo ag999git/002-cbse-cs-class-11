@@ -38,8 +38,6 @@ PAGES = [  # (file, title, label, section)
 ]
 
 COLOUR = [  # (raw OpenAI picture, jpg name, caption, section)
-    ('col-nets', 'colour-nets', '**Interactive mode is like the nets** (section 6.3): one ball, one shot, and you know at once.', '6.3'),
-    ('col-match', 'colour-match', '**Script mode is like a match** (section 6.3): played from start to end, from a plan, and kept on record.', '6.3'),
     ('col-tags', 'colour-tags', '**A variable is a price tag** (section 6.7): the tag is not the thing, and it can be tied to another thing.', '6.7'),
     ('col-case-tag', 'colour-case-tag', '**Box or tag?** (section 6.7): a spectacles case takes one kind of thing only (C++, Java); a price tag can be tied to anything (Python).', '6.7'),
     ('col-glasses', 'colour-glasses', '**Swapping two drinks** (section 6.7): you cannot pour lassi into the nimbu paani; you need an empty third glass first.', '6.7'),

@@ -1,6 +1,6 @@
 # Chapter 6: Getting Started with Python: Predict the output (40)
 
-*Chapter 6 · Questions (online). Each program was run by Python; the answer box is its real output. Some use things you meet fully in Chapter 7 (`//`, `%`, `**`, `end`, `sep`). Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). Each program was run by Python; the answer box is its real output. Some use things you meet fully in Chapters 7 and 8 (`//`, `%`, `**`, `end`, `sep`). Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
 
 ## Predict the output
 

@@ -7,7 +7,7 @@
 The **word size** of a CPU is the number of bits it can handle in one step. Most computers and phones today are
 **64-bit**: they work on 64 bits at a time. Older computers were 32-bit.
 
-*In the kitchen:* the size of the cook's plate. A bigger plate holds more in one go.
+*In short:* a 64-bit processor handles twice as many bits in one step as a 32-bit one.
 
 ## Buses
 

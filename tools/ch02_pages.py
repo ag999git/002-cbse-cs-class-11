@@ -167,7 +167,7 @@ the plate, the arm must jump about to read it, which is slow; gathering the piec
 an SSD have no moving parts: every piece is reached equally fast, so gathering them saves nothing (and needless writing
 wears flash memory out a little).
 
-## Cyber links, in full (Chapter 18)
+## Cyber links, in full (Chapter 19)
 
 - **What an antivirus catches.** The three kinds of **malware** in the syllabus: a **virus** (copies itself into other
   files), a **trojan** (looks like a useful program but does harm in secret) and **adware** (forces unwanted ads on you).
@@ -201,7 +201,7 @@ def printer():
 - **Steps 2–3.** The OS knows "a printer was connected", but not this model's own signals. Windows and Android carry
   drivers for many common printers; if this one is new or rare, the OS cannot print yet.
 - **Steps 4–6.** If the driver is missing, the **only** safe place to get it is the maker's own website (or the OS's own update). A pop-up or a
-  link in a message saying "update your driver now" is a common way for a **trojan** to get in (Chapter 18).
+  link in a message saying "update your driver now" is a common way for a **trojan** to get in (Chapter 19).
 - **Steps 7–10.** The test page proves that the OS, the driver and the printer understand each other.
 
 *Where the universal remote fits:* steps 5–6 are like giving the remote the code set for your TV's brand.
@@ -327,7 +327,7 @@ def source_to_run():
 
 **Errors on the way.** A **syntax error** (grammar) is caught by the translator, before anything runs. A **logical
 error** (a wrong formula) is not caught by any tool: the program runs and gives a wrong answer, and only testing finds
-it (Chapters 5 and 8).
+it (Chapters 5 and 11).
 
 **And Python?** Python has no separate linker step for your program: its interpreter reads the file, makes bytecode and
 runs it, and the `import` statement brings library code in while the program runs (see "How Python really runs").
@@ -348,7 +348,7 @@ def libraries():
     ok(lines[0] == '12.0' and lines[2] == '5 4' and lines[3] == str(statistics.mean([82, 75, 91])))
     t = head('Software libraries', 'Sometimes asked',
              'Both reference books ask "What is a software library? Name some Python libraries." Here is the answer, '
-             'with real examples. Python modules are taught fully in Chapter 15.')
+             'with real examples. Python modules are taught fully in Chapter 16.')
     t += f'''## What a library is
 
 A **software library** is a collection of ready-made, tested code (functions) that any programmer can use instead of
@@ -375,9 +375,9 @@ print(random.randint(1, 6))  # a dice throw: any number from 1 to 6
 
 | Library | What it gives | Where |
 |---|---|---|
-| `math` | sqrt, pi, ceil, floor, pow, sin, cos | Class XI syllabus (Chapter 15) |
-| `random` | random, randint, randrange | Class XI syllabus (Chapter 15) |
-| `statistics` | mean, median, mode | Class XI syllabus (Chapter 15) |
+| `math` | sqrt, pi, ceil, floor, pow, sin, cos | Class XI syllabus (Chapter 16) |
+| `random` | random, randint, randrange | Class XI syllabus (Chapter 16) |
+| `statistics` | mean, median, mode | Class XI syllabus (Chapter 16) |
 | NumPy | fast arrays and maths on lakhs of numbers | beyond the syllabus |
 | Pandas | tables of data (like a spreadsheet in code) | beyond the syllabus (Informatics Practices) |
 | Matplotlib | charts and graphs | beyond the syllabus |
@@ -572,7 +572,7 @@ def report_crime():
 4. **The mule accounts.** The money goes to bank accounts opened in the names of poor people, who are paid a little for
    their account and card; the criminals take the rest.
 5. **How the police trace it:** the bank trail from account to account, the ATMs where cash was withdrawn and their CCTV
-   footage, the phone numbers and the IP addresses used (digital footprints, Chapter 16).
+   footage, the phone numbers and the IP addresses used (digital footprints, Chapter 17).
 
 **Remember:** there is **no such thing as a "digital arrest"** in Indian law. No real officer arrests anyone, or asks for
 money, on a video call. **Hang up, tell your family, and report it.**

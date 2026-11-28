@@ -15,7 +15,7 @@ memory in your pen drive called **flash**?
 | Speed | Faster | Slower |
 | Cost and size | Costlier; fewer bits per chip | Cheaper; many more bits per chip |
 | Used for | Cache memory | Main memory (the RAM modules) |
-| In the kitchen | The masala dabba: small, always ready | The big shelf: holds a lot, but someone keeps tidying it |
+| In short | Small, fast, always ready | Big, cheap, refreshed again and again |
 
 *Hook:* **S**RAM **S**tays (static); **D**RAM **D**rains (its charge leaks, so it is refreshed).
 

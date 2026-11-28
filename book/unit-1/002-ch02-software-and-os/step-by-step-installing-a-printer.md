@@ -25,7 +25,7 @@
 - **Steps 2–3.** The OS knows "a printer was connected", but not this model's own signals. Windows and Android carry
   drivers for many common printers; if this one is new or rare, the OS cannot print yet.
 - **Steps 4–6.** If the driver is missing, the **only** safe place to get it is the maker's own website (or the OS's own update). A pop-up or a
-  link in a message saying "update your driver now" is a common way for a **trojan** to get in (Chapter 18).
+  link in a message saying "update your driver now" is a common way for a **trojan** to get in (Chapter 19).
 - **Steps 7–10.** The test page proves that the OS, the driver and the printer understand each other.
 
 *Where the universal remote fits:* steps 5–6 are like giving the remote the code set for your TV's brand.

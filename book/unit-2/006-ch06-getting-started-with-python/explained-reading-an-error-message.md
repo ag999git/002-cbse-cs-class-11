@@ -45,4 +45,4 @@ NameError: name 'bonus' is not defined
 1. Read the **last line** first, then go to the **line number**.
 2. Correct **one** error, save, run again: the next error may be a different one.
 3. A `SyntaxError` stops the program **before** any line runs; most other errors stop it **at** the line, after the
-   lines above have run. Chapter 8 explains why, and the three kinds of error (syntax, run-time, logical).
+   lines above have run. Chapter 11 explains why, and the three kinds of error (syntax, run-time, logical).

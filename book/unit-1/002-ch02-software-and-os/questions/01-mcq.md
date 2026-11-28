@@ -38,7 +38,7 @@
 
 **Q9.** Customised software is made for: (a) everyone (b) one organisation's needs (c) games only (d) the OS *(E · 2.3)*
 
-**Answer.** (b) one organisation's needs. *Why:* like a jersey printed with your name.
+**Answer.** (b) one organisation's needs. *Why:* made to fit one organisation's own work, such as a school's fee app.
 
 **Q10.** Which can a computer work without? (a) the OS (b) application software (c) drivers (d) system software *(E · 2.3)*
 
@@ -118,7 +118,7 @@
 
 **Q29.** Which is malware that pretends to be useful? (a) virus (b) trojan (c) adware (d) utility *(M · 2.2)*
 
-**Answer.** (b) trojan. *Why:* like the Trojan horse; Chapter 18.
+**Answer.** (b) trojan. *Why:* like the Trojan horse; Chapter 19.
 
 **Q30.** The best defence against ransomware is: (a) a faster CPU (b) a recent backup (c) a bigger screen (d) a new driver *(M · 2.2)*
 

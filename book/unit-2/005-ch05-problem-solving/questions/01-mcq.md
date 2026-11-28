@@ -38,7 +38,7 @@
 
 **Q9.** The grammar of a programming language is its: (a) syntax (b) algorithm (c) pseudocode (d) output *(E · 5.2)*
 
-**Answer.** (a) syntax. *Why:* a syntax error breaks the grammar (Chapter 8).
+**Answer.** (a) syntax. *Why:* a syntax error breaks the grammar (Chapter 11).
 
 ## Algorithms (5.3)
 

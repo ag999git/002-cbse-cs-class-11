@@ -29,7 +29,7 @@
 | 21 | [Search for an item in a list](#21-list-search) | loop with an early stop |
 | 22 | [Students with marks above 75](#22-dictionary-marks) | two loops |
 
-*Chapters 11, 12 and 14 print the string, list and dictionary programs (17 to 22) beside their Python again, when you learn them.*
+*Chapters 12, 13 and 15 print the string, list and dictionary programs (17 to 22) beside their Python again, when you learn them.*
 
 ## 1. Display a welcome message { #1-welcome }
 

@@ -43,7 +43,7 @@
 
 **Q9.** **A:** Registers are the fastest memory. **R:** Registers are inside the CPU. *(E · 1.4, 1.6)*
 
-**Answer.** (a). *Why:* nothing is closer to the work than the plate in the cook's hand.
+**Answer.** (a). *Why:* registers are inside the CPU, so nothing is closer to the work.
 
 **Q10.** **A:** An SSD is quieter than a hard disk. **R:** An SSD has no moving parts. *(E · 1.6)*
 

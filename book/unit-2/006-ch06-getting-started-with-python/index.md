@@ -43,14 +43,6 @@ Every output, error message and answer on these pages was made by running Python
 
 Large full-colour versions of the pictures of the printed chapter, and two more.
 
-**Interactive mode is like the nets** (section 6.3): one ball, one shot, and you know at once.
-
-![Interactive mode is like the nets](../../assets/images/ch06/colour-nets.jpg)
-
-**Script mode is like a match** (section 6.3): played from start to end, from a plan, and kept on record.
-
-![Script mode is like a match](../../assets/images/ch06/colour-match.jpg)
-
 **A variable is a price tag** (section 6.7): the tag is not the thing, and it can be tied to another thing.
 
 ![A variable is a price tag](../../assets/images/ch06/colour-tags.jpg)

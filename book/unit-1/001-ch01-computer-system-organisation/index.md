@@ -44,8 +44,6 @@ Large full-colour versions of the pictures in the printed chapter.
 
 ![dev webcam](../../assets/images/ch01/colour-dev-webcam.jpg)
 
-![kitchen](../../assets/images/ch01/colour-kitchen.jpg)
-
 ![part cabinet](../../assets/images/ch01/colour-part-cabinet.jpg)
 
 ![part cpu](../../assets/images/ch01/colour-part-cpu.jpg)

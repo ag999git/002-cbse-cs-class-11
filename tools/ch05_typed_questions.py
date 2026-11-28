@@ -68,7 +68,7 @@ def mcq():
             ('Which test data must the program REFUSE?', ['0', '100', '−5', '33'], 2,
              'a mark cannot be negative; 0 and 100 are extreme but allowed.', 'E', '5.2'),
             ('The grammar of a programming language is its:', ['syntax', 'algorithm', 'pseudocode', 'output'], 0,
-             'a syntax error breaks the grammar (Chapter 8).', 'E', '5.2'),
+             'a syntax error breaks the grammar (Chapter 11).', 'E', '5.2'),
         ],
         'Algorithms (5.3)': [
             ('An algorithm is:', ['a program in Python', 'a finite list of exact steps that solves a problem', 'a flowchart only', 'a kind of computer'], 1,

@@ -1038,7 +1038,7 @@ def practicals_page():
            20: 'loop over the items, two at a time', 21: 'loop with an early stop', 22: 'two loops'}
     for num, slug, title, words, algo, walk, note in PR.P:
         t += f'| {num} | [{title}](#{num}-{slug}) | {pat[num]} |\n'
-    t += '\n*Chapters 11, 12 and 14 print the string, list and dictionary programs (17 to 22) beside their Python again, when you learn them.*\n\n'
+    t += '\n*Chapters 12, 13 and 15 print the string, list and dictionary programs (17 to 22) beside their Python again, when you learn them.*\n\n'
     for num, slug, title, words, algo, walk, note in PR.P:
         t += f'## {num}. {title} {{ #{num}-{slug} }}\n\n*The syllabus:* {words}\n\n'
         t += pic(drawn(algo), f'Flowchart of practical {num}', 1.15, cap=640) + '\n\n'

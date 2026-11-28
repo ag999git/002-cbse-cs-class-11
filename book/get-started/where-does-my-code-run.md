@@ -27,5 +27,5 @@
 | Works on a phone or a cheap laptop? | needs Python installed | needs Python installed | yes: only a browser |
 | Used in the practical exam? | **yes (IDLE)** | no | no |
 
-**Privacy note (Chapter 16).** Whatever you type in a cloud tool is stored by its provider. Do not paste passwords,
+**Privacy note (Chapter 17).** Whatever you type in a cloud tool is stored by its provider. Do not paste passwords,
 phone numbers or other private data into a notebook you share.

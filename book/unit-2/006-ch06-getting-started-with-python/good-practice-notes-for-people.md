@@ -59,7 +59,7 @@ Line 3
 ```
 
 The length is 20: 18 letters, digits and spaces, plus 2 new-line characters (one for each Enter inside the quotes).
-Chapter 11 (Strings) uses these strings.
+Chapter 12 (Strings) uses these strings.
 
 | Basis of difference | A triple-quoted **note** | A triple-quoted **string** |
 |---|---|---|

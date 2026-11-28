@@ -31,7 +31,7 @@
 
 **Errors on the way.** A **syntax error** (grammar) is caught by the translator, before anything runs. A **logical
 error** (a wrong formula) is not caught by any tool: the program runs and gives a wrong answer, and only testing finds
-it (Chapters 5 and 8).
+it (Chapters 5 and 11).
 
 **And Python?** Python has no separate linker step for your program: its interpreter reads the file, makes bytecode and
 runs it, and the `import` statement brings library code in while the program runs (see "How Python really runs").

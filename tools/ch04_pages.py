@@ -988,7 +988,7 @@ def mark(c):
 
 def b5():
     t = head('characters that join: why नमस्ते is 6 code points', 'Beyond syllabus',
-             'The printed book counts नमस्ते as 6 code points (question 24); this page explains why. Useful again in Chapter 11 (strings).')
+             'The printed book counts नमस्ते as 6 code points (question 24); this page explains why. Useful again in Chapter 12 (strings).')
     w = 'नमस्ते'
     ok(len(w) == 6 and len(w.encode('utf-8')) == 18)
     t += """## 1. What you see and what is stored

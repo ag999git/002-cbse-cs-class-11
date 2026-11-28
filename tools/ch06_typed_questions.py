@@ -156,7 +156,7 @@ def mcq():
             ('Which is a floating-point literal?', ['`25`', '`2.5e3`', '`"2.5"`', '`0x25`'], 1, '2.5e3 = 2500.0.', 'E', '6.6'),
             ('`None` stands for:', ['zero', 'an empty string', 'no value', 'False'], 2, 'it is the special literal.', 'E', '6.6'),
             ('In `print(a, b)`, the comma is:', ['an operator', 'a punctuator', 'a literal', 'a keyword'], 1, 'it separates items.', 'E', '6.6'),
-            ('`=` in `x = 5` is called the:', ['equality operator', 'assignment operator', 'comparison', 'punctuator only'], 1, 'equality is tested with `==` (Chapter 7).', 'E', '6.6'),
+            ('`=` in `x = 5` is called the:', ['equality operator', 'assignment operator', 'comparison', 'punctuator only'], 1, 'equality is tested with `==` (Chapter 8).', 'E', '6.6'),
         ],
         'Variables (6.7)': [
             ('In Python, a variable is best described as:', ['a box of fixed type', 'a name tied to an object', 'a memory address you type', 'a keyword'], 1, 'the price-tag picture of section 6.7.', 'E', '6.7'),
@@ -264,7 +264,7 @@ def true_false():
         ('`None` is a keyword.', True, 'one of the three keywords with a capital letter.'),
         ('`"5"` and `5` are the same value.', False, 'a string and an integer.'),
         ('`0o9` is a valid octal literal.', False, 'octal digits are 0 to 7 only.'),
-        ('`=` tests whether two values are equal.', False, '`=` assigns; `==` tests equality (Chapter 7).'),
+        ('`=` tests whether two values are equal.', False, '`=` assigns; `==` tests equality (Chapter 8).'),
         ('After `b = a`, giving `a` a new value also changes `b`.', False, 'only the tag `a` moves; `b` stays on the old object.'),
         ('`x = y = 0` ties both names to one object.', True, '`id(x) == id(y)` is True.'),
         ('In Python a variable must be declared before it is used.', False, 'it is created when it is first assigned.'),
@@ -272,7 +272,7 @@ def true_false():
         ('Python is weakly typed.', False, 'it is dynamically but strongly typed: `"5" + 3` is a TypeError.'),
         ('`x, y = y, x` swaps two values.', True, 'the right side is worked out first.'),
         ('A triple-quoted string on its own line does nothing.', True, 'Python makes the string and throws it away.'),
-        ('`//` starts a comment in Python.', False, 'it is floor division (Chapter 7); a comment starts with `#`.'),
+        ('`//` starts a comment in Python.', False, 'it is floor division (Chapter 8); a comment starts with `#`.'),
         ('A docstring is the first statement of a program or function.', True, 'a triple-quoted note there.'),
         ('Python refuses to run a program that breaks PEP 8.', False, 'PEP 8 is about style; Python does not check it.'),
         ('The L-value of an assignment must be a name.', True, 'a value cannot be tied to anything.'),
@@ -337,7 +337,7 @@ def short():
         ('How should you read an error message?', 'Read the last line first (the kind of error and its cause), then go to the line number it gives; correct one error, save and run again.', 'E', '6.3'),
         ('What is Python\'s character set? Name its groups.', 'The characters Python accepts: letters (A–Z, a–z), digits (0–9), special symbols (`+ - * / ( ) [ ] { } , : . # …`), white space (space, tab, new line) and any Unicode character inside strings and comments.', 'E', '6.4'),
         ('Name the kind of each token in `x = y + 10`.', '`x` identifier; `=` operator (assignment); `y` identifier; `+` operator; `10` literal: 5 tokens.', 'E', '6.4'),
-        ('Why can a keyword not be used as a name?', 'A keyword already has a fixed meaning to Python; if it were also a name, Python could not tell which meaning you want (like a reserved seat).', 'M', '6.5'),
+        ('Why can a keyword not be used as a name?', 'A keyword already has a fixed meaning to Python; if it were also a name, Python could not tell which meaning you want.', 'M', '6.5'),
         ('Which are invalid identifiers, and why: `roll-no`, `Roll_No`, `roll no`, `2roll`, `_roll`?', 'Invalid: `roll-no` (`-` not allowed), `roll no` (space), `2roll` (begins with a digit). `Roll_No` and `_roll` are valid.', 'E', '6.5'),
         ('Differentiate between a naming rule and a naming convention, with one example of each.', 'A rule is enforced by Python: break it and the program does not run (a name cannot begin with a digit). A convention is followed by programmers: break it and the program runs but reads badly (snake_case for variables).', 'M', '6.5'),
         ('What are snake_case and camelCase? Which does Python prefer?', 'snake_case: small letters joined by `_` (`roll_no`). camelCase: words joined with a capital at each new word (`rollNo`). Python prefers snake_case (PEP 8).', 'E', '6.5'),
@@ -557,7 +557,7 @@ def predict():
                       blk(o, 'text') + (f'*Why:* {note}.' if note else '')))
     ok(out(PREDICT[35]) == '2' and out(PREDICT[13]) == '29' and out(PREDICT[2]) == '75')
     page('09-predict-the-output.md', 'Predict the output', 'Each program was run by Python; the answer box is its real '
-         'output. Some use things you meet fully in Chapter 7 (`//`, `%`, `**`, `end`, `sep`).', [('Predict the output', items)], 40)
+         'output. Some use things you meet fully in Chapters 7 and 8 (`//`, `%`, `**`, `end`, `sep`).', [('Predict the output', items)], 40)
 
 
 # ================================================================= 10 find the error

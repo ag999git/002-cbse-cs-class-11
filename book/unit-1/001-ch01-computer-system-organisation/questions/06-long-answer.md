@@ -50,9 +50,9 @@
 
 **Answer.** (a) 5 × 1024 × 1024 × 1024 × 8 = **42 949 672 960 bits**. (b) 64 GB = 64 × 1024 = 65 536 MB; 65 536 ÷ 4 = **16 384 songs**.
 
-**Q9.** Using a kitchen as an example, explain how a computer works. *[5 marks] (E · 1.1–1.6)*
+**Q9.** Using a phone's specification sheet as an example, explain the parts of a computer system. *[5 marks] (E · 1.1–1.6)*
 
-**Answer.** The order window is the input unit; the head chef who directs is the control unit; the cook who measures and tastes is the ALU; the plate in the cook's hand is the registers; the masala dabba on the counter is cache; the kitchen shelf is RAM; the recipe painted on the wall is ROM; the store room is secondary memory; the serving window is the output unit. Like chai being made, data goes in, is processed by following a recipe (program), and the result comes out.
+**Answer.** A typical phone's sheet names every part. *Input devices:* the touch screen (when touched), the cameras, the microphone, the fingerprint sensor. *Processing:* the "octa-core processor": each core has a control unit (reads each instruction and directs the other parts), an ALU (calculates and compares) and registers (hold what is being worked on now), with cache close by. *Primary memory:* the "8 GB RAM" (programs and data in use; lost without power) and a small ROM (the start-up program). *Secondary memory:* the "128 GB storage" (photos and apps, kept without power). *Output devices:* the screen, the speakers, the vibration motor. *Software:* Android and the apps tell all this hardware what to do. Data goes in, is processed by following a program, comes out as a result, and is stored for later.
 
 **Q10.** Explain how one key press travels from the keyboard to the screen. *[4 marks] (H · 1.3–1.5)*
 

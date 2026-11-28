@@ -1,6 +1,6 @@
 # Beyond syllabus: characters that join: why नमस्ते is 6 code points
 
-*Chapter 4 · Beyond syllabus. The printed book counts नमस्ते as 6 code points (question 24); this page explains why. Useful again in Chapter 11 (strings).*
+*Chapter 4 · Beyond syllabus. The printed book counts नमस्ते as 6 code points (question 24); this page explains why. Useful again in Chapter 12 (strings).*
 
 *Every number and code on this page was computed by a program (`tools/ch04_pages.py`) and checked.*
 

@@ -58,7 +58,7 @@
 
 **Q14.** Why can a keyword not be used as a name? *(M · 6.5)*
 
-**Answer.** A keyword already has a fixed meaning to Python; if it were also a name, Python could not tell which meaning you want (like a reserved seat).
+**Answer.** A keyword already has a fixed meaning to Python; if it were also a name, Python could not tell which meaning you want.
 
 **Q15.** Which are invalid identifiers, and why: `roll-no`, `Roll_No`, `roll no`, `2roll`, `_roll`? *(E · 6.5)*
 

@@ -4,7 +4,7 @@
 
 **Q1.** Data that has been processed so that it means something is called ________. *(E · 1.1)*
 
-**Answer.** information. *Why:* data is raw; processing turns it into information, as raw milk and tea leaves become chai.
+**Answer.** information. *Why:* data is raw; processing turns it into information, as 40 students' marks become the class average.
 
 **Q2.** The parts of a computer you can see and touch are called ________. *(E · 1.2)*
 

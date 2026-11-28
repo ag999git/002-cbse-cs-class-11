@@ -1,6 +1,6 @@
 # Sometimes asked: Software libraries
 
-*Chapter 2 · Sometimes asked. Both reference books ask "What is a software library? Name some Python libraries." Here is the answer, with real examples. Python modules are taught fully in Chapter 15.*
+*Chapter 2 · Sometimes asked. Both reference books ask "What is a software library? Name some Python libraries." Here is the answer, with real examples. Python modules are taught fully in Chapter 16.*
 
 ## What a library is
 
@@ -28,9 +28,9 @@ print(random.randint(1, 6))  # a dice throw: any number from 1 to 6
 
 | Library | What it gives | Where |
 |---|---|---|
-| `math` | sqrt, pi, ceil, floor, pow, sin, cos | Class XI syllabus (Chapter 15) |
-| `random` | random, randint, randrange | Class XI syllabus (Chapter 15) |
-| `statistics` | mean, median, mode | Class XI syllabus (Chapter 15) |
+| `math` | sqrt, pi, ceil, floor, pow, sin, cos | Class XI syllabus (Chapter 16) |
+| `random` | random, randint, randrange | Class XI syllabus (Chapter 16) |
+| `statistics` | mean, median, mode | Class XI syllabus (Chapter 16) |
 | NumPy | fast arrays and maths on lakhs of numbers | beyond the syllabus |
 | Pandas | tables of data (like a spreadsheet in code) | beyond the syllabus (Informatics Practices) |
 | Matplotlib | charts and graphs | beyond the syllabus |

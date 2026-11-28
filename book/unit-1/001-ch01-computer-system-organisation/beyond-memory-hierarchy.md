@@ -12,15 +12,15 @@ the cache saves.
 
 The numbers below are typical of a laptop today and only show the pattern: each level down is bigger and slower.
 
-| Level | Typical size | Time to reach it (roughly) | Made of | In the kitchen |
+| Level | Typical size | Time to reach it (roughly) | Made of | Where it is |
 |---|---|---|---|---|
-| Registers | A few hundred bytes | Less than 1 nanosecond | Circuits inside the CPU | Plate in the hand |
-| L1 cache | 32–64 KB per core | About 1 nanosecond | SRAM | Masala dabba |
-| L2 cache | About 1 MB per core | A few nanoseconds | SRAM | Spice rack beside the stove |
-| L3 cache | 8–32 MB, shared | 10–20 nanoseconds | SRAM | The shelf above the counter |
-| RAM | 8–32 GB | 50–100 nanoseconds | DRAM | The kitchen shelf |
-| SSD | 256 GB–2 TB | Tens of microseconds | Flash | The store room next door |
-| HDD | 1–4 TB | Several milliseconds | Magnetic platters | The godown down the road |
+| Registers | A few hundred bytes | Less than 1 nanosecond | Circuits inside the CPU | Inside each core |
+| L1 cache | 32–64 KB per core | About 1 nanosecond | SRAM | Inside each core |
+| L2 cache | About 1 MB per core | A few nanoseconds | SRAM | Beside each core |
+| L3 cache | 8–32 MB, shared | 10–20 nanoseconds | SRAM | On the processor chip, shared by the cores |
+| RAM | 8–32 GB | 50–100 nanoseconds | DRAM | Separate chips beside the processor |
+| SSD | 256 GB–2 TB | Tens of microseconds | Flash | A separate drive or chip |
+| HDD | 1–4 TB | Several milliseconds | Magnetic platters | A separate drive |
 
 (1 nanosecond = one billionth of a second; 1 microsecond = 1000 nanoseconds; 1 millisecond = 1000 microseconds.)
 
@@ -52,8 +52,8 @@ behave in two predictable ways, together called **locality**:
 So when the CPU fetches one byte from RAM, the cache copies a whole small block around it (typically 64 bytes, called a
 **cache line**). The next few needs are then very likely to be hits.
 
-*In the kitchen:* when you cook dal, you take out the haldi, and you also take out the salt and the mirch kept beside it,
-because you will need them in a minute.
+*Why this works:* programs use data that sit next to each other (the letters of a word, the items of a list) one
+after another, so the bytes next to the one just used are very likely to be needed next.
 
 ## Cache hit and cache miss
 

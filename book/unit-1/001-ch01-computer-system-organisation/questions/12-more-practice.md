@@ -148,7 +148,7 @@ Tags: MCQ · E · ★ · B · Based on: DoE Delhi 2025–26
 
 Tags: Name · E · ★ · B · Based on: DoE Delhi 2025–26
 
-**Answer.** The control unit. *Why:* it directs every unit (the head chef); the ALU only calculates and compares.
+**Answer.** The control unit. *Why:* it directs every unit; the ALU only calculates and compares.
 
 **Q15.** Give the full forms of CPU and ALU. [1]
 
@@ -160,7 +160,7 @@ Tags: Expand · E · ★ · B
 
 Tags: Define · M · ★ · B
 
-**Answer.** Cache is a small, very fast memory between the CPU and RAM that keeps copies of the data and instructions the CPU uses most often. It is used because the CPU is far faster than RAM: with the most-used items close at hand, the CPU waits less and the computer runs faster. *Why it works:* the masala dabba on the counter saves a walk to the shelf for every pinch of salt.
+**Answer.** Cache is a small, very fast memory between the CPU and RAM that keeps copies of the data and instructions the CPU uses most often. It is used because the CPU is far faster than RAM: with the most-used items close at hand, the CPU waits less and the computer runs faster. *Why it works:* like the "Recent" contacts at the top of a phone's dialler, the most-used items are kept one step away.
 
 **Q23.** Name the two main parts of the CPU and write one job of each. [2]
 
@@ -277,7 +277,7 @@ Tags: Calculate · M · ★★ · A
 
 Tags: Explain · M · ★ · B
 
-**Answer.** RAM is big enough to hold the programs and data in use, but slow compared with the CPU. Cache is very fast but small and costly. Keeping the most-used items in cache lets the CPU wait less, while RAM holds everything else. *Why it works:* the masala dabba and the shelf.
+**Answer.** RAM is big enough to hold the programs and data in use, but slow compared with the CPU. Cache is very fast but small and costly. Keeping the most-used items in cache lets the CPU wait less, while RAM holds everything else. *Why it works:* small and fast close to the CPU, big and slower farther away.
 
 **Q42.** What happens, step by step, when you press a key in a word processor? [3]
 
@@ -348,7 +348,7 @@ Table: Cover and recall
 > **Chapter 1 on one card**
 >
 > - **System:** input → process → output + storage · data → information · instruction → program
-> - **Hardware / software:** touch / cannot touch · stove / recipe · each needs the other
+> - **Hardware / software:** touch / cannot touch · screen, chip / apps, Android · each needs the other
 > - **Devices:** which way does the data flow? In = input, out = output, both = touchscreen · pen drive = storage
 > - **CPU:** CU directs · ALU calculates and compares · registers hold the now · fetch → decode → execute
 > - **Memory:** registers → cache → RAM/ROM → secondary: farther = bigger, slower, cheaper

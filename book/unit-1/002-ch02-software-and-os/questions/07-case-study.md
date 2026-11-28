@@ -34,5 +34,5 @@
 
 **Q8.** **Case: the accessible lab.** A student who cannot see joins the computer lab. (i) Which interface helps most? (ii) Name a software aid. (iii) Which chapter discusses this? *(M · 2.1–2.6)*
 
-**Answer.** (i) Voice. (ii) A screen reader. (iii) Chapter 19 (technology and society).
+**Answer.** (i) Voice. (ii) A screen reader. (iii) Chapter 20 (technology and society).
 

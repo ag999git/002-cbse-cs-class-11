@@ -21,7 +21,7 @@ the plate, the arm must jump about to read it, which is slow; gathering the piec
 an SSD have no moving parts: every piece is reached equally fast, so gathering them saves nothing (and needless writing
 wears flash memory out a little).
 
-## Cyber links, in full (Chapter 18)
+## Cyber links, in full (Chapter 19)
 
 - **What an antivirus catches.** The three kinds of **malware** in the syllabus: a **virus** (copies itself into other
   files), a **trojan** (looks like a useful program but does harm in secret) and **adware** (forces unwanted ads on you).

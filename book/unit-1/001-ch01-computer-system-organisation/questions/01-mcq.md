@@ -91,12 +91,12 @@
 **Q17.** Which part of the CPU directs all the other parts? *(E · 1.4)*
 (a) ALU (b) Control unit (c) RAM (d) Hard disk
 
-**Answer.** (b) Control unit. *Why:* like the head chef, it reads each instruction and tells every part what to do and when.
+**Answer.** (b) Control unit. *Why:* it reads each instruction and tells every part what to do and when.
 
 **Q18.** The fastest memory in a computer is *(E · 1.4, 1.6)*
 (a) cache (b) RAM (c) registers (d) SSD
 
-**Answer.** (c) registers. *Why:* they are inside the CPU itself, the plate in the cook's hand.
+**Answer.** (c) registers. *Why:* they are inside the CPU itself, closest to the ALU.
 
 **Q19.** The correct order of the CPU's cycle is *(M · 1.4)*
 (a) decode, fetch, execute (b) fetch, execute, decode (c) fetch, decode, execute (d) execute, fetch, decode

@@ -429,7 +429,7 @@ def where_runs():
 | Works on a phone or a cheap laptop? | needs Python installed | needs Python installed | yes: only a browser |
 | Used in the practical exam? | **yes (IDLE)** | no | no |
 
-**Privacy note (Chapter 16).** Whatever you type in a cloud tool is stored by its provider. Do not paste passwords,
+**Privacy note (Chapter 17).** Whatever you type in a cloud tool is stored by its provider. Do not paste passwords,
 phone numbers or other private data into a notebook you share.
 '''
     write('explained-where-does-my-code-run.md', t)
@@ -550,7 +550,7 @@ def error_messages():
 1. Read the **last line** first, then go to the **line number**.
 2. Correct **one** error, save, run again: the next error may be a different one.
 3. A `SyntaxError` stops the program **before** any line runs; most other errors stop it **at** the line, after the
-   lines above have run. Chapter 8 explains why, and the three kinds of error (syntax, run-time, logical).
+   lines above have run. Chapter 11 explains why, and the three kinds of error (syntax, run-time, logical).
 '''
     write('explained-reading-an-error-message.md', t)
 
@@ -881,7 +881,7 @@ note: the string is kept and used.
 
 ''' + run_block(s_src) + '''
 The length is 20: 18 letters, digits and spaces, plus 2 new-line characters (one for each Enter inside the quotes).
-Chapter 11 (Strings) uses these strings.
+Chapter 12 (Strings) uses these strings.
 
 | Basis of difference | A triple-quoted **note** | A triple-quoted **string** |
 |---|---|---|

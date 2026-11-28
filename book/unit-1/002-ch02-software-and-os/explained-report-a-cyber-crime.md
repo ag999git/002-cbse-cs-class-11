@@ -28,7 +28,7 @@
 4. **The mule accounts.** The money goes to bank accounts opened in the names of poor people, who are paid a little for
    their account and card; the criminals take the rest.
 5. **How the police trace it:** the bank trail from account to account, the ATMs where cash was withdrawn and their CCTV
-   footage, the phone numbers and the IP addresses used (digital footprints, Chapter 16).
+   footage, the phone numbers and the IP addresses used (digital footprints, Chapter 17).
 
 **Remember:** there is **no such thing as a "digital arrest"** in Indian law. No real officer arrests anyone, or asks for
 money, on a video call. **Hang up, tell your family, and report it.**

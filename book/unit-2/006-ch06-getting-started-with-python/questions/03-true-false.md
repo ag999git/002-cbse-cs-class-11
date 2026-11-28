@@ -94,7 +94,7 @@
 
 **Q23.** `=` tests whether two values are equal.
 
-**Answer.** **False.** `=` assigns; `==` tests equality (Chapter 7).
+**Answer.** **False.** `=` assigns; `==` tests equality (Chapter 8).
 
 **Q24.** After `b = a`, giving `a` a new value also changes `b`.
 
@@ -126,7 +126,7 @@
 
 **Q31.** `//` starts a comment in Python.
 
-**Answer.** **False.** it is floor division (Chapter 7); a comment starts with `#`.
+**Answer.** **False.** it is floor division (Chapter 8); a comment starts with `#`.
 
 **Q32.** A docstring is the first statement of a program or function.
 
