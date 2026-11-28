@@ -24,9 +24,9 @@
 
 **Answer.** (i) A compiler. (ii) It is translated once into machine code. (iii) No: only the object (executable) file.
 
-**Q6.** **Case: the busy airport.** (i) Which part is the OS? (ii) What do planes waiting for one runway show? (iii) A second runway opens: what is that in a phone? *(M · 2.1–2.6)*
+**Q6.** **Case: one phone, many apps.** Riya plays music, follows Maps and chats on WhatsApp at once. (i) Which software lets them share the phone? (ii) What do the apps taking turns on the CPU show? (iii) Her new phone has an 8-core processor: what changes? *(M · 2.1–2.6)*
 
-**Answer.** (i) Air-traffic control. (ii) Programs taking turns on the CPU (process management). (iii) A second CPU core.
+**Answer.** (i) The operating system. (ii) Process management: each app gets the CPU for a few thousandths of a second in turn. (iii) Eight apps can run at the same instant, one on each core.
 
 **Q7.** **Case: the video call.** A caller in a uniform says Dadi is under "digital arrest". (i) Is this real? (ii) What should the family do? (iii) Where should they report it? *(M · 2.1–2.6)*
 

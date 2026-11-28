@@ -79,8 +79,8 @@ STATEMENTS = [
     ('a program with errors in lines 2 and 7 shows the output of line 1', 'interpreter'),
     ('translates the program again each time it is run', 'interpreter'),
     ('the error in line 7 is found only after line 2 is fixed', 'interpreter'),
-    ('like dubbing a whole film before release', 'compiler'), ('like live commentary translated ball by ball', 'interpreter'),
-    ('like turning station codes into full names, one for one', 'assembler'),
+    ('like Google Translate\'s whole-document mode', 'compiler'), ('like Google Translate\'s conversation mode', 'interpreter'),
+    ('turns LOAD, ADD and STORE into 0s and 1s, one for one', 'assembler'),
     ('Java first does this, making bytecode', 'compiler'),
 ]
 # (situation, function or interface)
@@ -115,13 +115,13 @@ def mcq():
     items = []
     hand = [
         ('Which software makes the hardware useful?', ['firmware only', 'software', 'cables', 'a monitor'], 1, 'software tells the hardware what to do', 'E', '2.1'),
-        ('A washing machine does a Cotton or a Quick wash because of its:', ['motor', 'drum', 'program', 'pump'], 2, 'the parts are the same; only the program changes', 'E', '2.1'),
+        ('One phone can be a camera, a calculator or a map because of its:', ['screen', 'battery', 'software', 'processor'], 2, 'the hardware is the same; only the program (the app) changes', 'E', '2.1'),
         ('How many groups of software does the syllabus name?', ['two', 'three', 'four', 'five'], 1, 'system; programming tools and translators; application', 'E', '2.1'),
         ('Which is the most basic software?', ['a browser', 'the operating system', 'a game', 'a driver'], 1, 'no other program runs without it', 'E', '2.2'),
         ('BOSS Linux was developed by:', ['ISRO', 'C-DAC', 'IIT Bombay', 'NIC'], 1, 'C-DAC made this Indian Linux', 'M', '2.2'),
         ('Which utility is NOT needed on a phone?', ['backup', 'antivirus', 'defragmenter', 'cleanup'], 2, 'phones use flash memory, with no moving parts', 'M', '2.2'),
         ('A device driver is needed because:', ['the OS cannot know every device\'s own signals', 'devices have no power', 'it is an antivirus', 'it speeds up the CPU'], 0, 'each model needs its own exact signals', 'M', '2.2'),
-        ('The universal remote in the book stands for:', ['the operating system', 'a device driver', 'a compiler', 'a utility'], 0, 'the remote is the OS; each brand\'s code set is a driver', 'H', '2.2'),
+        ('A new printer cannot print until the OS has its:', ['antivirus', 'device driver', 'compiler', 'backup'], 1, 'the driver knows that printer\'s own signals', 'E', '2.2'),
         ('Customised software is made for:', ['everyone', 'one organisation\'s needs', 'games only', 'the OS'], 1, "made to fit one organisation's own work, such as a school's fee app", 'E', '2.3'),
         ('Which can a computer work without?', ['the OS', 'application software', 'drivers', 'system software'], 1, 'it cannot work without system software', 'E', '2.3'),
         ('Machine language is written in:', ['English', 'short codes', '0s and 1s', 'Python'], 2, 'the CPU understands only 0s and 1s', 'E', '2.4'),
@@ -137,8 +137,8 @@ def mcq():
         ('A running program is a:', ['file', 'process', 'driver', 'folder'], 1, 'a program on storage becomes a process when it runs', 'E', '2.5'),
         ('Giving RAM to a program and taking it back is:', ['process', 'memory', 'file', 'device'], 1, 'memory management', 'E', '2.5'),
         ('App permissions are part of:', ['file management', 'security', 'device management', 'the user interface'], 1, 'they decide what an app may use', 'M', '2.5'),
-        ('In the airport analogy, the runway is the:', ['RAM', 'CPU', 'hard disk', 'printer'], 1, 'one plane at a time = one program at a time', 'E', '2.5'),
-        ('A phone with 8 cores is like an airport with:', ['8 gates', '8 runways', '8 towers', '8 counters'], 1, '8 programs can really run at the same instant', 'M', '2.5'),
+        ('Programs taking turns on one CPU is the OS function called:', ['memory management', 'process management', 'file management', 'security'], 1, 'the OS decides which program uses the CPU, and when', 'E', '2.5'),
+        ('On a phone with an 8-core processor, how many programs can run at the same instant?', ['1', '2', '8', 'any number'], 2, 'one on each core; each core still shares its time among many programs', 'M', '2.5'),
         ('Which interface needs commands to be remembered?', ['GUI', 'touch', 'command (CUI)', 'voice'], 2, 'commands must be typed exactly', 'E', '2.6'),
         ('Pinching to zoom is:', ['gesture', 'touch', 'voice', 'GUI'], 1, 'it is done on the touchscreen', 'M', '2.6'),
         ('Which interface helps a person who cannot see?', ['touch only', 'voice', 'GUI', 'gesture'], 1, 'speaking and listening need no sight', 'E', '2.6'),
@@ -246,7 +246,7 @@ def ar():
 
 # ================================================================= 05 short (30)
 def short():
-    rows = [('[2] Why is software needed? Use the washing machine.', 'Hardware cannot decide what to do; the program (Cotton, Quick wash) tells the same parts what to do and when.', '2.1'),
+    rows = [('[2] Why is software needed? Use your phone as the example.', 'Hardware cannot decide what to do: a phone does nothing until Android and its apps tell each part what to do, and with a different app the same hardware is a camera, a calculator or a map.', '2.1'),
             ('[2] Name the three groups of software with one example each.', 'System (Windows); programming tools and translators (a compiler); application (WhatsApp).', '2.1'),
             ('[2] Why do some books put a compiler under system software?', 'It is not a job of the user; the syllabus gives translators a group of their own.', '2.1'),
             ('[2] Give two functions of utility software.', 'Protect the computer (antivirus); keep safe copies (backup).', '2.2'),
@@ -285,11 +285,11 @@ def short():
 def long_():
     rows = [('[4] Explain the three groups of software with two examples each, and say why the OS is the most basic.', 'System (Windows, a printer driver); programming tools and translators (a compiler, IDLE); application (WhatsApp, IRCTC). The OS runs the hardware and gives every other program a place to run, so without it nothing works.'),
             ('[5] Explain utility software. Describe four utilities and say where each is found on a phone or laptop.', 'Utilities keep the computer healthy. Compression (zip), backup (Google/WhatsApp backup), antivirus (Play Protect, Windows Security), disk cleanup (Storage, Files → Clean); the defragmenter only for hard disks.'),
-            ('[4] What is a device driver? Explain with the universal remote, and give the steps of installing a printer.', 'A program that lets the OS work one device. The remote works a TV only with its brand\'s codes. Steps: connect; OS notices; driver present? if not, download from the maker\'s site and install; test page.'),
-            ('[5] Explain machine, assembly and high-level languages with the self-driving car, and give one difference each.', 'High-level: one sentence ("take me to India Gate"); assembly: turn-by-turn steps, one code per instruction; machine: the exact signals (0s and 1s). High-level is easy and portable; low-level is hard and tied to one CPU.'),
-            ('[5] Differentiate between a compiler and an interpreter (five points), with the dubbed film and live commentary.', 'Whole program vs one statement; all errors listed vs stops at the first; object file vs none; faster vs slower; needed once vs every run. Dubbed once and shown many times vs translated live every match.'),
+            ('[4] What is a device driver? Explain with a printer, and give the steps of installing one.', 'A small program that lets the OS work one device: the OS knows "print a page", the driver knows that printer\'s own signals and carries its messages back ("paper jam"). Steps: connect; the OS notices; driver present? if not, download it from the maker\'s site and install it; print a test page.'),
+            ('[5] Explain machine, assembly and high-level languages with one small job, and give one difference each.', 'Machine: the job as 0s and 1s, the only language the CPU understands; assembly: a short code (LOAD, ADD, STORE) for each machine instruction, one for one; high-level: one English-like line, total = a + b. High-level is easy to write and works on any CPU once translated; low-level is hard and tied to one kind of CPU.'),
+            ('[5] Differentiate between a compiler and an interpreter (five points).', 'Whole program vs one statement; all errors listed vs stops at the first; object file vs none; faster vs slower; needed once vs every run. Google Translate\'s whole-document mode works like a compiler, its conversation mode like an interpreter.'),
             ('[4] A program has an error in line 3 and a division by 0 in line 6. What happens with a compiler and with an interpreter?', 'Compiler: reports line 3, runs nothing; after the fix, the file is made and runs until line 6 stops it. Interpreter: runs lines 1–2, stops at line 3; after the fix, runs up to line 6 and stops there.'),
-            ('[5] Explain the functions of an operating system with the airport.', 'Process (runway, planes in turn); memory (gates given and freed); file (records office); device (aerobridges, belts and their operators); security (security check). Plus the user interface (check-in counter).'),
+            ('[5] Explain the functions of an operating system, with where you can see each one.', 'Process management: the CPU shared in turns (Task Manager\'s list of running programs); memory management: RAM given and taken back (its Memory column); file management: files in folders (File Explorer, the Files app); device management: devices through their drivers (a new printer installing its driver); security: only allowed users and programs (screen lock, app permissions). Plus the user interface (the home screen, "Hey Google").'),
             ('[4] Explain the five kinds of user interface with "play my favourite song".', 'Type a command (CUI); click the song (GUI); tap it (touch); say "play my song" (voice); wave a hand (gesture).'),
             ('[5] Describe the path from source code to a running program.', 'Editor → compiler (syntax errors fixed) → linker joins library code into an executable file → loader puts it into RAM → it runs; logical errors are found by testing.'),
             ('[4] Explain the cyber links of the chapter: antivirus, backup, drivers, apps and permissions.', 'Antivirus catches viruses, trojans, adware; backup defeats ransomware; drivers only from the maker; apps only from the official store; refuse permissions an app does not need.'),
@@ -307,7 +307,7 @@ def cases():
             ('**Case: the school app.** A school wants an app for fees and marks. (i) General-purpose or customised? (ii) Name one general-purpose program the office also uses. (iii) Why not buy a ready-made one?', '(i) Customised. (ii) A spreadsheet. (iii) Its fee rules and report cards are its own.'),
             ('**Case: the coding class.** Students write Python in IDLE. (i) What is IDLE? (ii) Which translator runs their programs? (iii) A program has an error in line 4: what do they see?', '(i) An IDE. (ii) An interpreter (via bytecode). (iii) For a spelling error, Python stops before running anything; for a run-time error, lines 1–3 run and it stops at 4.'),
             ('**Case: the game studio.** A studio writes a game in C++. (i) Which translator? (ii) Why does it run fast? (iii) Do players need the translator?', '(i) A compiler. (ii) It is translated once into machine code. (iii) No: only the object (executable) file.'),
-            ('**Case: the busy airport.** (i) Which part is the OS? (ii) What do planes waiting for one runway show? (iii) A second runway opens: what is that in a phone?', '(i) Air-traffic control. (ii) Programs taking turns on the CPU (process management). (iii) A second CPU core.'),
+            ('**Case: one phone, many apps.** Riya plays music, follows Maps and chats on WhatsApp at once. (i) Which software lets them share the phone? (ii) What do the apps taking turns on the CPU show? (iii) Her new phone has an 8-core processor: what changes?', '(i) The operating system. (ii) Process management: each app gets the CPU for a few thousandths of a second in turn. (iii) Eight apps can run at the same instant, one on each core.'),
             ('**Case: the video call.** A caller in a uniform says Dadi is under "digital arrest". (i) Is this real? (ii) What should the family do? (iii) Where should they report it?', '(i) No: there is no such thing. (ii) Hang up; never pay or share OTPs. (iii) Chakshu on sancharsaathi.gov.in; if money was paid, 1930 and cybercrime.gov.in.'),
             ('**Case: the accessible lab.** A student who cannot see joins the computer lab. (i) Which interface helps most? (ii) Name a software aid. (iii) Which chapter discusses this?', '(i) Voice. (ii) A screen reader. (iii) Chapter 20 (technology and society).')]
     ok(len(rows) == 8)
@@ -356,7 +356,7 @@ def extra():
             ('What is a real-time OS? Give an example.', 'One that must answer within a fixed short time every time; a car\'s airbag controller.'),
             ('What is a multi-user OS? Give an example.', 'Many users share one computer through their own accounts; a railway reservation server.'),
             ('What is the difference between a batch OS and a time-sharing OS?', 'Batch runs collected jobs without the user waiting; time-sharing gives many users short turns so each seems alone.'),
-            ('What is an embedded OS? Give an example from Chapter 2.', 'A small OS inside a machine that does one job; the washing machine of section 2.1.')]
+            ('What is an embedded OS? Give an example.', 'A small OS inside a machine that does one job; for example, in a washing machine, a smart TV or an ATM.')]
     ok(len(rows) == 10)
     items = [(q + tag('M', '2.2–2.5'), a) for q, a in rows]
     page('11-ncert-libraries-os-types.md', 'NCERT-style, libraries and types of OS', 'Sometimes asked; two marks each.', [('More questions', items)], 10)

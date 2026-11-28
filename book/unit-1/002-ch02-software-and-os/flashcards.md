@@ -26,12 +26,12 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">User interface</div><div class="b">how the user gives commands (2.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Utility</div><div class="b">a program that keeps the computer healthy (2.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Three groups of software (S·P·A)</div><div class="b">System; Programming tools and translators; Application</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Why software?</div><div class="b">the same hardware does different jobs with different programs (washing machine)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Why software?</div><div class="b">the same hardware does different jobs with different programs (one phone: camera, calculator, map)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Kinds of system software</div><div class="b">operating system, utilities, device drivers</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">The OS is …</div><div class="b">the most basic software and the resource manager</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Five utilities</div><div class="b">compression, backup, antivirus, defragmenter, disk cleanup</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Defragmenter on a phone or SSD?</div><div class="b">not needed: no moving parts</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Device driver in one line</div><div class="b">lets the OS work one particular device (the universal remote&#x27;s code set)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Device driver in one line</div><div class="b">lets the OS work one particular device (a printer&#x27;s driver knows its own signals)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Malware in the syllabus</div><div class="b">virus, trojan, adware</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Best defence against ransomware</div><div class="b">a recent backup</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">General-purpose vs customised</div><div class="b">ready-made for anyone vs made for one organisation</div></div>
@@ -43,11 +43,11 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Python is …</div><div class="b">interpreted (inside: bytecode, then the virtual machine)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">OS functions (Pilots Must File Daily Safety)</div><div class="b">process, memory, file, device management, security</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Process</div><div class="b">a running program</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Time sharing vs space sharing</div><div class="b">CPU in turns (runway) vs RAM divided (gates)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Time sharing vs space sharing</div><div class="b">the CPU used in turns vs RAM divided among programs</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">One tap on an app uses …</div><div class="b">file, memory, process and device management</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Five user interfaces</div><div class="b">command, graphical, touch, voice, gesture</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">CUI vs GUI</div><div class="b">typed commands, little memory vs icons and clicks, more memory</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Digital arrest</div><div class="b">no such thing in law: hang up and report</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Report cyber fraud</div><div class="b">1930 (money lost) · cybercrime.gov.in · Chakshu on sancharsaathi.gov.in</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">8-core phone</div><div class="b">an airport with 8 runways</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">8-core phone</div><div class="b">8 programs at the same instant, one on each core</div></div>
 </div>

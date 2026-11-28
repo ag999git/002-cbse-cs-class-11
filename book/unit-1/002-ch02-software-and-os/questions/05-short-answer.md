@@ -4,9 +4,9 @@
 
 ## Short answers
 
-**Q1.** [2] Why is software needed? Use the washing machine. *(E · 2.1)*
+**Q1.** [2] Why is software needed? Use your phone as the example. *(E · 2.1)*
 
-**Answer.** Hardware cannot decide what to do; the program (Cotton, Quick wash) tells the same parts what to do and when.
+**Answer.** Hardware cannot decide what to do: a phone does nothing until Android and its apps tell each part what to do, and with a different app the same hardware is a camera, a calculator or a map.
 
 **Q2.** [2] Name the three groups of software with one example each. *(E · 2.1)*
 

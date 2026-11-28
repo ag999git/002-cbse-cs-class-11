@@ -40,7 +40,7 @@
 
 **Answer.** Batch runs collected jobs without the user waiting; time-sharing gives many users short turns so each seems alone.
 
-**Q10.** What is an embedded OS? Give an example from Chapter 2. *(M · 2.2–2.5)*
+**Q10.** What is an embedded OS? Give an example. *(M · 2.2–2.5)*
 
-**Answer.** A small OS inside a machine that does one job; the washing machine of section 2.1.
+**Answer.** A small OS inside a machine that does one job; for example, in a washing machine, a smart TV or an ATM.
 

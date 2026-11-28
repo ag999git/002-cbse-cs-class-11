@@ -26,7 +26,7 @@
 
 The OS shares a resource in one of two ways:
 
-| Way | What is shared | At the airport | In the computer |
-|---|---|---|---|
-| **Time sharing** (time multiplexing) | one resource, used **in turns** | one runway: one plane after another | the CPU; a printer printing one job after another |
-| **Space sharing** (space multiplexing) | a resource **divided** into parts used at the same time | gates: many planes parked at once | RAM divided among the running programs |
+| Way | What is shared | In the computer |
+|---|---|---|
+| **Time sharing** (time multiplexing) | one resource, used **in turns** | the CPU; a printer printing one job after another |
+| **Space sharing** (space multiplexing) | a resource **divided** into parts used at the same time | RAM divided among the running programs |

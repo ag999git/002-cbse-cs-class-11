@@ -22,9 +22,9 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0110 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/001-ch01-computer-system-organisation/flashcards.md |
 | 0201 | Index | All online pages | Start | **Your phone is the real example in every section | unit-1/002-ch02-software-and-os/index.md |
 | 0202 | Sometimes asked | Grouping software | 2.1 | *Reading the figure:* each layer works | unit-1/002-ch02-software-and-os/sometimes-asked-grouping-software.md |
-| 0203 | Explained | The airport in full | 2.5 | **Music is playing, Maps is guiding you | unit-1/002-ch02-software-and-os/explained-airport-part-by-part.md |
-| 0204 | Explained | Utilities on a phone | 2.2 | *Cyber link (Chapter 18):* an antivirus | unit-1/002-ch02-software-and-os/explained-utilities-on-your-phone.md |
-| 0205 | Step by step | Installing a printer | 2.2 | *Where the analogy stops:* a remote's code set | unit-1/002-ch02-software-and-os/step-by-step-installing-a-printer.md |
+| 0203 | Explained | OS in Task Manager | 2.5 | **Music is playing, Maps is guiding you | unit-1/002-ch02-software-and-os/explained-os-in-task-manager.md |
+| 0204 | Explained | Utilities on a phone | 2.2 | *Cyber link (Chapter 19):* an antivirus | unit-1/002-ch02-software-and-os/explained-utilities-on-your-phone.md |
+| 0205 | Step by step | Installing a printer | 2.2 | *A driver works both ways:* | unit-1/002-ch02-software-and-os/step-by-step-installing-a-printer.md |
 | 0206 | Helps you understand | Kinds of applications | 2.3 | **Made for everyone, or made for one organisation?** | unit-1/002-ch02-software-and-os/helps-kinds-of-application-software.md |
 | 0207 | See it | Translators at work | 2.4 | **Translators.** An **assembler** | unit-1/002-ch02-software-and-os/see-it-compiler-interpreter.md |
 | 0208 | Challenge | Six-command robot | 2.4 | **Common mistake.** "An interpreter also makes | unit-1/002-ch02-software-and-os/challenge-robot-six-commands.md |

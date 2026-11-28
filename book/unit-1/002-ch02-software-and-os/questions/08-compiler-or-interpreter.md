@@ -88,15 +88,15 @@
 
 **Answer.** **Interpreter**. *Why:* an interpreter translates and runs one statement at a time.
 
-**Q22.** Compiler, interpreter, assembler, or more than one? "like dubbing a whole film before release." *(M · 2.4)*
+**Q22.** Compiler, interpreter, assembler, or more than one? "like Google Translate's whole-document mode." *(M · 2.4)*
 
 **Answer.** **Compiler**. *Why:* a compiler translates the whole program first and makes an object file.
 
-**Q23.** Compiler, interpreter, assembler, or more than one? "like live commentary translated ball by ball." *(M · 2.4)*
+**Q23.** Compiler, interpreter, assembler, or more than one? "like Google Translate's conversation mode." *(M · 2.4)*
 
 **Answer.** **Interpreter**. *Why:* an interpreter translates and runs one statement at a time.
 
-**Q24.** Compiler, interpreter, assembler, or more than one? "like turning station codes into full names, one for one." *(M · 2.4)*
+**Q24.** Compiler, interpreter, assembler, or more than one? "turns LOAD, ADD and STORE into 0s and 1s, one for one." *(M · 2.4)*
 
 **Answer.** **Assembler**. *Why:* an assembler works on assembly language, one code for one instruction.
 

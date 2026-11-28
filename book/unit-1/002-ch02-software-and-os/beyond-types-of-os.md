@@ -10,10 +10,10 @@
 | Batch | jobs collected and run together, without the user waiting | old mainframes | all salary slips of a company printed overnight |
 | Time-sharing | many users get the CPU in short turns, so each seems to have it alone | UNIX in a computer lab | thirty students on one big computer |
 | Real-time | must answer within a fixed, very short time, every time | the computer in a car's airbag, a rocket's guidance | an airbag that opens within a fraction of a second |
-| Multiprocessing | several processors (cores) work at the same instant | Android on an 8-core phone | an airport with several runways |
+| Multiprocessing | several processors (cores) work at the same instant | Android on an 8-core phone | eight apps truly running at the same instant |
 | Distributed | many computers work together as if they were one | the systems behind UPI or a search engine | lakhs of payments handled at once |
 | Mobile | made for phones and tablets: touch, battery, sensors | Android, iOS | your phone |
-| Embedded | a small OS inside a machine that does one job | washing machines, smart TVs, ATMs | the wash program of section 2.1 |
+| Embedded | a small OS inside a machine that does one job | washing machines, smart TVs, ATMs | the program that runs a washing machine's cycles |
 
 *One OS can be several types at once:* Windows is single-user and multitasking; Android is mobile, multitasking and
 multiprocessing.

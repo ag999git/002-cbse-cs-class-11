@@ -21,13 +21,13 @@
 
 ## The tools on the way
 
-| Tool | What it does | Like … |
-|---|---|---|
-| **Editor** | lets you type and save the source code | a notebook |
-| **Translator** (compiler) | turns source code into object code; lists syntax errors | the dubbing studio |
-| **Linker** | joins your object code with ready-made **library** code into one executable file | binding the chapters of a book with the printed glossary |
-| **Loader** | a part of the OS: copies the executable file from storage into RAM and starts it | the usher who takes you to your seat |
-| **IDE** | the editor, translator and error messages in one window (IDLE for Python) | a whole studio in one room |
+| Tool | What it does |
+|---|---|
+| **Editor** | lets you type and save the source code |
+| **Translator** (compiler) | turns source code into object code; lists syntax errors |
+| **Linker** | joins your object code with ready-made **library** code into one executable file |
+| **Loader** | a part of the OS: copies the executable file from storage into RAM and starts it |
+| **IDE** | the editor, translator and error messages in one window (IDLE for Python) |
 
 **Errors on the way.** A **syntax error** (grammar) is caught by the translator, before anything runs. A **logical
 error** (a wrong formula) is not caught by any tool: the program runs and gives a wrong answer, and only testing finds

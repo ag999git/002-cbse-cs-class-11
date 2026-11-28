@@ -8,9 +8,9 @@
 
 **Answer.** (b) software. *Why:* software tells the hardware what to do.
 
-**Q2.** A washing machine does a Cotton or a Quick wash because of its: (a) motor (b) drum (c) program (d) pump *(E · 2.1)*
+**Q2.** One phone can be a camera, a calculator or a map because of its: (a) screen (b) battery (c) software (d) processor *(E · 2.1)*
 
-**Answer.** (c) program. *Why:* the parts are the same; only the program changes.
+**Answer.** (c) software. *Why:* the hardware is the same; only the program (the app) changes.
 
 **Q3.** How many groups of software does the syllabus name? (a) two (b) three (c) four (d) five *(E · 2.1)*
 
@@ -32,9 +32,9 @@
 
 **Answer.** (a) the OS cannot know every device's own signals. *Why:* each model needs its own exact signals.
 
-**Q8.** The universal remote in the book stands for: (a) the operating system (b) a device driver (c) a compiler (d) a utility *(H · 2.2)*
+**Q8.** A new printer cannot print until the OS has its: (a) antivirus (b) device driver (c) compiler (d) backup *(E · 2.2)*
 
-**Answer.** (a) the operating system. *Why:* the remote is the OS; each brand's code set is a driver.
+**Answer.** (b) device driver. *Why:* the driver knows that printer's own signals.
 
 **Q9.** Customised software is made for: (a) everyone (b) one organisation's needs (c) games only (d) the OS *(E · 2.3)*
 
@@ -96,13 +96,13 @@
 
 **Answer.** (b) security. *Why:* they decide what an app may use.
 
-**Q24.** In the airport analogy, the runway is the: (a) RAM (b) CPU (c) hard disk (d) printer *(E · 2.5)*
+**Q24.** Programs taking turns on one CPU is the OS function called: (a) memory management (b) process management (c) file management (d) security *(E · 2.5)*
 
-**Answer.** (b) CPU. *Why:* one plane at a time = one program at a time.
+**Answer.** (b) process management. *Why:* the OS decides which program uses the CPU, and when.
 
-**Q25.** A phone with 8 cores is like an airport with: (a) 8 gates (b) 8 runways (c) 8 towers (d) 8 counters *(M · 2.5)*
+**Q25.** On a phone with an 8-core processor, how many programs can run at the same instant? (a) 1 (b) 2 (c) 8 (d) any number *(M · 2.5)*
 
-**Answer.** (b) 8 runways. *Why:* 8 programs can really run at the same instant.
+**Answer.** (c) 8. *Why:* one on each core; each core still shares its time among many programs.
 
 **Q26.** Which interface needs commands to be remembered? (a) GUI (b) touch (c) command (CUI) (d) voice *(E · 2.6)*
 

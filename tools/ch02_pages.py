@@ -110,38 +110,79 @@ def grouping():
 
 
 # ================================================================= 0203
-def airport():
-    t = head('The airport, part by part', 'Explained',
-             'The printed chapter uses an airport to picture the operating system. Here is the whole mapping, part by '
-             'part, with where it stops working.')
-    t += pic('colour-airport-all.jpg', 'The whole chapter at one airport', 1.6) + '\n\n'
-    rows = [('A', 'Control tower and airport management', 'Operating system', 'Nothing moves without them; they decide who uses what, and when', 'The tower never takes a holiday; a computer without an OS cannot do anything at all'),
-            ('B', 'One runway, planes in turn', 'The CPU, shared by turns (process management)', 'One plane at a time; the others wait in a queue', 'A plane holds the runway for minutes; a program holds the CPU for thousandths of a second'),
-            ('C', 'Gates and parking bays', 'Memory (RAM)', 'Given to a plane on arrival, freed after take-off', 'A gate fits one plane; RAM is divided among many programs at once (space sharing)'),
-            ('D', 'Records office', 'Files', 'Flight plans and passenger lists stored, found, protected', '—'),
-            ('E', 'Aerobridges, baggage belts and their drivers', 'Devices and their device drivers', 'Each machine has an operator who knows only that machine', 'A driver is software, not a person'),
-            ('F', 'Security check', 'Security; an antivirus', 'Every bag scanned; only ticket holders allowed in', '—'),
-            ('G', 'Cleaning and maintenance crew', 'Utilities', 'Keep the airport fit for work', 'Utilities run when needed or on a schedule'),
-            ('H', 'The airlines and their flights', 'Application software', 'What the passengers came for', '—'),
-            ('I', 'Check-in counter and kiosk', 'User interface', 'Where passengers tell the airport what they want', 'An airport has one or two ways in; a phone has five kinds of interface')]
-    t += '## The mapping\n\n| | At the airport | In the computer | What is the same | Where it stops working |\n|:-:|---|---|---|---|\n'
-    for r in rows:
-        t += '| ' + ' | '.join(r) + ' |\n'
-    ok(len(rows) == 9)
-    t += '''
-## Several runways: several CPU cores
+def task_manager():
+    """The OS at work, seen in Task Manager (replaces the airport page, 29 Nov 2026): a simplified drawing of the
+    Processes tab made here, and each part mapped to the OS function it shows."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+    rows = [('WhatsApp', '3.1 %', '412 MB', '0.1 MB/s', '0.2 Mbps'), ('Spotify', '1.8 %', '268 MB', '0 MB/s', '0.6 Mbps'),
+            ('Microsoft Edge', '6.4 %', '905 MB', '0.3 MB/s', '1.4 Mbps'), ('Windows Explorer', '0.5 %', '98 MB', '0 MB/s', '0 Mbps')]
+    fig = plt.figure(figsize=(6.4, 2.25))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(0, 2.25); ax.axis('off')
+    ax.add_patch(Rectangle((0.05, 0.05), 6.3, 2.15, fc='white', ec='#262626', lw=1.2))
+    ax.add_patch(Rectangle((0.05, 1.9), 6.3, 0.3, fc='#F8CBAD', ec='#262626', lw=1.2))
+    ax.text(0.15, 2.05, 'Task Manager', va='center', fontsize=10, weight='bold')
+    tabs = ['Processes', 'Performance', 'App history', 'Startup apps', 'Users', 'Details', 'Services']
+    x = 0.15
+    for k, tb in enumerate(tabs):
+        ax.text(x, 1.72, tb, va='center', fontsize=8.5, weight='bold' if k == 0 else 'normal',
+                color='#C55A11' if k == 0 else '#262626')
+        x += 0.1 + 0.075 * len(tb)
+    cols = [('Name', 0.15), ('CPU', 2.55), ('Memory', 3.3), ('Disk', 4.2), ('Network', 5.15)]
+    for name, cx in cols:
+        ax.text(cx, 1.45, name, va='center', fontsize=8.5, weight='bold')
+    ax.plot([0.1, 6.3], [1.33, 1.33], color='#7F7F7F', lw=0.8)
+    for r, row in enumerate(rows):
+        y = 1.15 - r * 0.27
+        for (name, cx), v in zip(cols, row):
+            ax.text(cx, y, v, va='center', fontsize=8.5)
+    ax.text(6.25, 0.12, 'a simplified drawing; the numbers are an example', ha='right', fontsize=7.5, style='italic',
+            color='#7F7F7F')
+    p = IMG / 'c02-taskmanager.png'
+    fig.savefig(p, dpi=300, facecolor='white'); plt.close(fig)
+    ok(p.exists())
+    t = head('The OS at work: see it in Task Manager', 'Explained',
+             'The printed chapter lists the functions of an operating system, with where you can see each one. Here is '
+             'the clearest place to see them all at once: Task Manager on a Windows computer, and the same things on a '
+             'phone.')
+    t += """## Open it yourself
 
-A big airport has two or three runways, so two or three planes can take off at the same moment. A phone with an
-8-core processor is like an airport with 8 runways: 8 programs can really run at the same instant, and each core still
-shares its time among many programs.
+On a Windows computer, press **Ctrl + Shift + Esc**: Task Manager opens. (On a Mac, the same tool is **Activity
+Monitor**; on an Android phone, the nearest are **Settings → Apps**, **Settings → Battery** and **Settings → Storage**.)
 
-## Humanware: the passengers
+""" + pic('c02-taskmanager.png', 'Task Manager, Processes tab (a simplified drawing)', 1.1) + """
+
+## What each part shows
+
+| In Task Manager | What you see | The OS function it shows |
+|---|---|---|
+| **Processes** tab, the list | every program running now (each one is a **process**) | **process management**: the OS starts and ends programs and keeps track of each |
+| **CPU** column | the share of the CPU each program is using now | **process management**: the OS gives each program its turns on the CPU |
+| **Memory** column | how much RAM each program holds | **memory management**: the OS gives RAM to each program and takes it back when the program ends |
+| **Disk** column | how fast each program reads and writes files | **file management**: the OS reads and writes every file for the programs |
+| **Network** column, **Performance** tab | Wi-Fi, the GPU, the disks, each drawn as a graph | **device management**: the OS works every device through its driver |
+| **Users** tab | who is signed in | **security**: only allowed users get in, and each user's files are kept apart |
+| the window itself, the buttons, the right-click menu | how you give commands and see results | **user interface** |
+
+**Try it.** Open Task Manager, then open a big program such as a browser with many tabs: watch its CPU and Memory
+numbers rise. Close it: they drop, because the OS took its RAM back. Select a program and press **End task**: the OS
+stops it (use this only for a program that has stopped responding, and never for one you do not know).
+
+## Several cores
+
+On the **Performance** tab, the CPU graph can be split into one small graph for each **core**. A processor with 8 cores
+can really run 8 programs at the same instant, one on each core, and each core still shares its time among many
+programs in turns.
+
+## Humanware: the people
 
 Some books say a computer system has four parts: **hardware**, the **operating system**, **application programs** and
-**humanware**, the people who use it. At the airport, the humanware is the passengers and the staff: without them, the
-planes have nowhere to go.
-'''
-    write('explained-airport-part-by-part.md', t)
+**humanware**, the people who use it. Task Manager's **Users** tab is where the OS shows the humanware: the people
+signed in to this computer.
+"""
+    write('explained-os-in-task-manager.md', t)
 
 
 # ================================================================= 0204
@@ -171,7 +212,7 @@ wears flash memory out a little).
 
 - **What an antivirus catches.** The three kinds of **malware** in the syllabus: a **virus** (copies itself into other
   files), a **trojan** (looks like a useful program but does harm in secret) and **adware** (forces unwanted ads on you).
-  Like the airport's security check, it checks everything that comes in.
+  It checks everything that comes in: downloads, attachments, files on a pen drive.
 - **Backup against ransomware.** Ransomware locks your files and demands money to unlock them. With a recent backup
   kept somewhere else, you lose nothing: wipe the device, restore the backup, and pay nobody.
 - **The fake cleaner.** "Your phone is 87% full of junk: clean now!" pop-ups and unknown "cleaner" or "booster" apps are a
@@ -204,7 +245,6 @@ def printer():
   link in a message saying "update your driver now" is a common way for a **trojan** to get in (Chapter 19).
 - **Steps 7–10.** The test page proves that the OS, the driver and the printer understand each other.
 
-*Where the universal remote fits:* steps 5–6 are like giving the remote the code set for your TV's brand.
 '''
     write('step-by-step-installing-a-printer.md', t)
 
@@ -317,13 +357,13 @@ def source_to_run():
     t += '## The steps\n\n' + numbered(a) + '\n\n## The flowchart\n\n' + pic(img, 'From source code to a running program', 1.15) + '\n\n'
     t += '''## The tools on the way
 
-| Tool | What it does | Like … |
-|---|---|---|
-| **Editor** | lets you type and save the source code | a notebook |
-| **Translator** (compiler) | turns source code into object code; lists syntax errors | the dubbing studio |
-| **Linker** | joins your object code with ready-made **library** code into one executable file | binding the chapters of a book with the printed glossary |
-| **Loader** | a part of the OS: copies the executable file from storage into RAM and starts it | the usher who takes you to your seat |
-| **IDE** | the editor, translator and error messages in one window (IDLE for Python) | a whole studio in one room |
+| Tool | What it does |
+|---|---|
+| **Editor** | lets you type and save the source code |
+| **Translator** (compiler) | turns source code into object code; lists syntax errors |
+| **Linker** | joins your object code with ready-made **library** code into one executable file |
+| **Loader** | a part of the OS: copies the executable file from storage into RAM and starts it |
+| **IDE** | the editor, translator and error messages in one window (IDLE for Python) |
 
 **Errors on the way.** A **syntax error** (grammar) is caught by the translator, before anything runs. A **logical
 error** (a wrong formula) is not caught by any tool: the program runs and gives a wrong answer, and only testing finds
@@ -482,10 +522,10 @@ def os_at_work():
 
 The OS shares a resource in one of two ways:
 
-| Way | What is shared | At the airport | In the computer |
-|---|---|---|---|
-| **Time sharing** (time multiplexing) | one resource, used **in turns** | one runway: one plane after another | the CPU; a printer printing one job after another |
-| **Space sharing** (space multiplexing) | a resource **divided** into parts used at the same time | gates: many planes parked at once | RAM divided among the running programs |
+| Way | What is shared | In the computer |
+|---|---|---|
+| **Time sharing** (time multiplexing) | one resource, used **in turns** | the CPU; a printer printing one job after another |
+| **Space sharing** (space multiplexing) | a resource **divided** into parts used at the same time | RAM divided among the running programs |
 '''
     write('explained-os-at-work.md', t)
 
@@ -524,10 +564,10 @@ def os_types():
             ('Batch', 'jobs collected and run together, without the user waiting', 'old mainframes', 'all salary slips of a company printed overnight'),
             ('Time-sharing', 'many users get the CPU in short turns, so each seems to have it alone', 'UNIX in a computer lab', 'thirty students on one big computer'),
             ('Real-time', 'must answer within a fixed, very short time, every time', 'the computer in a car\'s airbag, a rocket\'s guidance', 'an airbag that opens within a fraction of a second'),
-            ('Multiprocessing', 'several processors (cores) work at the same instant', 'Android on an 8-core phone', 'an airport with several runways'),
+            ('Multiprocessing', 'several processors (cores) work at the same instant', 'Android on an 8-core phone', 'eight apps truly running at the same instant'),
             ('Distributed', 'many computers work together as if they were one', 'the systems behind UPI or a search engine', 'lakhs of payments handled at once'),
             ('Mobile', 'made for phones and tablets: touch, battery, sensors', 'Android, iOS', 'your phone'),
-            ('Embedded', 'a small OS inside a machine that does one job', 'washing machines, smart TVs, ATMs', 'the wash program of section 2.1')]
+            ('Embedded', 'a small OS inside a machine that does one job', 'washing machines, smart TVs, ATMs', 'the program that runs a washing machine\'s cycles')]
     ok(len(rows) == 10)
     t = head('Types of operating system', 'Beyond syllabus',
              'The syllabus asks for the functions of an OS, not its types. Both reference books list the types, and '
@@ -650,7 +690,7 @@ understand**, **Sometimes asked**, **Beyond syllabus**, **Challenge**, **Practic
 | Page | Label | Section of the book |
 |---|---|---|
 | [Why books group software differently](sometimes-asked-grouping-software.md) | Sometimes asked | 2.1 |
-| [The airport, part by part](explained-airport-part-by-part.md) | Explained | 2.2 |
+| [The OS at work: see it in Task Manager](explained-os-in-task-manager.md) | Explained | 2.5 |
 | [Utilities on your phone](explained-utilities-on-your-phone.md) | Explained | 2.2 |
 | [Installing a printer: the device driver at work](step-by-step-installing-a-printer.md) | Step by step | 2.2 |
 | [Kinds of application software](helps-kinds-of-application-software.md) | Helps you understand | 2.3 |
@@ -678,36 +718,12 @@ COLOUR_SECTION = """
 
 Large full-colour versions of the pictures of the printed chapter.
 
-**The whole chapter at one airport** (end of the chapter): find each letter, then say what it is in a computer.
-
-![The whole chapter at one airport](../../assets/images/ch02/colour-airport-all.jpg)
-
-**Same machine, different programs** (section 2.1).
-
-![The washing machine](../../assets/images/ch02/colour-washing.jpg)
-
-**Five utilities** (section 2.2): compression, backup, antivirus, defragmenter, disk cleanup.
-
-![Five utilities](../../assets/images/ch02/colour-utilities.jpg)
-
-**The universal remote** (section 2.2): it needs each TV's codes, as the OS needs each device's driver.
-
-![The universal remote](../../assets/images/ch02/colour-remote.jpg)
-
-**Three ways to tell a car where to go** (section 2.4).
-
-![The self-driving car](../../assets/images/ch02/colour-car.jpg)
-
-**Dubbed before release, translated live** (section 2.4): the compiler and the interpreter.
-
-![Dubbed film and live commentary](../../assets/images/ch02/colour-translate.jpg)
-
 **Play your favourite song, five ways** (section 2.6).
 
 ![Five interfaces](../../assets/images/ch02/colour-ui.jpg)
 """
 
-ALL = [grouping, airport, utilities, printer, kinds, robot, source_to_run, libraries, python_runs, os_at_work, os_types,
+ALL = [grouping, task_manager, utilities, printer, kinds, robot, source_to_run, libraries, python_runs, os_at_work, os_types,
        report_crime, ui_timeline, commands, index]
 
 if __name__ == '__main__':

@@ -12,25 +12,25 @@
 
 **Answer.** Utilities keep the computer healthy. Compression (zip), backup (Google/WhatsApp backup), antivirus (Play Protect, Windows Security), disk cleanup (Storage, Files → Clean); the defragmenter only for hard disks.
 
-**Q3.** [4] What is a device driver? Explain with the universal remote, and give the steps of installing a printer. *(M · 2.1–2.6)*
+**Q3.** [4] What is a device driver? Explain with a printer, and give the steps of installing one. *(M · 2.1–2.6)*
 
-**Answer.** A program that lets the OS work one device. The remote works a TV only with its brand's codes. Steps: connect; OS notices; driver present? if not, download from the maker's site and install; test page.
+**Answer.** A small program that lets the OS work one device: the OS knows "print a page", the driver knows that printer's own signals and carries its messages back ("paper jam"). Steps: connect; the OS notices; driver present? if not, download it from the maker's site and install it; print a test page.
 
-**Q4.** [5] Explain machine, assembly and high-level languages with the self-driving car, and give one difference each. *(M · 2.1–2.6)*
+**Q4.** [5] Explain machine, assembly and high-level languages with one small job, and give one difference each. *(M · 2.1–2.6)*
 
-**Answer.** High-level: one sentence ("take me to India Gate"); assembly: turn-by-turn steps, one code per instruction; machine: the exact signals (0s and 1s). High-level is easy and portable; low-level is hard and tied to one CPU.
+**Answer.** Machine: the job as 0s and 1s, the only language the CPU understands; assembly: a short code (LOAD, ADD, STORE) for each machine instruction, one for one; high-level: one English-like line, total = a + b. High-level is easy to write and works on any CPU once translated; low-level is hard and tied to one kind of CPU.
 
-**Q5.** [5] Differentiate between a compiler and an interpreter (five points), with the dubbed film and live commentary. *(M · 2.1–2.6)*
+**Q5.** [5] Differentiate between a compiler and an interpreter (five points). *(M · 2.1–2.6)*
 
-**Answer.** Whole program vs one statement; all errors listed vs stops at the first; object file vs none; faster vs slower; needed once vs every run. Dubbed once and shown many times vs translated live every match.
+**Answer.** Whole program vs one statement; all errors listed vs stops at the first; object file vs none; faster vs slower; needed once vs every run. Google Translate's whole-document mode works like a compiler, its conversation mode like an interpreter.
 
 **Q6.** [4] A program has an error in line 3 and a division by 0 in line 6. What happens with a compiler and with an interpreter? *(M · 2.1–2.6)*
 
 **Answer.** Compiler: reports line 3, runs nothing; after the fix, the file is made and runs until line 6 stops it. Interpreter: runs lines 1–2, stops at line 3; after the fix, runs up to line 6 and stops there.
 
-**Q7.** [5] Explain the functions of an operating system with the airport. *(M · 2.1–2.6)*
+**Q7.** [5] Explain the functions of an operating system, with where you can see each one. *(M · 2.1–2.6)*
 
-**Answer.** Process (runway, planes in turn); memory (gates given and freed); file (records office); device (aerobridges, belts and their operators); security (security check). Plus the user interface (check-in counter).
+**Answer.** Process management: the CPU shared in turns (Task Manager's list of running programs); memory management: RAM given and taken back (its Memory column); file management: files in folders (File Explorer, the Files app); device management: devices through their drivers (a new printer installing its driver); security: only allowed users and programs (screen lock, app permissions). Plus the user interface (the home screen, "Hey Google").
 
 **Q8.** [4] Explain the five kinds of user interface with "play my favourite song". *(M · 2.1–2.6)*
 

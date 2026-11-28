@@ -25,7 +25,7 @@ wears flash memory out a little).
 
 - **What an antivirus catches.** The three kinds of **malware** in the syllabus: a **virus** (copies itself into other
   files), a **trojan** (looks like a useful program but does harm in secret) and **adware** (forces unwanted ads on you).
-  Like the airport's security check, it checks everything that comes in.
+  It checks everything that comes in: downloads, attachments, files on a pen drive.
 - **Backup against ransomware.** Ransomware locks your files and demands money to unlock them. With a recent backup
   kept somewhere else, you lose nothing: wipe the device, restore the backup, and pay nobody.
 - **The fake cleaner.** "Your phone is 87% full of junk: clean now!" pop-ups and unknown "cleaner" or "booster" apps are a

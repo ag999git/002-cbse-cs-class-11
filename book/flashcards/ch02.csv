@@ -19,12 +19,12 @@ System software,software that runs the computer (2.1).
 User interface,how the user gives commands (2.6).
 Utility,a program that keeps the computer healthy (2.2).
 Three groups of software (S·P·A),System; Programming tools and translators; Application
-Why software?,the same hardware does different jobs with different programs (washing machine)
+Why software?,"the same hardware does different jobs with different programs (one phone: camera, calculator, map)"
 Kinds of system software,"operating system, utilities, device drivers"
 The OS is …,the most basic software and the resource manager
 Five utilities,"compression, backup, antivirus, defragmenter, disk cleanup"
 Defragmenter on a phone or SSD?,not needed: no moving parts
-Device driver in one line,lets the OS work one particular device (the universal remote's code set)
+Device driver in one line,lets the OS work one particular device (a printer's driver knows its own signals)
 Malware in the syllabus,"virus, trojan, adware"
 Best defence against ransomware,a recent backup
 General-purpose vs customised,ready-made for anyone vs made for one organisation
@@ -36,10 +36,10 @@ Interpreter (I = Instantly),one statement at a time; stops at the first error; n
 Python is …,"interpreted (inside: bytecode, then the virtual machine)"
 OS functions (Pilots Must File Daily Safety),"process, memory, file, device management, security"
 Process,a running program
-Time sharing vs space sharing,CPU in turns (runway) vs RAM divided (gates)
+Time sharing vs space sharing,the CPU used in turns vs RAM divided among programs
 One tap on an app uses …,"file, memory, process and device management"
 Five user interfaces,"command, graphical, touch, voice, gesture"
 CUI vs GUI,"typed commands, little memory vs icons and clicks, more memory"
 Digital arrest,no such thing in law: hang up and report
 Report cyber fraud,1930 (money lost) · cybercrime.gov.in · Chakshu on sancharsaathi.gov.in
-8-core phone,an airport with 8 runways
+8-core phone,"8 programs at the same instant, one on each core"
