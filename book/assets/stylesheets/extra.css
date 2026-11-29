@@ -81,3 +81,30 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 .ch06-type { font-size: 11px; fill: #7F7F7F; } .ch06-arrow { stroke: #262626; stroke-width: 1.5; } .ch06-head { fill: #262626; }
 [data-md-color-scheme="slate"] .ch06-type { fill: #bdbdbd; } [data-md-color-scheme="slate"] .ch06-arrow { stroke: #e0e0e0; }
 [data-md-color-scheme="slate"] .ch06-head { fill: #e0e0e0; }
+
+/* Chapter maps online (P1, 29 Nov 2026): section -> concepts -> details, left to right; stacked on a phone */
+.cm-map { display: flex; align-items: center; gap: 0; margin: 0.6rem 0 1.4rem; }
+.cm-section { flex: 0 0 7rem; background: #F8CBAD; color: #262626; border: 1.5px solid #262626; border-radius: 6px;
+  padding: 0.5rem 0.6rem; font-weight: 700; position: relative; margin-right: 1.4rem; }
+.cm-section::after { content: ""; position: absolute; right: -1.45rem; top: 50%; width: 1.4rem; border-top: 1.5px solid #262626; }
+.cm-list { flex: 1; border-left: 1.5px solid #262626; padding-left: 1rem; }
+.cm-row { display: flex; align-items: flex-start; gap: 0.8rem; margin: 0.5rem 0; position: relative; }
+.cm-row::before { content: ""; position: absolute; left: -1rem; top: 1rem; width: 1rem; border-top: 1.5px solid #262626; }
+.cm-concept { flex: 0 0 8.5rem; border: 1.5px solid #262626; border-radius: 6px; padding: 0.4rem 0.6rem; font-weight: 700;
+  background: #fff; color: #262626; }
+.cm-detail { flex: 1; font-size: 0.88em; border: 1px solid #C55A11; border-radius: 6px; padding: 0.3rem 0.8rem; background: #FDF1E9; color: #262626; }
+.cm-detail p, .cm-detail ul { margin: 0.3rem 0; }
+.cm-idea { font-weight: 600; }
+.cm-more { font-size: 0.9em; }
+.cm-tag { display: inline-block; width: 1.3em; height: 1.3em; line-height: 1.3em; border-radius: 50%; text-align: center;
+  font-weight: 700; color: #fff; font-size: 0.85em; }
+.cm-a { background: #C55A11; } .cm-p { background: #262626; }
+[data-md-color-scheme="slate"] .cm-detail { background: #2b2420; color: #eee; }
+[data-md-color-scheme="slate"] .cm-concept { background: #1e1e1e; color: #eee; border-color: #ccc; }
+[data-md-color-scheme="slate"] .cm-list, [data-md-color-scheme="slate"] .cm-row::before,
+[data-md-color-scheme="slate"] .cm-section::after { border-color: #ccc; }
+@media (max-width: 700px) {
+  .cm-map, .cm-row { display: block; }
+  .cm-section { margin: 0 0 0.5rem; } .cm-section::after, .cm-row::before { display: none; }
+  .cm-list { border-left: none; padding-left: 0; } .cm-concept { margin-bottom: 0.3rem; }
+}

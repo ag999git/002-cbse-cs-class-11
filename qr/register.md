@@ -20,6 +20,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0108 | Challenge | Units of memory | 1.7 | **How many MB is a 2 GB film?** | unit-1/001-ch01-computer-system-organisation/challenge-units-of-memory.md |
 | 0109 | Practice | 350 more questions | Questions with answers | These questions are for **learning** | unit-1/001-ch01-computer-system-organisation/questions/index.md |
 | 0110 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/001-ch01-computer-system-organisation/flashcards.md |
+| 0111 | Revise | Whole chapter map | Start | **The whole map online.** | unit-1/001-ch01-computer-system-organisation/revise-chapter-map.md |
 | 0201 | Index | All online pages | Start | **Your phone is the real example in every section | unit-1/002-ch02-software-and-os/index.md |
 | 0202 | Sometimes asked | Grouping software | 2.1 | *Reading the figure:* each layer works | unit-1/002-ch02-software-and-os/sometimes-asked-grouping-software.md |
 | 0203 | Explained | OS in Task Manager | 2.5 | **Music is playing, Maps is guiding you | unit-1/002-ch02-software-and-os/explained-os-in-task-manager.md |
@@ -39,12 +40,14 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0217 | Challenge | Ten safe commands | 2.6 | *CUI vs GUI:* a CUI needs | unit-1/002-ch02-software-and-os/challenge-safe-commands.md |
 | 0218 | Practice | About 250 questions | Questions | These questions are for **learning** | unit-1/002-ch02-software-and-os/questions/index.md |
 | 0219 | Revise | Flashcards, glossary | Summary | **Revise online.** | unit-1/002-ch02-software-and-os/flashcards.md |
+| 0220 | Revise | Whole chapter map | Start | **The whole map online.** | unit-1/002-ch02-software-and-os/revise-chapter-map.md |
 | 0301 | Index | All online pages | Start | **The online pages of this chapter.** | unit-1/003-ch03-boolean-logic/index.md |
 | 0302 | Challenge | All 16 gates | 3.4 | *Reading the table:* the columns 00, 01, 10, 11 | unit-1/003-ch03-boolean-logic/challenge-16-functions.md |
 | 0303 | Beyond syllabus | XNOR in depth | 3.4 | **Common mistake.** Drawing XOR without the extra curved line. | unit-1/003-ch03-boolean-logic/beyond-xnor.md |
 | 0304 | Beyond syllabus | SOP, POS, K-maps | 3.5 | **How do you check a long expression?** | unit-1/003-ch03-boolean-logic/beyond-sop-pos-kmap.md |
 | 0305 | Challenge | Two bits, three results | 3.5 | **Can a gate have more than two inputs?** | unit-1/003-ch03-boolean-logic/challenge-two-bits-three-results.md |
 | 0306 | Sometimes asked | Duality, tautology | 3.7 | **Common mistake.** A + A' = 0. | unit-1/003-ch03-boolean-logic/sometimes-asked-duality-tautology.md |
+| 0308 | Revise | Whole chapter map | Start | **The whole map online.** | unit-1/003-ch03-boolean-logic/revise-chapter-map.md |
 | 0401 | Index | All online pages | Start | **Helps you understand.** | unit-1/004-ch04-number-systems-and-encoding/index.md |
 | 0402 | See it | Trays and counter | 4.2 | Learn the **binary row** by heart | unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-counter.md |
 | 0403 | See it | Converter | 4.3 | *Reading the flowchart:* | unit-1/004-ch04-number-systems-and-encoding/see-it-converter.md |
@@ -56,6 +59,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0409 | Sometimes asked | Typing Indian text | 4.5 | **Online.** How to type Hindi | unit-1/004-ch04-number-systems-and-encoding/sometimes-asked-typing-indian-languages.md |
 | 0410 | Practice | 327 more questions | Questions with answers | These questions are for **learning** | unit-1/004-ch04-number-systems-and-encoding/questions/index.md |
 | 0411 | Revise | Flashcards, glossary | Questions (answer to Q26) | **Answer.** 011 111 | unit-1/004-ch04-number-systems-and-encoding/flashcards.md |
+| 0412 | Revise | Whole chapter map | Start | **The whole map online.** | unit-1/004-ch04-number-systems-and-encoding/revise-chapter-map.md |
 | 0501 | Index | All online pages | Start | **You find the larger of two numbers | unit-2/005-ch05-problem-solving/index.md |
 | 0502 | Explained | Testing and debugging | 5.2 | **Testing and debugging, in plain words.** | unit-2/005-ch05-problem-solving/explained-testing-and-debugging.md |
 | 0503 | Explained | ATM algorithm | 5.3 | **How the algorithm works.** | unit-2/005-ch05-problem-solving/explained-atm-algorithm.md |
@@ -71,6 +75,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0513 | Explained | More decompositions | 5.9 | More systems decomposed | unit-2/005-ch05-problem-solving/explained-more-decompositions.md |
 | 0514 | Practice | About 300 questions | Questions with answers | These questions are for **learning** | unit-2/005-ch05-problem-solving/questions/index.md |
 | 0515 | Revise | Flashcards, glossary | Summary | **Revise online.** | unit-2/005-ch05-problem-solving/flashcards.md |
+| 0516 | Revise | Whole chapter map | Start | **The whole map online.** | unit-2/005-ch05-problem-solving/revise-chapter-map.md |
 | 0601 | Index | All online pages | Start | **You have written algorithms in plain words | unit-2/006-ch06-getting-started-with-python/index.md |
 | 0602 | Helps you understand | Story and versions | 6.1 | **Why does almost every school | unit-2/006-ch06-getting-started-with-python/helps-story-and-versions.md |
 | 0603 | Helps you understand | Python's limits | 6.1 | Think of a dish at a dhaba | unit-2/006-ch06-getting-started-with-python/helps-python-limits.md |
@@ -96,5 +101,6 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0623 | Revise | Flashcards, glossary | Summary | **Flashcards and glossary.** | unit-2/006-ch06-getting-started-with-python/flashcards.md |
 | 0624 | Compare | Python and Java | 6.7 | **Not every language works like this.** | unit-2/006-ch06-getting-started-with-python/compare-python-and-java.md |
 | 0625 | Compare | Strong and weak | 6.7 | Static and dynamic answer one question | unit-2/006-ch06-getting-started-with-python/compare-strong-and-weak-typing.md |
+| 0626 | Revise | Whole chapter map | Start | **The whole map online.** | unit-2/006-ch06-getting-started-with-python/revise-chapter-map.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).
