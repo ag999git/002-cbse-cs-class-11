@@ -48,14 +48,6 @@ Large full-colour versions of the pictures of the printed chapter.
 
 ![Cake plates for 10.101 in binary](../../assets/images/ch04/colour-an-cakes.jpg)
 
-**Packing laddoos** (section 4.3): one crate of boxes, no single boxes, one loose laddoo: 65 = (101)₈.
-
-![The halwai packing laddoos](../../assets/images/ch04/colour-an-laddoos.jpg)
-
-**The class register** (section 4.5): one fixed number for each student, the same for every teacher: an encoding scheme.
-
-![The class register](../../assets/images/ch04/colour-an-register.jpg)
-
 **The full chessboard** (section 4.5): all 64 squares are taken, so A comes next, as 65.
 
 ![The full chessboard and the apple A](../../assets/images/ch04/colour-an-chessboard.jpg)
