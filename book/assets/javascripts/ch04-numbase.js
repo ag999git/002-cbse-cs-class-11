@@ -2,7 +2,7 @@
    Exact arithmetic with BigInt fractions, the same methods as the printed book and as tools/numbase_lib.py:
    division ladder (Road 1), place values (Road 2), grouping (Roads 3-4), through binary (Road 5), multiplication
    ladder for fractions (Road 6). Tested against numbase_lib.py by tools/ch04_js_test.py (node).
-   Used by: see-it-converter, see-it-trays-and-meter, see-it-letters-to-bytes. */
+   Used by: see-it-converter, see-it-trays-and-counter, see-it-letters-to-bytes. */
 (function (root) {
   'use strict';
   var DIG = '0123456789ABCDEF';

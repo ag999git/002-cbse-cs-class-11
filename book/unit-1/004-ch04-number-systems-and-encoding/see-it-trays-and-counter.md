@@ -1,6 +1,6 @@
-# See it: cake trays and the meter
+# See it: cake trays and the counter
 
-*Chapter 4 · Helps you understand. Two pictures of the printed book that you can play with: the cake trays (section 4.2 and 4.4) and the auto-rickshaw meter (section 4.2).*
+*Chapter 4 · Helps you understand. Two pictures of the printed book that you can play with: the cake trays (section 4.2 and 4.4) and counting with roll-over (section 4.2).*
 
 ## 1. The cake trays
 
@@ -14,12 +14,12 @@ Click a tray to fill it or empty it. Each tray holds twice as many cakes as the 
 <p class="c4err" id="c4terr"></p>
 </div>
 
-## 2. The meter
+## 2. The counter
 
-Press **+1** and watch the wheels. A wheel that passes its top digit rolls over to 0 and pushes the next wheel: the orange wheels are the ones that changed.
+Press **+1** and watch the places. A place that passes its top digit rolls over to 0, and the next place goes up by 1: the orange places are the ones that changed.
 
 <div class="c4box" markdown="0">
-<p><label>Base <select id="c4mb"><option value="2">binary (wheels 0–1)</option><option value="8">octal (wheels 0–7)</option><option value="10" selected>decimal (wheels 0–9)</option><option value="16">hexadecimal (wheels 0–F)</option></select></label>
+<p><label>Base <select id="c4mb"><option value="2">binary (digits 0–1)</option><option value="8">octal (digits 0–7)</option><option value="10" selected>decimal (digits 0–9)</option><option value="16">hexadecimal (digits 0–F)</option></select></label>
 <button id="c4plus">+1</button> <button id="c4minus" class="c4light">−1</button> <button id="c4zero" class="c4light">Back to 0</button></p>
 <p id="c4wheels"></p>
 <p class="c4ans" id="c4mv"></p>
@@ -80,7 +80,7 @@ Press **+1** and watch the wheels. A wheel that passes its top digit rolls over 
     var ps = p.toString(b).toUpperCase().padStart(4, '0');
     $('c4wheels').innerHTML = s.split('').map(function (c, i) { return '<span class="c4wheel' + (c !== ps[i] ? ' changed' : '') + '">' + c + '</span>'; }).join('');
     $('c4mv').innerHTML = '(' + s + ')' + (b === 10 ? '₁₀' : b === 2 ? '₂' : b === 8 ? '₈' : '₁₆') + ' = <b>' + val + '</b> in decimal' +
-      (val === max - 1 ? ': every wheel is at its top digit; one more and all four roll over.' : '');
+      (val === max - 1 ? ': every place is at its top digit; one more and all four roll over.' : '');
   }
   $('c4plus').onclick = function () { prev = val; val += 1; show(); };
   $('c4minus').onclick = function () { prev = val; val -= 1; show(); };
@@ -94,5 +94,5 @@ Press **+1** and watch the wheels. A wheel that passes its top digit rolls over 
 
 - Fill the trays for 22 (16, 4, 2) and for 2.625 (2, ½, ⅛), the examples of the book.
 - Fill every tray: what is the largest number eight trays can make? (255 = 2⁸ − 1, the largest byte.)
-- On the binary meter, start at 0 and press +1 sixteen times: you get the counting table of section 4.2.
-- On the hexadecimal meter, go from 00FF to 0100: two wheels roll over at once.
+- On the binary counter, start at 0 and press +1 sixteen times: you get the counting table of section 4.2.
+- On the hexadecimal counter, go from 00FF to 0100: two places roll over at once.

@@ -45,7 +45,7 @@ function fakePage(html) {
   };
 }
 
-const pages = ['see-it-converter', 'see-it-trays-and-meter', 'see-it-letters-to-bytes'];
+const pages = ['see-it-converter', 'see-it-trays-and-counter', 'see-it-letters-to-bytes'];
 let problems = 0;
 for (const p of pages) {
   const html = fs.readFileSync(path.join(site, 'unit-1/004-ch04-number-systems-and-encoding', p, 'index.html'), 'utf8');
@@ -64,7 +64,7 @@ for (const p of pages) {
         console.log(' ', n, f, '→', t, ':', ans || E.c4out.innerHTML.replace(/<[^>]+>/g, '').slice(0, 90), '|', E.c4chk.innerHTML.replace(/<[^>]+>/g, '').slice(0, 70));
         if (!E.c4out.innerHTML) problems++;
       }
-    } else if (p === 'see-it-trays-and-meter') {
+    } else if (p === 'see-it-trays-and-counter') {
       console.log('  start:', E.c4tv.innerHTML.replace(/<[^>]+>/g, ''));
       E.c4tn.value = '2.625'; E.c4tset.onclick(); console.log('  2.625:', E.c4tv.innerHTML.replace(/<[^>]+>/g, ''));
       E.c4tn.value = '22'; E.c4tset.onclick(); console.log('  22:', E.c4tv.innerHTML.replace(/<[^>]+>/g, ''));

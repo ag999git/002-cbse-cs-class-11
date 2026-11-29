@@ -262,7 +262,7 @@ def s1():
 | 1 + 1 + 1 | (11)₂ = 3 | 1 | 1 | (with a carry coming in) |
 
 *Why a carry at 1 + 1?* Binary has no digit 2. Two in binary is "10": one in the twos place, nothing in the units. It is
-the meter rolling over (section 4.2).
+a place rolling over (section 4.2): 1 + 1 fills the units place, so it goes back to 0 and carries 1.
 
 ## 2. Worked examples
 

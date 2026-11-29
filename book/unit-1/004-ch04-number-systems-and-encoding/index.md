@@ -10,7 +10,7 @@ The online pages of this chapter of *Computer Science with Python, CBSE Class XI
 | Page | What it is for |
 |---|---|
 | [See it: the step-by-step converter](see-it-converter.md) | Helps you understand: type a number, see every step |
-| [See it: cake trays and the meter](see-it-trays-and-meter.md) | Helps you understand: click and watch |
+| [See it: cake trays and the counter](see-it-trays-and-counter.md) | Helps you understand: click and watch |
 | [See it: from a letter to bytes](see-it-letters-to-bytes.md) | Helps you understand: type any text, see its bytes |
 | [Why the methods work](helps-why-methods-work.md) | Helps you understand |
 | [The full ASCII table, explained](helps-full-ascii-table.md) | Helps you understand |
@@ -39,10 +39,6 @@ The online pages of this chapter of *Computer Science with Python, CBSE Class XI
 ## Full-colour pictures
 
 Large full-colour versions of the pictures of the printed chapter.
-
-**The auto-rickshaw meter** (section 4.2): when a wheel passes its top digit, it rolls over and pushes the next wheel.
-
-![The auto-rickshaw meter](../../assets/images/ch04/colour-an-odometer.jpg)
 
 **The cake trays** (sections 4.2 and 4.4): two cakes, an empty 1-cake place, then ½ and ⅛ of a cake: (10.101)₂ = 2⅝ = 2.625.
 
