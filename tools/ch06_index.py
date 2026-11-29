@@ -38,9 +38,8 @@ PAGES = [  # (file, title, label, section)
 ]
 
 COLOUR = [  # (raw OpenAI picture, jpg name, caption, section)
-    ('col-tags', 'colour-tags', '**A variable is a price tag** (section 6.7): the tag is not the thing, and it can be tied to another thing.', '6.7'),
-    ('col-case-tag', 'colour-case-tag', '**Box or tag?** (section 6.7): a spectacles case takes one kind of thing only (C++, Java); a price tag can be tied to anything (Python).', '6.7'),
-    ('col-glasses', 'colour-glasses', '**Swapping two drinks** (section 6.7): you cannot pour lassi into the nimbu paani; you need an empty third glass first.', '6.7'),
+    # 29 Nov 2026: the price tag, spectacles case and lassi pictures were removed (Anurag: modern settings; the book
+    # now has a clothing-store tag, a phone cover and water and milk, in words only)
 ]
 
 

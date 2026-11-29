@@ -38,20 +38,3 @@ Every output, error message and answer on these pages was made by running Python
 ## Concept map
 
 ![Concept map of Chapter 6](../../assets/images/ch06/c06-concept-map.png){ width="720" }
-
-## Full-colour pictures
-
-Large full-colour versions of the pictures of the printed chapter, and two more.
-
-**A variable is a price tag** (section 6.7): the tag is not the thing, and it can be tied to another thing.
-
-![A variable is a price tag](../../assets/images/ch06/colour-tags.jpg)
-
-**Box or tag?** (section 6.7): a spectacles case takes one kind of thing only (C++, Java); a price tag can be tied to anything (Python).
-
-![Box or tag?](../../assets/images/ch06/colour-case-tag.jpg)
-
-**Swapping two drinks** (section 6.7): you cannot pour lassi into the nimbu paani; you need an empty third glass first.
-
-![Swapping two drinks](../../assets/images/ch06/colour-glasses.jpg)
-

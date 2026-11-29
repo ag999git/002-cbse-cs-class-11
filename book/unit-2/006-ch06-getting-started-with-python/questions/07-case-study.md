@@ -37,13 +37,13 @@ print("Done")
 
 **Answer.** (a) **9** tokens. (b) keywords `if`, `and`; identifiers `total`, `attendance`; operators `>=` (twice); literals `33`, `75`; punctuator `:`. (c) Both: a keyword that works as a (logical) operator.
 
-**Q6.** **The shopkeeper's price tags.** Neha models her shop:
+**Q6.** **Price tags in a clothing brand store.** Neha works out the bill for three T-shirts, before and after a sale:
 
 ```python
-price = 120
+price = 799
 quantity = 3
 print(price * quantity)
-price = 100
+price = 599
 print(price * quantity)
 ```
 (a) What is printed? (b) Draw what happens to the tag `price`. (c) Why does the first answer not change?
@@ -51,10 +51,10 @@ print(price * quantity)
 **Answer.** (a)
 
 ```text
-360
-300
+2397
+1797
 ```
-(b) `price` is first tied to 120, then moved to a new object 100; 120 has no tag now. (c) The first product was worked out and printed before the tag moved; nothing remembers the expression.
+(b) `price` is first tied to 799, then moved to a new object 599; 799 has no tag now. (c) The first product was worked out and printed before the tag moved; nothing remembers the expression.
 
 **Q7.** **Sneha's swap.** She wants to swap a and b:
 

@@ -425,8 +425,8 @@ def cases():
     ok(out(sneha) == '8 8')
     arjun = '1 marks = 90\n2 print(marks)'
     ok(err(arjun)[1].startswith('SyntaxError'))
-    neha = 'price = 120\nquantity = 3\nprint(price * quantity)\nprice = 100\nprint(price * quantity)'
-    ok(out(neha) == '360\n300')
+    neha = 'price = 799\nquantity = 3\nprint(price * quantity)\nprice = 599\nprint(price * quantity)'
+    ok(out(neha) == '2397\n1797')
     rohit = 'total = 450\nprint(Total)'
     ok(err(rohit)[1].startswith('NameError'))
     items = [
@@ -440,8 +440,8 @@ def cases():
          '(a) `Total-Marks` (`-` is not allowed). (b) `a`, `b` (meaningless), `l` (looks like 1), `print` (hides the function), `PASS` is fine only if it is a constant. (c) `maths_marks`, `science_marks`, `count`, `total_marks`, `PASS_MARK`.'),
         ('**Kunal\'s token homework.** He must cut `if total >= 33 and attendance >= 75:` into tokens.' + ' (a) How many tokens? (b) Name the kinds. (c) Is `and` an operator or a keyword?',
          '(a) 8: `if`, `total`, `>=`, `33`, `and`, `attendance`, `>=`, `75`, `:` makes **9**. (b) keywords `if`, `and`; identifiers `total`, `attendance`; operators `>=` (twice); literals `33`, `75`; punctuator `:`. (c) Both: a keyword that works as a (logical) operator.'),
-        ('**The shopkeeper\'s price tags.** Neha models her shop:' + blk(neha) + '(a) What is printed? (b) Draw what happens to the tag `price`. (c) Why does the first answer not change?',
-         f'(a)' + blk(out(neha), 'text') + '(b) `price` is first tied to 120, then moved to a new object 100; 120 has no tag now. (c) The first product was worked out and printed before the tag moved; nothing remembers the expression.'),
+        ('**Price tags in a clothing brand store.** Neha works out the bill for three T-shirts, before and after a sale:' + blk(neha) + '(a) What is printed? (b) Draw what happens to the tag `price`. (c) Why does the first answer not change?',
+         f'(a)' + blk(out(neha), 'text') + '(b) `price` is first tied to 799, then moved to a new object 599; 799 has no tag now. (c) The first product was worked out and printed before the tag moved; nothing remembers the expression.'),
         ('**Sneha\'s swap.** She wants to swap a and b:' + blk(sneha) + '(a) What is printed? (b) What went wrong? (c) Correct it in two ways.',
          f'(a) `{out(sneha)}`. (b) `a = b` wiped out the old value of a before it was saved. (c) `t = a`, `a = b`, `b = t`; or `a, b = b, a`.'),
         ('**Rohit\'s error message.**' + blk(rohit) + '(a) Which error is shown? (b) What is its cause? (c) Which feature of Python explains it?',
