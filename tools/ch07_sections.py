@@ -128,9 +128,9 @@ def main():
     t = head('7.10', 'complete programs', 'More programs to read, run and change.')
     t += links([('practice-ten-more-programs.md', 'Ten more programs', 'Input, process, output: each with its steps, flowchart and run'),
                 ('practice-colab-notebook.md', 'Colab notebook', 'Run and change the programs of the chapter in your browser, with self-checks')])
-    t += ('## Flowcharts of Programs 2 to 7\n\nThe book draws the flowchart of Program 1 only: Programs 2 to 7 have the '
-          'same shape, five boxes from Start to Stop. Here are their flowcharts; the boxes have the numbers of the steps '
-          'printed beside each program.\n\n')
+    t += ('## Flowcharts of Programs 2 to 7\n\nThe book prints the flowcharts of Program 1 and of Program 7, which has a '
+          'shape of its own; Programs 2 to 6 have the same shape as Program 1, five boxes from Start to Stop. Here are '
+          'the flowcharts of Programs 2 to 7; the boxes have the numbers of the steps printed beside each program.\n\n')
     t += pic('c07-flow-programs.png', 'Programs 2, 3 and 4 as flowcharts', 720) + '\n'
     t += pic('c07-flow-programs-5-7.png', 'Programs 5, 6 and 7 as flowcharts', 720) + '\n'
     t += para('{qr:0712} **Reading the figure.** The three flowcharts have the same five boxes') + '\n'

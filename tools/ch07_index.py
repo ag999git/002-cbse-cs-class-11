@@ -30,6 +30,28 @@ PAGES = [  # (file, title, label, section)
     ('practice-colab-notebook.md', 'Colab notebook', 'Practice', 'the whole chapter'),
     ('questions/index.md', 'About 300 questions with answers, by type', 'Practice', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 7 cheat sheet (printable A4)', 'Revise', 'the whole chapter'),
+    # 1 Dec 2026, after the benchmark of book v14 (tools/ch07_more.py)
+    ('before-chapter-10-sep-and-end.md', 'print() with sep and end (before Chapter 10)', 'Sometimes asked', '7.7'),
+    ('homework-sheets.md', 'Homework sheets (questions without answers)', 'Practice', 'the whole chapter'),
+    ('homework-answer-key.md', 'Answer key to the homework sheets', 'Practice', 'the whole chapter'),
+]
+
+# O5 (1 Dec 2026): NCERT Class XI chapter 5 (sections read from kecs105) and where this book teaches each
+NCERT = [
+    ('5.6 Everything is an object (`id()`)', 'Chapter 6, section 6.7; the `id()` test in 7.6'),
+    ('5.7 Data types', '7.2 (why types; `type()`)'),
+    ('5.7.1 Number (int, float, complex; bool)', '7.3; `bool` in 7.4'),
+    ('5.7.2 Sequence (string, list, tuple)', '7.5 (a first look; Chapters 12 to 14 in full)'),
+    ('5.7.3 Set', 'Online only (not in the syllabus): the 7.5 page'),
+    ('5.7.4 None', '7.4'),
+    ('5.7.5 Mapping (dictionary)', '7.5 (a first look; Chapter 15 in full)'),
+    ('5.7.6 Mutable and immutable data types', '7.6'),
+    ('5.7.7 Deciding usage of data types', '7.5, the table of the four collections ("Choose it when")'),
+    ('5.11 Input and output', '7.7 `print()`, 7.8 `input()`; `sep` and `end` in Chapter 10 (online now: this chapter\'s page)'),
+    ('5.12.1 Explicit conversion', '7.9'),
+    ('5.12.2 Implicit conversion', 'Named in 7.9; taught in Chapter 8 with the operators'),
+    ('(not a section in NCERT) Calling a function', '7.1, first, because every section uses `type()`, `print()`, `input()`'),
+    ('(examples throughout NCERT) Complete programs', '7.10, seven programs with steps'),
 ]
 
 
@@ -51,7 +73,12 @@ def main():
     assert (D / 'flashcards.md').exists() and (D / 'glossary.md').exists()
     t += '| [Flashcards](flashcards.md) and [glossary](glossary.md) | Revise | the whole chapter |\n'
     t += ('\nEvery output, error message and answer on these pages was made by running Python; the Type detective was '
-          'tested against Python itself on more than 2,500 values.\n\n## The chapter at a glance\n\n'
+          'tested against Python itself on more than 2,500 values.\n\n'
+          '## For teachers: this chapter in NCERT\'s order\n\nThe book teaches functions first and gives a first look at '
+          'all the collections, so its order differs from NCERT\'s chapter 5. This table shows where each NCERT section '
+          'is taught.\n\n| NCERT Class XI, chapter 5 | In this book |\n|---|---|\n'
+          + ''.join(f'| {a} | {b} |\n' for a, b in NCERT) +
+          '\n## The chapter at a glance\n\n'
           f'![The opening map of Chapter 7](../../assets/images/ch07/{pic.name}){{ width="720" }}\n')
     (D / 'index.md').write_text(t, encoding='utf-8')
     print('wrote index.md:', len(PAGES) + 1, 'rows')

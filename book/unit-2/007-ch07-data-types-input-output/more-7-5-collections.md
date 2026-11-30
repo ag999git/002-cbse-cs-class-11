@@ -52,3 +52,56 @@ A family is a group of types that allow the same operations: every number can do
 ![Three sequences: each item in a numbered place, from 0](../../assets/images/ch07/c07-fig-three-sequences.png){ width="640" }
 
 **Reading the figure.** Each row is one of the three programs of section 7.5. The orange numbers under the boxes are the positions. All three are sequences; only the list can have an item replaced.
+
+## Dictionary keys: they cannot repeat
+
+The book says that each key leads to exactly one value, and that keys cannot repeat. What happens if you write a key twice?
+
+```python
+d = {"sales": 45, "sales": 50}
+print(d)
+print(len(d))
+```
+
+```text
+{'sales': 50}
+1
+```
+
+Python keeps **one** key `"sales"`, with the **last** value written for it, 50; the dictionary has one pair, not two. Giving a value to a key that exists replaces its value in the same way (section 7.6).
+
+Can anything be a key? Numbers, strings and tuples can; a list cannot:
+
+```python
+d = {(28.61, 77.21): "New Delhi"}
+print(d[(28.61, 77.21)])
+d2 = {[1, 2]: "list key"}
+```
+
+```text
+New Delhi
+TypeError: unhashable type: 'list'
+```
+
+A key must be a value that cannot change, such as a number, a string or a tuple; a list can change, so Python refuses it ("unhashable" is Python's word for this). Chapter 15 explains why.
+
+## Forward and backward positions
+
+Every sequence can be counted from the front, from 0, or from the back, from −1:
+
+![The string "Alice": forward positions 0 to 4, backward positions −5 to −1](../../assets/images/ch07/c07-fig-two-way-index.png){ width="560" }
+
+```python
+name = "Alice"
+print(name[0], name[-1])
+print(name[4], name[-5])
+print(name[5])
+```
+
+```text
+A e
+e A
+IndexError: string index out of range
+```
+
+Position −1 is always the **last** item, whatever the length. Position 5 does not exist in a string of five characters (they are 0 to 4), so Python stops with an `IndexError`. Lists and tuples count the same way. Chapter 12 shows more.

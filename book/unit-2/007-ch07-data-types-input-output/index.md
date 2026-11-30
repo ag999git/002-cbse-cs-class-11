@@ -32,9 +32,33 @@ The online pages of Chapter 7 of *Computer Science with Python, CBSE Class XI*. 
 | [Colab notebook](practice-colab-notebook.md) | Practice | the whole chapter |
 | [About 300 questions with answers, by type](questions/index.md) | Practice | the whole chapter |
 | [Chapter 7 cheat sheet (printable A4)](revise-cheat-sheet.md) | Revise | the whole chapter |
+| [print() with sep and end (before Chapter 10)](before-chapter-10-sep-and-end.md) | Sometimes asked | 7.7 |
+| [Homework sheets (questions without answers)](homework-sheets.md) | Practice | the whole chapter |
+| [Answer key to the homework sheets](homework-answer-key.md) | Practice | the whole chapter |
 | [Flashcards](flashcards.md) and [glossary](glossary.md) | Revise | the whole chapter |
 
 Every output, error message and answer on these pages was made by running Python; the Type detective was tested against Python itself on more than 2,500 values.
+
+## For teachers: this chapter in NCERT's order
+
+The book teaches functions first and gives a first look at all the collections, so its order differs from NCERT's chapter 5. This table shows where each NCERT section is taught.
+
+| NCERT Class XI, chapter 5 | In this book |
+|---|---|
+| 5.6 Everything is an object (`id()`) | Chapter 6, section 6.7; the `id()` test in 7.6 |
+| 5.7 Data types | 7.2 (why types; `type()`) |
+| 5.7.1 Number (int, float, complex; bool) | 7.3; `bool` in 7.4 |
+| 5.7.2 Sequence (string, list, tuple) | 7.5 (a first look; Chapters 12 to 14 in full) |
+| 5.7.3 Set | Online only (not in the syllabus): the 7.5 page |
+| 5.7.4 None | 7.4 |
+| 5.7.5 Mapping (dictionary) | 7.5 (a first look; Chapter 15 in full) |
+| 5.7.6 Mutable and immutable data types | 7.6 |
+| 5.7.7 Deciding usage of data types | 7.5, the table of the four collections ("Choose it when") |
+| 5.11 Input and output | 7.7 `print()`, 7.8 `input()`; `sep` and `end` in Chapter 10 (online now: this chapter's page) |
+| 5.12.1 Explicit conversion | 7.9 |
+| 5.12.2 Implicit conversion | Named in 7.9; taught in Chapter 8 with the operators |
+| (not a section in NCERT) Calling a function | 7.1, first, because every section uses `type()`, `print()`, `input()` |
+| (examples throughout NCERT) Complete programs | 7.10, seven programs with steps |
 
 ## The chapter at a glance
 

@@ -4,6 +4,8 @@
 
 | Online page | What you will find |
 |---|---|
+| [print() with sep and end](before-chapter-10-sep-and-end.md) | For a school test before Chapter 10 |
+| [Homework sheets](homework-sheets.md) and [answer key](homework-answer-key.md) | Questions without answers, in three kinds; the key on its own page |
 | [About 300 questions with answers](questions/index.md) | By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, predict the output, find the error |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page, every example run in Python |
 | [Flashcards](flashcards.md) | Sixty cards that turn over when you click them |
