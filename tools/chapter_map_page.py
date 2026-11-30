@@ -97,8 +97,13 @@ def concept_html(name, d):
 
 def build(n):
     folder = next(CHAPTERS.glob(f'ch{n:02d}-*'))
-    table = sorted(folder.glob(f'ch{n:02d}-map-v*.md'))[-1]
-    details = sorted(folder.glob(f'ch{n:02d}-map-details-v*.md'))[-1]
+    # 30 Nov 2026: the newest version by NUMBER (v10 after v9), and the opening-map picture of the same version
+    vnum = lambda p: [int(x) for x in re.findall(r'\d+', p.stem.split('-v')[-1])]
+    table = max(folder.glob(f'ch{n:02d}-map-v*.md'), key=vnum)
+    details = max(folder.glob(f'ch{n:02d}-map-details-v*.md'), key=vnum)
+    open_png = f'c{n:02d}-map-open-v{vnum(table)[0]}.png'
+    if not (folder / 'images' / open_png).exists():
+        open_png = f'c{n:02d}-map-open-v1.png'
     title, inward, sections = load_table(table)
     d = load_details(details)
     order = [c for _, _, cs in sections for c in cs]
@@ -111,14 +116,14 @@ def build(n):
             assert (page_dir / t).resolve().exists(), f'{c}: link {t} does not exist'
     img_dir = BOOK / 'assets' / 'images' / f'ch{n:02d}'
     img_dir.mkdir(exist_ok=True)
-    shutil.copy(folder / 'images' / f'c{n:02d}-map-open-v1.png', img_dir / f'c{n:02d}-map-open-v1.png')
+    shutil.copy(folder / 'images' / open_png, img_dir / open_png)
     out = ['---', 'hide:', '  - toc', '---', '', f'# Chapter {n}: the whole map', '',
            f'This is the map from the first page of Chapter {n}, {escape(title)}, with **everything about every '
            'concept**. Below the picture, each section has its own map, read from left to right: the section, its '
            'concepts, and for each concept the idea in one line, the key points, the analogy (**A**), the common '
            'mistake (**!**), how often the exam asks it, and where to read more. Use it to revise before a test, or '
            'to find where something was explained.', '',
-           f'![The opening map of Chapter {n}](../../assets/images/ch{n:02d}/c{n:02d}-map-open-v1.png)', '']
+           f'![The opening map of Chapter {n}](../../assets/images/ch{n:02d}/{open_png})', '']
     if inward:
         items = []
         for concept, where in inward:

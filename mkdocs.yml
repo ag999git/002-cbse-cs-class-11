@@ -26,6 +26,7 @@ extra_javascript:
   - assets/javascripts/ch05-dryrun.js
   - assets/javascripts/ch02-translate.js
   - assets/javascripts/ch06-seeit.js
+  - assets/javascripts/ch07-detective.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -133,6 +134,21 @@ plugins:
         'q/0624.md': 'unit-2/006-ch06-getting-started-with-python/compare-python-and-java.md'
         'q/0625.md': 'unit-2/006-ch06-getting-started-with-python/compare-strong-and-weak-typing.md'
         'q/0626.md': 'unit-2/006-ch06-getting-started-with-python/revise-chapter-map.md'
+        'q/0701.md': 'unit-2/007-ch07-data-types-input-output/index.md'
+        'q/0702.md': 'unit-2/007-ch07-data-types-input-output/revise-chapter-map.md'
+        'q/0703.md': 'unit-2/007-ch07-data-types-input-output/helps-why-0-1-plus-0-2.md'
+        'q/0704.md': 'unit-2/007-ch07-data-types-input-output/sometimes-asked-big-ints-big-floats.md'
+        'q/0705.md': 'unit-2/007-ch07-data-types-input-output/sometimes-asked-complex-numbers.md'
+        'q/0706.md': 'unit-2/007-ch07-data-types-input-output/see-it-type-detective.md'
+        'q/0707.md': 'unit-2/007-ch07-data-types-input-output/sometimes-asked-more-conversions.md'
+        'q/0708.md': 'unit-2/007-ch07-data-types-input-output/explained-two-names-one-list.md'
+        'q/0709.md': 'unit-2/007-ch07-data-types-input-output/beyond-sets.md'
+        'q/0710.md': 'unit-2/007-ch07-data-types-input-output/compare-types-in-java-and-javascript.md'
+        'q/0711.md': 'unit-2/007-ch07-data-types-input-output/practice-ten-more-programs.md'
+        'q/0712.md': 'unit-2/007-ch07-data-types-input-output/practice-colab-notebook.md'
+        'q/0713.md': 'unit-2/007-ch07-data-types-input-output/questions/index.md'
+        'q/0714.md': 'unit-2/007-ch07-data-types-input-output/revise-cheat-sheet.md'
+        'q/0715.md': 'unit-2/007-ch07-data-types-input-output/flashcards.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

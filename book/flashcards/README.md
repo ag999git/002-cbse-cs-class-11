@@ -10,6 +10,7 @@ Flashcards help you remember the words of each chapter. Read the word on the fro
 | 4 Number Systems and Encoding Schemes | [61 flashcards](../unit-1/004-ch04-number-systems-and-encoding/flashcards.md) | [ch04.csv](ch04.csv) |
 | 5 Problem Solving | [55 flashcards](../unit-2/005-ch05-problem-solving/flashcards.md) | [ch05.csv](ch05.csv) |
 | 6 Getting Started with Python | [55 flashcards](../unit-2/006-ch06-getting-started-with-python/flashcards.md) | [ch06.csv](ch06.csv) |
+| 7 Data Types, Input and Output | [60 flashcards](../unit-2/007-ch07-data-types-input-output/flashcards.md) | [ch07.csv](ch07.csv) |
 
 The cards of the other chapters will be added here as each chapter is written.
 

@@ -1,3 +1,48 @@
-# Chapter 7: Data Types, Input and Output: glossary
+# Chapter 7: glossary
 
-*This page is being written. It will appear here with the printed chapter.*
+Every word explained in the chapter, in alphabetical order, with the section of the book where it is explained.
+
+- **Approximation**: a value very close to the true one, not equal (7.3).
+- **Argument**: a value given to a function inside the brackets of a call (7.1).
+- **`bool`**: the type of `True` and `False` (7.4).
+- **Built-in function**: a function that comes with Python, always ready (7.1).
+- **Built-in type**: a type that comes with Python (7.2).
+- **Collection**: a value that holds many items (7.2).
+- **`complex`**: a number with a real and an imaginary part, `3 + 4j` (7.3).
+- **Console**: the text window where a program shows output and the user types (7.8).
+- **Container**: Python's documentation's word for a collection: an object that holds other objects (7.5).
+- **Cursor**: the mark that shows where the next typed character will appear (7.8).
+- **Data**: the values a program works with (7.2).
+- **Data type**: the kind of a value: what it means, what can be done with it, how it is stored (7.2).
+- **`dict`**: key: value pairs in curly brackets; the mapping type; mutable (7.5).
+- **E-notation**: `1e3` = 1 × 10³ (7.3).
+- **Empty string**: `""`, a string with no characters (7.4).
+- **Explicit conversion**: a conversion asked for with `int()`, `float()`, `str()`, `bool()`; also called type casting (7.9).
+- **`float`**: a number with a point (7.3).
+- **Function**: a named block of code that does one job (7.1).
+- **Function call**: a function's name, brackets and arguments (7.1).
+- **Identity**: the number that tells an object apart; `id()` (7.6).
+- **Immutable**: cannot be changed in place (7.6).
+- **Implicit conversion**: a conversion Python makes by itself; also called coercion (7.9; Chapter 8).
+- **In place**: inside the same object (7.6).
+- **Input**: data that comes into a program while it runs (7.8).
+- **`int`**: a whole number of any size (7.3).
+- **Item**: one value inside a collection (7.2).
+- **Key**: the name by which a dictionary finds a value (7.2).
+- **`list`**: items in order in square brackets; mutable (7.5).
+- **Mapping**: key: value pairs, each key leading to one value (7.5).
+- **Mutable**: can be changed in place, keeping its identity (7.6).
+- **`None`**: no value exists; type `NoneType` (7.4).
+- **Operation**: something done with values, such as adding (7.2).
+- **Output**: what a program shows to the user (7.7).
+- **Overflow**: a number too big for the fixed space kept for it (7.3).
+- **Position (index)**: an item's place in a sequence, from 0 (7.2).
+- **Prompt**: the message that tells the user what to type (7.8).
+- **Return value**: the value a function gives back (7.1).
+- **Sequence**: an ordered collection: items in numbered places (7.5).
+- **String (`str`)**: text in quotes; a sequence (7.5).
+- **Truth value**: whether a value counts as True or False (7.9).
+- **`tuple`**: items in order in round brackets; immutable (7.5).
+- **Type conversion**: making a value of one type from another (7.9).
+- **Unordered collection**: a collection without positions: `dict`, set (7.5).
+- **`ValueError`**: the right type, but a value that cannot be converted (7.9).

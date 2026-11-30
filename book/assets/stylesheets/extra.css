@@ -108,3 +108,12 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
   .cm-section { margin: 0 0 0.5rem; } .cm-section::after, .cm-row::before { display: none; }
   .cm-list { border-left: none; padding-left: 0; } .cm-concept { margin-bottom: 0.3rem; }
 }
+
+/* Chapter 7: Type detective (tools/ch07_seeit.py) */
+.c6box label { margin-right: 1rem; font-size: .8rem; }
+.c7-table { font-size: .8rem; margin-top: .6rem; }
+.c7-table th { text-align: left; padding-right: 1rem; font-weight: 600; }
+.c7-error code { color: #B71C1C; }
+.c7-refused { color: #B71C1C; font-weight: 600; }
+[data-md-color-scheme="slate"] .c7-error code, [data-md-color-scheme="slate"] .c7-refused { color: #FF8A80; }
+.c6box input[type="radio"] { min-width: 0; margin: 0 .3rem 0 0; }

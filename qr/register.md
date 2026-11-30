@@ -78,7 +78,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0516 | Revise | Whole chapter map | Start | **The whole map online.** | unit-2/005-ch05-problem-solving/revise-chapter-map.md |
 | 0601 | Index | All online pages | Start | **You have written algorithms in plain words | unit-2/006-ch06-getting-started-with-python/index.md |
 | 0602 | Helps you understand | Story and versions | 6.1 | **Why does almost every school | unit-2/006-ch06-getting-started-with-python/helps-story-and-versions.md |
-| 0603 | Helps you understand | Python's limits | 6.1 | Think of a dish at a dhaba | unit-2/006-ch06-getting-started-with-python/helps-python-limits.md |
+| 0603 | Helps you understand | Python's limits | 6.1 | Think of a dish at a restaurant | unit-2/006-ch06-getting-started-with-python/helps-python-limits.md |
 | 0604 | Step by step | Install Python | 6.2 | Download Python only from **python.org** | get-started/install-python.md |
 | 0605 | Get started | Which tool? Start here | 6.2 | **Where do I type Python?** | get-started/index.md |
 | 0606 | Explained | Where code runs | 6.2 | **Online, in the website | get-started/where-does-my-code-run.md |
@@ -102,5 +102,20 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0624 | Compare | Python and Java | 6.7 | **Not every language works like this.** | unit-2/006-ch06-getting-started-with-python/compare-python-and-java.md |
 | 0625 | Compare | Strong and weak | 6.7 | Static and dynamic answer one question | unit-2/006-ch06-getting-started-with-python/compare-strong-and-weak-typing.md |
 | 0626 | Revise | Whole chapter map | Start | **The whole map online.** | unit-2/006-ch06-getting-started-with-python/revise-chapter-map.md |
+| 0701 | Index | All online pages | Start | **In Chapter 6 you wrote your first statements | unit-2/007-ch07-data-types-input-output/index.md |
+| 0702 | Revise | Whole chapter map | Start | **The whole map online.** | unit-2/007-ch07-data-types-input-output/revise-chapter-map.md |
+| 0703 | Helps you understand | Why 0.1 + 0.2 | 7.3 | A Python float has the same problem, in binary. | unit-2/007-ch07-data-types-input-output/helps-why-0-1-plus-0-2.md |
+| 0704 | Sometimes asked | Big ints, floats | 7.3 | What does overflow mean? In C and Java | unit-2/007-ch07-data-types-input-output/sometimes-asked-big-ints-big-floats.md |
+| 0705 | Sometimes asked | Complex numbers | 7.3 | The third kind of number has no place in the owner's table | unit-2/007-ch07-data-types-input-output/sometimes-asked-complex-numbers.md |
+| 0706 | See it | Type detective | 7.9 | How does a program turn "16" into 16? | unit-2/007-ch07-data-types-input-output/see-it-type-detective.md |
+| 0707 | Sometimes asked | More conversions | 7.9 | One last point. Sometimes Python converts by itself | unit-2/007-ch07-data-types-input-output/sometimes-asked-more-conversions.md |
+| 0708 | Explained | Two names, one list | 7.6 | **Online: "Two names, one list".** | unit-2/007-ch07-data-types-input-output/explained-two-names-one-list.md |
+| 0709 | Beyond syllabus | Sets | 7.5 | There is one more collection you may meet: the **set**. | unit-2/007-ch07-data-types-input-output/beyond-sets.md |
+| 0710 | Compare | Types in Java | 7.4 | You may ask: could I give `true` a value, then? | unit-2/007-ch07-data-types-input-output/compare-types-in-java-and-javascript.md |
+| 0711 | Practice | Ten more programs | 7.10 | What does a complete program look like? | unit-2/007-ch07-data-types-input-output/practice-ten-more-programs.md |
+| 0712 | Practice | Colab notebook | 7.10 | **Reading the figure.** The three flowcharts | unit-2/007-ch07-data-types-input-output/practice-colab-notebook.md |
+| 0713 | Practice | About 300 questions | Questions with answers | These questions are for **learning** | unit-2/007-ch07-data-types-input-output/questions/index.md |
+| 0714 | Revise | Cheat sheet (A4) | Summary | **Revise online.** | unit-2/007-ch07-data-types-input-output/revise-cheat-sheet.md |
+| 0715 | Revise | Flashcards, glossary | Glossary | **Flashcards and glossary.** | unit-2/007-ch07-data-types-input-output/flashcards.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).
