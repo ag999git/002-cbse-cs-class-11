@@ -2,6 +2,7 @@
 
 The online pages of Chapter 7 of *Computer Science with Python, CBSE Class XI*. The label under each QR code in the printed book says what you will find:
 
+- **More** ("Online for 7.3" and so on): everything online for one section of the book, on one page;
 - **Helps you understand**, **Explained**: more explanation of a topic of the book;
 - **See it**: interactive: type a value and watch what Python makes of it;
 - **Sometimes asked**: beyond the syllabus wording, but set now and then in school papers;
@@ -12,6 +13,13 @@ The online pages of Chapter 7 of *Computer Science with Python, CBSE Class XI*. 
 | Page | Label | Section of the book |
 |---|---|---|
 | [The whole chapter map](revise-chapter-map.md) | Revise | page 1 |
+| [Online for 7.1: functions](more-7-1-functions.md) | More | 7.1 |
+| [Online for 7.3: numbers](more-7-3-numbers.md) | More | 7.3 |
+| [Online for 7.5: collections](more-7-5-collections.md) | More | 7.5 |
+| [Online for 7.6: mutable and immutable types](more-7-6-mutable.md) | More | 7.6 |
+| [Online for 7.9: type conversion](more-7-9-conversion.md) | More | 7.9 |
+| [Online for 7.10: complete programs](more-7-10-programs.md) | More | 7.10 |
+| [Practise and revise](practise-and-revise.md) | Practice | end of the chapter |
 | [Why 0.1 + 0.2 is not 0.3](helps-why-0-1-plus-0-2.md) | Helps you understand | 7.3 |
 | [Big ints and big floats](sometimes-asked-big-ints-big-floats.md) | Sometimes asked | 7.3 |
 | [Complex numbers: .real, .imag, complex()](sometimes-asked-complex-numbers.md) | Sometimes asked | 7.3 |

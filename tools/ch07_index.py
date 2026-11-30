@@ -10,6 +10,14 @@ IMG = ROOT / 'book' / 'assets' / 'images' / 'ch07'
 
 PAGES = [  # (file, title, label, section)
     ('revise-chapter-map.md', 'The whole chapter map', 'Revise', 'page 1'),
+    # v12 of the chapter (30 Nov 2026): one page per section, each opened by the section's QR code
+    ('more-7-1-functions.md', 'Online for 7.1: functions', 'More', '7.1'),
+    ('more-7-3-numbers.md', 'Online for 7.3: numbers', 'More', '7.3'),
+    ('more-7-5-collections.md', 'Online for 7.5: collections', 'More', '7.5'),
+    ('more-7-6-mutable.md', 'Online for 7.6: mutable and immutable types', 'More', '7.6'),
+    ('more-7-9-conversion.md', 'Online for 7.9: type conversion', 'More', '7.9'),
+    ('more-7-10-programs.md', 'Online for 7.10: complete programs', 'More', '7.10'),
+    ('practise-and-revise.md', 'Practise and revise', 'Practice', 'end of the chapter'),
     ('helps-why-0-1-plus-0-2.md', 'Why 0.1 + 0.2 is not 0.3', 'Helps you understand', '7.3'),
     ('sometimes-asked-big-ints-big-floats.md', 'Big ints and big floats', 'Sometimes asked', '7.3'),
     ('sometimes-asked-complex-numbers.md', 'Complex numbers: .real, .imag, complex()', 'Sometimes asked', '7.3'),
@@ -29,6 +37,7 @@ def main():
     pic = max(IMG.glob('c07-map-open-v*.png'), key=lambda p: int(p.stem.split('-v')[-1]))
     t = ('# Chapter 7: Data Types, Input and Output\n\nThe online pages of Chapter 7 of *Computer Science with Python, '
          'CBSE Class XI*. The label under each QR code in the printed book says what you will find:\n\n'
+         '- **More** ("Online for 7.3" and so on): everything online for one section of the book, on one page;\n'
          '- **Helps you understand**, **Explained**: more explanation of a topic of the book;\n'
          '- **See it**: interactive: type a value and watch what Python makes of it;\n'
          '- **Sometimes asked**: beyond the syllabus wording, but set now and then in school papers;\n'
