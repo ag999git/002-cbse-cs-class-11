@@ -18,7 +18,6 @@ The online pages of Chapter 7 of *Computer Science with Python, CBSE Class XI*. 
 | [Online for 7.5: collections](more-7-5-collections.md) | More | 7.5 |
 | [Online for 7.6: mutable and immutable types](more-7-6-mutable.md) | More | 7.6 |
 | [Online for 7.9: type conversion](more-7-9-conversion.md) | More | 7.9 |
-| [Online for 7.10: complete programs](more-7-10-programs.md) | More | 7.10 |
 | [Practise and revise](practise-and-revise.md) | Practice | end of the chapter |
 | [Why 0.1 + 0.2 is not 0.3](helps-why-0-1-plus-0-2.md) | Helps you understand | 7.3 |
 | [Big ints and big floats](sometimes-asked-big-ints-big-floats.md) | Sometimes asked | 7.3 |
@@ -28,7 +27,7 @@ The online pages of Chapter 7 of *Computer Science with Python, CBSE Class XI*. 
 | [Two names, one list](explained-two-names-one-list.md) | Explained | 7.6 |
 | [Type detective](see-it-type-detective.md) | See it | 7.9 |
 | [More conversions: int() with a base, chr(), ord(), eval()](sometimes-asked-more-conversions.md) | Sometimes asked | 7.9 |
-| [Ten more programs](practice-ten-more-programs.md) | Practice | 7.10 |
+| [Complete programs (now Chapter 8, section 8.8)](../008-ch08-operators-and-expressions/more-8-8-programs.md) | Moved | Chapter 8 |
 | [Colab notebook](practice-colab-notebook.md) | Practice | the whole chapter |
 | [About 300 questions with answers, by type](questions/index.md) | Practice | the whole chapter |
 | [Chapter 7 cheat sheet (printable A4)](revise-cheat-sheet.md) | Revise | the whole chapter |
@@ -58,7 +57,7 @@ The book teaches functions first and gives a first look at all the collections, 
 | 5.12.1 Explicit conversion | 7.9 |
 | 5.12.2 Implicit conversion | Named in 7.9; taught in Chapter 8 with the operators |
 | (not a section in NCERT) Calling a function | 7.1, first, because every section uses `type()`, `print()`, `input()` |
-| (examples throughout NCERT) Complete programs | 7.10, seven programs with steps |
+| (examples throughout NCERT) Complete programs | Chapter 8, section 8.8: six programs with steps (after the operators) |
 
 ## The chapter at a glance
 

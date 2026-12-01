@@ -2,7 +2,7 @@
 
 *Chapter 7 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0 (`tools/ch07_typed_questions.py`).*
 
-## Ideas (7.1–7.10)
+## Ideas (7.1–7.9)
 
 **Q1.** Which built-in function gives the identity number of an object? (a) `type()` (b) `id()` (c) `len()` (d) `abs()` *(E · 7.6)*
 
@@ -106,27 +106,27 @@
 
 **Answer.** (b) `list`. *Why:* square brackets make a list.
 
-**Q26.** `round(4.5)` gives: (a) `5` (b) `8` (c) `4` (d) `3` *(M · 7.1–7.9)*
+**Q26.** `round(4.5)` gives: (a) `3` (b) `4.0` (c) `4` (d) `8` *(M · 7.1–7.9)*
 
 **Answer.** (c) `4`. *Why:* exact halves go to the even neighbour.
 
-**Q27.** `round(5.5)` gives: (a) `7` (b) `5` (c) `6` (d) `12` *(M · 7.1–7.9)*
+**Q27.** `round(5.5)` gives: (a) `6.0` (b) `7` (c) `6` (d) `12` *(M · 7.1–7.9)*
 
 **Answer.** (c) `6`. *Why:* exact halves go to the even neighbour.
 
-**Q28.** `int(-3.99)` gives: (a) `-3` (b) `-6` (c) `-3.0` (d) `-2` *(M · 7.1–7.9)*
+**Q28.** `int(-3.99)` gives: (a) `-3` (b) `-6` (c) `-2` (d) `-3.0` *(M · 7.1–7.9)*
 
 **Answer.** (a) `-3`. *Why:* int() cuts off the fraction, towards 0.
 
-**Q29.** `float("3")` gives: (a) `3.0` (b) `3.5` (c) `0.3` (d) `3` *(M · 7.1–7.9)*
+**Q29.** `float("3")` gives: (a) `3.0` (b) `0.3` (c) `3.5` (d) `3` *(M · 7.1–7.9)*
 
 **Answer.** (a) `3.0`. *Why:* float() of a whole number gives a point.
 
-**Q30.** `bool([])` gives: (a) `True` (b) `False` (c) `0` (d) `None` *(M · 7.1–7.9)*
+**Q30.** `bool([])` gives: (a) `0` (b) `False` (c) `None` (d) `True` *(M · 7.1–7.9)*
 
 **Answer.** (b) `False`. *Why:* an empty list counts as False.
 
-**Q31.** `bool([[]])` gives: (a) `True` (b) `False` (c) `0` (d) `None` *(M · 7.1–7.9)*
+**Q31.** `bool([[]])` gives: (a) `True` (b) `0` (c) `None` (d) `False` *(M · 7.1–7.9)*
 
 **Answer.** (a) `True`. *Why:* the list holds one item (an empty list), so it is not empty.
 
@@ -134,11 +134,11 @@
 
 **Answer.** (b) `'3.0'`. *Why:* str() writes the float as Python shows it.
 
-**Q33.** `len("New Delhi")` gives: (a) `9.0` (b) `8` (c) `18` (d) `9` *(M · 7.1–7.9)*
+**Q33.** `len("New Delhi")` gives: (a) `9.0` (b) `10` (c) `8` (d) `9` *(M · 7.1–7.9)*
 
 **Answer.** (d) `9`. *Why:* the space is a character too.
 
-**Q34.** `abs(-0.5)` gives: (a) `0.5` (b) `0` (c) `0.05` (d) `1.0` *(M · 7.1–7.9)*
+**Q34.** `abs(-0.5)` gives: (a) `0.5` (b) `0.05` (c) `0` (d) `1.0` *(M · 7.1–7.9)*
 
 **Answer.** (a) `0.5`. *Why:* abs() drops the minus sign.
 
@@ -146,23 +146,23 @@
 
 **Answer.** (c) `'float'`. *Why:* an int with a float gives a float (implicit conversion).
 
-**Q36.** `round(7.256, 1)` gives: (a) `7.3` (b) `0.73` (c) `7` (d) `7.8` *(M · 7.1–7.9)*
+**Q36.** `round(7.256, 1)` gives: (a) `7.3` (b) `7` (c) `0.73` (d) `7.8` *(M · 7.1–7.9)*
 
 **Answer.** (a) `7.3`. *Why:* one digit is kept after the point.
 
-**Q37.** `int(True) + int(False)` gives: (a) `2` (b) `1` (c) `1.0` (d) `0` *(M · 7.1–7.9)*
+**Q37.** `int(True) + int(False)` gives: (a) `0` (b) `1` (c) `2` (d) `1.0` *(M · 7.1–7.9)*
 
 **Answer.** (b) `1`. *Why:* True counts as 1 and False as 0.
 
-**Q38.** `[10, 20, 30][2]` gives: (a) `29` (b) `31` (c) `60` (d) `30` *(M · 7.1–7.9)*
+**Q38.** `[10, 20, 30][2]` gives: (a) `29` (b) `60` (c) `30.0` (d) `30` *(M · 7.1–7.9)*
 
 **Answer.** (d) `30`. *Why:* position 2 is the third item.
 
-**Q39.** `{"x": 5, "y": 7}["y"]` gives: (a) `7.0` (b) `7` (c) `14` (d) `8` *(M · 7.1–7.9)*
+**Q39.** `{"x": 5, "y": 7}["y"]` gives: (a) `8` (b) `7` (c) `7.0` (d) `14` *(M · 7.1–7.9)*
 
 **Answer.** (b) `7`. *Why:* the key "y" leads to 7.
 
-**Q40.** `(4, 5, 6)[-1]` gives: (a) `6` (b) `5` (c) `7` (d) `12` *(M · 7.1–7.9)*
+**Q40.** `(4, 5, 6)[-1]` gives: (a) `6` (b) `7` (c) `6.0` (d) `12` *(M · 7.1–7.9)*
 
 **Answer.** (a) `6`. *Why:* position −1 is the last item (Chapter 12).
 
@@ -170,19 +170,19 @@
 
 **Answer.** (a) `'HiHiHi'`. *Why:* * with a string repeats it.
 
-**Q42.** `len(str(12345))` gives: (a) `5.0` (b) `4` (c) `10` (d) `5` *(M · 7.1–7.9)*
+**Q42.** `len(str(12345))` gives: (a) `6` (b) `10` (c) `5.0` (d) `5` *(M · 7.1–7.9)*
 
 **Answer.** (d) `5`. *Why:* str() makes the five characters 1, 2, 3, 4, 5.
 
-**Q43.** `float("  2.50 ")` gives: (a) `2` (b) `0.25` (c) `3.0` (d) `2.5` *(M · 7.1–7.9)*
+**Q43.** `float("  2.50 ")` gives: (a) `2` (b) `3.0` (c) `0.25` (d) `2.5` *(M · 7.1–7.9)*
 
 **Answer.** (d) `2.5`. *Why:* spaces at the two ends are allowed.
 
-**Q44.** `int("0042")` gives: (a) `84` (b) `41` (c) `43` (d) `42` *(M · 7.1–7.9)*
+**Q44.** `int("0042")` gives: (a) `43` (b) `41` (c) `84` (d) `42` *(M · 7.1–7.9)*
 
 **Answer.** (d) `42`. *Why:* int() of a string accepts leading zeros.
 
-**Q45.** `bool(0.0)` gives: (a) `None` (b) `True` (c) `False` (d) `0` *(M · 7.1–7.9)*
+**Q45.** `bool(0.0)` gives: (a) `True` (b) `0` (c) `False` (d) `None` *(M · 7.1–7.9)*
 
 **Answer.** (c) `False`. *Why:* 0.0 is a zero, so False.
 

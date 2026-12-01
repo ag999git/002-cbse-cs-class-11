@@ -2,7 +2,7 @@
 and pushed with them": both approved). No new QR code: each page or section is reached from a page that an existing
 code opens. Every output and error message on these pages is made by running Python here.
   O1  before-chapter-10-sep-and-end.md   print() with sep and end, for a school test before Chapter 10
-                                          (linked from practise-and-revise.md, the 7.10 page and the index)
+                                          (linked from practise-and-revise.md and the index; also from Chapter 8's 8.8 page)
   O2  homework-sheets.md, homework-answer-key.md   three kinds of question without answers, and the key
   O3  more-7-5-collections.md gets "Dictionary keys"        (keys cannot repeat; a list cannot be a key)
   O4  more-7-5-collections.md gets "Forward and backward positions" (a figure and IndexError)
@@ -220,8 +220,7 @@ def collections_extra():
 
 def links():
     for name, line in (('practise-and-revise.md', '| [print() with sep and end](before-chapter-10-sep-and-end.md) | For a school test before Chapter 10 |\n'
-                                                  '| [Homework sheets](homework-sheets.md) and [answer key](homework-answer-key.md) | Questions without answers, in three kinds; the key on its own page |\n'),
-                       ('more-7-10-programs.md', None)):
+                                                  '| [Homework sheets](homework-sheets.md) and [answer key](homework-answer-key.md) | Questions without answers, in three kinds; the key on its own page |\n'),):
         p = D / name
         t = p.read_text(encoding='utf-8')
         if line:

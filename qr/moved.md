@@ -10,3 +10,5 @@ The QR tool (`tools/qr_build.py`) makes each old address forward to the new page
 | `unit-2/006-ch06-getting-started-with-python/good-practice-when-things-go-wrong.md` | `get-started/when-things-go-wrong.md` |
 | `unit-1/002-ch02-software-and-os/explained-airport-part-by-part.md` | `unit-1/002-ch02-software-and-os/explained-os-in-task-manager.md` |
 | `unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-meter.md` | `unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-counter.md` |
+| `unit-2/007-ch07-data-types-input-output/more-7-10-programs.md` | `unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md` |
+| `unit-2/007-ch07-data-types-input-output/practice-ten-more-programs.md` | `unit-2/008-ch08-operators-and-expressions/practice-ten-more-programs.md` |

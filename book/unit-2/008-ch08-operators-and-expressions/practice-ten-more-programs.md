@@ -1,6 +1,6 @@
 # Practice: ten more programs
 
-*Chapter 7 · Practice. Section 7.10 shows four complete programs. Here are ten more, in the same three parts: input, process, output. Each is shown as numbered steps, as a flowchart with the same numbers (section 5.4), as a program, and as a run. Cover the run, predict it, then check.*
+*Chapter 8 · Practice. Section 8.8 shows six complete programs. Here are ten more, in the same three parts: input, process, output. Each is shown as numbered steps, as a flowchart with the same numbers (section 5.4), as a program, and as a run. Cover the run, predict it, then check.*
 
 | No. | Program | Reads | Shows |
 |:-:|---|---|---|
@@ -27,7 +27,7 @@ A clothing store adds GST to the price of what you buy. Read the price of one it
 4. Print total, to the paisa.
 5. Stop.
 
-![A bill with GST: the flowchart](../../assets/images/ch07/c07-prog-gst-bill.png){ width="237" }
+![A bill with GST: the flowchart](../../assets/images/ch08/c08-prog-gst-bill.png){ width="237" }
 
 </div>
 
@@ -62,7 +62,7 @@ A data pack gives a fixed amount of data every day. Read the data per day (GB) a
 4. Print total.
 5. Stop.
 
-![A mobile data pack: the flowchart](../../assets/images/ch07/c07-prog-data-pack.png){ width="225" }
+![A mobile data pack: the flowchart](../../assets/images/ch08/c08-prog-data-pack.png){ width="225" }
 
 </div>
 
@@ -95,7 +95,7 @@ A cab app charges a fixed base fare and then a rate for every kilometre. Read th
 4. Print fare.
 5. Stop.
 
-![A cab fare: the flowchart](../../assets/images/ch07/c07-prog-cab-fare.png){ width="225" }
+![A cab fare: the flowchart](../../assets/images/ch08/c08-prog-cab-fare.png){ width="225" }
 
 </div>
 
@@ -130,7 +130,7 @@ A running app shows distance in kilometres; a friend abroad asks for miles. One 
 4. Print miles.
 5. Stop.
 
-![Kilometres to miles: the flowchart](../../assets/images/ch07/c07-prog-km-to-miles.png){ width="225" }
+![Kilometres to miles: the flowchart](../../assets/images/ch08/c08-prog-km-to-miles.png){ width="225" }
 
 </div>
 
@@ -162,7 +162,7 @@ Read how much of a phone's storage is used and how much it has in all (both in G
 5. Print pct.
 6. Stop.
 
-![A phone's storage: the flowchart](../../assets/images/ch07/c07-prog-phone-storage.png){ width="237" }
+![A phone's storage: the flowchart](../../assets/images/ch08/c08-prog-phone-storage.png){ width="237" }
 
 </div>
 
@@ -198,7 +198,7 @@ A recipe app gives the grams of an ingredient for 4 people. Read the grams and t
 4. Print need.
 5. Stop.
 
-![A recipe for more people: the flowchart](../../assets/images/ch07/c07-prog-recipe.png){ width="225" }
+![A recipe for more people: the flowchart](../../assets/images/ch08/c08-prog-recipe.png){ width="225" }
 
 </div>
 
@@ -231,7 +231,7 @@ Friends share the petrol bill of a trip equally. Read the bill and the number of
 4. Print share.
 5. Stop.
 
-![A fuel bill split among friends: the flowchart](../../assets/images/ch07/c07-prog-split-bill.png){ width="225" }
+![A fuel bill split among friends: the flowchart](../../assets/images/ch08/c08-prog-split-bill.png){ width="225" }
 
 </div>
 
@@ -265,7 +265,7 @@ Read two names; swap them, so that the first name now holds the second value and
 5. Print a, b.
 6. Stop.
 
-![Swap two values: the flowchart](../../assets/images/ch07/c07-prog-swap.png){ width="225" }
+![Swap two values: the flowchart](../../assets/images/ch08/c08-prog-swap.png){ width="225" }
 
 </div>
 
@@ -300,7 +300,7 @@ Read the marks of three unit tests; show their average to two places.
 4. Print avg.
 5. Stop.
 
-![The average of three tests: the flowchart](../../assets/images/ch07/c07-prog-average.png){ width="225" }
+![The average of three tests: the flowchart](../../assets/images/ch08/c08-prog-average.png){ width="225" }
 
 </div>
 
@@ -321,7 +321,7 @@ Test 3: 20
 Average: 20.17
 ```
 
-The brackets make Python add the three marks before it divides (Chapter 8).
+The brackets make Python add the three marks before it divides (section 8.7).
 
 ## 10. Time to download a file
 
@@ -335,7 +335,7 @@ A file of a given size (MB, megabytes) downloads at a given speed (Mbps, megabit
 4. Print secs.
 5. Stop.
 
-![Time to download a file: the flowchart](../../assets/images/ch07/c07-prog-download.png){ width="225" }
+![Time to download a file: the flowchart](../../assets/images/ch08/c08-prog-download.png){ width="225" }
 
 </div>
 

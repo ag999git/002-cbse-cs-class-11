@@ -97,7 +97,7 @@ def mcq_line(i, q, o, a, why, tag):
 
 # ================================================================= 01 MCQ (45)
 def p01():
-    body, i = '## Ideas (7.1–7.10)\n\n', 0
+    body, i = '## Ideas (7.1–7.9)\n\n', 0
     hand = [
         ('Which built-in function gives the identity number of an object?', ['`type()`', '`id()`', '`len()`', '`abs()`'], 1,
          '`id()` gives the identity; `type()` the type; `len()` the number of items.', 'E · 7.6'),
@@ -357,7 +357,7 @@ def p06():
         ('What is None? Give three places where it is met, and explain why it is not the same as 0.',
          'Python\'s value for "no value". A starting value whose real value comes later; the value a function gives back when it has nothing to give (print()); error messages (NoneType). 0 is a real number that counts in an average; None means no value exists.'),
     ]
-    body = ''.join(f'**Q{i}.** {q} *(4–5 marks · 7.1–7.10)*\n\n**Answer.** {a}\n\n' for i, (q, a) in enumerate(items, 1))
+    body = ''.join(f'**Q{i}.** {q} *(4–5 marks · 7.1–7.9)*\n\n**Answer.** {a}\n\n' for i, (q, a) in enumerate(items, 1))
     page('06-long-answer.md', 'Long-answer questions', 'Four or five marks each.', body, len(items))
 
 

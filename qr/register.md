@@ -112,8 +112,8 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0708 | Explained | Two names, one list | 7.6 | **Online: "Two names, one list".** | unit-2/007-ch07-data-types-input-output/explained-two-names-one-list.md |
 | 0709 | Beyond syllabus | Sets | 7.5 | There is one more collection you may meet: the **set**. | unit-2/007-ch07-data-types-input-output/beyond-sets.md |
 | 0710 | Compare | Types in Java | 7.4 | You may ask: could I give `true` a value, then? | unit-2/007-ch07-data-types-input-output/compare-types-in-java-and-javascript.md |
-| 0711 | Practice | Ten more programs | 7.10 | What does a complete program look like? | unit-2/007-ch07-data-types-input-output/practice-ten-more-programs.md |
-| 0712 | Practice | Colab notebook | 7.10 | **Reading the figure.** The three flowcharts | unit-2/007-ch07-data-types-input-output/practice-colab-notebook.md |
+| 0711 | Practice | Ten more programs | 8.8 (was 7.10; moved 1 Dec 2026, not printed) | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/practice-ten-more-programs.md |
+| 0712 | Practice | Colab notebook | Chapter 7, the whole chapter (not printed; stays with Chapter 7 on 1 Dec 2026) | (not printed: linked from the Chapter 7 index) | unit-2/007-ch07-data-types-input-output/practice-colab-notebook.md |
 | 0713 | Practice | About 300 questions | Questions with answers | These questions are for **learning** | unit-2/007-ch07-data-types-input-output/questions/index.md |
 | 0714 | Revise | Cheat sheet (A4) | Summary | **Revise online.** | unit-2/007-ch07-data-types-input-output/revise-cheat-sheet.md |
 | 0715 | Revise | Flashcards, glossary | Glossary | **Flashcards and glossary.** | unit-2/007-ch07-data-types-input-output/flashcards.md |
@@ -121,7 +121,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0717 | Online | More on 7.5 | 7.5 | **Online for 7.5:** | unit-2/007-ch07-data-types-input-output/more-7-5-collections.md |
 | 0718 | Online | More on 7.6 | 7.6 | **Online for 7.6: | unit-2/007-ch07-data-types-input-output/more-7-6-mutable.md |
 | 0719 | Online | More on 7.9 | 7.9 | **Online for 7.9:** | unit-2/007-ch07-data-types-input-output/more-7-9-conversion.md |
-| 0720 | Online | More on 7.10 | 7.10 | What does a complete program look like? | unit-2/007-ch07-data-types-input-output/more-7-10-programs.md |
+| 0720 | Online | Programs, now 8.8 | 8.8 (was 7.10; printed only in Chapter 7 v15 check copies; Chapter 8 gets its own codes) | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md |
 | 0721 | Practice | Practise, revise | End | **Practise and revise online.** | unit-2/007-ch07-data-types-input-output/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).

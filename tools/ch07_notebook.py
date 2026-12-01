@@ -147,7 +147,7 @@ def main():
          '| 2 | See 0.1 + 0.2, and an int with 302 digits (section 7.3) |\n'
          '| 3 | Keep Alice\'s row as a list and as a dictionary; read items (section 7.5) |\n'
          '| 4 | Test with `id()` what changes in place and what does not (section 7.6) |\n'
-         '| 5 | Type into `input()`; convert; work out a commission (sections 7.8–7.10) |\n'
+         '| 5 | Type into `input()`; convert; work out a commission (sections 7.8–7.9) |\n'
          '| 6 | 15 tasks (predict, write the code, find the error), each with a self-check: Well done! or Not yet |\n\n'
          '## How to use it\n\n1. Run the first cells with **Shift + Enter**.\n2. **Predict first:** before running a cell '
          'marked *My prediction*, write what you expect.\n3. **Modify:** change a cell and run it again; nothing can break.\n'

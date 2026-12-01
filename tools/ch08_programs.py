@@ -1,9 +1,15 @@
-"""Chapter 7 online page 0711 "Ten more programs" (30 Nov 2026; online plan ch07-online-plan-v9-1.md, O3; benchmark BM6).
+"""Chapter 8 online pages for section 8.8, complete programs (moved from Chapter 7 on 1 Dec 2026: the book's section 7.10
+became 8.8 of Chapter 8 v3; Anurag "54 Ch8-4" option 1; this file was tools/ch07_programs.py).
+  practice-ten-more-programs.md   QR 0711 "Ten more programs" (online plan ch07-online-plan-v9-1.md, O3; benchmark BM6)
+  more-8-8-programs.md            QR 0720 (the section page): the flowcharts of Programs 2 to 5 of 8.8, drawn, tested
+                                  and run; two programs that were printed in Chapter 7 (commission, petrol); Chapter
+                                  7's Q14 (the total cost, with its trace); links to the programs notebook
+Earlier text of this docstring:
 Ten input-process-output programs in modern settings, each as numbered steps and a flowchart with the same numbers
 (50-tools/flow_layout + algo_lib: drawn, checked for crossings, run), the program as a student writes it (with
 prompts), and a run made by Python with the typed values echoed after the prompts, as IDLE shows them.
 For every program the values printed by the flowchart are asserted to be the values printed by the program.
-Run from the repository root:  python tools/ch07_programs.py"""
+Run from the repository root:  python tools/ch08_programs.py"""
 import subprocess
 import sys
 from pathlib import Path
@@ -13,10 +19,10 @@ PROJECT = ROOT.parent.parent
 sys.path.insert(0, str(PROJECT / '50-tools'))
 from flow_layout import make  # noqa: E402
 
-D = ROOT / 'book' / 'unit-2' / '007-ch07-data-types-input-output'
-IMG = ROOT / 'book' / 'assets' / 'images' / 'ch07'
+D = ROOT / 'book' / 'unit-2' / '008-ch08-operators-and-expressions'
+IMG = ROOT / 'book' / 'assets' / 'images' / 'ch08'
 IMG.mkdir(parents=True, exist_ok=True)
-REL = '../../assets/images/ch07'
+REL = '../../assets/images/ch08'
 PYV = sys.version.split()[0]
 checks = 0
 
@@ -138,7 +144,7 @@ P = [
      't1 = float(input("Test 1: "))\nt2 = float(input("Test 2: "))\nt3 = float(input("Test 3: "))\n'
      'avg = (t1 + t2 + t3) / 3\nprint("Average:", round(avg, 2))',
      ['18', '22.5', '20'],
-     'The brackets make Python add the three marks before it divides (Chapter 8).'),
+     'The brackets make Python add the three marks before it divides (section 8.7).'),
     ('download', 'Time to download a file',
      'A file of a given size (MB, megabytes) downloads at a given speed (Mbps, megabits per second). One byte is 8 bits '
      '(Chapter 1). Show the time in seconds.',
@@ -166,14 +172,14 @@ def conv(v, t):
 
 
 def main():
-    t = ('# Practice: ten more programs\n\n*Chapter 7 · Practice. Section 7.10 shows four complete programs. Here are ten '
+    t = ('# Practice: ten more programs\n\n*Chapter 8 · Practice. Section 8.8 shows six complete programs. Here are ten '
          'more, in the same three parts: input, process, output. Each is shown as numbered steps, as a flowchart with '
          'the same numbers (section 5.4), as a program, and as a run. Cover the run, predict it, then check.*\n\n')
     t += '| No. | Program | Reads | Shows |\n|:-:|---|---|---|\n'
     rows, body = [], ''
     for i, (name, title, setting, steps, types, prog, vals, note) in enumerate(P, 1):
         typed = [conv(v, types[k]) for k, v in zip([x for s in steps if s[0] == 'in' for x in s[1]], vals)]
-        a = make(f'c07-prog-{name}', title, steps, types=types)
+        a = make(f'c08-prog-{name}', title, steps, types=types)
         got, _ = a.run(typed)
         ok(a.run_python(typed) == got, name)
         img, w, h = a.draw(IMG)
@@ -194,6 +200,141 @@ def main():
     t += f'---\n\n*Every flowchart was drawn and run by program, and every run made by Python {PYV}.*\n'
     (D / 'practice-ten-more-programs.md').write_text(t, encoding='utf-8')
     print(f'wrote practice-ten-more-programs.md; {checks} checks')
+    section_page()
+
+
+# ---------------------------------------------------------------- the section page of 8.8 (QR 0720)
+# The flowcharts of Programs 2 to 5 of the printed section 8.8: the boxes have the numbers of the printed steps
+# (1 Start, 2 Input, 3 Process, 4 Output, 5 Stop); each is tested with the values of the printed run.
+FLOWS = [
+    ('interest', 'Program 2: simple and compound interest',
+     [('in', ['p', 'r', 't'], {'text': 'Input p, r, t'}),
+      ('do', 'si = p * r * t / 100; a = p * (1 + r / 100) ** t', {'text': 'si = p × r × t\n÷ 100\na = p × (1 + r\n÷ 100) ** t'}),
+      ('out', 'str(round(si, 2)) + " " + str(round(a - p, 2))', {'text': 'Print si and a − p,\nto the paisa'})],
+     {'p': 'float', 'r': 'float', 't': 'int'}, [10000.0, 8.0, 3], ['2400.0 2597.12']),
+    ('celsius', 'Program 3: Celsius to Fahrenheit',
+     [('in', ['c'], {'text': 'Input c'}),
+      ('do', 'f = c * 9 / 5 + 32', {'text': 'f = c × 9 ÷ 5 + 32'}),
+      ('out', 'f', {'text': 'Print f'})],
+     {'c': 'float'}, [37.0], ['98.6']),
+    ('overs', 'Program 4: balls into overs',
+     [('in', ['total_balls'], {'text': 'Input\ntotal_balls'}),
+      ('do', 'overs = total_balls // 6; left_balls = total_balls % 6', {'text': 'overs =\ntotal_balls // 6\nleft_balls =\ntotal_balls % 6'}),
+      ('out', 'str(overs) + " " + str(left_balls)', {'text': 'Print overs,\nleft_balls'})],
+     {'total_balls': 'int'}, [125], ['20 5']),
+    ('digits', 'Program 5: the digits of a three-digit number',
+     [('in', ['n'], {'text': 'Input n'}),
+      ('do', 'h = n // 100; t = n // 10 % 10; u = n % 10; total = h + t + u',
+       {'text': 'h = n // 100\nt = n // 10 % 10\nu = n % 10\ntotal = h + t + u'}),
+      ('out', 'str(h) + " " + str(t) + " " + str(u) + " " + str(total)', {'text': 'Print h, t, u\nand total'})],
+     {'n': 'int'}, [472], ['4 7 2 13']),
+]
+
+# Two programs that Chapter 7 printed until v15 (section 7.10); the text is the book's, the runs are Python's.
+MORE = [
+    ('commission', "A staff member's commission",
+     "The store's owner pays each member of her sales staff a **commission** of 3% of their sales amount. Read a name "
+     'and a sales amount; show the commission, to the paisa.',
+     [('in', ['name', 'amount'], {'text': 'Input name,\namount'}),
+      ('do', 'commission = amount * 3 / 100', {'text': 'commission =\namount × 3 ÷ 100'}),
+      ('out', 'round(commission, 2)', {'text': 'Print name and\ncommission'})],
+     {'name': 'str', 'amount': 'float'},
+     'name = input("Name: ")\namount = float(input("Sales amount (Rs): "))\ncommission = amount * 3 / 100\n'
+     'print(name, "earns Rs", round(commission, 2))',
+     ['Alice', '48250.75'],
+     'The name is text, so it stays a string; the amount may have paise, so `float()`. 48250.75 × 3 ÷ 100 is 1447.5225, '
+     'rounded to the paisa: 1447.52. Why round? A float result may carry tiny errors in its last digits (section 7.3), and '
+     'nobody is paid in fractions of a paisa.'),
+    ('petrol', 'The cost of petrol for a trip',
+     "A maps app knows the distance; you know your car's mileage (kilometres per litre) and today's price of petrol. How "
+     'much will the trip cost?',
+     [('in', ['d', 'm', 'price'], {'text': 'Input d, m,\nprice'}),
+      ('do', 'litres = d / m; cost = litres * price', {'text': 'litres = d ÷ m\ncost = litres × price'}),
+      ('out', 'round(cost, 2)', {'text': 'Print litres\nand cost'})],
+     {'d': 'float', 'm': 'float', 'price': 'float'},
+     'd = float(input("Distance (km): "))\nm = float(input("Mileage (km/litre): "))\nprice = float(input("Price (Rs/litre): "))\n'
+     'litres = d / m\ncost = litres * price\nprint("Petrol needed:", litres, "litres")\nprint("Cost: Rs", round(cost, 2))',
+     ['450', '18', '104.5'],
+     '450 ÷ 18 is 25.0 litres, and 25.0 × 104.5 is 2612.5 rupees.'),
+]
+
+Q14 = """## A question with answer: the total cost
+
+**Write a program that reads a price in rupees with paise (such as 499.99) and the number of items bought, and prints
+the total cost rounded to paise. Show a run and trace it.** *(4 marks · Write code)*
+
+```python
+{prog}
+```
+
+*A run (the typed values are shown after the prompts):*
+
+```text
+{run}
+```
+
+**Answer.** The price may have paise, so it is read with `float(input())`; a number of items is whole, so it is read with
+`int(input())`. Line 3 multiplies them. The product is a float, and 499.99 cannot be stored exactly (section 7.3), so
+line 4 rounds the total to two places, the paise, before showing it.
+
+| After line | price | qty | total |
+|:-:|:-:|:-:|:-:|
+| 1 | 499.99 | – | – |
+| 2 | 499.99 | 3 | – |
+| 3 | 499.99 | 3 | {total} |
+"""
+
+
+def section_page():
+    t = ('# Online for 8.8: complete programs\n\n*Chapter 8 · section 8.8. More programs to read, run and change. '
+         '(Until 1 Dec 2026 these programs were section 7.10 of Chapter 7.)*\n\n'
+         '| Online page | What you will find |\n|---|---|\n'
+         '| [Ten more programs](practice-ten-more-programs.md) | Input, process, output: each with its steps, flowchart and run |\n'
+         '| [Programs notebook](practice-colab-notebook.md) | Run and change the programs of section 8.8 in your browser |\n'
+         '| [More programs, below](#more-programs) | A staff member\'s commission; the cost of petrol for a trip |\n'
+         '| [Kilometres to miles](practice-ten-more-programs.md#4-kilometres-to-miles) | Program 4 of the ten more |\n\n'
+         '## Flowcharts of Programs 2 to 5\n\nThe book prints the flowcharts of Program 1 (the bill) and Program 6 (swap), '
+         'which has a shape of its own. Programs 2 to 5 have the same shape as Program 1: five boxes from Start to Stop. '
+         'Here are their flowcharts; the boxes have the numbers of the steps printed beside each program.\n\n')
+    for name, title, steps, types, vals, want in FLOWS:
+        a = make(f'c08-flow-{name}', title, steps, tests=[(vals, want)], types=types)
+        got, _ = a.run(vals)
+        ok(got == want, (name, got, want))
+        ok(a.run_python(vals) == got, name)
+        ok(len(a.nodes) == 5, (name, 'five boxes, as the printed steps'))
+        img, w, h = a.draw(IMG)
+        width = min(640, int(w * 96 * 1.3))
+        t += f'### {title}\n\n![{title}: the flowchart]({REL}/{img.name}){{ width="{width}" }}\n\n'
+    t += ('**Reading the figures.** Only what is inside the boxes changes; the shape, input, process, output between Start '
+          'and Stop, is the skeleton of every program in this section. From Chapter 9 on, decisions add branches to it.\n\n'
+          '## More programs\n\n')
+    for name, title, setting, steps, types, prog, vals, note in MORE:
+        typed = [conv(v, types[k]) for k, v in zip([x for s in steps if s[0] == 'in' for x in s[1]], vals)]
+        a = make(f'c08-prog-{name}', title, steps, types=types)
+        got, _ = a.run(typed)
+        ok(a.run_python(typed) == got, name)
+        img, w, h = a.draw(IMG)
+        run = run_echo(prog, vals)
+        shown = ' '.join(run.split())
+        for g in got:
+            ok(g in shown.split(), (name, g, shown))
+        width = min(560, int(w * 96 * 1.3))
+        t += (f'### {title}\n\n{setting}\n\n<div class="grid" markdown>\n\n{numbered(a)}\n\n'
+              f'![{title}: the flowchart]({REL}/{img.name}){{ width="{width}" }}\n\n</div>\n\n'
+              f'```python\n{prog}\n```\n\n*A run (the typed values are shown after the prompts):*\n\n'
+              f'```text\n{run.rstrip()}\n```\n\n{note}\n\n')
+    prog = ('price = float(input("Price of one item (Rs): "))\nqty = int(input("Number of items: "))\n'
+            'total = price * qty\nprint("Total: Rs", round(total, 2))')
+    run = run_echo(prog, ['499.99', '3'])
+    ok('Total: Rs 1499.97' in run, run)
+    total = 499.99 * 3
+    ok(round(total, 2) == 1499.97, total)
+    t += Q14.format(prog=prog, run=run.rstrip(), total=round(total, 2))
+    t += ('\n## Before Chapter 10\n\nTo control what `print()` writes between its values and at the end, see '
+          '[print() with sep and end](../007-ch07-data-types-input-output/before-chapter-10-sep-and-end.md).\n\n'
+          f'---\n\n*Every flowchart was drawn, tested and run by program, and every run made by Python {PYV}.*\n')
+    (D / 'more-8-8-programs.md').write_text(t, encoding='utf-8')
+    print(f'wrote more-8-8-programs.md; {checks} checks in all')
 
 
 if __name__ == '__main__':
