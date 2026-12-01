@@ -123,5 +123,15 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0719 | Online | More on 7.9 | 7.9 | **Online for 7.9:** | unit-2/007-ch07-data-types-input-output/more-7-9-conversion.md |
 | 0720 | Online | Programs, now 8.8 | 8.8 (was 7.10; printed only in Chapter 7 v15 check copies; Chapter 8 gets its own codes) | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md |
 | 0721 | Practice | Practise, revise | End | **Practise and revise online.** | unit-2/007-ch07-data-types-input-output/practise-and-revise.md |
+| 0801 | Index | All online pages | Start | **In Chapter 7 you met the kinds of value | unit-2/008-ch08-operators-and-expressions/index.md |
+| 0802 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-2/008-ch08-operators-and-expressions/revise-chapter-map.md |
+| 0803 | Online | More on 8.2 | 8.2 | **Online for 8.2:** | unit-2/008-ch08-operators-and-expressions/more-8-2-arithmetic.md |
+| 0804 | Online | More on 8.3 | 8.3 | **Online for 8.3:** | unit-2/008-ch08-operators-and-expressions/more-8-3-relational.md |
+| 0805 | Online | More on 8.4 | 8.4 | **Online for 8.4:** | unit-2/008-ch08-operators-and-expressions/more-8-4-logical.md |
+| 0806 | Online | More on 8.6 | 8.6 | **Online for 8.6:** | unit-2/008-ch08-operators-and-expressions/more-8-6-identity.md |
+| 0807 | See it | Expression stepper | 8.7 | BODMAS is not new to you. | unit-2/008-ch08-operators-and-expressions/see-it-expression-stepper.md |
+| 0808 | Online | More on 8.7 | 8.7 | **Online for 8.7:** | unit-2/008-ch08-operators-and-expressions/more-8-7-precedence.md |
+| 0809 | Online | More on 8.8 | 8.8 | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md |
+| 0810 | Practice | Practise, revise | End | **Practise and revise online.** | unit-2/008-ch08-operators-and-expressions/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).

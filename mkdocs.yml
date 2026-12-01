@@ -27,6 +27,7 @@ extra_javascript:
   - assets/javascripts/ch02-translate.js
   - assets/javascripts/ch06-seeit.js
   - assets/javascripts/ch07-detective.js
+  - assets/javascripts/ch08-stepper.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -155,6 +156,16 @@ plugins:
         'q/0719.md': 'unit-2/007-ch07-data-types-input-output/more-7-9-conversion.md'
         'q/0720.md': 'unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md'
         'q/0721.md': 'unit-2/007-ch07-data-types-input-output/practise-and-revise.md'
+        'q/0801.md': 'unit-2/008-ch08-operators-and-expressions/index.md'
+        'q/0802.md': 'unit-2/008-ch08-operators-and-expressions/revise-chapter-map.md'
+        'q/0803.md': 'unit-2/008-ch08-operators-and-expressions/more-8-2-arithmetic.md'
+        'q/0804.md': 'unit-2/008-ch08-operators-and-expressions/more-8-3-relational.md'
+        'q/0805.md': 'unit-2/008-ch08-operators-and-expressions/more-8-4-logical.md'
+        'q/0806.md': 'unit-2/008-ch08-operators-and-expressions/more-8-6-identity.md'
+        'q/0807.md': 'unit-2/008-ch08-operators-and-expressions/see-it-expression-stepper.md'
+        'q/0808.md': 'unit-2/008-ch08-operators-and-expressions/more-8-7-precedence.md'
+        'q/0809.md': 'unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md'
+        'q/0810.md': 'unit-2/008-ch08-operators-and-expressions/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

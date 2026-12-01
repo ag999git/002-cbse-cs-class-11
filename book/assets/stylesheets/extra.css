@@ -117,3 +117,16 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 .c7-refused { color: #B71C1C; font-weight: 600; }
 [data-md-color-scheme="slate"] .c7-error code, [data-md-color-scheme="slate"] .c7-refused { color: #FF8A80; }
 .c6box input[type="radio"] { min-width: 0; margin: 0 .3rem 0 0; }
+
+/* Chapter 8: the Expression stepper (1 Dec 2026) */
+.ch08-step-box { border: 1px solid #C55A11; border-radius: 6px; padding: 0.8em 1em; margin: 1em 0; }
+.ch08-step-box input { width: 100%; font-family: Consolas, monospace; font-size: 1.05em; padding: 0.4em; border: 1px solid #999; border-radius: 4px; }
+.ch08-step-box button { margin: 0.4em 0.4em 0 0; padding: 0.3em 0.8em; border: 1px solid #C55A11; border-radius: 4px; background: #FBE5D6; color: #262626; cursor: pointer; font-family: Consolas, monospace; }
+.ch08-step-box button#ch08-step-go { background: #C55A11; color: #fff; font-family: inherit; font-weight: bold; }
+.ch08-step-list li { margin-bottom: 0.5em; }
+.ch08-step-note { color: #555; font-size: 0.9em; }
+.ch08-step-value { font-weight: bold; }
+.ch08-step-error { color: #b00020; font-weight: bold; }
+[data-md-color-scheme="slate"] .ch08-step-box button { background: #3a2a20; color: #eee; }
+[data-md-color-scheme="slate"] .ch08-step-note { color: #bbb; }
+[data-md-color-scheme="slate"] .ch08-step-error { color: #ff8a80; }
