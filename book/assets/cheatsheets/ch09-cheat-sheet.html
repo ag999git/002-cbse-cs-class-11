@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chapter 9 cheat sheet</title><style>@page { size: A4; margin: 9mm; }
+body { font-family: Calibri, "Segoe UI", sans-serif; font-size: 10.2pt; color: #262626; margin: 0; }
+h1 { font-size: 15pt; color: #C55A11; margin: 0 0 1mm 0; border-bottom: 1.5pt solid #C55A11; }
+.sub { font-size: 8pt; color: #555; margin: 0 0 2mm 0; }
+.cols { column-count: 3; column-gap: 4mm; column-fill: balance; }
+.box { break-inside: avoid; border: 0.8pt solid #C55A11; border-radius: 2mm; padding: 1.5mm 2mm; margin: 0 0 2.5mm 0; }
+h2 { font-size: 11pt; color: #fff; background: #C55A11; margin: -1.5mm -2mm 1.5mm -2mm; padding: 0.8mm 2mm; border-radius: 1.6mm 1.6mm 0 0; }
+p { margin: 0 0 1.2mm 0; }
+code, pre { font-family: Consolas, monospace; font-size: 9.2pt; }
+.code { display: flex; gap: 1.5mm; margin: 0 0 1.2mm 0; }
+.code pre { margin: 0; background: #FDF1E9; padding: 1mm 1.5mm; border-radius: 1mm; flex: 3; white-space: pre-wrap; }
+.code pre.out { background: #fff; border: 0.6pt solid #bbb; flex: 2; color: #C55A11; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 1mm 0; }
+td { border-bottom: 0.5pt solid #e0e0e0; padding: 0.4mm 1mm; vertical-align: top; }
+.err td:last-child { color: #C55A11; font-size: 8.6pt; }
+.kw { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.6mm 0.8mm; margin-bottom: 1.2mm; }
+.kw code { background: #F8CBAD; padding: 0.3mm 0.8mm; border-radius: 0.8mm; font-size: 8.4pt; }
+.foot { font-size: 7.5pt; color: #777; margin-top: 1mm; }.code pre { flex: 4; } .code pre.out { flex: 2; }</style></head><body><h1>Chapter 9 · Conditional Statements · Cheat sheet</h1><p class="sub">Computer Science with Python, CBSE Class XI. Every example was run in Python 3.12.7; the output is shown on the right of each code box.</p><div class="cols"><div class="box"><h2>Flow of control (9.1)</h2><table><tr><td><b>Sequential</b></td><td>top to bottom, each line once</td></tr><tr><td><b>Conditional</b></td><td><code>if</code>: a condition chooses (selection)</td></tr><tr><td><b>Iterative</b></td><td><code>while</code>, <code>for</code>: a loop (Chapter 10)</td></tr></table><p><b>Compound statement</b>: a header ending in a <b>colon</b> + its block.</p></div><div class="box"><h2>Blocks (9.2)</h2><p>A <b>block</b> (suite, body): the lines under a header, <b>4 spaces</b> in; it ends at the first line back at the header's level. No brackets: indentation <b>is</b> the rule. Checked before line 1 runs.</p><div class="code"><pre>b = 1200
+if b &gt; 999:
+    pass  # later
+print(&quot;Bill:&quot;, b)</pre><pre class="out">Bill: 1200</pre></div><table class="err"><tr><td><code>if 1:<br>print(1)</code></td><td>IndentationError: expected an indented block after &#x27;if&#x27; statement on line 1</td></tr><tr><td><code>x = 1<br>&nbsp;&nbsp;&nbsp;&nbsp;print(x)</code></td><td>IndentationError: unexpected indent</td></tr></table><p>Tabs and spaces mixed in one block: <b>TabError</b>. Use 4 spaces everywhere.</p></div><div class="box"><h2>if (9.3)</h2><div class="code"><pre>n = -7
+if n &lt; 0:
+    n = -n
+print(n)</pre><pre class="out">7</pre></div><p>The block runs only when the condition is true; the next line at the header's level always runs.</p></div><div class="box"><h2>if–else (9.4)</h2><div class="code"><pre>n = 7
+if n % 2 == 0:
+    print(&quot;even&quot;)
+else:
+    print(&quot;odd&quot;)</pre><pre class="out">odd</pre></div><p><b>Exactly one</b> block runs. <code>else</code> has <b>no condition</b>. <code>if member:</code>, not <code>if member == True:</code>.</p></div><div class="box"><h2>if–elif–else (9.5)</h2><div class="code"><pre>per = 80
+if per &gt;= 90:
+    print(&quot;A&quot;)
+elif per &gt;= 75:
+    print(&quot;B&quot;)
+elif per &gt;= 60:
+    print(&quot;C&quot;)
+else:
+    print(&quot;D&quot;)</pre><pre class="out">B</pre></div><p>Only the <b>first true</b> condition's block runs; the rest are not asked. <b>Narrowest condition first</b>. Many <code>elif</code>s, at most one <code>else</code>, last. Two <code>if</code>s: both can run.</p></div><div class="box"><h2>Nested if (9.6)</h2><div class="code"><pre>a, b = 5, -1
+if a &gt; 0:
+    if b &gt; 0:
+        print(1)
+    else:
+        print(2)</pre><pre class="out">2</pre></div><p>An <code>else</code> belongs to the <code>if</code> it <b>lines up with</b>. Flat form: <code>if a &gt; 0 and b &gt; 0:</code> … <code>elif a &gt; 0:</code></p></div><div class="box"><h2>Conditions (9.7)</h2><table><tr><td><b><code>0</code>, <code>None</code>, <code>""</code>, <code>[]</code></b></td><td>count as <b>False</b></td></tr><tr><td><b><code>-5</code>, <code>" "</code>, <code>"0"</code></b></td><td>count as <b>True</b></td></tr></table><div class="code"><pre>x = 7
+print(x == 1 or 2)
+print(x in (1, 2))
+print(0 &lt; x &lt; 9)</pre><pre class="out">2
+False
+True</pre></div><p><code>x == 1 or 2</code> is <b>always true</b>: write <code>x == 1 or x == 2</code>. <code>if x = 5:</code> is a SyntaxError. De Morgan: <code>not (a or b)</code> = <code>not a and not b</code>.</p></div><div class="box"><h2>Programs (9.8)</h2><table><tr><td><b>Largest of 3</b></td><td><code>big = a</code>, then <code>if b &gt; big</code>, <code>if c &gt; big</code></td></tr><tr><td><b>Divisible</b></td><td>test <code>d == 0</code> <b>first</b>, then <code>n % d == 0</code></td></tr><tr><td><b>Leap year</b></td><td><code>y % 400</code>, then <code>% 100</code>, then <code>% 4</code></td></tr><tr><td><b>Sort 3</b></td><td>swap if <code>a &gt; b</code>; <code>b &gt; c</code>; <code>a &gt; b</code> again</td></tr><tr><td><b>Menu</b></td><td>one chain on the choice; <code>else</code>: "Not a choice"</td></tr></table><p><b>Five habits</b>: an <code>else</code> for the unexpected; nest ≤ 2 deep; name long conditions; decide a value, print once; test every branch and boundary.</p></div></div><p class="foot">© 2026 Anurag Gupta · Online companion: ag999git.github.io/002-cbse-cs-class-11 · Print on one A4 sheet.</p></body></html>

@@ -133,5 +133,16 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0808 | Online | More on 8.7 | 8.7 | **Online for 8.7:** | unit-2/008-ch08-operators-and-expressions/more-8-7-precedence.md |
 | 0809 | Online | More on 8.8 | 8.8 | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md |
 | 0810 | Practice | Practise, revise | End | **Practise and revise online.** | unit-2/008-ch08-operators-and-expressions/practise-and-revise.md |
+| 0901 | Index | All online pages | Start | **Until now, every program you wrote | unit-2/009-ch09-conditional-statements/index.md |
+| 0902 | Revise | Whole chapter map | End | **The map of this chapter, online.** | unit-2/009-ch09-conditional-statements/revise-chapter-map.md |
+| 0903 | Online | More on 9.2 | 9.2 | **Online for 9.2:** | unit-2/009-ch09-conditional-statements/more-9-2-blocks.md |
+| 0904 | Online | More on 9.3, 9.4 | 9.4 | **Online for 9.3 and 9.4:** | unit-2/009-ch09-conditional-statements/more-9-3-9-4-if-else.md |
+| 0905 | Online | More on 9.5 | 9.5 | **Online for 9.5:** | unit-2/009-ch09-conditional-statements/more-9-5-elif.md |
+| 0906 | Online | More on 9.6 | 9.6 | **Online for 9.6:** | unit-2/009-ch09-conditional-statements/more-9-6-nested.md |
+| 0907 | Online | More on 9.7 | 9.7 | **Online for 9.7:** | unit-2/009-ch09-conditional-statements/more-9-7-conditions.md |
+| 0908 | Online | More on 9.8 | 9.8 | **Online for 9.8:** | unit-2/009-ch09-conditional-statements/more-9-8-programs.md |
+| 0909 | See it | Which branch runs? | 9.5 | **The `else` catches everything.** | unit-2/009-ch09-conditional-statements/see-it-which-branch-runs.md |
+| 0910 | Practice | Question flowcharts | Questions | **Flowcharts online.** | unit-2/009-ch09-conditional-statements/practice-question-flowcharts.md |
+| 0911 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/009-ch09-conditional-statements/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).

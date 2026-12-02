@@ -28,6 +28,7 @@ extra_javascript:
   - assets/javascripts/ch06-seeit.js
   - assets/javascripts/ch07-detective.js
   - assets/javascripts/ch08-stepper.js
+  - assets/javascripts/ch09-branch.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -166,6 +167,17 @@ plugins:
         'q/0808.md': 'unit-2/008-ch08-operators-and-expressions/more-8-7-precedence.md'
         'q/0809.md': 'unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md'
         'q/0810.md': 'unit-2/008-ch08-operators-and-expressions/practise-and-revise.md'
+        'q/0901.md': 'unit-2/009-ch09-conditional-statements/index.md'
+        'q/0902.md': 'unit-2/009-ch09-conditional-statements/revise-chapter-map.md'
+        'q/0903.md': 'unit-2/009-ch09-conditional-statements/more-9-2-blocks.md'
+        'q/0904.md': 'unit-2/009-ch09-conditional-statements/more-9-3-9-4-if-else.md'
+        'q/0905.md': 'unit-2/009-ch09-conditional-statements/more-9-5-elif.md'
+        'q/0906.md': 'unit-2/009-ch09-conditional-statements/more-9-6-nested.md'
+        'q/0907.md': 'unit-2/009-ch09-conditional-statements/more-9-7-conditions.md'
+        'q/0908.md': 'unit-2/009-ch09-conditional-statements/more-9-8-programs.md'
+        'q/0909.md': 'unit-2/009-ch09-conditional-statements/see-it-which-branch-runs.md'
+        'q/0910.md': 'unit-2/009-ch09-conditional-statements/practice-question-flowcharts.md'
+        'q/0911.md': 'unit-2/009-ch09-conditional-statements/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

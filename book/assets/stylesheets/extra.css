@@ -130,3 +130,21 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 [data-md-color-scheme="slate"] .ch08-step-box button { background: #3a2a20; color: #eee; }
 [data-md-color-scheme="slate"] .ch08-step-note { color: #bbb; }
 [data-md-color-scheme="slate"] .ch08-step-error { color: #ff8a80; }
+
+/* Chapter 9 "Which branch runs?" (2 Dec 2026): flowchart left, program right; the line of the box that runs next is
+   orange, lines that have run are shaded. Fixed fills with dark text, so light and dark modes stay readable. */
+.ch09-branch select, .ch09-branch input { font-size: .8rem; padding: .2em .4em; border: 1px solid #C55A11; border-radius: 4px;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.ch09-in { display: inline-block; margin: .2em 1em .2em 0; }
+.ch09-in input { width: 8rem; }
+.ch09-where { font-size: .75rem; opacity: .8; margin-left: .5em; }
+.ch09-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+@media (max-width: 900px) { .ch09-grid { grid-template-columns: 1fr; } }
+.ch09-branch #br-picture img { background: #fff; }
+.ch09-code { font-size: .72rem; margin: 0; }
+.ch09-code > code { display: block; padding: .5em; }
+.ch09-ln { opacity: .55; }
+.ch09-line-run { background: rgba(197, 90, 17, .16); display: inline-block; width: 100%; }
+.ch09-line-now { background: #F4B183; color: #1a1a1a; font-weight: bold; display: inline-block; width: 100%; }
+.ch09-branch table { font-size: .72rem; }
+.ch09-row-now { background: rgba(197, 90, 17, .18); }

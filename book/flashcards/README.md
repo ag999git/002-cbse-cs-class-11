@@ -12,6 +12,7 @@ Flashcards help you remember the words of each chapter. Read the word on the fro
 | 6 Getting Started with Python | [55 flashcards](../unit-2/006-ch06-getting-started-with-python/flashcards.md) | [ch06.csv](ch06.csv) |
 | 7 Data Types, Input and Output | [60 flashcards](../unit-2/007-ch07-data-types-input-output/flashcards.md) | [ch07.csv](ch07.csv) |
 | 8 Operators and Expressions | [34 flashcards](../unit-2/008-ch08-operators-and-expressions/flashcards.md) | [ch08.csv](ch08.csv) |
+| 9 Conditional Statements | [36 flashcards](../unit-2/009-ch09-conditional-statements/flashcards.md) | [ch09.csv](ch09.csv) |
 
 The cards of the other chapters will be added here as each chapter is written.
 
