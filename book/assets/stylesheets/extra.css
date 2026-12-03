@@ -148,3 +148,18 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 .ch09-line-now { background: #F4B183; color: #1a1a1a; font-weight: bold; display: inline-block; width: 100%; }
 .ch09-branch table { font-size: .72rem; }
 .ch09-row-now { background: rgba(197, 90, 17, .18); }
+
+/* Chapter 11 "Which kind of error?" (3 Dec 2026): the program, four buttons, Python's real screen and message. */
+.ch11-kind select { font-size: .8rem; padding: .2em .4em; border: 1px solid #C55A11; border-radius: 4px; max-width: 100%; }
+.ch11-kind-score { margin-left: .8em; font-size: .8rem; }
+.ch11-kind-purpose { font-size: .85rem; }
+.ch11-kind-code, .ch11-kind-screen, .ch11-kind-error { font-size: .72rem; margin: .4em 0; }
+.ch11-kind-code > code, .ch11-kind-screen > code, .ch11-kind-error > code { display: block; padding: .5em; }
+.ch11-kind-error > code { color: #b00020; }
+.ch11-kind-line { background: #F4B183; color: #1a1a1a; font-weight: bold; display: inline-block; width: 100%; }
+.ch11-kind-right { color: #2e7d32; }
+.ch11-kind-wrong { color: #b00020; }
+.ch11-kind-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+@media (max-width: 700px) { .ch11-kind-pair { grid-template-columns: 1fr; } }
+[data-md-color-scheme="slate"] .ch11-kind-error > code, [data-md-color-scheme="slate"] .ch11-kind-wrong { color: #ff8a80; }
+[data-md-color-scheme="slate"] .ch11-kind-right { color: #81c784; }

@@ -36,6 +36,7 @@ extra_javascript:
   - assets/javascripts/ch08-stepper.js
   - assets/javascripts/ch09-branch.js
   - assets/javascripts/ch10-loop.js
+  - assets/javascripts/ch11-kind.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -200,6 +201,17 @@ plugins:
         'q/1010.md': 'unit-2/010-ch10-loops/see-it-watch-the-loop.md'
         'q/1011.md': 'unit-2/010-ch10-loops/practice-question-flowcharts.md'
         'q/1012.md': 'unit-2/010-ch10-loops/practise-and-revise.md'
+        'q/1101.md': 'unit-2/011-ch11-errors-and-debugging/index.md'
+        'q/1102.md': 'unit-2/011-ch11-errors-and-debugging/revise-chapter-map.md'
+        'q/1103.md': 'unit-2/011-ch11-errors-and-debugging/more-11-2-syntax.md'
+        'q/1104.md': 'unit-2/011-ch11-errors-and-debugging/more-11-3-run-time.md'
+        'q/1105.md': 'unit-2/011-ch11-errors-and-debugging/more-11-4-logical.md'
+        'q/1106.md': 'unit-2/011-ch11-errors-and-debugging/more-11-5-11-6-reading-errors.md'
+        'q/1107.md': 'unit-2/011-ch11-errors-and-debugging/more-11-7-debugging.md'
+        'q/1108.md': 'unit-2/011-ch11-errors-and-debugging/more-11-8-correcting-code.md'
+        'q/1109.md': 'unit-2/011-ch11-errors-and-debugging/see-it-which-kind-of-error.md'
+        'q/1110.md': 'unit-2/011-ch11-errors-and-debugging/practice-question-flowcharts.md'
+        'q/1111.md': 'unit-2/011-ch11-errors-and-debugging/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

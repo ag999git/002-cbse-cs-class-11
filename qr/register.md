@@ -156,5 +156,16 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1010 | See it | Watch the loop | 10.2 | The test comes **before** every iteration | unit-2/010-ch10-loops/see-it-watch-the-loop.md |
 | 1011 | Practice | Question flowcharts | Questions | **Flowcharts online.** | unit-2/010-ch10-loops/practice-question-flowcharts.md |
 | 1012 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/010-ch10-loops/practise-and-revise.md |
+| 1101 | Index | All online pages | Start | **Every programmer makes mistakes; | unit-2/011-ch11-errors-and-debugging/index.md |
+| 1102 | Revise | Whole chapter map | End | **The map of this chapter, online.** | unit-2/011-ch11-errors-and-debugging/revise-chapter-map.md |
+| 1103 | Online | More on 11.2 | 11.2 | **Python helps you.** | unit-2/011-ch11-errors-and-debugging/more-11-2-syntax.md |
+| 1104 | Online | More on 11.3 | 11.3 | **Error or exception?** | unit-2/011-ch11-errors-and-debugging/more-11-3-run-time.md |
+| 1105 | Online | More on 11.4 | 11.4 | The table shows `i` stopping at 3 | unit-2/011-ch11-errors-and-debugging/more-11-4-logical.md |
+| 1106 | Online | More on 11.5, 11.6 | 11.6 | A run-time error comes with a message | unit-2/011-ch11-errors-and-debugging/more-11-5-11-6-reading-errors.md |
+| 1107 | Online | More on 11.7 | 11.7 | **IDLE's debugger** | unit-2/011-ch11-errors-and-debugging/more-11-7-debugging.md |
+| 1108 | Online | More on 11.8 | 11.8 | **The papers' words.** | unit-2/011-ch11-errors-and-debugging/more-11-8-correcting-code.md |
+| 1109 | See it | Which kind of error? | 11.5 | **Identify the kind.** | unit-2/011-ch11-errors-and-debugging/see-it-which-kind-of-error.md |
+| 1110 | Practice | Question flowcharts | Questions | **Flowcharts online.** | unit-2/011-ch11-errors-and-debugging/practice-question-flowcharts.md |
+| 1111 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/011-ch11-errors-and-debugging/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).
