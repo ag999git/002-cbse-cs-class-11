@@ -19,8 +19,14 @@ theme:
   features: [navigation.indexes, navigation.sections, navigation.top, search.suggest, content.code.copy]
 extra:
   generator: false
+  status:
+    syllabus: "In syllabus"
+    sometimes: "Sometimes asked: read if time allows"
+    further: "Not in syllabus: further study"
+    setup: "Setup: for practical work"
 extra_css:
   - assets/stylesheets/extra.css
+  - assets/stylesheets/syllabus-markers.css
 extra_javascript:
   - assets/javascripts/ch04-numbase.js
   - assets/javascripts/ch05-dryrun.js
@@ -30,6 +36,7 @@ extra_javascript:
   - assets/javascripts/ch08-stepper.js
   - assets/javascripts/ch09-branch.js
   - assets/javascripts/ch10-loop.js
+  - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -40,6 +47,8 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.highlight
   - pymdownx.arithmatex: {generic: true}
+hooks:
+  - hooks/syllabus_markers.py
 plugins:
   - search
   - awesome-pages

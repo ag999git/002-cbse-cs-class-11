@@ -1,0 +1,63 @@
+/* Syllabus markers (3 Dec 2026): box under the title, a word in the menu, Blue 1, green tag shown.
+   Made by hooks/syllabus_markers.py. Colour always comes with words. */
+:root {
+  --syl-syllabus: #2E7D32; --syl-syllabus-tint: rgba(46,125,50,.10);
+  --syl-sometimes: #9A5B00; --syl-sometimes-line: #F59E0B; --syl-sometimes-tint: rgba(245,158,11,.15);
+  --syl-further: #1565C0; --syl-further-tint: rgba(21,101,192,.09);
+  --syl-setup: #616161; --syl-setup-tint: rgba(97,97,97,.10);
+  --syl-ic-syllabus: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>');
+  --syl-ic-sometimes: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>');
+  --syl-ic-further: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m21.9 8.9-1.7 1-4-6.9 1.7-1zm-12.1-1 3 5.2 6.1-3.5-3-5.2zm1.6 4.8-2-3.5-4.3 2.5 2 3.5zm-9.3 1.9 1 1.7 2.6-1.5-1-1.7zm10-.6-.3-.4-4.3 2.5.3.4c.2.3.5.6.8.8L7 22h2l1.4-4.3h.1L12 22h2l-1.9-5.6c.5-.7.5-1.6 0-2.4"/></svg>');
+  --syl-ic-setup: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-2 12c-.25 0-.46-.18-.5-.42l-.37-2.65c-.63-.25-1.17-.59-1.69-.99l-2.49 1.01c-.22.08-.49 0-.61-.22l-2-3.46a.5.5 0 0 1 .12-.64l2.11-1.66L4.5 12l.07-1-2.11-1.63a.5.5 0 0 1-.12-.64l2-3.46c.12-.22.39-.31.61-.22l2.49 1c.52-.39 1.06-.73 1.69-.98l.37-2.65c.04-.24.25-.42.5-.42h4c.25 0 .46.18.5.42l.37 2.65c.63.25 1.17.59 1.69.98l2.49-1c.22-.09.49 0 .61.22l2 3.46c.13.22.07.49-.12.64L19.43 11l.07 1-.07 1 2.11 1.63c.19.15.25.42.12.64l-2 3.46c-.12.22-.39.31-.61.22l-2.49-1c-.52.39-1.06.73-1.69.98l-.37 2.65c-.04.24-.25.42-.5.42z"/></svg>');
+}
+[data-md-color-scheme="slate"] {
+  --syl-syllabus: #81C784; --syl-syllabus-tint: rgba(129,199,132,.14);
+  --syl-sometimes: #FFCA28; --syl-sometimes-tint: rgba(255,202,40,.14);
+  --syl-further: #64B5F6; --syl-further-tint: rgba(100,181,246,.14);
+  --syl-setup: #BDBDBD; --syl-setup-tint: rgba(189,189,189,.12);
+}
+
+/* the banner: a box under the title; green pages only a small line */
+.md-typeset .syl-banner { display: block; margin: -.4em 0 1.2em; padding: .6em .9em; color: var(--c);
+  background: var(--t); border-left: .3rem solid var(--l, var(--c)); border-radius: .2rem; font-size: .78rem; line-height: 1.45; }
+.md-typeset .syl-banner .syl-long { display: block; color: var(--md-default-fg-color); margin-top: .15em; }
+.md-typeset .syl-banner--syllabus { display: inline-block; padding: .1em .7em; border: 1px solid var(--c); border-radius: 1em; font-size: .66rem; }
+.syl-banner--syllabus { --c: var(--syl-syllabus); --t: var(--syl-syllabus-tint); }
+.syl-banner--sometimes { --c: var(--syl-sometimes); --t: var(--syl-sometimes-tint); --l: var(--syl-sometimes-line); }
+.syl-banner--further { --c: var(--syl-further); --t: var(--syl-further-tint); }
+.syl-banner--setup { --c: var(--syl-setup); --t: var(--syl-setup-tint); }
+.syl-ico { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: .35em;
+  background-color: currentColor; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.syl-banner--syllabus .syl-ico, .syl-head--syllabus { -webkit-mask-image: var(--syl-ic-syllabus); mask-image: var(--syl-ic-syllabus); }
+.syl-banner--sometimes .syl-ico, .syl-head--sometimes { -webkit-mask-image: var(--syl-ic-sometimes); mask-image: var(--syl-ic-sometimes); }
+.syl-banner--further .syl-ico, .syl-head--further { -webkit-mask-image: var(--syl-ic-further); mask-image: var(--syl-ic-further); }
+.syl-banner--setup .syl-ico, .syl-head--setup { -webkit-mask-image: var(--syl-ic-setup); mask-image: var(--syl-ic-setup); }
+
+/* the word beside each page name in the menu (Material's page status) */
+.md-nav .md-status--syllabus:after, .md-nav .md-status--sometimes:after,
+.md-nav .md-status--further:after, .md-nav .md-status--setup:after {
+  -webkit-mask-image: none; mask-image: none; width: auto; height: auto; background-color: transparent !important;
+  font-size: .55rem; font-weight: 700; line-height: 1.3; padding: 0 .35em; border-radius: .25em; border: 1px solid; vertical-align: .1em; }
+.md-nav .md-status--syllabus:after { content: "Exam"; color: var(--syl-syllabus); }
+.md-nav .md-status--sometimes:after { content: "Sometimes"; color: var(--syl-sometimes); }
+.md-nav .md-status--further:after { content: "Beyond"; color: var(--syl-further); }
+.md-nav .md-status--setup:after { content: "Setup"; color: var(--syl-setup); }
+.md-nav__link.syl-navhead { font-weight: 700; }
+.md-nav__link.syl-navhead--further { color: var(--syl-further); }
+.md-nav__link.syl-navhead--sometimes { color: var(--syl-sometimes); }
+
+/* tags in tables (How to use; chapter index pages); a further-study part inside an exam page (H5) */
+.md-typeset .syl-tag { display: inline-block; white-space: nowrap; font-size: .62rem; font-weight: 700; line-height: 1.5;
+  padding: 0 .55em; border-radius: 1em; border: 1px solid currentColor; margin-right: .3em; }
+.md-typeset .syl-tag--syllabus { color: var(--syl-syllabus); background: var(--syl-syllabus-tint); }
+.md-typeset .syl-tag--sometimes { color: var(--syl-sometimes); background: var(--syl-sometimes-tint); }
+.md-typeset .syl-tag--further { color: var(--syl-further); background: var(--syl-further-tint); }
+.md-typeset .syl-tag--setup { color: var(--syl-setup); background: var(--syl-setup-tint); }
+.md-typeset .syl-head { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.15em; margin-right: .4em;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.md-typeset .syl-head--syllabus { background: var(--syl-syllabus); }
+.md-typeset .syl-head--sometimes { background: var(--syl-sometimes-line); }
+.md-typeset .syl-head--further { background: var(--syl-further); }
+.md-typeset .syl-box { margin: 1em 0; padding: .2em 1em .6em; border: 1px solid var(--syl-further); border-left: .35rem solid var(--syl-further);
+  border-radius: .2rem; background: var(--syl-further-tint); }
+.md-typeset .syl-box .syl-box__label { color: var(--syl-further); font-weight: 700; font-size: .7rem; margin: .5em 0 .3em; }
