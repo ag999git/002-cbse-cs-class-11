@@ -2,6 +2,14 @@
 
 *Chapter 10 · section 10.8. Every pattern the papers ask, each with its row and column rule; NCERT's two exercise patterns; the print() playground for sep and end; the flowcharts of the section's programs.*
 
+## A nested loop is a digital clock
+
+A digital clock shows hours and minutes. For every single hour, the minutes go all the way from 00 to 59; only then does the hour move on by one, so a day has 24 × 60 = 1,440 minute readings. A nested loop works the same way: for every iteration of the outer loop, the inner loop makes all its iterations.
+
+![A digital clock: the hour is the outer loop, the minutes the inner loop; 09:59 is followed by 10:00](../../assets/images/ch10/c10-col-clock.png){ width="720" }
+
+*The program `for hour in range(24):` / `for minute in range(60):` / `print(hour, minute)` prints 1,440 lines, from 0 0 to 23 59.*
+
 ## How to plan any pattern
 
 1. Count the **rows**: that is the outer loop.
@@ -324,6 +332,10 @@ Each program of the book is drawn here box by box, with the path of one input in
 ****
 *****
 ```
+
+![Pattern 1 as a grid: row r in its own colour, with its r stars numbered c = 0 to r - 1](../../assets/images/ch10/c10-col-pattern1.png){ width="720" }
+
+*Row r is made by one iteration of the outer loop; its stars by the inner loop `range(r)`, which gives c = 0 to r − 1, that is r stars.*
 
 **Answer.** The inner loop prints the stars of one row; print() ends the row.
 

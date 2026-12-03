@@ -25,6 +25,12 @@ while i <= 3:
     print(i)
 ```
 
+What you see in IDLE when you run it, and how to stop it:
+
+![IDLE: the shell fills with 1s; Ctrl+C stops the loop and Python shows KeyboardInterrupt](../../assets/images/ch10/c10-col-ctrl-c.png){ width="720" }
+
+*The message is the one Python 3.12 gave when this program was stopped. The line it names (2 or 3) is the line the loop had reached when you pressed Ctrl+C, so it can differ from run to run.*
+
 Corrected:
 
 ```python

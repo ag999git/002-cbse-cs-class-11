@@ -2,6 +2,14 @@
 
 *Chapter 9 · section 9.5. Boundaries, the order of conditions, a ladder with shared boundaries fixed, the grade program with its range check, and the traffic signal.*
 
+## Only the first true condition counts
+
+The grade program of the book: read a percentage `per`; 90 and above is Grade A, 75 and above Grade B, 60 and above Grade C, anything lower Grade D. Its ladder asks `per >= 90`, then `per >= 75`, then `per >= 60`, and the `else` catches the rest. Python asks the questions from the top and **stops at the first one that is True**. The picture shows the four grades as bands on a bar from 0 to 100, and the questions Python asks for three percentages.
+
+![The grade ladder as coloured bands from 0 to 100; for 40, 80 and 95 the questions Python asks, in order](../../assets/images/ch09/c09-col-grade-bands.png){ width="720" }
+
+*For 95 Python asks one question; for 80 two; for 40 all three, and the `else` gives Grade D. 95 is also >= 75, but that question is never asked.*
+
 ## Boundaries: who gets exactly 75?
 
 A table that says "75 and above: B; 60 to 75: C" gives 75 to **B**. In a ladder from the top, `>=` gives each boundary to the higher grade, `>` to the lower one. Test each boundary and one value on each side of it.

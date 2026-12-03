@@ -2,6 +2,31 @@
 
 *Chapter 10 · sections 10.2 and 10.3. The flowcharts of the programs of both sections; infinite loops and how to stop them; the safety limit; asking again until an input is possible; even and odd sums; the second largest.*
 
+## A while loop from daily life: a phone charging
+
+*Problem:* a phone's battery is at 70%. While it is below 100%, the charger adds 10% and the phone shows the new level; when it reaches 100%, the phone shows "Full".
+
+```python
+battery = 70
+while battery < 100:
+    battery = battery + 10
+    print("Charging:", battery, "%")
+print("Full")
+```
+
+*Output:*
+
+```text
+Charging: 80 %
+Charging: 90 %
+Charging: 100 %
+Full
+```
+
+![A battery at 70, 80, 90 and 100 percent; under each, the test battery < 100 and its answer](../../assets/images/ch10/c10-col-battery.png){ width="720" }
+
+*The test `battery < 100` is asked before every step: True at 70, 80 and 90 (the body runs three times), False at 100, so the loop ends.*
+
 ## A loop that never stops, and how to stop it
 
 If the update is missing or wrong, the test never becomes false and the program runs for ever (section 10.3). It is not an error: Python does not know you meant it to stop. To stop it:

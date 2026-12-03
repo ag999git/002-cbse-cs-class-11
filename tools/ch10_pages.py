@@ -579,4 +579,7 @@ if __name__ == '__main__':
     page_faults()
     page_ncert()
     index()
+    # the full-colour pictures (3 Dec): put back on the regenerated pages
+    import ch09_ch10_pictures_place
+    ch09_ch10_pictures_place.main()
     print(f'{checks[0]} checks (Python {PYV})')

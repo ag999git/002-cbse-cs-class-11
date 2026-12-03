@@ -85,6 +85,14 @@ elif n == 0:
 
 In C, C++, Java and JavaScript a block is marked by curly brackets `{ }`, and the spaces are only for people: the compiler ignores them. So a program can **look** as if a line is inside a block when it is not, and readers are misled. Python's designer chose to make the spaces themselves the rule: what you see is what runs. Two results follow. Every Python program is laid out the same way, so it is easy to read; and a wrong indentation is an error, found before the program starts, instead of a silent bug.
 
+## Who indents the block?
+
+You do not count the spaces yourself. In IDLE, when a line ends with a colon and you press Enter, the cursor starts the next line four spaces in. Every line you type after that keeps the same four spaces, so it is inside the block. To end the block, press Backspace once: the cursor goes back to the left edge, and the next line is outside the block and runs whatever the condition was.
+
+![IDLE puts the cursor four spaces in after a line ending with a colon; Backspace ends the block](../../assets/images/ch09/c09-col-idle-indent.png){ width="720" }
+
+*Left: Enter after `if marks >= 33:` and the cursor is already four spaces in. Right: the two indented lines are the block (orange band); `print("Result shown")`, at the left edge, runs for every input.*
+
 ## Editors and the Tab key
 
 IDLE, VS Code, Thonny and Colab all put **four spaces** in when you press Tab, and they indent the next line by themselves after a line ending in a colon. Press Backspace once to go back one level. The danger is text copied from a website, a PDF or a chat: it may bring tab characters or "non-breaking spaces" with it. If a copied program stops with `TabError` or `invalid non-printable character`, delete the spaces at the start of each line and type them again.

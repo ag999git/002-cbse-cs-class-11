@@ -25,6 +25,14 @@ True
 
 The Python documentation, and some books, write the function as `range([start,] stop[, step])`. Here the **square brackets are not a list**: they mean "this part may be left out". So start and step are optional and stop is not. You never type these brackets in a program.
 
+## The three ranges of the book, in colour
+
+Each range below is drawn on a number line: a filled dot for every value the range gives, an arc for each step, and a hollow dot for the stop, which is never one of the values.
+
+![range(5), range(2, 9, 2) and range(10, 0, -3) on number lines: filled values, hops of one step, the stop hollow](../../assets/images/ch10/c10-col-range.png){ width="720" }
+
+*`range(5)` gives 0, 1, 2, 3, 4; `range(2, 9, 2)` gives 2, 4, 6, 8; `range(10, 0, -3)` counts down and gives 10, 7, 4, 1. In all three the stop is left out.*
+
 ## How the values are made
 
 The values are start, start + step, start + 2 × step, …, that is **start + step × i** for i = 0, 1, 2, …, for as long as they have not reached the stop:

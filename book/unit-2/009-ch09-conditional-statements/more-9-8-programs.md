@@ -176,6 +176,32 @@ Sum of the numbers that are not repeated: 7
 
 Line 4 must come first: with 5, 5, 5, `a == b` is also true, and line 6 would give 5. The order matters because the ranges overlap (section 9.5).
 
+## Three of the book's programs in pictures
+
+### A triangle from three sticks
+
+*Problem (the book's triangle.py):* three sticks have lengths a, b and c. Can they make a triangle? Not if one stick is longer than the other two put together: their ends cannot meet. The program asks one question joined by `or`: `a > b + c or b > a + c or c > a + b`. If it is True the screen says "No triangle"; otherwise "Triangle".
+
+![Sticks of 4, 5 and 6 meet in a triangle; sticks of 1, 1 and 12 cannot meet: a gap of 10 is left](../../assets/images/ch09/c09-col-sticks.png){ width="720" }
+
+*Drawn to scale. For 4, 5, 6 all three parts are False: Triangle. For 1, 1, 12 the third part, 12 > 1 + 1, is True, and one True part is enough for `or`: No triangle.*
+
+### Leap year
+
+*Problem (the book's leap.py):* a year is a leap year, with a 29 February, when it is divisible by 4, except a century year (divisible by 100), which must also be divisible by 400. The program asks `y % 400 == 0` first, then `y % 100 == 0`, then `y % 4 == 0`, and stops at the first True one.
+
+![February of 1900, 2000, 2024 and 2026 drawn as calendars, with the questions the program asks for each year](../../assets/images/ch09/c09-col-leap.png){ width="720" }
+
+*2000 and 2024 have a 29 February; 1900 and 2026 do not. For 2000 one question decides; for 1900 two; for 2024 and 2026 three (and for 2026 the `else`).*
+
+### The roots of a quadratic equation
+
+*Problem (the book's quadratic.py):* read a, b and c of ax² + bx + c = 0 and print its roots. The discriminant d = b² − 4ac decides: two different roots if d > 0, two equal roots if d = 0, no real roots if d < 0 (and "Not a quadratic" if a is 0). The roots are the values of x where the curve y = ax² + bx + c meets the x-axis, so the three branches are three pictures.
+
+![Three parabolas: one crosses the x-axis at 1 and 2, one touches it at -1, one never meets it](../../assets/images/ch09/c09-col-parabolas.png){ width="720" }
+
+*The inputs 1, −3, 2 (d = 1), 1, 2, 1 (d = 0) and 1, 1, 1 (d = −3), with what quadratic.py prints for each.*
+
 ## Beyond the syllabus: the quadratic with complex roots
 
 The book's quadratic.py prints "No real roots" when `d` is negative. Mathematics (Class XI, complex numbers) says there are two roots then too, of the form p ± qi. Python's `complex` type (section 7.3) can print them: Python writes the imaginary unit as `j`, as engineers do. The square root of a negative `d` is the imaginary number √(−d) times j.
