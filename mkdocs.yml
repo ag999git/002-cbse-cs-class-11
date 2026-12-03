@@ -29,6 +29,7 @@ extra_javascript:
   - assets/javascripts/ch07-detective.js
   - assets/javascripts/ch08-stepper.js
   - assets/javascripts/ch09-branch.js
+  - assets/javascripts/ch10-loop.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -178,6 +179,18 @@ plugins:
         'q/0909.md': 'unit-2/009-ch09-conditional-statements/see-it-which-branch-runs.md'
         'q/0910.md': 'unit-2/009-ch09-conditional-statements/practice-question-flowcharts.md'
         'q/0911.md': 'unit-2/009-ch09-conditional-statements/practise-and-revise.md'
+        'q/1001.md': 'unit-2/010-ch10-loops/index.md'
+        'q/1002.md': 'unit-2/010-ch10-loops/revise-chapter-map.md'
+        'q/1003.md': 'unit-2/010-ch10-loops/more-10-2-10-3-while.md'
+        'q/1004.md': 'unit-2/010-ch10-loops/more-10-4-range.md'
+        'q/1005.md': 'unit-2/010-ch10-loops/more-10-5-for.md'
+        'q/1006.md': 'unit-2/010-ch10-loops/more-10-6-rewrite.md'
+        'q/1007.md': 'unit-2/010-ch10-loops/more-10-7-break-continue.md'
+        'q/1008.md': 'unit-2/010-ch10-loops/more-10-8-patterns.md'
+        'q/1009.md': 'unit-2/010-ch10-loops/more-10-9-programs.md'
+        'q/1010.md': 'unit-2/010-ch10-loops/see-it-watch-the-loop.md'
+        'q/1011.md': 'unit-2/010-ch10-loops/practice-question-flowcharts.md'
+        'q/1012.md': 'unit-2/010-ch10-loops/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

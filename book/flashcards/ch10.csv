@@ -1,0 +1,40 @@
+﻿Accumulator,a variable that collects a running total or product (10.3).
+break,leaves the loop at once; the program goes on after the loop (10.7).
+Conditional loop,a loop that runs as long as a condition is true; Python's while (10.1).
+continue,ends this iteration at once; the loop goes on with the next one (10.7).
+Counter,a variable that goes up by 1 each time something happens (10.3).
+Counting loop,a loop that runs a known number of times; Python's for (10.1).
+Definite iteration,a loop whose number of iterations is fixed before it starts (10.5).
+Entry-controlled loop,"a loop whose condition is tested before each iteration, so it may run 0 times (10.2)."
+Infinite loop,a loop whose condition never becomes false (10.3).
+Iterable,"anything a for can take values from, one by one, such as a range, a string or a list (10.5)."
+Iteration,one run of a loop's statements; repeating is also called iteration (10.1).
+Jump statement,"a statement that sends the program to another place, such as break and continue (10.7)."
+Keyword argument,"a value given to a function by its name, such as end="""" in print() (10.8)."
+Loop,a group of statements that runs again and again (10.1).
+Loop body,"the block under a loop's header line, the lines that are repeated (10.2)."
+Loop variable,the variable that takes the next value at every iteration of a for loop; also called the control variable (10.5).
+Nested loop,a loop inside the body of another loop (10.8).
+range(),"the whole numbers from start, going by step, up to but not including stop (10.4)."
+The four parts of a while loop,"initialise, test, body, update"
+Minimum runs of a while loop,0: the test comes first
+A sum starts at … a product at …,0 … 1
+Largest so far: start with,the first value (not 0)
+range(5),"0, 1, 2, 3, 4: the stop is left out"
+range(5) is the same as,"range(0, 5) and range(0, 5, 1)"
+"range(1, 10, 2)","1, 3, 5, 7, 9"
+"range(10, 0, -3)","10, 7, 4, 1"
+"range(5, 1)","empty: start above stop, step 1"
+"range(1, 10, 0)",ValueError: the step cannot be 0
+For 1 to n write,"range(1, n + 1)"
+i after for i in range(5),4: the last value given
+i = i + 5 inside for i in range(10),no effect on the next iteration
+for over a string takes,"its characters, one by one"
+break,leaves the loop at once
+continue,ends this iteration; the loop goes on
+break in an inner loop,leaves the inner loop only
+do … while in Python,while True: … if not test: break
+Stop a loop that never ends,"Ctrl+C (IDLE, terminal)"
+"print(1, 2, sep=""-"", end=""!"")",1-2!
+while x != 1.0 adding 0.1,never stops: use x < 1.0
+Rewrite for → while,"start = first assignment, stop = test, step = update"
