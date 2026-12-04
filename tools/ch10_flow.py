@@ -62,6 +62,10 @@ def wrap(s, n=20):
         else:
             cur = (cur + ' ' + w).strip()
     lines.append(cur)
+    # 4 Dec (Chapter 12, Q9): a last piece of one or two characters ("+ 1" broken before "1") stays on the line before,
+    # if that line is then at most 4 characters over the limit.
+    if len(lines) > 1 and len(lines[-1]) <= 2 and len(lines[-2]) + 1 + len(lines[-1]) <= n + 4:
+        lines[-2:] = [lines[-2] + ' ' + lines[-1]]
     return '\n'.join(lines)
 
 

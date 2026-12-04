@@ -212,7 +212,7 @@ a appears 3 times
 
 ## Q9: capitals, small letters, digits and words {#q9}
 
-*Q9 [4].* Write a program that reads a sentence and prints the number of capital letters, small letters, digits and words in it (words are separated by single spaces). Show the output for the sentence `My 2 Cats Sleep`.
+*Q9 [4].* Write a program that reads a sentence and prints how many capital letters, small letters, digits and words it has. Show its output for `My 2 Cats Sleep`.
 
 ![Flowchart of Q9: capitals, small letters, digits and words: the path of "My 2 Cats Sleep" in orange](../../assets/images/ch12/c12-web-q9-path.png){ width="480" }
 
@@ -228,11 +228,10 @@ a appears 3 times
  7          smalls = smalls + 1
  8      elif ch.isdigit():
  9          digits = digits + 1
-10  words = s.count(" ") + 1
-11  print("Capitals:", caps)
-12  print("Small letters:", smalls)
-13  print("Digits:", digits)
-14  print("Words:", words)
+10  print("Capitals:", caps)
+11  print("Small letters:", smalls)
+12  print("Digits:", digits)
+13  print("Words:", s.count(" ") + 1)
 ```
 
 | Box | What it does | Line of the program |
@@ -248,11 +247,10 @@ a appears 3 times
 | 10 | smalls = smalls + 1 | 7: `smalls = smalls + 1` |
 | 11 | ch.isdigit()? | 8: `elif ch.isdigit():` |
 | 12 | digits = digits + 1 | 9: `digits = digits + 1` |
-| 13 | words = s.count(" ") + 1 | 10: `words = s.count(" ") + 1` |
-| 14 | Print "Capitals:", caps | 11: `print("Capitals:", caps)` |
-| 15 | Print "Small letters:", smalls | 12: `print("Small letters:", smalls)` |
-| 16 | Print "Digits:", digits | 13: `print("Digits:", digits)` |
-| 17 | Print "Words:", words | 14: `print("Words:", words)` |
+| 13 | Print "Capitals:", caps | 10: `print("Capitals:", caps)` |
+| 14 | Print "Small letters:", smalls | 11: `print("Small letters:", smalls)` |
+| 15 | Print "Digits:", digits | 12: `print("Digits:", digits)` |
+| 16 | Print "Words:", s.count(" ") + 1 | 13: `print("Words:", s.count(" ") + 1)` |
 
 *The screen for "My 2 Cats Sleep":*
 
@@ -264,7 +262,7 @@ Digits: 1
 Words: 4
 ```
 
-**Answer.** Line 1 is drawn as two boxes: the input box, then `s = s.strip()`, which makes the new string without spaces at the ends. A space takes the No arrow of all three decisions: it is not counted. The words are the spaces plus 1, counted once after the loop.
+**Answer.** Line 1 is drawn as two boxes: the input box, then `s = s.strip()`, which makes the new string without spaces at the ends. A space takes the No arrow of all three decisions: it is not counted. The words are the spaces plus 1, worked out once after the loop, in the last line; this works when the words are separated by single spaces.
 
 *Other inputs:* "ABC def 12" → `Capitals: 3` / `Small letters: 3` / `Digits: 2` / `Words: 3`.
 

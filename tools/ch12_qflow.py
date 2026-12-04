@@ -93,11 +93,11 @@ Q = [
      'appears in the string, without using `count()`.',
      'Pattern 1, count while you go: `n` starts at 0 before the loop and goes up by 1 each time the decision says Yes. '
      '`s.count(c)` gives the same number.'),
-    ('q9', 'Q9 [4]', 'Write a program that reads a sentence and prints the number of capital letters, small letters, '
-     'digits and words in it (words are separated by single spaces). Show the output for the sentence `My 2 Cats Sleep`.',
+    ('q9', 'Q9 [4]', 'Write a program that reads a sentence and prints how many capital letters, small letters, digits '
+     'and words it has. Show its output for `My 2 Cats Sleep`.',
      'Line 1 is drawn as two boxes: the input box, then `s = s.strip()`, which makes the new string without spaces at '
      'the ends. A space takes the No arrow of all three decisions: it is not counted. The words are the spaces plus 1, '
-     'counted once after the loop.'),
+     'worked out once after the loop, in the last line; this works when the words are separated by single spaces.'),
 ]
 
 
