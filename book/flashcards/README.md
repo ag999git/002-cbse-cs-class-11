@@ -15,6 +15,7 @@ Flashcards help you remember the words of each chapter. Read the word on the fro
 | 9 Conditional Statements | [36 flashcards](../unit-2/009-ch09-conditional-statements/flashcards.md) | [ch09.csv](ch09.csv) |
 | 10 Loops | [40 flashcards](../unit-2/010-ch10-loops/flashcards.md) | [ch10.csv](ch10.csv) |
 | 11 Errors and Debugging | [41 flashcards](../unit-2/011-ch11-errors-and-debugging/flashcards.md) | [ch11.csv](ch11.csv) |
+| 12 Strings | [40 flashcards](../unit-2/012-ch12-strings/flashcards.md) | [ch12.csv](ch12.csv) |
 
 The cards of the other chapters will be added here as each chapter is written.
 

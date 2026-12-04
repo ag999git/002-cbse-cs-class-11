@@ -167,5 +167,17 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1109 | See it | Which kind of error? | 11.5 | **Identify the kind.** | unit-2/011-ch11-errors-and-debugging/see-it-which-kind-of-error.md |
 | 1110 | Practice | Question flowcharts | Questions | **Flowcharts online.** | unit-2/011-ch11-errors-and-debugging/practice-question-flowcharts.md |
 | 1111 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/011-ch11-errors-and-debugging/practise-and-revise.md |
+| 1201 | Index | All online pages | Start | **Almost everything a person types | unit-2/012-ch12-strings/index.md |
+| 1202 | Online | More on 12.1 | 12.1 | A **string** is a row of characters | unit-2/012-ch12-strings/more-12-1-strings.md |
+| 1203 | Online | More on 12.2 | 12.2 | Each character of a string has a **position** | unit-2/012-ch12-strings/more-12-2-indexing.md |
+| 1204 | Online | More on 12.3 | 12.3 | Line 2 ties a second name | unit-2/012-ch12-strings/more-12-3-immutable.md |
+| 1205 | Online | More on 12.4 | 12.4 | **Two cures.** | unit-2/012-ch12-strings/more-12-4-escape-sequences.md |
+| 1206 | Online | More on 12.5 | 12.5 | **Comparing strings.** | unit-2/012-ch12-strings/more-12-5-operations.md |
+| 1207 | Online | More on 12.6 | 12.6 | **Why is the stop left out?** | unit-2/012-ch12-strings/more-12-6-slicing.md |
+| 1208 | Online | More on 12.7 | 12.7 | **When the position is needed too.** | unit-2/012-ch12-strings/more-12-7-traversing.md |
+| 1209 | Online | More on 12.8 | 12.8 | **What is a method?** | unit-2/012-ch12-strings/more-12-8-methods.md |
+| 1210 | Online | More on 12.9 | 12.9 | **What each part does.** | unit-2/012-ch12-strings/more-12-9-programs.md |
+| 1211 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/012-ch12-strings/practice-question-flowcharts.md |
+| 1212 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/012-ch12-strings/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chapter 12 cheat sheet</title><style>@page { size: A4; margin: 9mm; }
+body { font-family: Calibri, "Segoe UI", sans-serif; font-size: 10.2pt; color: #262626; margin: 0; }
+h1 { font-size: 15pt; color: #C55A11; margin: 0 0 1mm 0; border-bottom: 1.5pt solid #C55A11; }
+.sub { font-size: 8pt; color: #555; margin: 0 0 2mm 0; }
+.cols { column-count: 3; column-gap: 4mm; column-fill: balance; }
+.box { break-inside: avoid; border: 0.8pt solid #C55A11; border-radius: 2mm; padding: 1.5mm 2mm; margin: 0 0 2.5mm 0; }
+h2 { font-size: 11pt; color: #fff; background: #C55A11; margin: -1.5mm -2mm 1.5mm -2mm; padding: 0.8mm 2mm; border-radius: 1.6mm 1.6mm 0 0; }
+p { margin: 0 0 1.2mm 0; }
+code, pre { font-family: Consolas, monospace; font-size: 9.2pt; }
+.code { display: flex; gap: 1.5mm; margin: 0 0 1.2mm 0; }
+.code pre { margin: 0; background: #FDF1E9; padding: 1mm 1.5mm; border-radius: 1mm; flex: 3; white-space: pre-wrap; }
+.code pre.out { background: #fff; border: 0.6pt solid #bbb; flex: 2; color: #C55A11; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 1mm 0; }
+td { border-bottom: 0.5pt solid #e0e0e0; padding: 0.4mm 1mm; vertical-align: top; }
+.err td:last-child { color: #C55A11; font-size: 8.6pt; }
+.kw { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.6mm 0.8mm; margin-bottom: 1.2mm; }
+.kw code { background: #F8CBAD; padding: 0.3mm 0.8mm; border-radius: 0.8mm; font-size: 8.4pt; }
+.foot { font-size: 7.5pt; color: #777; margin-top: 1mm; }.code pre { flex: 5; } .code pre.out { flex: 2; }</style></head><body><h1>Chapter 12 · Strings · Cheat sheet</h1><p class="sub">Computer Science with Python, CBSE Class XI. Every example was run in Python 3.12.7; the output is shown on the right of each code box.</p><div class="cols"><div class="box"><h2>Strings (12.1)</h2><p>A <b>string</b> = a row of characters between quotes: <code>"Riya"</code> = <code>'Riya'</code>. <code>len()</code> counts them, spaces too; <code>""</code> is the <b>empty string</b> (length 0).</p><div class="code"><pre>print(len(&quot;Riya&quot;))
+print(len(&quot; &quot;), len(&quot;&quot;))</pre><pre class="out">4
+1 0</pre></div><p>Codes: <code>"A"</code> 65, <code>"a"</code> 97, <code>"0"</code> 48, space 32.</p></div><div class="box"><h2>Positions (12.2)</h2><div class="code"><pre>s = &quot;COTTON&quot;
+print(s[0], s[5])
+print(s[-1], s[-6])</pre><pre class="out">C N
+N C</pre></div><p>Forward 0 to len − 1; backward −1 to −len. Any other position: <code>IndexError</code>. Last: <code>s[-1]</code> = <code>s[len(s) - 1]</code>.</p></div><div class="box"><h2>Immutable (12.3)</h2><div class="code"><pre>s = &quot;TSH&quot;
+s[0] = &quot;P&quot;</pre><pre class="out">TypeError: &#x27;str&#x27; object does not support item assignment</pre></div><p>Make a new string: <code>s = "P" + s[1:]</code>. The name moves; the old string is unchanged.</p></div><div class="box"><h2>Escape sequences (12.4)</h2><table><tr><td><b><code>\n</code> new line</b></td><td><code>\t</code> tab</td></tr><tr><td><b><code>\\</code> backslash</b></td><td><code>\'</code> <code>\"</code> quotes</td></tr></table><p>Two characters in the program, <b>one</b> in the string: <code>len("A\nB")</code> is 3.</p></div><div class="box"><h2>Operations (12.5)</h2><div class="code"><pre>print(&quot;Ab&quot; + &quot;cd&quot;)
+print(&quot;Ab&quot; * 3)
+print(&quot;U&quot; in &quot;BLU&quot;)
+print(&quot;u&quot; in &quot;BLU&quot;)
+print(&quot;Z&quot; &lt; &quot;a&quot;)
+print(&quot;10&quot; &lt; &quot;9&quot;)
+print(ord(&quot;a&quot;))
+print(chr(66))</pre><pre class="out">Abcd
+AbAbAb
+True
+False
+True
+True
+97
+B</pre></div><p><code>"Rs " + 499</code> is a <code>TypeError</code>: use <code>str(499)</code>. Compared by codes, from the left; capitals first.</p></div><div class="box"><h2>Slicing (12.6)</h2><p>With <code>s = "TSH-BLU-M-0499"</code>:</p><table><tr><td><b><code>s[4:7]</code></b></td><td><code>&#x27;BLU&#x27;</code></td></tr><tr><td><b><code>s[:3]</code></b></td><td><code>&#x27;TSH&#x27;</code></td></tr><tr><td><b><code>s[-4:]</code></b></td><td><code>&#x27;0499&#x27;</code></td></tr><tr><td><b><code>s[0:7:2]</code></b></td><td><code>&#x27;THBU&#x27;</code></td></tr><tr><td><b><code>s[::-1]</code></b></td><td><code>&#x27;9940-M-ULB-HST&#x27;</code></td></tr><tr><td><b><code>s[10:100]</code></b></td><td><code>&#x27;0499&#x27;</code></td></tr></table><p><code>s[start:stop:step]</code>: the <b>stop is left out</b> (stop − start characters). A slice <b>never</b> gives <code>IndexError</code>.</p></div><div class="box"><h2>Traversing (12.7)</h2><table><tr><td><b><code>for ch in s:</code></b></td><td>each character</td></tr><tr><td><b><code>for i in range(len(s)):</code></b></td><td>each position, <code>s[i]</code></td></tr><tr><td><b><code>while i &lt; len(s):</code></b></td><td>a counter you move</td></tr></table><p>Count while you go (counter = 0 <b>before</b> the loop); stop at the first found (<code>break</code>). Build a string: <code>r = r + ch</code>; reverse: <code>r = ch + r</code>.</p></div><div class="box"><h2>Methods (12.8): give back a new value</h2><table><tr><td><b>Case</b></td><td><code>capitalize()</code> <code>title()</code> <code>lower()</code> <code>upper()</code></td></tr><tr><td><b>Search</b></td><td><code>count()</code> <code>find()</code> (−1) <code>index()</code> (ValueError) <code>startswith()</code> <code>endswith()</code></td></tr><tr><td><b>Test</b></td><td><code>isdigit()</code> <code>isalpha()</code> <code>isalnum()</code> <code>islower()</code> <code>isupper()</code> <code>isspace()</code></td></tr><tr><td><b>Trim</b></td><td><code>strip()</code> <code>lstrip()</code> <code>rstrip()</code> <code>replace(a, b)</code></td></tr></table><p>With <code>n = "riya SHARMA"</code> and <code>c = "TSH-BLU"</code>:</p><table><tr><td><b><code>n.capitalize()</code></b></td><td><code>&#x27;Riya sharma&#x27;</code></td></tr><tr><td><b><code>n.title()</code></b></td><td><code>&#x27;Riya Sharma&#x27;</code></td></tr><tr><td><b><code>c.find(&quot;BLU&quot;)</code></b></td><td><code>4</code></td></tr><tr><td><b><code>c.find(&quot;RED&quot;)</code></b></td><td><code>-1</code></td></tr><tr><td><b><code>c.isalpha()</code></b></td><td><code>False</code></td></tr><tr><td><b><code>&quot;-5&quot;.isdigit()</code></b></td><td><code>False</code></td></tr><tr><td><b><code>&quot;123&quot;.islower()</code></b></td><td><code>False</code></td></tr></table><p><code>s.upper()</code> alone changes nothing: <code>s = s.upper()</code>.</p></div></div><p class="foot">© 2026 Anurag Gupta · Online companion: ag999git.github.io/002-cbse-cs-class-11 · Print on one A4 sheet.</p></body></html>

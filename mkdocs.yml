@@ -37,6 +37,7 @@ extra_javascript:
   - assets/javascripts/ch09-branch.js
   - assets/javascripts/ch10-loop.js
   - assets/javascripts/ch11-kind.js
+  - assets/javascripts/ch12-strings.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -212,6 +213,18 @@ plugins:
         'q/1109.md': 'unit-2/011-ch11-errors-and-debugging/see-it-which-kind-of-error.md'
         'q/1110.md': 'unit-2/011-ch11-errors-and-debugging/practice-question-flowcharts.md'
         'q/1111.md': 'unit-2/011-ch11-errors-and-debugging/practise-and-revise.md'
+        'q/1201.md': 'unit-2/012-ch12-strings/index.md'
+        'q/1202.md': 'unit-2/012-ch12-strings/more-12-1-strings.md'
+        'q/1203.md': 'unit-2/012-ch12-strings/more-12-2-indexing.md'
+        'q/1204.md': 'unit-2/012-ch12-strings/more-12-3-immutable.md'
+        'q/1205.md': 'unit-2/012-ch12-strings/more-12-4-escape-sequences.md'
+        'q/1206.md': 'unit-2/012-ch12-strings/more-12-5-operations.md'
+        'q/1207.md': 'unit-2/012-ch12-strings/more-12-6-slicing.md'
+        'q/1208.md': 'unit-2/012-ch12-strings/more-12-7-traversing.md'
+        'q/1209.md': 'unit-2/012-ch12-strings/more-12-8-methods.md'
+        'q/1210.md': 'unit-2/012-ch12-strings/more-12-9-programs.md'
+        'q/1211.md': 'unit-2/012-ch12-strings/practice-question-flowcharts.md'
+        'q/1212.md': 'unit-2/012-ch12-strings/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

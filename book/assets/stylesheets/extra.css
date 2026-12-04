@@ -163,3 +163,20 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 @media (max-width: 700px) { .ch11-kind-pair { grid-template-columns: 1fr; } }
 [data-md-color-scheme="slate"] .ch11-kind-error > code, [data-md-color-scheme="slate"] .ch11-kind-wrong { color: #ff8a80; }
 [data-md-color-scheme="slate"] .ch11-kind-right { color: #81c784; }
+/* Chapter 12 (4 Dec 2026): the Slice explorer and the Method lab */
+.ch12-lab select { font-size: .8rem; padding: .2em .4em; border: 1px solid #C55A11; border-radius: 4px; max-width: 100%; margin-right: .6em; }
+.ch12-lab label { white-space: nowrap; }
+.ch12-expr { font-size: .9rem; }
+.md-typeset table.ch12-boxes { border-collapse: collapse; font-family: var(--md-code-font-family); font-size: .8rem; margin: .4em 0; display: table; }
+.md-typeset table.ch12-boxes td { border: 1px solid #bbb; text-align: center; min-width: 1.8em; padding: .15em .2em; }
+.md-typeset table.ch12-boxes tr.ch12-fwd td, .md-typeset table.ch12-boxes tr.ch12-back td { border: none; color: #888; font-size: .65rem; }
+.md-typeset table.ch12-boxes tr.ch12-chars td { font-weight: bold; background: #f4f4f4; }
+.md-typeset table.ch12-boxes tr.ch12-chars td.ch12-on { background: #F8CBAD; border-color: #C55A11; }
+.md-typeset table.ch12-boxes sup { color: #C55A11; font-size: .55rem; margin-left: .1em; }
+.ch12-how { font-size: .8rem; }
+.ch12-type, .ch12-note { color: #666; font-size: .8rem; }
+.ch12-error > code { color: #b00020; display: block; padding: .5em; font-size: .75rem; }
+[data-md-color-scheme="slate"] .md-typeset table.ch12-boxes tr.ch12-chars td { background: #2a2a2a; color: #eee; }
+[data-md-color-scheme="slate"] .md-typeset table.ch12-boxes tr.ch12-chars td.ch12-on { background: #7a3a10; color: #fff; }
+[data-md-color-scheme="slate"] .ch12-type, [data-md-color-scheme="slate"] .ch12-note { color: #bbb; }
+[data-md-color-scheme="slate"] .ch12-error > code { color: #ff8a80; }

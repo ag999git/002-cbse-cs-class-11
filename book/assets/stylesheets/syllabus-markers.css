@@ -61,3 +61,6 @@
 .md-typeset .syl-box { margin: 1em 0; padding: .2em 1em .6em; border: 1px solid var(--syl-further); border-left: .35rem solid var(--syl-further);
   border-radius: .2rem; background: var(--syl-further-tint); }
 .md-typeset .syl-box .syl-box__label { color: var(--syl-further); font-weight: 700; font-size: .7rem; margin: .5em 0 .3em; }
+/* Chapter 12 (3 Dec 2026, O-C): a "Sometimes asked" part inside an exam page, amber like the Sometimes tag */
+.md-typeset .syl-box--sometimes { border-color: var(--syl-sometimes-line); background: var(--syl-sometimes-tint); }
+.md-typeset .syl-box--sometimes .syl-box__label { color: var(--syl-sometimes); }
