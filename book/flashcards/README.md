@@ -17,6 +17,7 @@ Flashcards help you remember the words of each chapter. Read the word on the fro
 | 11 Errors and Debugging | [41 flashcards](../unit-2/011-ch11-errors-and-debugging/flashcards.md) | [ch11.csv](ch11.csv) |
 | 12 Strings | [40 flashcards](../unit-2/012-ch12-strings/flashcards.md) | [ch12.csv](ch12.csv) |
 | 13 Lists | [40 flashcards](../unit-2/013-ch13-lists/flashcards.md) | [ch13.csv](ch13.csv) |
+| 14 Tuples | [36 flashcards](../unit-2/014-ch14-tuples/flashcards.md) | [ch14.csv](ch14.csv) |
 
 The cards of the other chapters will be added here as each chapter is written.
 

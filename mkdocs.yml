@@ -39,6 +39,7 @@ extra_javascript:
   - assets/javascripts/ch11-kind.js
   - assets/javascripts/ch12-strings.js
   - assets/javascripts/ch13-lists.js
+  - assets/javascripts/ch14-tuples.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition

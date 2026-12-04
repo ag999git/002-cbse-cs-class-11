@@ -187,6 +187,16 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 .md-typeset table.ch13-prog tr.ch13-now td { background: #F8CBAD; font-weight: bold; }
 .md-typeset table.ch13-prog tr.ch13-later td { color: #aaa; }
 .md-typeset table.ch13-state th { background: #FBE5D6; }
+.md-typeset table.ch13-state th, .md-typeset table.ch13-state td { padding: .2em .7em; }
 [data-md-color-scheme="slate"] .ch13-names button { background: #3a2a20; color: #eee; }
 [data-md-color-scheme="slate"] .md-typeset table.ch13-prog tr.ch13-now td { background: #7a3a10; color: #fff; }
 [data-md-color-scheme="slate"] .md-typeset table.ch13-state th { background: #3a2a20; color: #eee; }
+/* Chapter 14 (4 Dec 2026): Choose a row and a column (the other two See-it pages use the Chapter 12 and 13 styles) */
+.md-typeset table.ch14-grid { display: table; border-collapse: collapse; font-size: .8rem; margin: .4em 0; }
+.md-typeset table.ch14-grid th { color: #888; font-weight: normal; font-size: .7rem; padding: .15em .4em; background: none; }
+.md-typeset table.ch14-grid td { border: 1px solid #bbb; padding: .2em .5em; text-align: center; }
+.md-typeset table.ch14-grid tr.ch14-row td { background: #FBE5D6; }
+.md-typeset table.ch14-grid td.ch14-cell { outline: 3px solid #C55A11; outline-offset: -3px; font-weight: bold; }
+.md-typeset table.ch14-grid td.ch14-none { border: none; background: none; }
+[data-md-color-scheme="slate"] .md-typeset table.ch14-grid tr.ch14-row td { background: #3a2a20; color: #eee; }
+[data-md-color-scheme="slate"] .md-typeset table.ch14-grid td.ch14-cell { outline-color: #F4B183; }
