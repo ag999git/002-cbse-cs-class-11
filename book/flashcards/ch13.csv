@@ -1,0 +1,40 @@
+﻿Alias,"a second name tied to the same list, made by b = a; a change through one name is seen through the other (13.4)."
+Argument,the value given to a function or method inside its brackets (13.7).
+Concatenation,joining two lists into a new list with + (13.5).
+Copy,"a new list with the same items, made by a[:], list(a) or a.copy() (13.4)."
+Empty list,"a list with no items, []; its length is 0 (13.1)."
+Frequency,how many times a value appears in a list (13.10).
+In place,"changing the list itself, not making a new one: append(), sort(), += (13.4)."
+Index,"the position of an item: 0 to length − 1 forward, −1 to −length backward (13.2)."
+Item,"one value kept in a list; an item may be of any type, even another list (13.1)."
+Linear search,looking at the items one by one from the start until the value is found or the list ends (13.10).
+List,"an ordered collection of items, written between square brackets and separated by commas: [""T-shirt"", ""Jeans""] (13.1)."
+Membership,"whether a value is an item of a list, tested with in and not in (13.5)."
+Method,"a function that belongs to a type and is called with a dot after the value: cart.append(""Cap"") (13.7)."
+Mutable,"can be changed after it is made; a list is mutable, a string is not (13.3)."
+Nested list,a list whose items are lists; marks[1][2] is item 2 of row 1 (13.8).
+Repetition,repeating the items of a list with * and a whole number (13.5).
+Separator,the string at which split() cuts and which join() puts between items (13.9).
+Slice,a part of a list cut out with L[start:stop:step]; it is a new list and the stop is left out (13.2).
+Traversal,"visiting every item of a list in turn, with a for or while loop (13.6)."
+"len([""Cap"", [1, 2], """"])",3: the inner list is one item
+bool([]),False: the empty list
+Last item of L,"L[len(L) - 1], or L[-1]"
+"[1, 2, 3][3]",IndexError: list index out of range
+L[5] = 0 for a list of 3,IndexError: only an existing position takes a value; use append()
+"[1, 2, 3][1:100]","[2, 3]: a slice never gives an error"
+[0]  3,"[0, 0, 0]"
+"[1, 2] + 3","TypeError: write [1, 2] + [3]"
+"""Ca"" in [""Cap""]",False: in compares whole items
+"b = a, then b.append(3)","a changes too: one list, two names"
+Three ways to copy a,"a[:], list(a), a.copy()"
+append() and sort() give back,None
+"L.append([4, 5])","adds one item, the list [4, 5]"
+"L.extend([4, 5])","adds two items, 4 and 5"
+remove(x) takes …,a value; pop(i) takes a position
+pop() with no argument,removes and gives back the last item
+"[1, 2].remove(7)",ValueError: x not in list
+sorted(L) and L.sort(),sorted() gives a new list; sort() changes L
+"""S-M-L"".split(""-"")","['S', 'M', 'L']"
+"""-"".join([1, 2])",TypeError: join() needs strings
+"T = [[""Riya"", 78], [""Aman"", 85]]; T[1][0]",'Aman'

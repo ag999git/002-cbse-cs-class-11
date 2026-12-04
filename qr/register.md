@@ -179,5 +179,18 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1210 | Online | More on 12.9 | 12.9 | **What each part does.** | unit-2/012-ch12-strings/more-12-9-programs.md |
 | 1211 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/012-ch12-strings/practice-question-flowcharts.md |
 | 1212 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/012-ch12-strings/practise-and-revise.md |
+| 1301 | Index | All online pages | Start | **A program often has to keep many values together.** | unit-2/013-ch13-lists/index.md |
+| 1302 | Online | More on 13.1 | 13.1 | A clothing brand sells through its shopping app | unit-2/013-ch13-lists/more-13-1-lists.md |
+| 1303 | Online | More on 13.2 | 13.2 | **Slices.** | unit-2/013-ch13-lists/more-13-2-positions-and-slices.md |
+| 1304 | Online | More on 13.3 | 13.3 | The jeans go on sale. | unit-2/013-ch13-lists/more-13-3-changing-a-list.md |
+| 1305 | Online | More on 13.4 | 13.4 | Lines 3 and 4: just after copying | unit-2/013-ch13-lists/more-13-4-names-and-copies.md |
+| 1306 | Online | More on 13.5 | 13.5 | **Only a list can be joined to a list.** | unit-2/013-ch13-lists/more-13-5-operations.md |
+| 1307 | Online | More on 13.6 | 13.6 | **By item.** | unit-2/013-ch13-lists/more-13-6-traversing.md |
+| 1308 | Online | More on 13.7 | 13.7 | **`append()` or `extend()`?** | unit-2/013-ch13-lists/more-13-7-functions-and-methods.md |
+| 1309 | Online | More on 13.8 | 13.8 | Line 4 changes one inner item | unit-2/013-ch13-lists/more-13-8-nested-lists.md |
+| 1310 | Online | More on 13.9 | 13.9 | **`join()`: a list into a string.** | unit-2/013-ch13-lists/more-13-9-string-to-list.md |
+| 1311 | Online | More on 13.10 | 13.10 | Lines 2 and 3 start "the largest so far" | unit-2/013-ch13-lists/more-13-10-programs.md |
+| 1312 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/013-ch13-lists/practice-question-flowcharts.md |
+| 1313 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/013-ch13-lists/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).

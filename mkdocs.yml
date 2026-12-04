@@ -38,6 +38,7 @@ extra_javascript:
   - assets/javascripts/ch10-loop.js
   - assets/javascripts/ch11-kind.js
   - assets/javascripts/ch12-strings.js
+  - assets/javascripts/ch13-lists.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -225,6 +226,19 @@ plugins:
         'q/1210.md': 'unit-2/012-ch12-strings/more-12-9-programs.md'
         'q/1211.md': 'unit-2/012-ch12-strings/practice-question-flowcharts.md'
         'q/1212.md': 'unit-2/012-ch12-strings/practise-and-revise.md'
+        'q/1301.md': 'unit-2/013-ch13-lists/index.md'
+        'q/1302.md': 'unit-2/013-ch13-lists/more-13-1-lists.md'
+        'q/1303.md': 'unit-2/013-ch13-lists/more-13-2-positions-and-slices.md'
+        'q/1304.md': 'unit-2/013-ch13-lists/more-13-3-changing-a-list.md'
+        'q/1305.md': 'unit-2/013-ch13-lists/more-13-4-names-and-copies.md'
+        'q/1306.md': 'unit-2/013-ch13-lists/more-13-5-operations.md'
+        'q/1307.md': 'unit-2/013-ch13-lists/more-13-6-traversing.md'
+        'q/1308.md': 'unit-2/013-ch13-lists/more-13-7-functions-and-methods.md'
+        'q/1309.md': 'unit-2/013-ch13-lists/more-13-8-nested-lists.md'
+        'q/1310.md': 'unit-2/013-ch13-lists/more-13-9-string-to-list.md'
+        'q/1311.md': 'unit-2/013-ch13-lists/more-13-10-programs.md'
+        'q/1312.md': 'unit-2/013-ch13-lists/practice-question-flowcharts.md'
+        'q/1313.md': 'unit-2/013-ch13-lists/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

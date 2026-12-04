@@ -180,3 +180,13 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 [data-md-color-scheme="slate"] .md-typeset table.ch12-boxes tr.ch12-chars td.ch12-on { background: #7a3a10; color: #fff; }
 [data-md-color-scheme="slate"] .ch12-type, [data-md-color-scheme="slate"] .ch12-note { color: #bbb; }
 [data-md-color-scheme="slate"] .ch12-error > code { color: #ff8a80; }
+/* Chapter 13 (4 Dec 2026): Two names or a copy? (the List lab uses the Chapter 12 lab styles) */
+.ch13-names button { font-size: .8rem; padding: .2em .6em; border: 1px solid #C55A11; border-radius: 4px; background: #FBE5D6; cursor: pointer; margin-right: .3em; }
+.md-typeset table.ch13-prog, .md-typeset table.ch13-state { display: table; font-size: .8rem; margin: .4em 0; }
+.md-typeset table.ch13-prog td { padding: .1em .5em; border: none; }
+.md-typeset table.ch13-prog tr.ch13-now td { background: #F8CBAD; font-weight: bold; }
+.md-typeset table.ch13-prog tr.ch13-later td { color: #aaa; }
+.md-typeset table.ch13-state th { background: #FBE5D6; }
+[data-md-color-scheme="slate"] .ch13-names button { background: #3a2a20; color: #eee; }
+[data-md-color-scheme="slate"] .md-typeset table.ch13-prog tr.ch13-now td { background: #7a3a10; color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset table.ch13-state th { background: #3a2a20; color: #eee; }
