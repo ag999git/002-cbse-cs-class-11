@@ -40,6 +40,7 @@ extra_javascript:
   - assets/javascripts/ch12-strings.js
   - assets/javascripts/ch13-lists.js
   - assets/javascripts/ch14-tuples.js
+  - assets/javascripts/ch15-dictionaries.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -253,6 +254,19 @@ plugins:
         'q/1411.md': 'unit-2/014-ch14-tuples/more-14-10-list-or-tuple.md'
         'q/1412.md': 'unit-2/014-ch14-tuples/practice-question-flowcharts.md'
         'q/1413.md': 'unit-2/014-ch14-tuples/practise-and-revise.md'
+        'q/1501.md': 'unit-2/015-ch15-dictionaries/index.md'
+        'q/1502.md': 'unit-2/015-ch15-dictionaries/more-15-1-why-a-dictionary.md'
+        'q/1503.md': 'unit-2/015-ch15-dictionaries/more-15-2-creating.md'
+        'q/1504.md': 'unit-2/015-ch15-dictionaries/more-15-3-reading.md'
+        'q/1505.md': 'unit-2/015-ch15-dictionaries/more-15-4-changing.md'
+        'q/1506.md': 'unit-2/015-ch15-dictionaries/more-15-5-traversing.md'
+        'q/1507.md': 'unit-2/015-ch15-dictionaries/more-15-6-functions.md'
+        'q/1508.md': 'unit-2/015-ch15-dictionaries/more-15-7-copying.md'
+        'q/1509.md': 'unit-2/015-ch15-dictionaries/more-15-8-records.md'
+        'q/1510.md': 'unit-2/015-ch15-dictionaries/more-15-9-programs.md'
+        'q/1511.md': 'unit-2/015-ch15-dictionaries/more-15-10-dictionary-or-list.md'
+        'q/1512.md': 'unit-2/015-ch15-dictionaries/practice-question-flowcharts.md'
+        'q/1513.md': 'unit-2/015-ch15-dictionaries/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

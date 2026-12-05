@@ -200,3 +200,18 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 .md-typeset table.ch14-grid td.ch14-none { border: none; background: none; }
 [data-md-color-scheme="slate"] .md-typeset table.ch14-grid tr.ch14-row td { background: #3a2a20; color: #eee; }
 [data-md-color-scheme="slate"] .md-typeset table.ch14-grid td.ch14-cell { outline-color: #F4B183; }
+/* Chapter 15: Dictionary lab and Count as you go */
+.md-typeset table.ch15-map { display: table; border-collapse: collapse; font-size: .8rem; margin: .4em 0; }
+.md-typeset table.ch15-map th { background: #FBE5D6; padding: .2em .7em; }
+.md-typeset table.ch15-map td { border: 1px solid #ddd; padding: .2em .7em; }
+.md-typeset table.ch15-map td.ch15-arrow { border: none; color: #888; }
+.md-typeset table.ch15-map tr.ch15-new td, .md-typeset table.ch15-map td.ch15-changed { background: #FBE5D6; font-weight: bold; }
+.md-typeset table.ch15-map tr.ch15-read td { outline: 2px solid #2E8B57; outline-offset: -2px; }
+.md-typeset table.ch15-map tr.ch15-removed td { color: #999; text-decoration: line-through; }
+.ch15-mark { font-size: .7rem; color: #C55A11; font-weight: bold; }
+.ch15-word { font-family: var(--md-code-font-family); font-size: .9rem; letter-spacing: .15em; }
+.ch15-word span.ch15-now { background: #C55A11; color: #fff; border-radius: 3px; }
+.ch15-word span.ch15-done { color: #999; }
+[data-md-color-scheme="slate"] .md-typeset table.ch15-map tr.ch15-new td,
+[data-md-color-scheme="slate"] .md-typeset table.ch15-map td.ch15-changed { background: #3a2a20; color: #eee; }
+[data-md-color-scheme="slate"] .ch15-mark { color: #F4B183; }

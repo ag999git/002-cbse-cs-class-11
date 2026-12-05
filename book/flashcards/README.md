@@ -18,6 +18,7 @@ Flashcards help you remember the words of each chapter. Read the word on the fro
 | 12 Strings | [40 flashcards](../unit-2/012-ch12-strings/flashcards.md) | [ch12.csv](ch12.csv) |
 | 13 Lists | [40 flashcards](../unit-2/013-ch13-lists/flashcards.md) | [ch13.csv](ch13.csv) |
 | 14 Tuples | [36 flashcards](../unit-2/014-ch14-tuples/flashcards.md) | [ch14.csv](ch14.csv) |
+| 15 Dictionaries | [44 flashcards](../unit-2/015-ch15-dictionaries/flashcards.md) | [ch15.csv](ch15.csv) |
 
 The cards of the other chapters will be added here as each chapter is written.
 

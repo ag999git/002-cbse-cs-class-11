@@ -1,0 +1,44 @@
+﻿Default,"the value get() or pop() gives back when the key is not there: prices.get(""Hat"", 0) gives 0 (15.3)."
+Dictionary,"a collection of key-value pairs in curly brackets, in which each key leads straight to its value: {""Cap"": 299} (15.1)."
+Empty dictionary,"a dictionary with no items, {} or dict() (15.2)."
+Frequency,how many times a value appears (15.9).
+Hashable,"a value from which a dictionary can work out where to keep a pair; only such values can be keys: strings, numbers, tuples of them (15.2)."
+Item,"one key-value pair of a dictionary, such as ""Cap"": 299 (15.1)."
+Key,the name by which a value is found in a dictionary; unique and immutable (15.1).
+Lookup,"going from a key straight to its value, without searching (15.1)."
+Lookup table,"a dictionary holding one kind of fact about many things, such as the price of each item (15.1)."
+Mapping,"a collection that maps each key to one value, one way only (15.1)."
+Mode,the value that appears most often (15.9).
+Record,"a group of related values about one thing, kept as one value, such as (name, marks) (15.8)."
+Shallow copy,"a new dictionary with the same keys and values; a list kept as a value is shared, not copied (15.7)."
+Traverse,"go through every item of a collection, one at a time, with a loop (15.5)."
+Unhashable,"cannot be a key; a list is unhashable, so {[1, 2]: ""x""} gives TypeError: unhashable type: 'list' (15.2)."
+Value,what is kept under a key; any type (15.1).
+View,"what keys(), values() and items() give: a live look at the dictionary, not a separate list (15.5)."
+"{1: ""a"", 1.0: ""b""}",{1: 'b'}: 1 and 1.0 are one key
+"{""k"": 1, ""k"": 2}",{'k': 2}: the last value wins
+A list as a key,TypeError: unhashable type: 'list'
+A tuple as a key,"allowed: {(3, 4): ""Asha""}"
+"p[""Hat""] when ""Hat"" is not a key",KeyError: 'Hat'
+"p.get(""Hat"")",None: no error
+"p.get(""Hat"", 0)",0: the default
+"499 in {""Cap"": 499}",False: in looks at the keys
+499 in p.values(),True
+p[0] for a dictionary of names,KeyError: 0: no positions
+"dict(a=1, b=2)","{'a': 1, 'b': 2}"
+"dict([(""x"", 5), (""y"", 6)])","{'x': 5, 'y': 6}"
+"{""a"": 1, ""b"": 2} == {""b"": 2, ""a"": 1}",True: the order is ignored
+bool({}),False: empty is false
+d[k] = v,"adds a new key, or replaces the value of a key that is there"
+pop(k) and del d[k],both remove; pop() gives back the value
+d.pop() with no key,TypeError
+d.popitem(),removes and gives back the last pair added
+"d.setdefault(k, 0)",adds k with 0 only if k is missing; gives back the value
+d.update(e),adds or replaces every pair of e; gives back None
+for k in d:,"gives the keys, in the order they were added"
+"for k, v in d.items():",gives each pair
+Adding a key inside for k in d:,RuntimeError: dictionary changed size during iteration
+"max(d), sorted(d), len(d)",work on the keys; len counts the pairs
+b = a for a dictionary,a second name for the same dictionary
+a.copy() or dict(a),a new dictionary; a list inside is still shared
+The counting line,"counts[x] = counts.get(x, 0) + 1"
