@@ -45,6 +45,17 @@ A view can be counted with `len()`, asked with `in`, turned into a list, and sor
 | `list(stock)[-1]` | `'L'` |
 | `stock.items()[0]` | error: `TypeError: 'dict_items' object is not subscriptable` |
 
+## `tuple()` and `list()` of a dictionary
+
+Like a loop, `tuple()` and `list()` go through a dictionary by its **keys**, so `tuple({1: "1", 2: "2"})` is `(1, 2)`, the keys only. To keep the values or the pairs, convert the view instead.
+
+| Expression | Python gives |
+|---|---|
+| `tuple({1: "1", 2: "2"})` | `(1, 2)` |
+| `tuple(stock)` | `('S', 'M', 'L')` |
+| `tuple(stock.values())` | `(12, 0, 5)` |
+| `tuple(stock.items())` | `(('S', 12), ('M', 0), ('L', 5))` |
+
 ## The flowcharts of this section's programs
 
 Finding a key from a value needs a loop over the pairs; deleting needs a list of the keys made before the loop; swapping keys and values builds a new dictionary.

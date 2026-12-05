@@ -427,6 +427,13 @@ def page_155():
     ok(rs[5][1] == 'True' and rs[6][1] == "[('L', 5), ('M', 0), ('S', 12)]" and rs[8][0] == 'error')
     t += ('## Views on more examples\n\nA view can be counted with `len()`, asked with `in`, turned into a list, and '
           'sorted (`sorted()` gives a list), but not read by position. `in` on `items()` asks about a whole pair.\n\n' + tb)
+    tb, rs = table('stock = {"S": 12, "M": 0, "L": 5}',
+                   ['tuple({1: "1", 2: "2"})', 'tuple(stock)', 'tuple(stock.values())', 'tuple(stock.items())'])
+    ok(rs[0][1] == '(1, 2)' and rs[1][1] == "('S', 'M', 'L')" and rs[2][1] == '(12, 0, 5)'
+       and rs[3][1] == "(('S', 12), ('M', 0), ('L', 5))")
+    t += ('## `tuple()` and `list()` of a dictionary\n\nLike a loop, `tuple()` and `list()` go through a dictionary by '
+          'its **keys**, so `tuple({1: "1", 2: "2"})` is `(1, 2)`, the keys only. To keep the values or the pairs, '
+          'convert the view instead.\n\n' + tb)
     t += flows(['reverse', 'cure', 'invert'],
                'Finding a key from a value needs a loop over the pairs; deleting needs a list of the keys made before the '
                'loop; swapping keys and values builds a new dictionary.\n\n')
