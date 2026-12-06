@@ -218,5 +218,15 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1511 | Online | More on 15.10 | 15.10 | **Other languages.** | unit-2/015-ch15-dictionaries/more-15-10-dictionary-or-list.md |
 | 1512 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/015-ch15-dictionaries/practice-question-flowcharts.md |
 | 1513 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/015-ch15-dictionaries/practise-and-revise.md |
+| 1601 | Index | All online pages | Start | **Python comes with thousands of ready-made functions | unit-2/016-ch16-python-modules/index.md |
+| 1602 | Online | More on 16.1 | 16.1 | **Functions that are always there, and functions that are not.** | unit-2/016-ch16-python-modules/more-16-1-why-modules.md |
+| 1603 | Online | More on 16.2 | 16.2 | **What `import math` does.** | unit-2/016-ch16-python-modules/more-16-2-importing.md |
+| 1604 | Online | More on 16.3 | 16.3 | **A module is just a `.py` file.** | unit-2/016-ch16-python-modules/more-16-3-your-own-module.md |
+| 1605 | Online | More on 16.4 | 16.4 | **The ten names of the syllabus.** | unit-2/016-ch16-python-modules/more-16-4-math.md |
+| 1606 | Online | More on 16.5 | 16.5 | **Can a computer choose by chance?** | unit-2/016-ch16-python-modules/more-16-5-random.md |
+| 1607 | Online | More on 16.6 | 16.6 | **The question the papers ask most about modules.** | unit-2/016-ch16-python-modules/more-16-6-possible-outputs.md |
+| 1608 | Online | More on 16.7 | 16.7 | **Three averages in three calls.** | unit-2/016-ch16-python-modules/more-16-7-statistics.md |
+| 1609 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/016-ch16-python-modules/practice-question-flowcharts.md |
+| 1610 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/016-ch16-python-modules/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).

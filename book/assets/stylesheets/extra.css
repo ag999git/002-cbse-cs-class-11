@@ -215,3 +215,34 @@ table.c4 td, table.c4 th { padding: .2rem .6rem; }
 [data-md-color-scheme="slate"] .md-typeset table.ch15-map tr.ch15-new td,
 [data-md-color-scheme="slate"] .md-typeset table.ch15-map td.ch15-changed { background: #3a2a20; color: #eee; }
 [data-md-color-scheme="slate"] .ch15-mark { color: #F4B183; }
+/* Chapter 16 (5 Dec 2026): Import visualiser, Random lab, Possible outputs explorer, Mean-median-mode (the lab styles of Chapter 12 too) */
+.ch16-names { font-size: .85rem; }
+.ch16-name { display: inline-block; border: 2px solid #C55A11; border-radius: 4px; background: #FBE5D6; padding: .1em .6em; margin: .1em .3em .1em 0; font-family: var(--md-code-font-family); font-weight: bold; }
+button.ch16-try { font-size: .75rem; padding: .15em .5em; border: 1px solid #C55A11; border-radius: 4px; background: #fff; cursor: pointer; margin: .15em .2em .15em 0; }
+.ch16-lab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; }
+@media (max-width: 760px) { .ch16-lab { grid-template-columns: 1fr; } }
+.md-typeset table.ch16-bars { display: table; width: 100%; border-collapse: collapse; font-size: .75rem; margin: .3em 0; }
+.md-typeset table.ch16-bars td { border: none; padding: .1em .3em; }
+.md-typeset table.ch16-bars td.ch16-face { width: 1.5em; font-weight: bold; text-align: right; }
+.md-typeset table.ch16-bars td.ch16-count { width: 3em; color: #555; }
+.ch16-bar { display: inline-block; height: .9em; background: #E8730C; border-radius: 2px; min-width: 1px; }
+.md-typeset table.ch16-bars tr.ch16-never td { color: #b00020; }
+.md-typeset table.ch16-out { display: table; border-collapse: collapse; font-size: .8rem; margin: .4em 0; }
+.md-typeset table.ch16-out th { background: #FBE5D6; padding: .2em .6em; }
+.md-typeset table.ch16-out td { border: 1px solid #ddd; padding: .2em .6em; text-align: center; }
+.ch16-many code { display: inline-block; margin: .1em .3em .1em 0; font-size: .72rem; }
+.ch16-opt { font-size: .85rem; cursor: pointer; }
+ul.ch16-verdicts { font-size: .85rem; }
+.ch16-right { color: #2e7d32; }
+.ch16-wrong { color: #b00020; }
+.ch16-mid { background: #C55A11; color: #fff; border-radius: 3px; padding: 0 .3em; font-weight: bold; }
+#p16-code { font-size: .78rem; }
+[data-md-color-scheme="slate"] .ch16-name { background: #3a2a20; color: #eee; }
+[data-md-color-scheme="slate"] button.ch16-try { background: #2a2a2a; color: #eee; }
+[data-md-color-scheme="slate"] .md-typeset table.ch16-out th { background: #3a2a20; color: #eee; }
+[data-md-color-scheme="slate"] .md-typeset table.ch16-bars td.ch16-count { color: #bbb; }
+[data-md-color-scheme="slate"] .ch16-right { color: #81c784; }
+[data-md-color-scheme="slate"] .ch16-wrong, [data-md-color-scheme="slate"] .md-typeset table.ch16-bars tr.ch16-never td { color: #ff8a80; }
+/* Chapter 16: the typed list of Mean, median, mode (6 Dec 2026) */
+#s16-typed { font-family: Consolas, monospace; font-size: .85rem; padding: .3em .5em; border: 1px solid #999; border-radius: 4px; min-width: 18rem; }
+[data-md-color-scheme="slate"] #s16-typed { background: #2b2b2b; color: #eee; border-color: #777; }

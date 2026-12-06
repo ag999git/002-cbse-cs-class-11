@@ -1,0 +1,43 @@
+﻿Absolute value,a number without its sign: math.fabs(-4) gives 4.0 (16.4).
+Alias,"a second, usually shorter name given to a module with as: import statistics as st (16.2)."
+Ceiling,the smallest whole number not less than a number: math.ceil(4.2) gives 5 (16.4).
+Dot notation,"module.name, such as math.sqrt: a name inside a module (16.2)."
+Floor,the largest whole number not more than a number: math.floor(4.7) gives 4 (16.4).
+Import statement,"asks Python for a module, so that a program can use what is in it (16.2)."
+Library,a collection of modules for one kind of work (16.1).
+Mean,the sum of the values divided by how many there are (16.7).
+Median,"the middle value of the sorted values; for an even count, the mean of the two middle values (16.7)."
+Mode,"the value that appears most often; in a tie, the first one met (16.7)."
+Module,a file of Python code (.py) whose functions and values another program can use after import (16.1).
+Namespace,the names a program knows (16.2).
+Package,a folder of modules that belong together (16.1).
+Pseudo-random,made by a formula so that it looks random (16.5).
+Radian,"the unit of angle of sin(), cos() and tan(); 180 degrees are π radians (16.4)."
+Random number,"a number chosen by chance, which cannot be predicted (16.5)."
+Seed,the number a pseudo-random formula starts from; the same seed gives the same numbers (16.5).
+Shallow copy,"a new list (or dictionary) with the same items; an item that is itself a list is shared, not copied: copy.copy(L) (16.2)."
+Standard library,"the modules that come with Python, such as math, random and statistics (16.1)."
+"import math, then","math.sqrt(16): the module name, a dot, the function"
+"from math import sqrt, then",sqrt(16); the name math is not known
+"import statistics as st, then",st.mean(L); the name statistics is not known
+import Math,ModuleNotFoundError: No module named 'Math'
+"math.sqrt(16), math.pow(2, 3)",4.0 and 8.0: floats
+"math.ceil(4.2), math.floor(4.7)",5 and 4: ints
+"math.ceil(-4.2), math.floor(-4.7)",-4 and -5
+math.fabs(-3),3.0
+math.sqrt(-1),ValueError: math domain error
+math.pi(),TypeError: 'float' object is not callable
+"Angles of sin(), cos(), tan()",radians: math.radians(90) turns degrees into radians
+random.random(),"a float from 0.0 up to, not including, 1.0"
+"random.randint(1, 6)","1, 2, 3, 4, 5 or 6: both ends"
+"random.randrange(1, 6)",1 to 5: the stop is never given
+"random.randrange(0, 20, 5)","0, 5, 10 or 15"
+"random.randint(6, 1)",ValueError: empty range
+random.seed(16),the same numbers in every run
+What possible outputs?,smallest and largest value of each random call; every part must fit
+"statistics.mean([2, 4, 9])",5
+"statistics.median([4, 1, 6, 3])",3.5: the mean of the two middle values
+"statistics.mode([3, 5, 5, 3, 8])",3: a tie gives the first met
+statistics.mean([]),StatisticsError: mean requires at least one data point
+Your own module,a .py file in the same folder; import it without .py
+A file named random.py,is imported instead of the real module: never name a file after a module

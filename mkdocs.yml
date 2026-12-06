@@ -41,6 +41,7 @@ extra_javascript:
   - assets/javascripts/ch13-lists.js
   - assets/javascripts/ch14-tuples.js
   - assets/javascripts/ch15-dictionaries.js
+  - assets/javascripts/ch16-modules.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -267,6 +268,16 @@ plugins:
         'q/1511.md': 'unit-2/015-ch15-dictionaries/more-15-10-dictionary-or-list.md'
         'q/1512.md': 'unit-2/015-ch15-dictionaries/practice-question-flowcharts.md'
         'q/1513.md': 'unit-2/015-ch15-dictionaries/practise-and-revise.md'
+        'q/1601.md': 'unit-2/016-ch16-python-modules/index.md'
+        'q/1602.md': 'unit-2/016-ch16-python-modules/more-16-1-why-modules.md'
+        'q/1603.md': 'unit-2/016-ch16-python-modules/more-16-2-importing.md'
+        'q/1604.md': 'unit-2/016-ch16-python-modules/more-16-3-your-own-module.md'
+        'q/1605.md': 'unit-2/016-ch16-python-modules/more-16-4-math.md'
+        'q/1606.md': 'unit-2/016-ch16-python-modules/more-16-5-random.md'
+        'q/1607.md': 'unit-2/016-ch16-python-modules/more-16-6-possible-outputs.md'
+        'q/1608.md': 'unit-2/016-ch16-python-modules/more-16-7-statistics.md'
+        'q/1609.md': 'unit-2/016-ch16-python-modules/practice-question-flowcharts.md'
+        'q/1610.md': 'unit-2/016-ch16-python-modules/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'
