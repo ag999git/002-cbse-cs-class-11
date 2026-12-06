@@ -42,6 +42,7 @@ extra_javascript:
   - assets/javascripts/ch14-tuples.js
   - assets/javascripts/ch15-dictionaries.js
   - assets/javascripts/ch16-modules.js
+  - assets/javascripts/ch17-footprints.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -278,6 +279,16 @@ plugins:
         'q/1608.md': 'unit-2/016-ch16-python-modules/more-16-7-statistics.md'
         'q/1609.md': 'unit-2/016-ch16-python-modules/practice-question-flowcharts.md'
         'q/1610.md': 'unit-2/016-ch16-python-modules/practise-and-revise.md'
+        'q/1701.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/index.md'
+        'q/1702.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-1-your-footprint.md'
+        'q/1703.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-2-active-and-passive.md'
+        'q/1704.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-3-why-it-matters.md'
+        'q/1705.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-4-netizen.md'
+        'q/1706.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-5-net-etiquettes.md'
+        'q/1707.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-6-communication.md'
+        'q/1708.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-7-social-media.md'
+        'q/1709.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/questions/index.md'
+        'q/1710.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

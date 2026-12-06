@@ -246,3 +246,27 @@ ul.ch16-verdicts { font-size: .85rem; }
 /* Chapter 16: the typed list of Mean, median, mode (6 Dec 2026) */
 #s16-typed { font-family: Consolas, monospace; font-size: .85rem; padding: .3em .5em; border: 1px solid #999; border-radius: 4px; min-width: 18rem; }
 [data-md-color-scheme="slate"] #s16-typed { background: #2b2b2b; color: #eee; border-color: #777; }
+
+/* Chapter 17 See-it pages (6 Dec 2026) */
+.md-typeset table.ch17-packet, .md-typeset table.ch17-see { display: table; border-collapse: collapse; font-size: .8rem; margin: .5em 0; }
+.md-typeset table.ch17-packet th, .md-typeset table.ch17-see th { background: #FBE5D6; padding: .2em .7em; font-weight: normal; color: #555; }
+.md-typeset table.ch17-packet td { border: 1px solid #222; padding: .3em .8em; text-align: center; font-family: var(--md-code-font-family); font-weight: bold; min-width: 9em; }
+.md-typeset table.ch17-see td { border: 1px solid #ddd; padding: .25em .6em; vertical-align: top; }
+.md-typeset table.ch17-see td code { word-break: break-all; }
+.ch17-you { color: #2F6DB5; }
+.ch17-srv { color: #E8730C; }
+.ch17-empty { color: #aaa; font-weight: normal; }
+.ch17-log { font-size: .75rem; }
+.ch17-steps { margin: .3em 0; }
+.ch17-dot { display: inline-block; width: 1.7em; height: 1.7em; line-height: 1.7em; border-radius: 50%; text-align: center; margin-right: .3em; background: #eee; color: #555; font-weight: bold; font-size: .75rem; }
+.ch17-dot--done { background: #FDE6CF; color: #C55A11; }
+.ch17-dot--on { background: #E8730C; color: #fff; }
+.ch17-item { font-size: .95rem; font-weight: bold; border-left: 4px solid #E8730C; padding: .3em .7em; background: #FFF8F2; }
+button.ch17-choice { font-size: .8rem; padding: .3em .8em; border: 1px solid #C55A11; border-radius: 4px; background: #fff; cursor: pointer; margin: .2em .3em .2em 0; }
+button.ch17-choice:disabled { opacity: .5; cursor: default; }
+[data-md-color-scheme="slate"] .md-typeset table.ch17-packet th, [data-md-color-scheme="slate"] .md-typeset table.ch17-see th { background: #3a2a20; color: #eee; }
+[data-md-color-scheme="slate"] .md-typeset table.ch17-packet td { border-color: #bbb; }
+[data-md-color-scheme="slate"] .ch17-item { background: #2a2420; }
+[data-md-color-scheme="slate"] button.ch17-choice { background: #2a2a2a; color: #eee; }
+[data-md-color-scheme="slate"] .ch17-you { color: #8ab4f8; }
+[data-md-color-scheme="slate"] .ch17-dot { background: #333; color: #ccc; }

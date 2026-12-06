@@ -228,5 +228,15 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1608 | Online | More on 16.7 | 16.7 | **Three averages in three calls.** | unit-2/016-ch16-python-modules/more-16-7-statistics.md |
 | 1609 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/016-ch16-python-modules/practice-question-flowcharts.md |
 | 1610 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/016-ch16-python-modules/practise-and-revise.md |
+| 1701 | Index | All online pages | Start | **Everything you do online leaves a mark | unit-3/017-ch17-digital-footprints-and-netiquette/index.md |
+| 1702 | Online | More on 17.1 | 17.1 | **Where it is kept.** | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-1-your-footprint.md |
+| 1703 | Online | More on 17.2 | 17.2 | **How passive footprints are made.** | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-2-active-and-passive.md |
+| 1704 | Online | More on 17.3 | 17.3 | **It is judged.** | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-3-why-it-matters.md |
+| 1705 | Online | More on 17.4 | 17.4 | **In one line:** a **netizen** | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-4-netizen.md |
+| 1706 | Online | More on 17.5 | 17.5 | **Be ethical.** | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-5-net-etiquettes.md |
+| 1707 | Online | More on 17.6 | 17.6 | Digital communication is email | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-6-communication.md |
+| 1708 | Online | More on 17.7 | 17.7 | **Be secure.** | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-7-social-media.md |
+| 1709 | Practice | Questions by type | Questions | These questions are for **learning** | unit-3/017-ch17-digital-footprints-and-netiquette/questions/index.md |
+| 1710 | Practice | Practise, revise | End | **Revise online:** | unit-3/017-ch17-digital-footprints-and-netiquette/practise-and-revise.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).
