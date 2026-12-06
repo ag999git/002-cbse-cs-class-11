@@ -258,6 +258,12 @@ def p_17_3():
          'kept the IP address and time of every message; the ISP\'s records, asked for by the police, lead to a home '
          'connection.'),
     ]
+    md += ('## Why deleting is not enough\n\n')
+    md += pic('c17-col-deleted.png', 'Your review photo after you delete your post: the copy on the store\'s page is '
+              'gone; the store\'s backup, a screenshot on a shopper\'s phone and a copy in a search engine may remain', 760)
+    md += ('*The book\'s Figure 17.3. Deleting your post removes the one copy that is yours (orange). The other three '
+           'belong to other people: you cannot reach them, so they may remain. The first case below is the same idea in a '
+           'class group.*\n\n')
     md += '## The five reasons, one case each\n\n| Reason | The case | What happened |\n|---|---|---|\n'
     for r, c_, w in cases:
         md += f'| **{r}** | {c_} | {w} |\n'
@@ -484,6 +490,19 @@ def p_17_7():
               'The book gives NCERT\'s two parts (be secure, be reliable) with three checks before forwarding and the '
               'test "Is it true? Is it kind? Is it necessary?". This page checks five made-up forwards, gives more cases, '
               'and, for papers that ask more, further rules for social media')
+    md += ('## Should I forward this? The three checks as a flowchart\n\nTable 17.5 of the book gives three checks '
+           'before you forward anything. Here they are in the order you ask them. A "No" at any check, or "I am not '
+           'sure", leads to the same box: hold the message and check with someone who knows.\n\n')
+    md += pic('c17-col-forward-flow.png', 'Flowchart: a message says forward to all; box 2 asks who wrote it, box 3 '
+              'when, box 4 whether anyone reliable reports it; any No leads to box 6, hold it and ask the school; three '
+              'Yes answers lead to box 5, forward it or better the official notice', 560)
+    md += ('**The class-group message, through the boxes.** "Schools closed tomorrow, forward to all" (Check yourself '
+           'in 17.7 of the book). **Box 2:** who wrote it? No name, no office: it only says "forward to all". That is '
+           'a **No**, so the message goes to **box 6**: do not forward it; look for the school\'s own notice or ask a '
+           'teacher. If the school\'s notice is there, the message is true, and the best thing to forward is the notice '
+           'itself (**box 5**), because it carries its source with it.\n\n'
+           '**Why "not sure" counts as No.** A forward you hold back costs nothing; a false one reaches every member of '
+           'the group in a minute and cannot be taken back (section 17.3).\n\n')
     md += ('## Five forwards, checked\n\nEach of these was made up for this page. Apply the three checks: **who wrote it, '
            'when, and does anyone reliable report it?**\n\n')
     fw = [
@@ -817,7 +836,78 @@ def flow_picture():
     ok((IMG / 'c17-col-photo-flow.png').stat().st_size > 10000)
 
 
+def forward_picture():
+    """Idea 2 (another AI's notes, approved online 6 Dec): "Should I forward this?" as a flowchart of the book's three
+    checks (Table 17.5: who wrote it, when, does anyone reliable report it); every "No" goes to one box: hold it."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon
+    plt.rcParams['font.family'] = 'Segoe UI'
+    W, H = 6.4, 7.0
+    f = plt.figure(figsize=(W, H))
+    ax = f.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis('off')
+    INK, OR, BL, PO, PB, GR, GB = '#222222', '#E8730C', '#2F6DB5', '#FDE6CF', '#DCE8F7', '#2E7D32', '#E3F1E4'
+
+    def box(x, y, w, h, s, n, fc=PB, ec=BL, shape='round'):
+        if shape == 'diamond':
+            ax.add_patch(Polygon([(x, y + h / 2), (x + w / 2, y), (x, y - h / 2), (x - w / 2, y)], fc=fc, ec=ec, lw=1.4))
+        else:
+            r = 0.25 if shape == 'pill' else 0.06
+            ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle=f'round,pad=0,rounding_size={r}', fc=fc,
+                                        ec=ec, lw=1.4))
+        ax.text(x, y, s, ha='center', va='center', fontsize=9.5, color=INK, linespacing=1.15)
+        dx = 0 if shape == 'diamond' else -w / 2 + 0.02
+        dy = h / 2 + 0.02 if shape == 'diamond' else h / 2 - 0.02
+        ax.add_patch(plt.Circle((x + dx - (0.45 if shape == 'diamond' else 0), y + dy - (0.12 if shape == 'diamond' else 0)),
+                                0.13, color=OR, zorder=5))
+        ax.text(x + dx - (0.45 if shape == 'diamond' else 0), y + dy - (0.125 if shape == 'diamond' else 0.005), str(n),
+                ha='center', va='center', fontsize=9, color='white', fontweight='bold', zorder=6)
+
+    def arr(a, b):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle='-|>', mutation_scale=12, color=INK, lw=1.3))
+    cx, rx = 2.1, 5.15
+    box(cx, 6.65, 2.2, 0.45, 'A message says\n"forward to all"', 1, PO, OR, 'pill')
+    ys = [5.6, 4.3, 3.0]
+    qs = ['Who wrote it?\nIs a person or office\nnamed?', 'When? Is the date\nclear, and is it\nabout now?',
+          'Does anyone reliable\nreport it? (the school\'s\nnotice, an official site)']
+    for k, (y, s) in enumerate(zip(ys, qs)):
+        box(cx, y, 2.9, 1.05, s, k + 2, 'white', INK, 'diamond')
+        arr((cx + 1.45, y), (rx - 1.0, y))
+        ax.text(cx + 1.6, y + 0.07, 'No', fontsize=9.5, color=INK)
+    arr((cx, 6.42), (cx, ys[0] + 0.53))
+    for a, b in ((ys[0], ys[1]), (ys[1], ys[2])):
+        arr((cx, a - 0.53), (cx, b + 0.53))
+        ax.text(cx + 0.1, a - 0.72, 'Yes', fontsize=9.5, color=INK)
+    box(cx, 1.75, 2.9, 0.65, 'Forward it, or better:\nforward the official notice', 5, GB, GR)
+    arr((cx, ys[2] - 0.53), (cx, 2.08))
+    ax.text(cx + 0.1, 2.27, 'Yes', fontsize=9.5, color=INK)
+    box(rx, 4.3, 2.0, 3.2, 'Hold it.\nDo not forward.\n\nAsk the school\nor a teacher,\nor open the\nofficial site.', 6,
+        PO, OR)
+    box(cx, 0.6, 1.4, 0.45, 'Stop', 7, PO, OR, 'pill')
+    arr((cx, 1.42), (cx, 0.83))
+    ax.plot([rx, rx], [2.7, 0.6], color=INK, lw=1.3)
+    arr((rx, 0.6), (cx + 0.7, 0.6))
+    f.savefig(IMG / 'c17-col-forward-flow.png', dpi=200, facecolor='white')
+    plt.close(f)
+    ok((IMG / 'c17-col-forward-flow.png').stat().st_size > 10000)
+
+
+def deleted_picture():
+    """The book's new Figure 17.3 (v6, the deleted review photo), copied for the 17.3 page."""
+    import shutil
+    from ch17_common import CH
+    src = CH / 'images' / 'c17-deleted-v6.png'
+    ok(src.exists(), 'run the chapter\'s tools/figures_v6.py first')
+    shutil.copy(src, IMG / 'c17-col-deleted.png')
+
+
 flow_picture()
+forward_picture()
+deleted_picture()
 p_17_1()
 p_17_2()
 p_cookies()

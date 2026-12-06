@@ -2,6 +2,16 @@
 
 *Chapter 17 · section 17.7. The book gives NCERT's two parts (be secure, be reliable) with three checks before forwarding and the test "Is it true? Is it kind? Is it necessary?". This page checks five made-up forwards, gives more cases, and, for papers that ask more, further rules for social media*
 
+## Should I forward this? The three checks as a flowchart
+
+Table 17.5 of the book gives three checks before you forward anything. Here they are in the order you ask them. A "No" at any check, or "I am not sure", leads to the same box: hold the message and check with someone who knows.
+
+![Flowchart: a message says forward to all; box 2 asks who wrote it, box 3 when, box 4 whether anyone reliable reports it; any No leads to box 6, hold it and ask the school; three Yes answers lead to box 5, forward it or better the official notice](../../assets/images/ch17/c17-col-forward-flow.png){ width="560" }
+
+**The class-group message, through the boxes.** "Schools closed tomorrow, forward to all" (Check yourself in 17.7 of the book). **Box 2:** who wrote it? No name, no office: it only says "forward to all". That is a **No**, so the message goes to **box 6**: do not forward it; look for the school's own notice or ask a teacher. If the school's notice is there, the message is true, and the best thing to forward is the notice itself (**box 5**), because it carries its source with it.
+
+**Why "not sure" counts as No.** A forward you hold back costs nothing; a false one reaches every member of the group in a minute and cannot be taken back (section 17.3).
+
 ## Five forwards, checked
 
 Each of these was made up for this page. Apply the three checks: **who wrote it, when, and does anyone reliable report it?**

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-**The rules in full** are in sections 17.5 (net), 17.6 (communication) and 17.7 (social media) of the book, and in Figure 17.3.
+**The rules in full** are in sections 17.5 (net), 17.6 (communication) and 17.7 (social media) of the book, and in Figure 17.4.
 
 
 ---

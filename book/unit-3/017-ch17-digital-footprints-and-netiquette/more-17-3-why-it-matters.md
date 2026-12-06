@@ -6,6 +6,12 @@
 |---|---|
 | [From the Police Files, in full](practice-police-files-in-full.md) | How investigators follow the footprints back, step by step, and where to report |
 
+## Why deleting is not enough
+
+![Your review photo after you delete your post: the copy on the store's page is gone; the store's backup, a screenshot on a shopper's phone and a copy in a search engine may remain](../../assets/images/ch17/c17-col-deleted.png){ width="760" }
+
+*The book's Figure 17.3. Deleting your post removes the one copy that is yours (orange). The other three belong to other people: you cannot reach them, so they may remain. The first case below is the same idea in a class group.*
+
 ## The five reasons, one case each
 
 | Reason | The case | What happened |

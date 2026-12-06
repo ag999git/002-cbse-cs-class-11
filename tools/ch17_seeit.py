@@ -265,7 +265,7 @@ def p_etiquette():
                 'class="md-button">Start again</button></p>')
     md += script_block('ec17', data, 'quizPage(\'ec17\', ', controls).replace("quizPage('ec17', (JSON", "quizPage('ec17', JSON")
     md += ('**The rules in full** are in sections 17.5 (net), 17.6 (communication) and 17.7 (social media) of the book, '
-           'and in Figure 17.3.\n\n')
+           'and in Figure 17.4.\n\n')
     write('see-it-etiquette-check.md', md)
     return data
 
