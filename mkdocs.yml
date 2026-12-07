@@ -43,6 +43,7 @@ extra_javascript:
   - assets/javascripts/ch15-dictionaries.js
   - assets/javascripts/ch16-modules.js
   - assets/javascripts/ch17-footprints.js
+  - assets/javascripts/ch18-licences.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -289,6 +290,15 @@ plugins:
         'q/1708.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-7-social-media.md'
         'q/1709.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/questions/index.md'
         'q/1710.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/practise-and-revise.md'
+        'q/1801.md': 'unit-3/018-ch18-intellectual-property-and-open-source/index.md'
+        'q/1802.md': 'unit-3/018-ch18-intellectual-property-and-open-source/more-18-1-data-and-ipr.md'
+        'q/1803.md': 'unit-3/018-ch18-intellectual-property-and-open-source/more-18-2-copyright.md'
+        'q/1804.md': 'unit-3/018-ch18-intellectual-property-and-open-source/more-18-3-patent-and-trademark.md'
+        'q/1805.md': 'unit-3/018-ch18-intellectual-property-and-open-source/more-18-4-violations.md'
+        'q/1806.md': 'unit-3/018-ch18-intellectual-property-and-open-source/more-18-5-the-cake-and-its-recipe.md'
+        'q/1807.md': 'unit-3/018-ch18-intellectual-property-and-open-source/more-18-6-licences.md'
+        'q/1808.md': 'unit-3/018-ch18-intellectual-property-and-open-source/questions/index.md'
+        'q/1809.md': 'unit-3/018-ch18-intellectual-property-and-open-source/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'
