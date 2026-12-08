@@ -22,6 +22,7 @@ Flashcards help you remember the words of each chapter. Read the word on the fro
 | 16 Python Modules | [43 flashcards](../unit-2/016-ch16-python-modules/flashcards.md) | [ch16.csv](ch16.csv) |
 | 17 Digital Footprints and Netiquette | [41 flashcards](../unit-3/017-ch17-digital-footprints-and-netiquette/flashcards.md) | [ch17.csv](ch17.csv) |
 | 18 Intellectual Property and Open Source | [44 flashcards](../unit-3/018-ch18-intellectual-property-and-open-source/flashcards.md) | [ch18.csv](ch18.csv) |
+| 19 Cyber Crime, Cyber Safety, Malware and the IT Act | [45 flashcards](../unit-3/019-ch19-cyber-crime-safety-and-it-act/flashcards.md) | [ch19.csv](ch19.csv) |
 
 The cards of the other chapters will be added here as each chapter is written.
 

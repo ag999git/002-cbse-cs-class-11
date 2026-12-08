@@ -270,3 +270,14 @@ button.ch17-choice:disabled { opacity: .5; cursor: default; }
 [data-md-color-scheme="slate"] button.ch17-choice { background: #2a2a2a; color: #eee; }
 [data-md-color-scheme="slate"] .ch17-you { color: #8ab4f8; }
 [data-md-color-scheme="slate"] .ch17-dot { background: #333; color: #ccc; }
+
+/* Chapter 19: Spot the phish, a message card (7 Dec 2026) */
+.ch19-msg { max-width: 34rem; border: 1px solid #bbb; border-radius: 12px; padding: .5em .9em; background: #F4F7FB; }
+.ch19-msg__head { font-size: .8rem; color: #555; margin: 0 0 .3em 0; }
+.ch19-msg__body { font-size: .95rem; margin: 0; }
+[data-md-color-scheme="slate"] .ch19-msg { background: #23272e; border-color: #555; }
+[data-md-color-scheme="slate"] .ch19-msg__head { color: #bbb; }
+/* Chapter 19: How strong is this password?, the text box (Material removes the browser's own border) */
+#pw19-input { font-family: Consolas, monospace; font-size: 1rem; padding: .35em .5em; min-width: 18rem;
+  border: 1px solid #C55A11; border-radius: 4px; background: #fff; color: #222; }
+[data-md-color-scheme="slate"] #pw19-input { background: #2a2a2a; color: #eee; border-color: #E8730C; }
