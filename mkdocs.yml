@@ -45,6 +45,7 @@ extra_javascript:
   - assets/javascripts/ch17-footprints.js
   - assets/javascripts/ch18-licences.js
   - assets/javascripts/ch19-safety.js
+  - assets/javascripts/ch20-society.js
   - assets/javascripts/syllabus-markers.js
 markdown_extensions:
   - admonition
@@ -309,6 +310,14 @@ plugins:
         'q/1907.md': 'unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-6-it-act-and-reporting.md'
         'q/1908.md': 'unit-3/019-ch19-cyber-crime-safety-and-it-act/questions/index.md'
         'q/1909.md': 'unit-3/019-ch19-cyber-crime-safety-and-it-act/practise-and-revise.md'
+        'q/2001.md': 'unit-3/020-ch20-e-waste-technology-and-society/index.md'
+        'q/2002.md': 'unit-3/020-ch20-e-waste-technology-and-society/more-20-1-e-waste-and-harm.md'
+        'q/2003.md': 'unit-3/020-ch20-e-waste-technology-and-society/more-20-2-proper-disposal.md'
+        'q/2004.md': 'unit-3/020-ch20-e-waste-technology-and-society/more-20-3-gender-issues.md'
+        'q/2005.md': 'unit-3/020-ch20-e-waste-technology-and-society/more-20-4-disability-issues.md'
+        'q/2006.md': 'unit-3/020-ch20-e-waste-technology-and-society/more-20-5-health-and-ergonomics.md'
+        'q/2007.md': 'unit-3/020-ch20-e-waste-technology-and-society/questions/index.md'
+        'q/2008.md': 'unit-3/020-ch20-e-waste-technology-and-society/practise-and-revise.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'

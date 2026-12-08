@@ -1,0 +1,24 @@
+# See it: is this app easy for everyone?
+
+*Chapter 20 · section 20.4. Eight screens of the store's app. For each, who is blocked, and what would fix it? One screen is fine*
+
+Look at each screen as four different customers would: one who uses a screen reader, one who is colour-blind, one with shaky hands, one who cannot hear. Choose who is blocked; the answer gives the fix. Every fix is part of **accessibility**, and every fix makes the app easier for all customers.
+
+<div class="ch12-lab" markdown="0">
+<p id="ap20-count" class="ch12-note"></p><div id="ap20-item"></div><p id="ap20-choices"></p>
+<p><button id="ap20-next" class="md-button md-button--primary">Next</button> <button id="ap20-again" class="md-button">Start again</button></p>
+<div id="ap20-answer"></div>
+</div>
+<script id="ap20-data" type="application/json">{"noun":"Screen","choices":["A screen-reader user","A colour-blind user","A user with shaky hands","A user who cannot hear","Nobody: this screen is fine"],"imgBase":"../../../assets/images/ch20/","items":[{"img":"c20-app-1.png","alt":"The payment screen: two round buttons, one green with a tick, one red with a cross.","text":"The payment screen: two round buttons, one green with a tick, one red with a cross.","answer":"A screen-reader user","why":"The buttons are pictures with no text behind them: a screen reader says only \"button, button\". **Fix:** a label on each button (\"Pay ₹1,299\", \"Cancel\")."},{"img":"c20-app-2.png","alt":"Choose a size: each size has a dot; green means in stock, red means sold out.","text":"Choose a size: each size has a dot; green means in stock, red means sold out.","answer":"A colour-blind user","why":"The only difference between \"in stock\" and \"sold out\" is the colour of the dot; many colour-blind people see red and green alike. **Fix:** write \"Sold out\" in words beside the dot."},{"img":"c20-app-3.png","alt":"A video in which the stylist explains how to choose your size.","text":"A video in which the stylist explains how to choose your size.","answer":"A user who cannot hear","why":"All the information is spoken, and there are no captions. **Fix:** captions (and the size advice written below the video)."},{"img":"c20-app-4.png","alt":"Choose a size: five tiny size buttons, close together.","text":"Choose a size: five tiny size buttons, close together.","answer":"A user with shaky hands","why":"The buttons are small and touch each other: shaky hands hit the wrong size. **Fix:** large buttons with space between them."},{"img":"c20-app-5.png","alt":"The payment screen after the fix: two large buttons, \"Pay ₹1,299\" and \"Cancel\".","text":"The payment screen after the fix: two large buttons, \"Pay ₹1,299\" and \"Cancel\".","answer":"Nobody: this screen is fine","why":"Words on the buttons (read by a screen reader), large targets, and no meaning carried by colour alone."},{"img":"c20-app-6.png","alt":"Offers: the sale banner is a picture of the words \"Buy 2, get 1 free\", with no description behind it.","text":"Offers: the sale banner is a picture of the words \"Buy 2, get 1 free\", with no description behind it.","answer":"A screen-reader user","why":"A screen reader cannot read words inside a picture; it says \"image\". **Fix:** a text description of the picture, or the offer written as text."},{"img":"c20-app-7.png","alt":"Delivery address: \"Please correct the fields in red\", and two boxes have a red border.","text":"Delivery address: \"Please correct the fields in red\", and two boxes have a red border.","answer":"A colour-blind user","why":"Which fields are wrong is shown only by colour. **Fix:** a message under each wrong field (\"Enter a 10-digit phone number\"), with an icon."},{"img":"c20-app-8.png","alt":"Trial room queue: \"When it is your turn, the phone will beep.\"","text":"Trial room queue: \"When it is your turn, the phone will beep.\"","answer":"A user who cannot hear","why":"The turn is announced only by a sound. **Fix:** a vibration and a message on the screen as well."}]}</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  Ch20Society.quizPage('ap20', JSON.parse(document.getElementById('ap20-data').textContent));
+});
+</script>
+
+**The four checks** a developer can make on any screen: *Does everything have a text label? Is any meaning carried by colour alone? Are the buttons large and apart? Is anything only spoken or only a sound?*
+
+
+---
+
+*Chapter 20 names no company, brand or app. Every fact from outside the book on this page was checked on 8 December 2026 against its official text: the E-Waste (Management) Rules, 2022 (Gazette of India), the Central Pollution Control Board, the Press Information Bureau, CBSE Circular Acad-59/2026, the Rights of Persons with Disabilities Act, 2016, the World Health Organization and NCERT. This page explains them for a student and is not legal advice.*

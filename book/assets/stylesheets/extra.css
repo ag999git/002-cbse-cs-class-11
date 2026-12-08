@@ -281,3 +281,17 @@ button.ch17-choice:disabled { opacity: .5; cursor: default; }
 #pw19-input { font-family: Consolas, monospace; font-size: 1rem; padding: .35em .5em; min-width: 18rem;
   border: 1px solid #C55A11; border-radius: 4px; background: #fff; color: #222; }
 [data-md-color-scheme="slate"] #pw19-input { background: #2a2a2a; color: #eee; border-color: #E8730C; }
+/* Chapter 20 See-it pages */
+.md-typeset img.ch20-screen { max-width: 18rem; width: 100%; border: 1px solid #bbb; border-radius: 10px; background: #fff; }
+.ch20-passage { font-size: 1.05rem; line-height: 1.7; max-width: 40rem; }
+.ch20-word { padding: 0 .08em; border-radius: 3px; }
+.ch20-word--on { background: #FBD9BF; color: #222; }
+.ch20-mock { max-width: 24rem; border: 1px solid #bbb; border-radius: 12px; padding: .5em .9em; margin: .8em 0; background: #F7F7F7; }
+.ch20-mock__title { font-weight: bold; margin: 0 0 .3em 0; }
+.ch20-mock__item { margin: 0 0 .4em 0; }
+.ch20-mockbtn { display: inline-block; min-width: 2.4em; padding: .3em .8em; margin-right: .6em; border-radius: 6px; background: #C55A11; color: #fff; text-align: center; }
+.ch20-mockbtn--icon { border-radius: 50%; padding: .3em .6em; }
+.ch20-mockbtn--ok { background: #2E7D32; }
+.ch20-mockbtn--no { background: #C62828; }
+[data-md-color-scheme="slate"] .ch20-word--on { background: #7a3d10; color: #fff; }
+[data-md-color-scheme="slate"] .ch20-mock { background: #23272e; border-color: #555; }
