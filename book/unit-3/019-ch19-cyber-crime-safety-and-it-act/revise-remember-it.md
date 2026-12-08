@@ -16,7 +16,7 @@
 
 ## 2. Five kinds of malware, five verbs (section 19.2)
 
-![Five panels: a virus spreads, a worm crawls, a trojan hides, adware shouts, spyware watches](../../assets/images/ch19/c19-col-mem-malware.png){ width="680" }
+![Five panels: a virus spreads, a worm crawls, a trojan hides, adware shouts, spyware watches](../../assets/images/ch19/c19-col-mem-malware-ai.png){ width="680" }
 
 **The hook:** a virus **spreads**, a worm **crawls**, a trojan **hides**, adware **shouts**, spyware **watches**. Online, each verb also gets a picture-sentence, to make it stick:
 

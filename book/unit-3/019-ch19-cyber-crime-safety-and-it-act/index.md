@@ -2,7 +2,7 @@
 
 The online pages of Chapter 19 of *Computer Science with Python, CBSE Class XI*, in three groups. The tag says whether a page is for the exam.
 
-![Virus spreads, worm crawls, trojan hides, adware shouts, spyware watches](../../assets/images/ch19/c19-col-mem-malware.png){ width="900" }
+![Virus spreads, worm crawls, trojan hides, adware shouts, spyware watches](../../assets/images/ch19/c19-col-mem-malware-ai.png){ width="900" }
 
 *The malware strip of section 19.2: one verb for each kind. The 19.2 page gives a picture-sentence for each.*
 

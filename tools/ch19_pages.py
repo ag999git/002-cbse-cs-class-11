@@ -106,7 +106,7 @@ def p_19_2():
               'The book explains virus, trojan and adware, with worm, spyware and keylogger in one line each. This page '
               'has the five in full, the strip in colour with a picture-sentence for each, Figure 19.1 in colour, and '
               'firewalls in more detail')
-    md += pic('c19-col-mem-malware.png', 'Virus spreads, worm crawls, trojan hides, adware shouts, spyware watches', 900)
+    md += pic('c19-col-mem-malware-ai.png', 'Virus spreads, worm crawls, trojan hides, adware shouts, spyware watches', 900)
     md += '## One picture-sentence for each\n\n| Kind | Verb | Picture it |\n|---|---|---|\n'
     md += ''.join(f'| {k} | **{v}** | A {k.lower()} {s} |\n' for k, v, s in SENTENCES) + '\n'
     ok([s[1] for s in SENTENCES] == ['spreads', 'crawls', 'hides', 'shouts', 'watches'])
@@ -176,6 +176,11 @@ def p_19_3():
     md += ('## The OTP, once more\n\nAn OTP confirms that **you** are paying or logging in. So reading it out to anyone '
            'is the same as making the payment yourself, to them. **No real bank, store, delivery person or officer ever '
            'asks for your OTP or PIN.** A caller who asks is a cheat, whatever name, uniform or number they show.\n\n')
+    md += ('## Scan to pay, never to receive\n\n**Scanning a QR code is only for making payments, not for receiving '
+           'money**, and banks and payment apps never ask you to share your OTP, UPI PIN, CVV or password. Your UPI PIN '
+           'is typed only to send money. So when a stranger says *"scan this code to receive your ₹500"* or *"enter '
+           'your UPI PIN to receive the refund"*, the code or the PIN screen is for a payment **out of** your account. '
+           'To receive money, you scan nothing and type no PIN.\n\n')
     md += ('## Three kinds of identity theft\n\n| Kind | What the thief does in your name | What you may notice |\n|---|---|---|\n'
            '| Financial | Opens an account, takes a loan, buys on credit | A loan or a card you never applied for; calls from collectors |\n'
            '| Criminal | Gives your name and documents when caught for a crime | A notice for something you never did |\n'
@@ -830,7 +835,7 @@ def p_index():
     md = ('# Chapter 19: Cyber Crime, Cyber Safety, Malware and the IT Act\n\nThe online pages of Chapter 19 of '
           '*Computer Science with Python, CBSE Class XI*, in three groups. The tag says whether a page is for the '
           'exam.\n\n')
-    md += pic('c19-col-mem-malware.png', 'Virus spreads, worm crawls, trojan hides, adware shouts, spyware watches', 900)
+    md += pic('c19-col-mem-malware-ai.png', 'Virus spreads, worm crawls, trojan hides, adware shouts, spyware watches', 900)
     md += ('*The malware strip of section 19.2: one verb for each kind. The 19.2 page gives a picture-sentence for '
            'each.*\n\n**If you have lost money to a fraud:** call **1930** and your bank at once, then report on '
            '**cybercrime.gov.in**.\n\n')

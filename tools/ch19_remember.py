@@ -49,7 +49,7 @@ def page():
                 'does not make it ethical hacking.')
 
     md += '## 2. Five kinds of malware, five verbs (section 19.2)\n\n'
-    md += pic('c19-col-mem-malware.png', 'Five panels: a virus spreads, a worm crawls, a trojan hides, adware shouts, '
+    md += pic('c19-col-mem-malware-ai.png', 'Five panels: a virus spreads, a worm crawls, a trojan hides, adware shouts, '
               'spyware watches', 680)
     md += ('**The hook:** a virus **spreads**, a worm **crawls**, a trojan **hides**, adware **shouts**, spyware '
            '**watches**. Online, each verb also gets a picture-sentence, to make it stick:\n\n'

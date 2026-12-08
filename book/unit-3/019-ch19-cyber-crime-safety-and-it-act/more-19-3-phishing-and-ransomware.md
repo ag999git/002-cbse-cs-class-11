@@ -24,6 +24,10 @@
 
 An OTP confirms that **you** are paying or logging in. So reading it out to anyone is the same as making the payment yourself, to them. **No real bank, store, delivery person or officer ever asks for your OTP or PIN.** A caller who asks is a cheat, whatever name, uniform or number they show.
 
+## Scan to pay, never to receive
+
+**Scanning a QR code is only for making payments, not for receiving money**, and banks and payment apps never ask you to share your OTP, UPI PIN, CVV or password. Your UPI PIN is typed only to send money. So when a stranger says *"scan this code to receive your ₹500"* or *"enter your UPI PIN to receive the refund"*, the code or the PIN screen is for a payment **out of** your account. To receive money, you scan nothing and type no PIN.
+
 ## Three kinds of identity theft
 
 | Kind | What the thief does in your name | What you may notice |
