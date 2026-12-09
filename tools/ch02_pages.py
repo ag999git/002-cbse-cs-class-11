@@ -724,7 +724,8 @@ Large full-colour versions of the pictures of the printed chapter.
 """
 
 ALL = [grouping, task_manager, utilities, printer, kinds, robot, source_to_run, libraries, python_runs, os_at_work, os_types,
-       report_crime, ui_timeline, commands, index]
+       report_crime, ui_timeline, commands]
+# 9 Dec 2026: index.md is now written by tools/ch02_sections.py (section by section, for the printed v11)
 
 if __name__ == '__main__':
     IMG.mkdir(parents=True, exist_ok=True)
@@ -787,5 +788,5 @@ def concept_map():
     write('concept-map.md', t)
 
 
-if __name__ == '__main__' and (not sys.argv[1:] or 'concept_map' in sys.argv):
-    concept_map()
+# 9 Dec 2026: the concept-map page is retired (old OS hook, the interface under application software); the
+# whole-map page revise-chapter-map.md (tools/chapter_map_page.py 2) replaces it. concept_map() is not run.

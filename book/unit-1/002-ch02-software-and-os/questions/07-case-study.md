@@ -18,7 +18,7 @@
 
 **Q4.** **Case: the coding class.** Students write Python in IDLE. (i) What is IDLE? (ii) Which translator runs their programs? (iii) A program has an error in line 4: what do they see? *(M · 2.1–2.6)*
 
-**Answer.** (i) An IDE. (ii) An interpreter (via bytecode). (iii) For a spelling error, Python stops before running anything; for a run-time error, lines 1–3 run and it stops at 4.
+**Answer.** (i) An IDE. (ii) An interpreter (via bytecode). (iii) For a grammar (syntax) error, such as a missing bracket, Python stops before running anything; for a misspelt name or another run-time error, lines 1–3 run and it stops at 4.
 
 **Q5.** **Case: the game studio.** A studio writes a game in C++. (i) Which translator? (ii) Why does it run fast? (iii) Do players need the translator? *(M · 2.1–2.6)*
 

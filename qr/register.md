@@ -21,13 +21,13 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0109 | Practice | 350 more questions | Questions with answers | These questions are for **learning** | unit-1/001-ch01-computer-system-organisation/questions/index.md |
 | 0110 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/001-ch01-computer-system-organisation/flashcards.md |
 | 0111 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-1/001-ch01-computer-system-organisation/revise-chapter-map.md |
-| 0201 | Index | All online pages | Start | **Your phone is the real example in every section | unit-1/002-ch02-software-and-os/index.md |
-| 0202 | Sometimes asked | Grouping software | 2.1 | *Reading the figure:* each layer works | unit-1/002-ch02-software-and-os/sometimes-asked-grouping-software.md |
-| 0203 | Explained | OS in Task Manager | 2.5 | **Music is playing, Maps is guiding you | unit-1/002-ch02-software-and-os/explained-os-in-task-manager.md |
-| 0204 | Explained | Utilities on a phone | 2.2 | *Cyber link (Chapter 19):* an antivirus | unit-1/002-ch02-software-and-os/explained-utilities-on-your-phone.md |
+| 0201 | Index | All online pages | Start | The grey line under every question | unit-1/002-ch02-software-and-os/index.md |
+| 0202 | Online | More on 2.1 | 2.1 | **Online for 2.1.** | unit-1/002-ch02-software-and-os/more-2-1-why-software-and-its-groups.md |
+| 0203 | Online | More on 2.5 | 2.5 | **Online for 2.5.** | unit-1/002-ch02-software-and-os/more-2-5-os-and-its-functions.md |
+| 0204 | Online | More on 2.2 | 2.2 | **Online for 2.2.** | unit-1/002-ch02-software-and-os/more-2-2-system-software.md |
 | 0205 | Step by step | Installing a printer | 2.2 | *A driver works both ways:* | unit-1/002-ch02-software-and-os/step-by-step-installing-a-printer.md |
-| 0206 | Helps you understand | Kinds of applications | 2.3 | **Made for everyone, or made for one organisation?** | unit-1/002-ch02-software-and-os/helps-kinds-of-application-software.md |
-| 0207 | See it | Translators at work | 2.4 | **Translators.** An **assembler** | unit-1/002-ch02-software-and-os/see-it-compiler-interpreter.md |
+| 0206 | Online | More on 2.3 | 2.3 | **Online for 2.3.** | unit-1/002-ch02-software-and-os/more-2-3-application-software.md |
+| 0207 | Online | More on 2.4 | 2.4 | **Online for 2.4.** | unit-1/002-ch02-software-and-os/more-2-4-languages-and-translators.md |
 | 0208 | Challenge | Six-command robot | 2.4 | **Common mistake.** "An interpreter also makes | unit-1/002-ch02-software-and-os/challenge-robot-six-commands.md |
 | 0209 | Sometimes asked | Linker and loader | 2.4 | **Answer.** A compiler. *Why:* it translates the whole program | unit-1/002-ch02-software-and-os/sometimes-asked-source-to-running-program.md |
 | 0210 | Sometimes asked | Software libraries | 2.4 | **Answer.** Lines 1 to 3. | unit-1/002-ch02-software-and-os/sometimes-asked-software-libraries.md |
@@ -36,7 +36,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0213 | Step by step | Tapping an app | 2.5 | *When you tap an app icon,* | unit-1/002-ch02-software-and-os/step-by-step-tap-an-app.md |
 | 0214 | Beyond syllabus | Types of OS | 2.5 | **Answer.** It shares out the CPU, memory, files and devices | unit-1/002-ch02-software-and-os/beyond-types-of-os.md |
 | 0215 | Explained | Report a cyber crime | 2.5 | *Cyber link:* the screen lock | unit-1/002-ch02-software-and-os/explained-report-a-cyber-crime.md |
-| 0216 | Beyond syllabus | Interface history | 2.6 | **Play your favourite song, five ways.** | unit-1/002-ch02-software-and-os/beyond-ui-timeline.md |
+| 0216 | Online | More on 2.6 | 2.6 | **Online for 2.6.** | unit-1/002-ch02-software-and-os/more-2-6-user-interface.md |
 | 0217 | Challenge | Ten safe commands | 2.6 | *CUI vs GUI:* a CUI needs | unit-1/002-ch02-software-and-os/challenge-safe-commands.md |
 | 0218 | Practice | About 250 questions | Questions | These questions are for **learning** | unit-1/002-ch02-software-and-os/questions/index.md |
 | 0219 | Revise | Flashcards, glossary | Summary | **Revise online.** | unit-1/002-ch02-software-and-os/flashcards.md |
