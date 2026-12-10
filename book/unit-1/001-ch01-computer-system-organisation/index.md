@@ -1,60 +1,65 @@
 # Chapter 1: Computer System Organisation
 
-The online pages of this chapter of *Computer Science with Python, CBSE Class XI*. Each page is marked with what it is for.
+The online pages of Chapter 1 of *Computer Science with Python, CBSE Class XI*, section by section. The code printed in each section opens its "Online for" page, which links every page of that section. The tag says whether a page is for the exam.
 
-| Page | What it is for |
+## 1.1 What is a computer system?
+
+| Online page | Tag |
 |---|---|
-| [The memory hierarchy in depth](beyond-memory-hierarchy.md) | Beyond syllabus |
-| [Types of computers, and a short history](beyond-types-and-history.md) | Beyond syllabus |
-| [More practice on units of memory, and 1000 or 1024?](challenge-units-of-memory.md) | Challenge |
-| [See it: the device gallery](see-it-device-gallery.md) | See it |
-| [See it: inside the computer](see-it-inside-the-computer.md) | See it |
-| [EPROM, flash and the other types of RAM and ROM](sometimes-asked-types-of-rom-ram.md) | Sometimes asked |
-| [Word size, buses and Mbps](sometimes-asked-word-size-and-buses.md) | Sometimes asked |
-| [Units of memory: converter and self-quiz (opens in Google Colab)](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch01-units-of-memory.ipynb) | Try it yourself |
-| [Questions with answers](questions/index.md) | Practice |
-| [Glossary](glossary.md) | Words of the chapter |
-| [Flashcards](flashcards.md) | Revision |
+| [Online for 1.1](more-1-1-what-is-a-computer-system.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Types of computers, and a short history](beyond-types-and-history.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
 
-## Full-colour pictures
+## 1.2 Hardware and software
 
-Large full-colour versions of the pictures in the printed chapter.
+| Online page | Tag |
+|---|---|
+| [Online for 1.2](more-1-2-hardware-and-software.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 
-![dev barcode](../../assets/images/ch01/colour-dev-barcode.jpg)
+## 1.3 Input and output devices
 
-![dev keyboard](../../assets/images/ch01/colour-dev-keyboard.jpg)
+| Online page | Tag |
+|---|---|
+| [Online for 1.3](more-1-3-input-and-output-devices.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [The device gallery](see-it-device-gallery.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 
-![dev microphone](../../assets/images/ch01/colour-dev-microphone.jpg)
+## 1.4 The CPU
 
-![dev monitor](../../assets/images/ch01/colour-dev-monitor.jpg)
+| Online page | Tag |
+|---|---|
+| [Online for 1.4](more-1-4-the-cpu.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Word size, buses and Mbps](sometimes-asked-word-size-and-buses.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> |
 
-![dev mouse](../../assets/images/ch01/colour-dev-mouse.jpg)
+## 1.5 Block diagram of a computer
 
-![dev plotter](../../assets/images/ch01/colour-dev-plotter.jpg)
+| Online page | Tag |
+|---|---|
+| [Online for 1.5](more-1-5-block-diagram.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Inside the computer](see-it-inside-the-computer.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 
-![dev printer](../../assets/images/ch01/colour-dev-printer.jpg)
+## 1.6 Memory
 
-![dev projector](../../assets/images/ch01/colour-dev-projector.jpg)
+| Online page | Tag |
+|---|---|
+| [Online for 1.6](more-1-6-memory.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [The memory hierarchy in depth](beyond-memory-hierarchy.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
+| [EPROM, flash and the other types of RAM and ROM](sometimes-asked-types-of-rom-ram.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> |
 
-![dev scanner](../../assets/images/ch01/colour-dev-scanner.jpg)
+## 1.7 Units of memory
 
-![dev speaker](../../assets/images/ch01/colour-dev-speaker.jpg)
+| Online page | Tag |
+|---|---|
+| [Online for 1.7](more-1-7-units-of-memory.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Units of memory: converter and self-quiz (opens in Google Colab)](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch01-units-of-memory.ipynb) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [More practice on units of memory, and 1000 or 1024?](challenge-units-of-memory.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
 
-![dev touchscreen](../../assets/images/ch01/colour-dev-touchscreen.jpg)
+## The whole chapter
 
-![dev webcam](../../assets/images/ch01/colour-dev-webcam.jpg)
+| Online page | Tag |
+|---|---|
+| [Questions with answers, by type (about 350)](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Revise online: flashcards, glossary, the whole map, cover and recall](revise-online.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 
-![part cabinet](../../assets/images/ch01/colour-part-cabinet.jpg)
-
-![part cpu](../../assets/images/ch01/colour-part-cpu.jpg)
-
-![part hdd](../../assets/images/ch01/colour-part-hdd.jpg)
-
-![part motherboard](../../assets/images/ch01/colour-part-motherboard.jpg)
-
-![part ram](../../assets/images/ch01/colour-part-ram.jpg)
-
-![part rom](../../assets/images/ch01/colour-part-rom.jpg)
-
-![part ssd](../../assets/images/ch01/colour-part-ssd.jpg)
-
+The full-colour drawings of the devices and of the parts inside a computer are on the two See it pages: [the device gallery](see-it-device-gallery.md) and [inside the computer](see-it-inside-the-computer.md).

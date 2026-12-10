@@ -16,7 +16,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **CPU (Central Processing Unit)**: the part that carries out the instructions of a program (1.4).
 - **Data**: raw facts and figures, such as marks, names or temperatures (1.1).
 - **Device**: one piece of hardware, such as a keyboard or a printer (1.2).
-- **DRAM**: dynamic RAM, refreshed many times a second; used as main memory (1.6).
+- **DRAM**: dynamic RAM, refreshed (read and written again) about 16 times a second; used as main memory (1.6).
 - **EEPROM**: electrically erasable programmable ROM (1.6).
 - **EPROM**: erasable programmable ROM, erased by ultraviolet light (1.6).
 - **Fetch–decode–execute**: the three steps the CPU repeats for every instruction (1.4).
@@ -52,3 +52,6 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Track**: one ring on the surface of a disk platter (1.6).
 - **Volatile**: loses its contents when the power goes off (1.6).
 - **Von Neumann architecture**: the plan of a computer whose one memory holds both the program and its data (1.5).
+- **Firmware**: software kept permanently in a chip of the hardware, such as the BIOS (1.2).
+- **Core**: one complete CPU on a chip; an octa-core chip has eight (1.4).
+- **Clock speed**: how many steps the CPU takes in a second, in gigahertz (GHz) (1.4).

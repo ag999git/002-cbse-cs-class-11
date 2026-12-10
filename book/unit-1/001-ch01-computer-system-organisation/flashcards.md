@@ -19,7 +19,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">CPU (Central Processing Unit)</div><div class="b">the part that carries out the instructions of a program (1.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Data</div><div class="b">raw facts and figures, such as marks, names or temperatures (1.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Device</div><div class="b">one piece of hardware, such as a keyboard or a printer (1.2).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">DRAM</div><div class="b">dynamic RAM, refreshed many times a second; used as main memory (1.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">DRAM</div><div class="b">dynamic RAM, refreshed (read and written again) about 16 times a second; used as main memory (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">EEPROM</div><div class="b">electrically erasable programmable ROM (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">EPROM</div><div class="b">erasable programmable ROM, erased by ultraviolet light (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Fetch–decode–execute</div><div class="b">the three steps the CPU repeats for every instruction (1.4).</div></div>
@@ -55,4 +55,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Track</div><div class="b">one ring on the surface of a disk platter (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Volatile</div><div class="b">loses its contents when the power goes off (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Von Neumann architecture</div><div class="b">the plan of a computer whose one memory holds both the program and its data (1.5).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Firmware</div><div class="b">software kept permanently in a chip of the hardware, such as the BIOS (1.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Core</div><div class="b">one complete CPU on a chip; an octa-core chip has eight (1.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Clock speed</div><div class="b">how many steps the CPU takes in a second, in gigahertz (GHz) (1.4).</div></div>
 </div>

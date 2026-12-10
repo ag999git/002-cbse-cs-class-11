@@ -11,15 +11,15 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | ID | Kind | Name | Section | Beside the paragraph that starts with | Opens |
 |---|---|---|---|---|---|
 | 0101 | Index | All online pages | Start | **The online pages of this chapter.** | unit-1/001-ch01-computer-system-organisation/index.md |
-| 0102 | Beyond syllabus | Types of computers | 1.1 | **What happens between pressing 2, +, 3 | unit-1/001-ch01-computer-system-organisation/beyond-types-and-history.md |
-| 0103 | See it | Device gallery | 1.3 | **How does a computer know what you want | unit-1/001-ch01-computer-system-organisation/see-it-device-gallery.md |
-| 0104 | Sometimes asked | Word size and buses | 1.4 | **Who decides what happens next inside a computer?** | unit-1/001-ch01-computer-system-organisation/sometimes-asked-word-size-and-buses.md |
-| 0105 | Sometimes asked | EPROM and flash | 1.6 | **What happens to your unsaved homework when the power goes?** | unit-1/001-ch01-computer-system-organisation/sometimes-asked-types-of-rom-ram.md |
-| 0106 | See it | Inside the computer | 1.6 | **Where do your photos stay when the phone is switched off?** | unit-1/001-ch01-computer-system-organisation/see-it-inside-the-computer.md |
-| 0107 | Beyond syllabus | Memory hierarchy | 1.6 | **Why does a computer need so many kinds of memory?** | unit-1/001-ch01-computer-system-organisation/beyond-memory-hierarchy.md |
-| 0108 | Challenge | Units of memory | 1.7 | **How many MB is a 2 GB film?** | unit-1/001-ch01-computer-system-organisation/challenge-units-of-memory.md |
+| 0102 | Online | More on 1.1 | 1.1 | **Online for 1.1.** | unit-1/001-ch01-computer-system-organisation/more-1-1-what-is-a-computer-system.md |
+| 0103 | Online | More on 1.3 | 1.3 | **Online for 1.3.** | unit-1/001-ch01-computer-system-organisation/more-1-3-input-and-output-devices.md |
+| 0104 | Online | More on 1.4 | 1.4 | **Online for 1.4.** | unit-1/001-ch01-computer-system-organisation/more-1-4-the-cpu.md |
+| 0105 | Online | More on 1.2 | 1.2 | **Online for 1.2.** | unit-1/001-ch01-computer-system-organisation/more-1-2-hardware-and-software.md |
+| 0106 | Online | More on 1.5 | 1.5 | **Online for 1.5.** | unit-1/001-ch01-computer-system-organisation/more-1-5-block-diagram.md |
+| 0107 | Online | More on 1.6 | 1.6 | **Online for 1.6.** | unit-1/001-ch01-computer-system-organisation/more-1-6-memory.md |
+| 0108 | Online | More on 1.7 | 1.7 | **Online for 1.7.** | unit-1/001-ch01-computer-system-organisation/more-1-7-units-of-memory.md |
 | 0109 | Practice | 350 more questions | Questions with answers | These questions are for **learning** | unit-1/001-ch01-computer-system-organisation/questions/index.md |
-| 0110 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/001-ch01-computer-system-organisation/flashcards.md |
+| 0110 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/001-ch01-computer-system-organisation/revise-online.md |
 | 0111 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-1/001-ch01-computer-system-organisation/revise-chapter-map.md |
 | 0201 | Index | All online pages | Start | The grey line under every question | unit-1/002-ch02-software-and-os/index.md |
 | 0202 | Online | More on 2.1 | 2.1 | **Online for 2.1.** | unit-1/002-ch02-software-and-os/more-2-1-why-software-and-its-groups.md |

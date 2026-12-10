@@ -71,9 +71,9 @@
 
 **Answer.** Control unit: directs all the parts. ALU: calculates and compares. Registers: hold the data and instruction in use right now.
 
-**Q16.** Differentiate between RAM and ROM (two points). *(E · 1.6)*
+**Q16.** Differentiate between volatile and non-volatile memory, with one example of each (two points). *(E · 1.6)*
 
-**Answer.** RAM can be read and written; ROM can only be read (in normal use). RAM is volatile; ROM is non-volatile. *Exam tip:* the words **volatile** and **non-volatile** carry the marks.
+**Answer.** Volatile memory loses its contents when the power goes off (example: RAM, cache); non-volatile memory keeps them without power (example: ROM, an SSD, a pen drive). *Exam tip:* the question asks for an example of each: give both.
 
 **Q17.** Differentiate between primary and secondary memory (two points). *(E · 1.6)*
 

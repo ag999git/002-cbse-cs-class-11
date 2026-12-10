@@ -45,9 +45,9 @@
 
 **Answer.** (a). *Why:* registers are inside the CPU, so nothing is closer to the work.
 
-**Q10.** **A:** An SSD is quieter than a hard disk. **R:** An SSD has no moving parts. *(E · 1.6)*
+**Q10.** **A:** A 64-bit CPU can work on bigger numbers in one step than a 32-bit CPU. **R:** The word size is the number of bits a CPU handles at once. *(M · 1.4)*
 
-**Answer.** (a).
+**Answer.** (a). *Why:* a 64-bit CPU handles 64 bits at once, a 32-bit CPU only 32; the reason explains the assertion.
 
 **Q11.** **A:** DRAM is used for main memory. **R:** DRAM is faster than SRAM. *(H · 1.6)*
 
