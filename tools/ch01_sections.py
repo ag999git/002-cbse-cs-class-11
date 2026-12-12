@@ -74,11 +74,15 @@ def s11():
     t = head('1.1', 'what is a computer system?',
              'The book explains data, instructions, programs and information, and input, process, output and '
              'storage.',
-             'links the kinds of computers, from the phone in your hand to the supercomputers that forecast the '
-             'weather, and the history of computers, with the Indian computers along the way.')
+             'links the kinds of computers and, beyond the syllabus but in the NCERT textbook, how computers grew '
+             'and the three kinds of data.')
     t += table([('beyond-types-and-history.md', 'Computers by size and use (supercomputer, mainframe, desktop, '
-                 'laptop, phone, embedded) and by how they work; the generations of computers, from valves to '
-                 'chips; the computers made in India')])
+                 'laptop, phone, embedded) and by how they work. *Beyond the syllabus (in NCERT):* how computers '
+                 'grew, from the abacus and Babbage\'s Analytical Engine to the microprocessor and the smartphone; '
+                 'the generations of computers; the computers made in India'),
+                ('beyond-kinds-of-data.md', '*Beyond the syllabus (in NCERT):* structured, semi-structured and '
+                 'unstructured data; what happens to data (capture, storage, retrieval, deletion, recovery); twelve '
+                 'examples to sort')])
     t += ('\n**In one line:** a **computer system** takes **input**, **processes** it by following a stored '
           'program, gives **output**, and **stores** data and programs for later.\n')
     write('more-1-1-what-is-a-computer-system.md', t)
@@ -171,9 +175,12 @@ def s13():
     t = head('1.3', 'input and output devices',
              'The book explains input and output devices, with a table of where you meet each one, and sorts them '
              'into four groups.',
-             'links the device gallery and gives twenty devices to sort into input, output, both and storage.')
+             'links the device gallery, gives twenty devices to sort into input, output, both and storage, and, '
+             'beyond the syllabus, shows how a colour printer mixes its four inks.')
     t += table([('see-it-device-gallery.md', 'Every device of the table drawn large, in full colour, with what it '
-                 'does and where you meet it')])
+                 'does and where you meet it'),
+                ('beyond-colour-printing.md', '*Beyond the syllabus:* how a colour printer makes every colour from '
+                 'four inks (CMYK), with a picture of the inks mixing')])
     t += ('\n## Twenty devices: input, output, both or storage?\n\nDecide for each, then open the answer. The test '
           'is the one in the book: **which way does the data flow?** Into the computer (input), out of it '
           '(output), both ways (both), or **kept for later** (storage).\n\n')
@@ -191,10 +198,14 @@ def s14():
     t = head('1.4', 'the CPU',
              'The book explains the control unit, the ALU and the registers, fetch, decode and execute, cores and '
              'clock speed.',
-             'links word size, the buses, and Mbps against MBps.')
-    t += table([('sometimes-asked-word-size-and-buses.md', 'What word size means (why a CPU is called 32-bit or '
-                 '64-bit); the data, address and control buses; Mbps (megabits) against MBps (megabytes) per '
-                 'second')])
+             'links word size at work, the buses, Mbps against MBps and, beyond the syllabus but in the NCERT '
+             'textbook, the generations of microprocessors and the microcontroller.')
+    t += table([('sometimes-asked-word-size-and-buses.md', '*Sometimes asked:* word size at work (what a 64-bit '
+                 'processor does in one step); memory size as a power of 2; the three buses, one read and one write '
+                 'step by step, the memory controller; Mbps (megabits) against MBps (megabytes) per second'),
+                ('beyond-microprocessors-and-microcontrollers.md', '*Beyond the syllabus (in NCERT):* the '
+                 'generations of microprocessors in full, with their memory sizes and clock speeds; the '
+                 'microcontroller and where it is used')])
     mbps = 100
     ok(mbps / 8 == 12.5)
     t += (f'\n**Mbps or MBps, in one example:** an internet plan of {mbps} Mbps (mega**bits** per second) moves '
@@ -257,9 +268,11 @@ def s16():
     t = head('1.6', 'memory',
              'The book explains why a computer has so many kinds of memory, RAM and ROM, booting, addresses, cache '
              'and secondary memory.',
-             'links the memory pyramid with real speeds and sizes and the types of RAM and ROM, and explains how a '
-             'phone\'s storage keeps your photos.')
-    t += table([('beyond-memory-hierarchy.md', 'The memory pyramid in full, with rough sizes and speeds; if one '
+             'links how a hard disk finds data, the memory pyramid with real speeds and sizes and the types of RAM '
+             'and ROM, and explains how a phone\'s storage keeps your photos.')
+    t += table([('helps-tracks-and-sectors.md', '*Helps you understand:* how a hard disk finds data on its tracks '
+                 'and sectors, and why its moving arm and spinning platters make it slower than an SSD'),
+('beyond-memory-hierarchy.md', 'The memory pyramid in full, with rough sizes and speeds; if one '
                  'nanosecond were one second; cache hit and miss; virtual memory'),
                 ('sometimes-asked-types-of-rom-ram.md', 'EPROM, flash memory and the other types of RAM and ROM, '
                  'with where each is used')])
@@ -284,6 +297,23 @@ def s16():
     write('more-1-6-memory.md', t)
 
 
+def after_pb():
+    """EB, ZB, YB (printed signpost in 1.7, v17: 'Beyond the syllabus (in NCERT)')."""
+    sup = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+    rows = ''
+    for k, (name, short, before) in enumerate([('exabyte', 'EB', 'PB'), ('zettabyte', 'ZB', 'EB'),
+                                               ('yottabyte', 'YB', 'ZB')]):
+        p = 60 + 10 * k
+        ok(1024 ** (6 + k) == 2 ** p)
+        rows += f'| 1 {name} ({short}) | 1024 {before} | 2{str(p).translate(sup)} bytes | {num(2 ** p)} |\n'
+    ok(2 ** 64 == 16 * 2 ** 60, '2^64 bytes = 16 EB')
+    return ('## After PB: EB, ZB, YB\n\n*Beyond the syllabus (in NCERT).* The syllabus asks for the units up to '
+            'PB; the NCERT textbook goes on to three more, each again 1024 times the one before.\n\n'
+            '| Unit | Equal to | Power of 2 | Bytes |\n|---|---|---|---|\n' + rows +
+            '\n**Where you meet them.** A 64-bit processor can address 2⁶⁴ bytes = 16 × 2⁶⁰ bytes = **16 EB** (section '
+            '1.4 of the book); the data stored by all the world\'s computers together is counted in zettabytes.\n\n')
+
+
 def s17():
     gb, photo = 64, 4
     mb = gb * 1024
@@ -298,8 +328,8 @@ def s17():
     ok(int(tb) == 931)
     t = head('1.7', 'units of memory',
              'The book explains bits and bytes, the units from KB to PB, and how to convert between them.',
-             'links the converter, conversions step by step, arranging and comparing sizes, and the challenges, '
-             'and works out how many photos fit on a 64 GB card.')
+             'links the converter, conversions step by step, arranging and comparing sizes, and the challenges; '
+             'works out how many photos fit on a 64 GB card and, beyond the syllabus, gives the units after PB.')
     t += table([(COLAB, 'Type a size in any unit and see it in every other; a self-quiz with answers'),
                 ('questions/08-unit-conversions.md', 'Conversions, each answer worked out step by step'),
                 ('questions/09-arrange-and-compare.md', 'Sizes given in different units, arranged and compared'),
@@ -318,6 +348,7 @@ def s17():
           f'is about {num(int(sold_mb))} MB counted in 1024s (shown as about {shown_gb:.1f} GB), so about '
           f'**{num(sold_fits)} photos** fit. In the exam, use 1 GB = 1024 MB, as the book does, unless the '
           f'question says otherwise. The same reason makes a "1 TB" disk show about {int(tb)} GB.\n\n'
+          + after_pb() +
           '**In one line:** **8 bits = 1 byte**, and every unit from KB to PB is **1024 times** the one before it; '
           'big unit → small unit: multiply; small unit → big unit: divide.\n')
     write('more-1-7-units-of-memory.md', t)
@@ -336,12 +367,14 @@ def revise():
 
 
 SEC = [('1.1', 'What is a computer system?', 'more-1-1-what-is-a-computer-system.md',
-        ['beyond-types-and-history.md']),
+        ['beyond-types-and-history.md', 'beyond-kinds-of-data.md']),
        ('1.2', 'Hardware and software', 'more-1-2-hardware-and-software.md', []),
-       ('1.3', 'Input and output devices', 'more-1-3-input-and-output-devices.md', ['see-it-device-gallery.md']),
-       ('1.4', 'The CPU', 'more-1-4-the-cpu.md', ['sometimes-asked-word-size-and-buses.md']),
+       ('1.3', 'Input and output devices', 'more-1-3-input-and-output-devices.md', ['see-it-device-gallery.md', 'beyond-colour-printing.md']),
+       ('1.4', 'The CPU', 'more-1-4-the-cpu.md', ['sometimes-asked-word-size-and-buses.md',
+                                                  'beyond-microprocessors-and-microcontrollers.md']),
        ('1.5', 'Block diagram of a computer', 'more-1-5-block-diagram.md', ['see-it-inside-the-computer.md']),
-       ('1.6', 'Memory', 'more-1-6-memory.md', ['beyond-memory-hierarchy.md', 'sometimes-asked-types-of-rom-ram.md']),
+       ('1.6', 'Memory', 'more-1-6-memory.md', ['helps-tracks-and-sectors.md', 'beyond-memory-hierarchy.md',
+                                         'sometimes-asked-types-of-rom-ram.md']),
        ('1.7', 'Units of memory', 'more-1-7-units-of-memory.md', [COLAB, 'challenge-units-of-memory.md'])]
 
 

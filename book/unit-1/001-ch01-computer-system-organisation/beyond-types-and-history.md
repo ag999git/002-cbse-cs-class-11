@@ -1,6 +1,6 @@
 # Types of computers, and a short history
 
-**Beyond syllabus** · not in the CBSE syllabus · Chapter 1, section 1.1
+**Beyond syllabus** · not in the CBSE syllabus, but in the NCERT textbook · Chapter 1, section 1.1
 
 Every computer in this page, from a room-sized machine of the 1940s to the phone in your pocket, follows the same plan
 as in Chapter 1: input, process, output and storage, with a CPU that follows a stored program. What changed is how small,
@@ -37,6 +37,9 @@ has dozens.
 | 1642 | **Pascaline** (Blaise Pascal) | A machine of gears that could add and subtract |
 | 1830s | **Analytical Engine** (Charles Babbage) | Designed, never finished: it already had a "mill" (the CPU) and a "store" (memory). Babbage is called the father of the computer |
 | 1840s | **Ada Lovelace** | Wrote steps for the Analytical Engine: often called the first computer program |
+| 1890 | **Tabulating machine** (Herman Hollerith) | Counted and summarised data punched as holes in cards, for the census of the USA: a step towards programming |
+| 1936–37 | **Turing machine** (Alan Turing) | An idea, not a machine: one general-purpose machine that can solve any problem that can be solved step by step, by following a stored list of instructions |
+| 1945 | **Stored-program computer** (John von Neumann) | Program and data kept together in one memory: the plan of every computer since (section 1.5 of the book). The ENIAC and the EDVAC were built in those years |
 
 ## The generations of computers
 
@@ -49,6 +52,21 @@ has dozens.
 | Fifth | Today and ahead | **Artificial intelligence**, many processors working together | Computers that understand speech, recognise faces, translate | Voice assistants, AI chatbots |
 
 *Hook:* **T**ubes, **T**ransistors, **I**Cs, **M**icroprocessors, **A**I.
+
+## From the microprocessor to the smartphone
+
+| When | Step | What it changed |
+|---|---|---|
+| 1947 | The **transistor** | Replaced the vacuum tube: smaller, cooler, more reliable |
+| 1958 | The **integrated circuit** (IC) | A whole circuit on one small silicon chip |
+| 1965 | **Moore's law** (Gordon Moore) | Predicted that the number of transistors on a chip would double about every two years; it held for decades |
+| 1970s | The **microprocessor** | A complete CPU on one chip (Large Scale Integration, LSI) |
+| 1980s | **VLSI** (Very Large Scale Integration) | Millions of components on one chip |
+| 1981 | The **personal computer** (PC) | A computer for one person at a desk; menus and windows on the screen followed |
+| 1990s | The **World Wide Web** | Pages linked across the internet, open to everyone |
+| 2000s onward | Laptops, **smartphones**, smartwatches | A computer in every pocket and on every wrist |
+
+The microprocessors themselves, generation by generation, are on the page [Microprocessors and microcontrollers](beyond-microprocessors-and-microcontrollers.md).
 
 ## Computers in India
 
@@ -85,3 +103,11 @@ has dozens.
 **Q6.** Differentiate between digital and analog computers.
 
 **Answer.** A digital computer works with numbers made of 0s and 1s; an analog computer works with quantities that change smoothly, such as voltage.
+
+**Q7.** What did Moore's law predict?
+
+**Answer.** That the number of transistors on a chip would double about every two years (Gordon Moore, 1965).
+
+**Q8.** What was new in the stored-program computer described by John von Neumann?
+
+**Answer.** The program was kept in the same memory as the data, so a new job needed only a new program loaded into memory, not a rebuilt machine.

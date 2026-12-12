@@ -6,6 +6,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 
 <div markdown="0">
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Address</div><div class="b">the number of one memory location (box), by which the CPU finds it (1.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Address bus</div><div class="b">the one-way part of the bus that carries the address of a memory location from the CPU (1.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">ALU (Arithmetic Logic Unit)</div><div class="b">the part of the CPU that calculates and compares (1.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Bit</div><div class="b">the smallest unit of data, a single 0 or 1 (1.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Booting</div><div class="b">starting a computer: the start-up program in ROM checks the hardware and loads the operating system into RAM (1.6).</div></div>
@@ -14,15 +15,20 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cache</div><div class="b">a small, very fast memory between the CPU and RAM (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cache hit</div><div class="b">the data the CPU needs is found in the cache (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cache miss</div><div class="b">the data is not in the cache and must be fetched from RAM (1.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Clock speed</div><div class="b">how many steps the CPU takes in a second, in gigahertz (GHz) (1.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Content</div><div class="b">the data stored in a memory location (1.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Control bus</div><div class="b">the one-way part of the bus that carries the read and write signals of the control unit (1.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Control unit (CU)</div><div class="b">the part that directs the work (1.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Core</div><div class="b">one complete CPU on a chip; an octa-core chip has eight (1.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">CPU (Central Processing Unit)</div><div class="b">the part that carries out the instructions of a program (1.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Data</div><div class="b">raw facts and figures, such as marks, names or temperatures (1.1).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Data bus</div><div class="b">the two-way part of the bus that carries data between the CPU and memory (1.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Device</div><div class="b">one piece of hardware, such as a keyboard or a printer (1.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">DRAM</div><div class="b">dynamic RAM, refreshed (read and written again) about 16 times a second; used as main memory (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">EEPROM</div><div class="b">electrically erasable programmable ROM (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">EPROM</div><div class="b">erasable programmable ROM, erased by ultraviolet light (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Fetch–decode–execute</div><div class="b">the three steps the CPU repeats for every instruction (1.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Firmware</div><div class="b">software kept permanently in a chip of the hardware, such as the BIOS (1.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Flash memory</div><div class="b">memory erased electrically in blocks; used in pen drives, SSDs and BIOS chips (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Hard copy</div><div class="b">output printed on paper (1.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Hardware</div><div class="b">the parts of a computer you can see and touch (1.2).</div></div>
@@ -48,14 +54,10 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Register</div><div class="b">a tiny, very fast store inside the CPU (1.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">ROM</div><div class="b">Read Only Memory: non-volatile memory that holds the start-up instructions (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Secondary memory (storage)</div><div class="b">memory that keeps data for later, such as a hard disk (1.6).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Sector</div><div class="b">a slice of a track on a disk; the smallest unit the disk reads or writes (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Soft copy</div><div class="b">output shown on a screen (1.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Software</div><div class="b">the programs that tell the hardware what to do (1.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">SRAM</div><div class="b">static RAM, fast and not refreshed; used for cache (1.6).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Track</div><div class="b">one ring on the surface of a disk platter (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Volatile</div><div class="b">loses its contents when the power goes off (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Von Neumann architecture</div><div class="b">the plan of a computer whose one memory holds both the program and its data (1.5).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Firmware</div><div class="b">software kept permanently in a chip of the hardware, such as the BIOS (1.2).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Core</div><div class="b">one complete CPU on a chip; an octa-core chip has eight (1.4).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Clock speed</div><div class="b">how many steps the CPU takes in a second, in gigahertz (GHz) (1.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Word size</div><div class="b">the number of bits a processor works on at a time, such as 64 bits (1.4).</div></div>
 </div>

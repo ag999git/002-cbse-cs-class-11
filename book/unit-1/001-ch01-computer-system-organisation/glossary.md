@@ -3,6 +3,7 @@
 Every word explained in the chapter, in alphabetical order, with the section of the book where it is explained.
 
 - **Address**: the number of one memory location (box), by which the CPU finds it (1.6).
+- **Address bus**: the one-way part of the bus that carries the address of a memory location from the CPU (1.5).
 - **ALU (Arithmetic Logic Unit)**: the part of the CPU that calculates and compares (1.4).
 - **Bit**: the smallest unit of data, a single 0 or 1 (1.7).
 - **Booting**: starting a computer: the start-up program in ROM checks the hardware and loads the operating system into RAM (1.6).
@@ -11,15 +12,20 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Cache**: a small, very fast memory between the CPU and RAM (1.6).
 - **Cache hit**: the data the CPU needs is found in the cache (1.6).
 - **Cache miss**: the data is not in the cache and must be fetched from RAM (1.6).
+- **Clock speed**: how many steps the CPU takes in a second, in gigahertz (GHz) (1.4).
 - **Content**: the data stored in a memory location (1.6).
+- **Control bus**: the one-way part of the bus that carries the read and write signals of the control unit (1.5).
 - **Control unit (CU)**: the part that directs the work (1.4).
+- **Core**: one complete CPU on a chip; an octa-core chip has eight (1.4).
 - **CPU (Central Processing Unit)**: the part that carries out the instructions of a program (1.4).
 - **Data**: raw facts and figures, such as marks, names or temperatures (1.1).
+- **Data bus**: the two-way part of the bus that carries data between the CPU and memory (1.5).
 - **Device**: one piece of hardware, such as a keyboard or a printer (1.2).
 - **DRAM**: dynamic RAM, refreshed (read and written again) about 16 times a second; used as main memory (1.6).
 - **EEPROM**: electrically erasable programmable ROM (1.6).
 - **EPROM**: erasable programmable ROM, erased by ultraviolet light (1.6).
 - **Fetch–decode–execute**: the three steps the CPU repeats for every instruction (1.4).
+- **Firmware**: software kept permanently in a chip of the hardware, such as the BIOS (1.2).
 - **Flash memory**: memory erased electrically in blocks; used in pen drives, SSDs and BIOS chips (1.6).
 - **Hard copy**: output printed on paper (1.3).
 - **Hardware**: the parts of a computer you can see and touch (1.2).
@@ -45,13 +51,9 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Register**: a tiny, very fast store inside the CPU (1.4).
 - **ROM**: Read Only Memory: non-volatile memory that holds the start-up instructions (1.6).
 - **Secondary memory (storage)**: memory that keeps data for later, such as a hard disk (1.6).
-- **Sector**: a slice of a track on a disk; the smallest unit the disk reads or writes (1.6).
 - **Soft copy**: output shown on a screen (1.3).
 - **Software**: the programs that tell the hardware what to do (1.2).
 - **SRAM**: static RAM, fast and not refreshed; used for cache (1.6).
-- **Track**: one ring on the surface of a disk platter (1.6).
 - **Volatile**: loses its contents when the power goes off (1.6).
 - **Von Neumann architecture**: the plan of a computer whose one memory holds both the program and its data (1.5).
-- **Firmware**: software kept permanently in a chip of the hardware, such as the BIOS (1.2).
-- **Core**: one complete CPU on a chip; an octa-core chip has eight (1.4).
-- **Clock speed**: how many steps the CPU takes in a second, in gigahertz (GHz) (1.4).
+- **Word size**: the number of bits a processor works on at a time, such as 64 bits (1.4).

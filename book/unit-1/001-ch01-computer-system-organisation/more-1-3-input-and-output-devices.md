@@ -1,10 +1,11 @@
 # Online for 1.3: input and output devices
 
-*Chapter 1 · section 1.3. The book explains input and output devices, with a table of where you meet each one, and sorts them into four groups. This page links the device gallery and gives twenty devices to sort into input, output, both and storage.*
+*Chapter 1 · section 1.3. The book explains input and output devices, with a table of where you meet each one, and sorts them into four groups. This page links the device gallery, gives twenty devices to sort into input, output, both and storage, and, beyond the syllabus, shows how a colour printer mixes its four inks.*
 
 | Online page | What you will find |
 |---|---|
 | [The device gallery](see-it-device-gallery.md) | Every device of the table drawn large, in full colour, with what it does and where you meet it |
+| [How a colour printer makes every colour](beyond-colour-printing.md) | *Beyond the syllabus:* how a colour printer makes every colour from four inks (CMYK), with a picture of the inks mixing |
 
 ## Twenty devices: input, output, both or storage?
 

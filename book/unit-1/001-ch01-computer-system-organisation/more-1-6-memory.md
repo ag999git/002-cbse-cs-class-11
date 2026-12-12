@@ -1,9 +1,10 @@
 # Online for 1.6: memory
 
-*Chapter 1 · section 1.6. The book explains why a computer has so many kinds of memory, RAM and ROM, booting, addresses, cache and secondary memory. This page links the memory pyramid with real speeds and sizes and the types of RAM and ROM, and explains how a phone's storage keeps your photos.*
+*Chapter 1 · section 1.6. The book explains why a computer has so many kinds of memory, RAM and ROM, booting, addresses, cache and secondary memory. This page links how a hard disk finds data, the memory pyramid with real speeds and sizes and the types of RAM and ROM, and explains how a phone's storage keeps your photos.*
 
 | Online page | What you will find |
 |---|---|
+| [How a hard disk finds data](helps-tracks-and-sectors.md) | *Helps you understand:* how a hard disk finds data on its tracks and sectors, and why its moving arm and spinning platters make it slower than an SSD |
 | [The memory hierarchy in depth](beyond-memory-hierarchy.md) | The memory pyramid in full, with rough sizes and speeds; if one nanosecond were one second; cache hit and miss; virtual memory |
 | [EPROM, flash and the other types of RAM and ROM](sometimes-asked-types-of-rom-ram.md) | EPROM, flash memory and the other types of RAM and ROM, with where each is used |
 

@@ -8,6 +8,7 @@ The online pages of Chapter 1 of *Computer Science with Python, CBSE Class XI*, 
 |---|---|
 | [Online for 1.1](more-1-1-what-is-a-computer-system.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [Types of computers, and a short history](beyond-types-and-history.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
+| [Kinds of data, and what happens to data](beyond-kinds-of-data.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
 
 ## 1.2 Hardware and software
 
@@ -21,6 +22,7 @@ The online pages of Chapter 1 of *Computer Science with Python, CBSE Class XI*, 
 |---|---|
 | [Online for 1.3](more-1-3-input-and-output-devices.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [The device gallery](see-it-device-gallery.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [How a colour printer makes every colour](beyond-colour-printing.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
 
 ## 1.4 The CPU
 
@@ -28,6 +30,7 @@ The online pages of Chapter 1 of *Computer Science with Python, CBSE Class XI*, 
 |---|---|
 | [Online for 1.4](more-1-4-the-cpu.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [Word size, buses and Mbps](sometimes-asked-word-size-and-buses.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> |
+| [Microprocessors and microcontrollers](beyond-microprocessors-and-microcontrollers.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
 
 ## 1.5 Block diagram of a computer
 
@@ -41,6 +44,7 @@ The online pages of Chapter 1 of *Computer Science with Python, CBSE Class XI*, 
 | Online page | Tag |
 |---|---|
 | [Online for 1.6](more-1-6-memory.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [How a hard disk finds data](helps-tracks-and-sectors.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [The memory hierarchy in depth](beyond-memory-hierarchy.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> |
 | [EPROM, flash and the other types of RAM and ROM](sometimes-asked-types-of-rom-ram.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> |
 
