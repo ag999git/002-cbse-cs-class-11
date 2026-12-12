@@ -41,13 +41,18 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0218 | Practice | About 250 questions | Questions | These questions are for **learning** | unit-1/002-ch02-software-and-os/questions/index.md |
 | 0219 | Revise | Flashcards, glossary | Summary | **Revise online.** | unit-1/002-ch02-software-and-os/flashcards.md |
 | 0220 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-1/002-ch02-software-and-os/revise-chapter-map.md |
-| 0301 | Index | All online pages | Start | **The online pages of this chapter.** | unit-1/003-ch03-boolean-logic/index.md |
-| 0302 | Challenge | All 16 gates | 3.4 | *Reading the table:* the columns 00, 01, 10, 11 | unit-1/003-ch03-boolean-logic/challenge-16-functions.md |
-| 0303 | Beyond syllabus | XNOR in depth | 3.4 | **Common mistake.** Drawing XOR without the extra curved line. | unit-1/003-ch03-boolean-logic/beyond-xnor.md |
-| 0304 | Beyond syllabus | SOP, POS, K-maps | 3.5 | **How do you check a long expression?** | unit-1/003-ch03-boolean-logic/beyond-sop-pos-kmap.md |
-| 0305 | Challenge | Two bits, three results | 3.5 | **Can a gate have more than two inputs?** | unit-1/003-ch03-boolean-logic/challenge-two-bits-three-results.md |
-| 0306 | Sometimes asked | Duality, tautology | 3.7 | **Common mistake.** A + A' = 0. | unit-1/003-ch03-boolean-logic/sometimes-asked-duality-tautology.md |
+| 0301 | Index | All online pages | Start | The grey line under every question | unit-1/003-ch03-boolean-logic/index.md |
+| 0302 | Online | More on 3.6 | 3.6 | **Online for 3.6.** | unit-1/003-ch03-boolean-logic/more-3-6-de-morgan.md |
+| 0303 | Online | More on 3.4 | 3.4 | **Online for 3.4.** | unit-1/003-ch03-boolean-logic/more-3-4-xor-xnor-all-gates.md |
+| 0304 | Online | More on 3.5 | 3.5 | **Online for 3.5.** | unit-1/003-ch03-boolean-logic/more-3-5-truth-tables.md |
+| 0305 | Online | More on 3.8 | 3.8 | **Online for 3.8.** | unit-1/003-ch03-boolean-logic/more-3-8-logic-circuits.md |
+| 0306 | Online | More on 3.7 | 3.7 | **Online for 3.7.** | unit-1/003-ch03-boolean-logic/more-3-7-boolean-laws.md |
 | 0308 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-1/003-ch03-boolean-logic/revise-chapter-map.md |
+| 0309 | Online | More on 3.1 | 3.1 | **Online for 3.1.** | unit-1/003-ch03-boolean-logic/more-3-1-boolean-values-and-truth-tables.md |
+| 0310 | Online | More on 3.2 | 3.2 | **Online for 3.2.** | unit-1/003-ch03-boolean-logic/more-3-2-not-and-or.md |
+| 0311 | Online | More on 3.3 | 3.3 | **Online for 3.3.** | unit-1/003-ch03-boolean-logic/more-3-3-nand-nor-universal.md |
+| 0312 | Practice | 290 more questions | Questions with answers | These questions are for **learning** | unit-1/003-ch03-boolean-logic/questions/index.md |
+| 0313 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/003-ch03-boolean-logic/revise-online.md |
 | 0401 | Index | All online pages | Start | **Helps you understand.** | unit-1/004-ch04-number-systems-and-encoding/index.md |
 | 0402 | See it | Trays and counter | 4.2 | Learn the **binary row** by heart | unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-counter.md |
 | 0403 | See it | Converter | 4.3 | *Reading the flowchart:* | unit-1/004-ch04-number-systems-and-encoding/see-it-converter.md |

@@ -295,3 +295,33 @@ button.ch17-choice:disabled { opacity: .5; cursor: default; }
 .ch20-mockbtn--no { background: #C62828; }
 [data-md-color-scheme="slate"] .ch20-word--on { background: #7a3d10; color: #fff; }
 [data-md-color-scheme="slate"] .ch20-mock { background: #23272e; border-color: #555; }
+/* Chapter 3 (10 Dec 2026): the five See-it pages (switches and rows, gate player, staircase, truth-table maker, Venn) */
+.md-typeset table.ch03-tt { display: table; border-collapse: collapse; font-size: .8rem; margin: .5em 0; }
+.md-typeset table.ch03-tt th, .md-typeset table.ch03-tt td { border: 1px solid #bbb; text-align: center; padding: .2em .6em; min-width: 1.8em; }
+.md-typeset table.ch03-tt th { background: #FBE5D6; font-weight: bold; white-space: nowrap; }
+.md-typeset table.ch03-tt td.ch03-out, .md-typeset table.ch03-tt th.ch03-out { font-weight: bold; }
+.md-typeset table.ch03-tt tr.ch03-on td { background: #F8CBAD; }
+.md-typeset table.ch03-tt tr.ch03-bad td { background: #FFD6D6; }
+.md-typeset table.ch03-tt tr.ch03-bad td.ch03-out { color: #b00020; }
+.ch03-switch { display: inline-block; border: 2px solid #C55A11; border-radius: 6px; padding: .2em .8em; margin-right: .3em; font-weight: bold; }
+button.ch03-in { font-size: .85rem; padding: .35em .9em; border: 2px solid #C55A11; border-radius: 6px; cursor: pointer; margin: .2em .3em .2em 0; }
+button.ch03-in--0 { background: #fff; color: #333; }
+button.ch03-in--1 { background: #C55A11; color: #fff; }
+.ch03-lamp { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 50%; border: 2px solid #333; vertical-align: middle; margin-right: .4em; }
+.ch03-lamp--0 { background: #ddd; }
+.ch03-lamp--1 { background: #FFD966; box-shadow: 0 0 .6em #FFC000; }
+.ch03-big { font-size: 1rem; }
+.ch03-count, .ch03-bits { font-family: var(--md-code-font-family); font-size: 1rem; }
+.ch03-bits { letter-spacing: .3em; font-weight: bold; }
+input.ch03-input { font-family: var(--md-code-font-family); font-size: .85rem; padding: .25em .4em; border: 1px solid #C55A11; border-radius: 4px; }
+.ch03-error { color: #b00020; font-size: .8rem; }
+.ch03-venn-pic { max-width: 100%; background: #fff; }
+.ch03-venn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.ch03-venn-pair canvas { max-width: 100%; border-radius: 4px; }
+@media (max-width: 700px) { .ch03-venn-pair { grid-template-columns: 1fr; } }
+[data-md-color-scheme="slate"] .md-typeset table.ch03-tt th { background: #5a2a0a; color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset table.ch03-tt tr.ch03-on td { background: #7a3a10; color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset table.ch03-tt tr.ch03-bad td { background: #6a1010; color: #fff; }
+[data-md-color-scheme="slate"] button.ch03-in--0 { background: #2a2a2a; color: #eee; }
+[data-md-color-scheme="slate"] input.ch03-input { background: #2a2a2a; color: #eee; }
+[data-md-color-scheme="slate"] .ch03-error { color: #ff8a80; }

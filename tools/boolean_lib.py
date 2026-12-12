@@ -112,7 +112,9 @@ def show(e, parent=0, dot=True):
         return (inner if isinstance(e.a, (Var, Const, Not)) else f'({show(e.a, 0, dot)})') + "'"
     p = PREC[type(e)]
     sep = {Or: ' + ', Xor: ' ⊕ ', And: '·' if dot else ''}[type(e)]
-    txt = sep.join(show(x, p, dot) for x in e.xs)
+    # OR and XOR share a level: an XOR inside an OR (or an OR inside an XOR, or a bracketed one inside its own kind)
+    # keeps its brackets, or the text reads as a different expression (found by tools/ch03_js_test.py, 10 Dec 2026)
+    txt = sep.join(show(x, 1.5 if p == 1 else p, dot) for x in e.xs)
     return f'({txt})' if p < parent else txt
 
 

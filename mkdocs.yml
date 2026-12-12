@@ -28,6 +28,7 @@ extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/syllabus-markers.css
 extra_javascript:
+  - assets/javascripts/ch03-logic.js
   - assets/javascripts/ch04-numbase.js
   - assets/javascripts/ch05-dryrun.js
   - assets/javascripts/ch02-translate.js
@@ -96,12 +97,17 @@ plugins:
         'q/0219.md': 'unit-1/002-ch02-software-and-os/flashcards.md'
         'q/0220.md': 'unit-1/002-ch02-software-and-os/revise-chapter-map.md'
         'q/0301.md': 'unit-1/003-ch03-boolean-logic/index.md'
-        'q/0302.md': 'unit-1/003-ch03-boolean-logic/challenge-16-functions.md'
-        'q/0303.md': 'unit-1/003-ch03-boolean-logic/beyond-xnor.md'
-        'q/0304.md': 'unit-1/003-ch03-boolean-logic/beyond-sop-pos-kmap.md'
-        'q/0305.md': 'unit-1/003-ch03-boolean-logic/challenge-two-bits-three-results.md'
-        'q/0306.md': 'unit-1/003-ch03-boolean-logic/sometimes-asked-duality-tautology.md'
+        'q/0302.md': 'unit-1/003-ch03-boolean-logic/more-3-6-de-morgan.md'
+        'q/0303.md': 'unit-1/003-ch03-boolean-logic/more-3-4-xor-xnor-all-gates.md'
+        'q/0304.md': 'unit-1/003-ch03-boolean-logic/more-3-5-truth-tables.md'
+        'q/0305.md': 'unit-1/003-ch03-boolean-logic/more-3-8-logic-circuits.md'
+        'q/0306.md': 'unit-1/003-ch03-boolean-logic/more-3-7-boolean-laws.md'
         'q/0308.md': 'unit-1/003-ch03-boolean-logic/revise-chapter-map.md'
+        'q/0309.md': 'unit-1/003-ch03-boolean-logic/more-3-1-boolean-values-and-truth-tables.md'
+        'q/0310.md': 'unit-1/003-ch03-boolean-logic/more-3-2-not-and-or.md'
+        'q/0311.md': 'unit-1/003-ch03-boolean-logic/more-3-3-nand-nor-universal.md'
+        'q/0312.md': 'unit-1/003-ch03-boolean-logic/questions/index.md'
+        'q/0313.md': 'unit-1/003-ch03-boolean-logic/revise-online.md'
         'q/0401.md': 'unit-1/004-ch04-number-systems-and-encoding/index.md'
         'q/0402.md': 'unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-counter.md'
         'q/0403.md': 'unit-1/004-ch04-number-systems-and-encoding/see-it-converter.md'
