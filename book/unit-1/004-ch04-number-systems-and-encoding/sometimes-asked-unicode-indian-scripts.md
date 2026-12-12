@@ -1,6 +1,9 @@
-# Sometimes asked: Unicode code points of Indian scripts
+---
+syllabus: further
+---
+# Beyond syllabus: Unicode code points of Indian scripts
 
-*Chapter 4 · Sometimes asked. The printed book gives the Devanagari block and a few code points (section 4.5); this page has every Indian script block and how to look up any character.*
+*Chapter 4 · Beyond the syllabus (in NCERT). The printed book gives the Devanagari block and a few of its code points (section 4.5); the NCERT textbook has a table of the Devanagari letters. No recent paper has asked it. The whole Devanagari block is on the "Online for 4.5" page; this page has every Indian script block and how to look up any character.*
 
 *Every number and code on this page was computed by a program (`tools/ch04_pages.py`) and checked.*
 

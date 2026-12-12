@@ -2,8 +2,8 @@
 Base,the number of digits a number system has; also called radix (4.1).
 Binary,"the base-2 system, digits 0 and 1 (4.1)."
 Binary point,the point in a binary number that separates the whole part from the fraction (4.2).
+Carry,"the 1 that moves to the next place on the left when a place rolls over, as when 1 + 1 = (10)₂ (4.3)."
 Character,"one letter, digit, sign or symbol (4.5)."
-Character set,the list of characters a scheme can write (4.5).
 Code,the fixed number given to a character (4.1).
 Code point,"the number Unicode gives a character, written U+ and hex (4.5)."
 Control code,"an ASCII code that prints nothing, such as 10 (new line) (4.5)."

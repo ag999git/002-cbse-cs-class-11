@@ -15,3 +15,9 @@
 ![Please Make Files Digitally Secure for Us: the six functions of the OS](../../assets/images/ch02/c02-col-m2-os-functions.png){ width="800" }
 
 *Figure 2.7 of the book in colour.* **Remember it: "Please Make Files Digitally Secure for Us".** The six functions of the OS, in the order of the numbers: **1 P**rocess management (the apps take turns on the CPU, and the stopwatch shows a turn running out), **2 M**emory, **3 F**ile and **4 D**evice management, **5 S**ecurity and **6** the **U**ser interface.
+
+## Try it on your computer
+
+1. **Which OS, and which version?** On a Windows computer open **Settings → System → About**: under "Windows specifications" you see the edition and the version. On a phone open **Settings → About phone** (or About): it shows the OS version.
+2. **Two system programs and two application programs.** Open **Settings → Apps → Installed apps**: most of the list are application programs, such as a web browser and a word processor. Then open **Task Manager** (Ctrl + Shift + Esc) and scroll to **Windows processes**: these are parts of the operating system itself, which is system software, like the virus scanner and the printer driver.
+3. **Write two of each** in your notebook, with one line on what each one does.

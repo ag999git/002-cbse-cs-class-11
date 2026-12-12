@@ -53,17 +53,17 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0311 | Online | More on 3.3 | 3.3 | **Online for 3.3.** | unit-1/003-ch03-boolean-logic/more-3-3-nand-nor-universal.md |
 | 0312 | Practice | 290 more questions | Questions with answers | These questions are for **learning** | unit-1/003-ch03-boolean-logic/questions/index.md |
 | 0313 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/003-ch03-boolean-logic/revise-online.md |
-| 0401 | Index | All online pages | Start | **Helps you understand.** | unit-1/004-ch04-number-systems-and-encoding/index.md |
-| 0402 | See it | Trays and counter | 4.2 | Learn the **binary row** by heart | unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-counter.md |
-| 0403 | See it | Converter | 4.3 | *Reading the flowchart:* | unit-1/004-ch04-number-systems-and-encoding/see-it-converter.md |
-| 0404 | Sometimes asked | Double dabble | 4.3 | **Online.** A second method for binary to decimal | unit-1/004-ch04-number-systems-and-encoding/sometimes-asked-double-dabble.md |
-| 0405 | Beyond syllabus | Why 0.1 + 0.2 ≠ 0.3 | 4.4 | **Worked example 6.** | unit-1/004-ch04-number-systems-and-encoding/beyond-floating-point.md |
+| 0401 | Index | All online pages | Start | The grey line under every question | unit-1/004-ch04-number-systems-and-encoding/index.md |
+| 0402 | Online | More on 4.2 | 4.2 | **Online for 4.2.** | unit-1/004-ch04-number-systems-and-encoding/more-4-2-place-value.md |
+| 0403 | Online | More on 4.3 | 4.3 | **Online for 4.3.** | unit-1/004-ch04-number-systems-and-encoding/more-4-3-conversions.md |
+| 0404 | Online | More on 4.1 | 4.1 | **Online for 4.1.** | unit-1/004-ch04-number-systems-and-encoding/more-4-1-why-number-systems.md |
+| 0405 | Online | More on 4.4 | 4.4 | **Online for 4.4.** | unit-1/004-ch04-number-systems-and-encoding/more-4-4-fractions.md |
 | 0406 | Sometimes asked | Binary arithmetic | 4.4 | **Common mistake.** Multiplying the whole number | unit-1/004-ch04-number-systems-and-encoding/sometimes-asked-binary-arithmetic.md |
-| 0407 | See it | Letters to bytes | 4.5 | **How does the computer know which number stands for which letter?** | unit-1/004-ch04-number-systems-and-encoding/see-it-letters-to-bytes.md |
+| 0407 | Online | More on 4.5 | 4.5 | **Online for 4.5.** | unit-1/004-ch04-number-systems-and-encoding/more-4-5-encoding-schemes.md |
 | 0408 | Beyond syllabus | UTF-8 bits | 4.5 | **One register for the whole world.** | unit-1/004-ch04-number-systems-and-encoding/beyond-utf8-bits.md |
 | 0409 | Sometimes asked | Typing Indian text | 4.5 | **Online.** How to type Hindi | unit-1/004-ch04-number-systems-and-encoding/sometimes-asked-typing-indian-languages.md |
 | 0410 | Practice | 327 more questions | Questions with answers | These questions are for **learning** | unit-1/004-ch04-number-systems-and-encoding/questions/index.md |
-| 0411 | Revise | Flashcards, glossary | Questions (answer to Q26) | **Answer.** 011 111 | unit-1/004-ch04-number-systems-and-encoding/flashcards.md |
+| 0411 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/004-ch04-number-systems-and-encoding/revise-online.md |
 | 0412 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-1/004-ch04-number-systems-and-encoding/revise-chapter-map.md |
 | 0501 | Index | All online pages | Start | **You find the larger of two numbers | unit-2/005-ch05-problem-solving/index.md |
 | 0502 | Explained | Testing and debugging | 5.2 | **Testing and debugging, in plain words.** | unit-2/005-ch05-problem-solving/explained-testing-and-debugging.md |

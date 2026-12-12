@@ -6,6 +6,7 @@ the chapter 2 website update"):
   revise-remember-it.md   every memory aid of the chapter, the pictures in colour (M2, M4) and M3;
   index.md                every page, section by section (the printed 0201 paragraph says so).
 The colour memory pictures come from the chapter folder (tools/compose_memory_v10_2.py there).
+12 Dec 2026: E6 of the NCERT exercise check, a "Try it on your computer" list on the 2.2 and 2.5 pages.
 Run from the repository:  py -3.12 tools/ch02_sections.py"""
 import shutil
 from pathlib import Path
@@ -106,6 +107,15 @@ def s22():
                  'looks for its driver, installs it and prints a test page')])
     t += ('\n**In one line:** **system software** runs the computer: the **OS** manages everything, **utilities** '
           'look after the computer, and **device drivers** let the OS work each device.\n')
+    t += ('\n## Try it on your computer\n\n'
+          '1. **Find two device drivers.** On a Windows computer, right-click the Start button and open **Device '
+          'Manager**. Open "Display adapters" or "Network adapters", double-click a device and open the **Driver** '
+          'tab: it shows the driver\'s provider, date and version. Do the same for one more device.\n'
+          '2. **Find two utilities.** Search the Start menu for **Disk Clean-up** (it frees space) and open **Windows '
+          'Security** (the virus scanner). On a phone, look in Settings for the storage cleaner and the security '
+          'check.\n'
+          '3. **Write down what you found:** two drivers (the device and the driver\'s version) and two utilities '
+          '(what each does).\n')
     write('more-2-2-system-software.md', t)
 
 
@@ -170,6 +180,15 @@ def s25():
     t += pic('c02-col-m2-os-functions.png', 'Please Make Files Digitally Secure for Us: the six functions of the OS',
              800)
     t += '\n*Figure 2.7 of the book in colour.* ' + PMF + '\n'
+    t += ('\n## Try it on your computer\n\n'
+          '1. **Which OS, and which version?** On a Windows computer open **Settings → System → About**: under '
+          '"Windows specifications" you see the edition and the version. On a phone open **Settings → About phone** '
+          '(or About): it shows the OS version.\n'
+          '2. **Two system programs and two application programs.** Open **Settings → Apps → Installed apps**: most '
+          'of the list are application programs, such as a web browser and a word processor. Then open **Task '
+          'Manager** (Ctrl + Shift + Esc) and scroll to **Windows processes**: these are parts of the operating '
+          'system itself, which is system software, like the virus scanner and the printer driver.\n'
+          '3. **Write two of each** in your notebook, with one line on what each one does.\n')
     write('more-2-5-os-and-its-functions.md', t)
 
 

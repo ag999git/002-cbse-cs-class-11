@@ -4,13 +4,13 @@
 
 ## Concepts
 
-**Q1.** Why does a computer use binary and not decimal? *(E · 4.1)*
+**Q1.** A number system uses only the digits 0, 1 and 2. What is its base? And what is the largest digit of a base-5 system? *(E · 4.1)*
 
-**Answer.** A switch or a wire has two states (on/off, high/low voltage). Two states are easy and safe to tell apart; ten voltage levels would be confused whenever the voltage wobbles.
+**Answer.** Its base is 3: the base is the number of different digits. A base-5 system has the digits 0 to 4, so its largest digit is 4 (the base minus 1).
 
-**Q2.** Why do people use octal and hexadecimal if the computer uses binary? *(E · 4.1)*
+**Q2.** How many bits does (777)₈ take in binary? Say how you can tell without converting. *(M · 4.3)*
 
-**Answer.** Long strings of bits are hard to read and copy; one octal digit stands for 3 bits and one hex digit for 4, so the same value is written in a third or a quarter of the length.
+**Answer.** 9 bits. Each octal digit is exactly 3 bits, and the first digit, 7 = 111, has no 0 in front to drop: (777)₈ = (111111111)₂ = 511.
 
 **Q3.** What is meant by the base of a number system? Give the base of each of the four systems. *(E · 4.1)*
 
@@ -24,9 +24,9 @@
 
 **Answer.** What a digit is worth because of its place: digit × base^position. 7 × 64 + 2 × 8 + 5 × 1 = 448 + 16 + 5 = 469.
 
-**Q6.** What are the MSB and the LSB? Name them in (101100)₂. *(E · 4.2)*
+**Q6.** Which single bit of (10110)₂ changes the value most when it is flipped, and by how much? *(E · 4.2)*
 
-**Answer.** The MSB is the leftmost bit (largest place value, here the 1 worth 32); the LSB is the rightmost bit (here the 0 worth 1).
+**Answer.** The MSB, the leftmost 1, worth 16: (10110)₂ = 22 becomes (00110)₂ = 6, a change of 16. Flipping the LSB would change it by only 1.
 
 **Q7.** Write the next three numbers after (7)₈ in octal. *(E · 4.2)*
 
@@ -52,9 +52,9 @@
 
 **Answer.** When the fraction part becomes 0 (exact), when a fraction part repeats (it goes on for ever), or when the question gives the number of places.
 
-**Q13.** What is an encoding scheme? Why is it needed? *(E · 4.5)*
+**Q13.** Two computers use different encoding tables. What happens to a message sent from one to the other, and what is the cure? *(E · 4.5)*
 
-**Answer.** A table that gives every character a fixed number (code) that everyone agrees on. A computer can store only numbers, and everyone must use the same table so that text moves correctly between computers.
+**Answer.** The same code stands for different characters in the two tables, so the text comes out garbled: wrong symbols, boxes or question marks. The cure is one standard used by both; today that is Unicode, stored as UTF-8.
 
 **Q14.** Differentiate between ASCII and ISCII (two points). *(E · 4.5)*
 
@@ -63,9 +63,9 @@
 | Bits, codes | 7 bits, 128 | 8 bits, 256 |
 | Scripts | English only | English + ten Indian scripts |
 
-**Q15.** What is a code point? Give the code point of A and of ₹. *(E · 4.5)*
+**Q15.** The code point of ख is U+0916. What is it in decimal? How many bytes does ख take in UTF-8 and in UTF-32? *(M · 4.5)*
 
-**Answer.** The unique number Unicode gives a character, written U+ and hex: A = U+0041, ₹ = U+20B9.
+**Answer.** (916)₁₆ = 9 × 256 + 1 × 16 + 6 = 2326. ख is in the Devanagari block, so it takes 3 bytes in UTF-8, and 4 bytes in UTF-32, like every character.
 
 **Q16.** Give two advantages of UTF-8 over UTF-32. *(E · 4.5)*
 

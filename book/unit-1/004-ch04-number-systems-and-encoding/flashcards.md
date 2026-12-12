@@ -9,8 +9,8 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Base</div><div class="b">the number of digits a number system has; also called radix (4.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Binary</div><div class="b">the base-2 system, digits 0 and 1 (4.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Binary point</div><div class="b">the point in a binary number that separates the whole part from the fraction (4.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Carry</div><div class="b">the 1 that moves to the next place on the left when a place rolls over, as when 1 + 1 = (10)₂ (4.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Character</div><div class="b">one letter, digit, sign or symbol (4.5).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Character set</div><div class="b">the list of characters a scheme can write (4.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Code</div><div class="b">the fixed number given to a character (4.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Code point</div><div class="b">the number Unicode gives a character, written U+ and hex (4.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Control code</div><div class="b">an ASCII code that prints nothing, such as 10 (new line) (4.5).</div></div>

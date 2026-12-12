@@ -1,6 +1,9 @@
-# Sometimes asked: typing Hindi and other Indian languages
+---
+syllabus: further
+---
+# Beyond syllabus: typing Hindi and other Indian languages
 
-*Chapter 4 · Sometimes asked. NCERT has an activity on it and some books describe it. The printed book points here from section 4.5.*
+*Chapter 4 · Beyond the syllabus (in NCERT). The NCERT textbook has an activity on it, and its exercises 15 and 16 ask about it (answered on the "Online for 4.5" page). No recent paper has asked it. The printed book points here from section 4.5.*
 
 *Every number and code on this page was computed by a program (`tools/ch04_pages.py`) and checked.*
 

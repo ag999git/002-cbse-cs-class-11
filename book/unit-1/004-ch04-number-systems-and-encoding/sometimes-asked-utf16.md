@@ -1,6 +1,9 @@
-# Sometimes asked: UTF-16, the third way
+---
+syllabus: further
+---
+# Beyond syllabus: UTF-16, the third way
 
-*Chapter 4 · Sometimes asked. The syllabus names UTF-8 and UTF-32; some books also describe UTF-16, which sits between them.*
+*Chapter 4 · Beyond the syllabus (in NCERT). The CBSE syllabus names UTF-8 and UTF-32; the NCERT textbook also names UTF-16 and asks why a character takes more space in UTF-32 than in UTF-16 or UTF-8. No recent paper has asked it. The printed book points here from section 4.5.*
 
 *Every number and code on this page was computed by a program (`tools/ch04_pages.py`) and checked.*
 
