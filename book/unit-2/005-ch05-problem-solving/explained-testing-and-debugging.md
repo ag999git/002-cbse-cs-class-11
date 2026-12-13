@@ -1,6 +1,6 @@
 # Explained: Testing and debugging the report-card program
 
-*Chapter 5 · Explained. The printed book (section 5.2) explains testing and debugging in a few lines. Here the report-card program (worked example W6) is tested with the four kinds of test data, three bugs are found, and each is traced to its cause and fixed.*
+*Chapter 5 · Explained. The printed book (section 5.2) explains testing, debugging and the four kinds of testing. Here the report-card program (worked example W6) is tested with the four kinds of test data, three bugs are found, and each is traced to its cause and fixed.*
 
 *Every number on this page was computed by a program (`tools/ch05_pages2.py`) and checked.*
 

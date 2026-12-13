@@ -72,9 +72,9 @@
 
 **Answer.** INPUT n; IF n > 0 THEN PRINT "Positive" ELSE IF n < 0 THEN PRINT "Negative" ELSE PRINT "Zero" END IF.
 
-**Q18.** [2] Give two differences between a flowchart and pseudocode. *(E · 5.6)*
+**Q18.** [2] Give one situation in which a flowchart is the better choice, and one in which pseudocode is better. *(M · 5.6)*
 
-**Answer.** A flowchart is a picture, pseudocode is text. A flowchart shows the flow at a glance; pseudocode is easier to change.
+**Answer.** A flowchart: to show a process with many branches to someone who does not program, because the picture shows every Yes and No road at a glance. Pseudocode: a long algorithm that is about to be coded, because it is close to the program and easy to change line by line.
 
 **Q19.** [2] What is a dry run? Why is it useful? *(E · 5.7)*
 

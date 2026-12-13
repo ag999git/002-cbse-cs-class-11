@@ -232,7 +232,7 @@ def variant(algo, name, **changes):
 def testing_page():
     G = F.GRADE
     t = head('Testing and debugging the report-card program', 'Explained',
-             'The printed book (section 5.2) explains testing and debugging in a few lines. Here the report-card '
+             'The printed book (section 5.2) explains testing, debugging and the four kinds of testing. Here the report-card '
              'program (worked example W6) is tested with the four kinds of test data, three bugs are found, and each '
              'is traced to its cause and fixed.')
     t += '## 1. The program under test\n\n'

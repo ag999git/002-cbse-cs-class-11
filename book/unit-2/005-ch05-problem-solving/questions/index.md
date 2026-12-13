@@ -18,3 +18,4 @@
 - [Spot the bug: 15](09-spot-the-bug.md)
 - [Draw the flowchart: 29](10-draw-the-flowchart.md)
 - [Compare and choose: 20](11-compare-and-choose.md)
+- [The flowcharts of the printed questions Q22, Q24 to Q34: 12](12-flowcharts-of-the-printed-questions.md)

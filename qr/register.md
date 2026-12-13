@@ -66,20 +66,20 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0411 | Revise | Flashcards, glossary | End | **Revise online.** | unit-1/004-ch04-number-systems-and-encoding/revise-online.md |
 | 0412 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-1/004-ch04-number-systems-and-encoding/revise-chapter-map.md |
 | 0501 | Index | All online pages | Start | **You find the larger of two numbers | unit-2/005-ch05-problem-solving/index.md |
-| 0502 | Explained | Testing and debugging | 5.2 | **Testing and debugging, in plain words.** | unit-2/005-ch05-problem-solving/explained-testing-and-debugging.md |
-| 0503 | Explained | ATM algorithm | 5.3 | **How the algorithm works.** | unit-2/005-ch05-problem-solving/explained-atm-algorithm.md |
-| 0504 | Step by step | Euclid step by step | 5.3 | **A purely computing algorithm: Euclid | unit-2/005-ch05-problem-solving/step-by-step-euclid-gcd.md |
-| 0505 | Sometimes asked | More symbols | 5.4 | *Standards:* | unit-2/005-ch05-problem-solving/sometimes-asked-more-symbols.md |
-| 0506 | Practice | Five-step practice | 5.5 | **A student who is not confident | unit-2/005-ch05-problem-solving/practice-five-step-method.md |
+| 0502 | Online | More on 5.2 | 5.2 | **Online for 5.2.** | unit-2/005-ch05-problem-solving/more-5-2-steps-of-problem-solving.md |
+| 0503 | Online | More on 5.3 | 5.3 | **Online for 5.3.** | unit-2/005-ch05-problem-solving/more-5-3-algorithms.md |
+| 0504 | Online | More on 5.1 | 5.1 | **Online for 5.1.** | unit-2/005-ch05-problem-solving/more-5-1-problems-and-algorithms.md |
+| 0505 | Online | More on 5.4 | 5.4 | **Online for 5.4.** | unit-2/005-ch05-problem-solving/more-5-4-flowcharts.md |
+| 0506 | Online | More on 5.5 | 5.5 | **Online for 5.5.** | unit-2/005-ch05-problem-solving/more-5-5-drawing-flowcharts.md |
 | 0507 | See it | Dry-run player | 5.5 | **The worked examples are numbered | unit-2/005-ch05-problem-solving/see-it-dry-run-player.md |
 | 0508 | Practical | 22 practical charts | 5.5 | *The string, list and dictionary programs | unit-2/005-ch05-problem-solving/practical-flowcharts.md |
-| 0509 | Explained | Pseudocode to Python | 5.6 | **Who reads pseudocode?** | unit-2/005-ch05-problem-solving/explained-pseudocode-to-python.md |
-| 0510 | Practice | Trace tables | 5.7 | **The cricket scorer writes | unit-2/005-ch05-problem-solving/practice-trace-tables.md |
+| 0509 | Online | More on 5.6 | 5.6 | **Online for 5.6.** | unit-2/005-ch05-problem-solving/more-5-6-pseudocode.md |
+| 0510 | Online | More on 5.7 | 5.7 | **Online for 5.7.** | unit-2/005-ch05-problem-solving/more-5-7-dry-run-and-trace-table.md |
 | 0511 | Step by step | Halving search | 5.8 | **How halving finds M | unit-2/005-ch05-problem-solving/step-by-step-halving-search.md |
-| 0512 | Explained | Four prime tests | 5.8 | **Why the shorter methods are still right.** | unit-2/005-ch05-problem-solving/explained-prime-tests.md |
-| 0513 | Explained | More decompositions | 5.9 | More systems decomposed | unit-2/005-ch05-problem-solving/explained-more-decompositions.md |
+| 0512 | Online | More on 5.8 | 5.8 | **Online for 5.8.** | unit-2/005-ch05-problem-solving/more-5-8-comparing-algorithms.md |
+| 0513 | Online | More on 5.9 | 5.9 | **Online for 5.9.** | unit-2/005-ch05-problem-solving/more-5-9-decomposition.md |
 | 0514 | Practice | About 300 questions | Questions with answers | These questions are for **learning** | unit-2/005-ch05-problem-solving/questions/index.md |
-| 0515 | Revise | Flashcards, glossary | Summary | **Revise online.** | unit-2/005-ch05-problem-solving/flashcards.md |
+| 0515 | Revise | Flashcards, glossary | Summary | **Revise online.** | unit-2/005-ch05-problem-solving/revise-online.md |
 | 0516 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-2/005-ch05-problem-solving/revise-chapter-map.md |
 | 0601 | Index | All online pages | Start | **You have written algorithms in plain words | unit-2/006-ch06-getting-started-with-python/index.md |
 | 0602 | Helps you understand | Story and versions | 6.1 | **Why does almost every school | unit-2/006-ch06-getting-started-with-python/helps-story-and-versions.md |

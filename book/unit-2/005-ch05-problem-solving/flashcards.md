@@ -16,20 +16,33 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Debug</div><div class="b">find and remove a fault (5.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Decision</div><div class="b">a choice by a condition; the diamond (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Decomposition</div><div class="b">breaking a problem into parts (5.9).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Documentation</div><div class="b">notes that record how a program was written and how it is used (5.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Dry run</div><div class="b">following an algorithm by hand (5.7).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Flow line</div><div class="b">an arrow showing what comes next (5.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Flow of control</div><div class="b">the order in which the steps run (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Flowchart</div><div class="b">an algorithm drawn with standard symbols (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">GIGO</div><div class="b">garbage in, garbage out (5.1).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Indentation</div><div class="b">moving lines to the right to show they belong inside an IF or a loop (5.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Input</div><div class="b">what is given to the computer (5.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Maintenance</div><div class="b">changes after delivery (5.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Output</div><div class="b">what the computer gives back (5.1).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Problem</div><div class="b">a task whose answer must be worked out from what is given (5.1).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Problem solving</div><div class="b">identifying a problem, developing an algorithm for it and implementing it as a program (5.1).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Process</div><div class="b">the work done on the input to get the output (5.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Program</div><div class="b">an algorithm a computer can run (5.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Pseudocode</div><div class="b">structured English for an algorithm (5.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Repetition</div><div class="b">doing steps again; a loop (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Sequence</div><div class="b">steps one after another (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Space complexity</div><div class="b">memory needed (5.8).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Step</div><div class="b">one exact instruction of an algorithm (5.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Structure diagram</div><div class="b">a tree of parts (5.9).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Symbol</div><div class="b">one of the standard shapes of a flowchart (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Syntax</div><div class="b">the grammar of a language (5.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Terminal</div><div class="b">the Start or Stop shape (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Test</div><div class="b">run with chosen inputs (5.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Time complexity</div><div class="b">steps needed (5.8).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Trace table</div><div class="b">variable values during a dry run (5.7).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Variable</div><div class="b">a name for a value that the steps can read or change (5.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Steps of problem solving</div><div class="b">analyse, algorithm, code, test, debug; then maintain</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Testing vs debugging</div><div class="b">whether it is wrong / where and why, and the fix</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Four kinds of testing</div><div class="b">unit, integration, system, acceptance</div></div>

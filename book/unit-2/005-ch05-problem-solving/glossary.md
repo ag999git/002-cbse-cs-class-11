@@ -13,17 +13,30 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Debug**: find and remove a fault (5.2).
 - **Decision**: a choice by a condition; the diamond (5.4).
 - **Decomposition**: breaking a problem into parts (5.9).
+- **Documentation**: notes that record how a program was written and how it is used (5.2).
 - **Dry run**: following an algorithm by hand (5.7).
+- **Flow line**: an arrow showing what comes next (5.4).
+- **Flow of control**: the order in which the steps run (5.4).
 - **Flowchart**: an algorithm drawn with standard symbols (5.4).
 - **GIGO**: garbage in, garbage out (5.1).
+- **Indentation**: moving lines to the right to show they belong inside an IF or a loop (5.6).
+- **Input**: what is given to the computer (5.1).
 - **Maintenance**: changes after delivery (5.2).
+- **Output**: what the computer gives back (5.1).
+- **Problem**: a task whose answer must be worked out from what is given (5.1).
+- **Problem solving**: identifying a problem, developing an algorithm for it and implementing it as a program (5.1).
+- **Process**: the work done on the input to get the output (5.3).
 - **Program**: an algorithm a computer can run (5.1).
 - **Pseudocode**: structured English for an algorithm (5.6).
 - **Repetition**: doing steps again; a loop (5.4).
 - **Sequence**: steps one after another (5.4).
 - **Space complexity**: memory needed (5.8).
+- **Step**: one exact instruction of an algorithm (5.3).
 - **Structure diagram**: a tree of parts (5.9).
+- **Symbol**: one of the standard shapes of a flowchart (5.4).
 - **Syntax**: the grammar of a language (5.2).
+- **Terminal**: the Start or Stop shape (5.4).
 - **Test**: run with chosen inputs (5.2).
 - **Time complexity**: steps needed (5.8).
 - **Trace table**: variable values during a dry run (5.7).
+- **Variable**: a name for a value that the steps can read or change (5.4).

@@ -17,18 +17,31 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ch05_pages as P1  # noqa: E402
 from ch05_pages import ok, write, IMG, REL  # noqa: E402
-from ch05_pages2 import W, WTITLE  # noqa: E402
+from ch05_pages2 import W as W0, WTITLE as WT0  # noqa: E402
+import ch05_exercises as EX  # noqa: E402
+
+# 13 Dec 2026 (plan ch05-online-plan-v8-1.md, O-E): four of the printed questions of v8 join the ten worked examples
+W = dict(W0)
+WTITLE = dict(WT0)
+for _q in EX.Q:
+    if _q[0] in (26, 28, 30, 33):
+        W[f'Q{_q[0]}'] = _q[4]
+        WTITLE[f'Q{_q[0]}'] = _q[2]
 
 ROOT = Path(__file__).resolve().parent.parent
 JS = ROOT / 'book' / 'assets' / 'javascripts' / 'ch05-dryrun.js'
 EXAMPLE = {'W1': '2, 3', 'W2': '5, 3', 'W3': '7, 12', 'W4': '7', 'W5': '9, 9, 4', 'W6': '80, 75, 70, 72, 78',
-           'W7': '6, 9, 0', 'W8': '30, 21', 'W9': '2, 3', 'W10': '4'}
+           'W7': '6, 9, 0', 'W8': '30, 21', 'W9': '2, 3', 'W10': '4', 'Q26': '13', 'Q28': '15',
+           'Q30': '99', 'Q33': '200'}
 HINT = {'W1': 'Type a and b.', 'W2': 'Type the length and the breadth.', 'W3': 'Type a and b. Try two equal numbers too.',
         'W4': 'Type one whole number.', 'W5': 'Type a, b and c. Try two equal numbers.',
         'W6': 'Type the five marks. Try 33 and 32 in one subject.',
         'W7': 'Type the numbers, then 0 (the 0 ends the list). What happens if 0 comes first?',
         'W8': 'Type a and b. Try 1071, 462, or the smaller first: 12, 18.', 'W9': 'Type x and n.',
-        'W10': 'Type n (try 0, and 20).'}
+        'W10': 'Type n (try 0, and 20).', 'Q26': 'Type an age. Try 12, 13, 19 and 20.',
+        'Q28': 'Type a number. Try the edges: 5, 14, 15, 25, 34, 35.',
+        'Q30': 'Type a number. Try 9, 10, 99 and 100: the old algorithm was wrong for 9 and 99.',
+        'Q33': 'Type the units. Try 80, 100, 101, 250, 251 and 300.'}
 
 
 def no_fstring(expr):
@@ -72,11 +85,11 @@ def export():
 def page(data):
     opts = '\n'.join(f'<option value="{k}">{v["title"]}</option>' for k, v in data.items())
     t = P1.head('The dry-run player', 'See it',
-                'Choose a worked example, type your own inputs and press Next step: the box being run is framed on '
+                'Choose a worked example or a question, type your own inputs and press Next step: the box being run is framed on '
                 'the flowchart, and the walk-through table of the printed book grows one row at a time.',
                 src='tools/ch05_player.py')
     t += f'''<div class="dryrun" markdown="0">
-<p><label>Worked example: <select id="dr-select">
+<p><label>Worked example or question: <select id="dr-select">
 {opts}
 </select></label></p>
 <p><label>Inputs, separated by commas: <input id="dr-inputs" type="text" size="28"></label></p>
@@ -104,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {{   /* the site's scr
 
 ## How to use it
 
-1. Choose a worked example. Its usual inputs are typed for you; change them if you like.
+1. Choose a worked example (W1 to W10) or a question (Q26, Q28, Q30, Q33). Its usual inputs are typed for you; change them if you like.
 2. Press **Next step** again and again. The **framed** box is the one that runs next; the boxes already run are shaded.
 3. Read the new row of the walk-through: the step number, its pseudocode and what happened.
 4. **Run to the end** does every step at once; **Start again** goes back to Start with the inputs in the box.
@@ -118,8 +131,11 @@ document.addEventListener('DOMContentLoaded', function () {{   /* the site's scr
   A careful algorithm would check count before dividing.
 - **W8** with 12, 18: the smaller number first. Watch round 1 swap the numbers.
 - **W10** with 20: the answer has 19 digits; the player keeps every digit, as Python does.
+- **Q28** with 15: which box says Yes first? 15 is BLUE, because the GREEN range stops just before 15.
+- **Q30** with 9 and with 99: the corrected tests "n < 10" and "n < 100" give Single Digit and Double Digit.
+- **Q33** with 100, then 101: the 101st unit is the first one at ₹10.
 
-*The player runs the same flowcharts as the printed book, and it was tested on hundreds of inputs: every step, every
+*The player runs the same flowcharts as the printed book and its online question pages, and it was tested on hundreds of inputs: every step, every
 value and every output is what the book's own program gives.*
 '''
     write('see-it-dry-run-player.md', t)
@@ -140,6 +156,10 @@ def cases():
     C['W8'] = [ints(2, 1, 5000) for _ in range(60)] + [[12, 18], [8, 8], [0, 5], [5, 0], [0, 0], [987, 610]]
     C['W9'] = [[R.randint(-4, 6), R.randint(0, 12)] for _ in range(40)] + [[2, 60], [10, 20], [0.5, 3]]
     C['W10'] = [[v] for v in range(0, 26)] + [[-3]]
+    C['Q26'] = [[v] for v in range(0, 40)]
+    C['Q28'] = [[v] for v in range(-2, 45)] + [[14.5], [34.9]]
+    C['Q30'] = [[v] for v in range(0, 120)] + [[999], [1000], [9.5]]
+    C['Q33'] = [[v] for v in (0, 1, 50, 80, 99, 100, 101, 200, 249, 250, 251, 300, 1000)]
     return C
 
 

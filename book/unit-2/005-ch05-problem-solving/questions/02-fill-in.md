@@ -128,13 +128,13 @@
 
 **Answer.** time.
 
-**Q32.** How much memory an algorithm needs is its ______ complexity. *(E · 5.8)*
+**Q32.** Downloading songs to a phone, so that they play at once without the internet, saves time but uses ______ (space). *(E · 5.8)*
 
-**Answer.** space.
+**Answer.** memory (storage).
 
-**Q33.** Breaking a problem into parts is called ______. *(E · 5.9)*
+**Q33.** Seeing that a new problem is solved in the same way as an old one is ______ recognition. *(E · 5.9)*
 
-**Answer.** decomposition.
+**Answer.** pattern.
 
 **Q34.** A tree showing the parts of a system is a ______ diagram. *(E · 5.9)*
 

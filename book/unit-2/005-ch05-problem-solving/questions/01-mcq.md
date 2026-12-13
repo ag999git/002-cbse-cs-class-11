@@ -62,9 +62,9 @@
 
 **Answer.** (b) effectiveness. *Why:* effectiveness means every step can really be carried out.
 
-**Q15.** The word "algorithm" comes from the name of: (a) Euclid (b) al-Khwarizmi (c) Knuth (d) Aryabhata *(E · 5.3)*
+**Q15.** al-Khwarizmi's book, which gave us the word "algorithm", was about calculating with: (a) Roman numerals (b) the Indian numerals, with zero (c) binary numbers (d) the abacus *(E · 5.3)*
 
-**Answer.** (b) al-Khwarizmi. *Why:* his book on Indian numerals survives as "Algoritmi de numero Indorum".
+**Answer.** (b) the Indian numerals, with zero. *Why:* its Latin title, "Algoritmi de numero Indorum", means "al-Khwarizmi on the numbers of the Indians".
 
 **Q16.** Euclid's method finds the GCD of 30 and 21 in: (a) 1 division (b) 2 divisions (c) 3 divisions (d) 51 divisions *(M · 5.3)*
 
@@ -84,9 +84,9 @@
 
 **Answer.** (c) diamond. *Why:* a decision has one way in and two ways out.
 
-**Q20.** "Input a, b" is drawn in a: (a) rectangle (b) parallelogram (c) diamond (d) circle *(E · 5.4)*
+**Q20.** "Print the bill" is drawn in a: (a) rectangle (b) parallelogram (c) diamond (d) circle *(E · 5.4)*
 
-**Answer.** (b) parallelogram. *Why:* the parallelogram is for input and output.
+**Answer.** (b) parallelogram. *Why:* the parallelogram is for input and output; printing is output.
 
 **Q21.** "sum = a + b" is drawn in a: (a) rectangle (b) parallelogram (c) diamond (d) oval *(E · 5.4)*
 
