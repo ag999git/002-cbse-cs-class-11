@@ -90,9 +90,9 @@
 
 **Answer.** Built-in (always ready), in modules (import first, Chapter 16), user-defined (written with `def`, Class XII).
 
-**Q23.** What does `print()` give back? *(2 marks · 7.1–7.9)*
+**Q23.** What is the difference between showing a value and returning it? *(2 marks · 7.1–7.9)*
 
-**Answer.** None: its job is to show values, not to work something out.
+**Answer.** `print()` shows a value on the screen and gives back `None`, so nothing useful can be stored from it; `round(7.65)` returns 8, which can be stored in a name and used again.
 
 **Q24.** Why is a PIN code kept as a string? *(2 marks · 7.1–7.9)*
 

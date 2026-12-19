@@ -9,7 +9,7 @@
 | 1 | Ask Python for the types of the store's values (section 7.2) |
 | 2 | See 0.1 + 0.2, and an int with 302 digits (section 7.3) |
 | 3 | Keep Alice's row as a list and as a dictionary; read items (section 7.5) |
-| 4 | Test with `id()` what changes in place and what does not (section 7.6) |
+| 4 | Two names, then a new value for one; test with `id()` what changes in place and what does not (section 7.6) |
 | 5 | Type into `input()`; convert; work out a commission (sections 7.8–7.9) |
 | 6 | 15 tasks (predict, write the code, find the error), each with a self-check: Well done! or Not yet |
 

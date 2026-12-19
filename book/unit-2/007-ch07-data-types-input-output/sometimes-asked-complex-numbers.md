@@ -2,6 +2,12 @@
 
 *Chapter 7 · Sometimes asked. Section 7.3 shows how to write a complex number and how to add two. Question papers sometimes go further: the two parts of a complex number, the function complex(), and how Python shows the result.*
 
+## First, what a complex number is
+
+The third kind of number has no place in the owner's table, and you will rarely need it in Class XI. Still, you should know how to write one and how to recognise its type. A **complex** number has a real part and an imaginary part, written with a `j`: `3 + 4j`. In mathematics the square root of −1 is written *i*; Python uses `j`, the letter electrical engineers use (they keep *i* for electric current).
+
+Why two parts? An `int` or a `float` is a point on a line; a complex number is a point on a plane, with a real part and an imaginary part. So two complex numbers are added part by part, real with real and imaginary with imaginary: `(3 + 4j) + (1 + 2j)` is `(4+6j)`.
+
 ## The two parts: .real and .imag
 
 A complex number carries its two parts with it. You read them with a **dot** after the number's name, then the name of

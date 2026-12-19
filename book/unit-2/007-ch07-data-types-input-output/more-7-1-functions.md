@@ -1,8 +1,8 @@
 # Online for 7.1: functions
 
-*Chapter 7 · section 7.1. More on functions and how to call one.*
+*Chapter 7 · section 7.1. Two parts: where functions come from, and a voice assistant compared with a function call.*
 
-## Where functions come from
+## Explained: Where functions come from
 
 ![The three kinds of function, and where the book teaches each](../../assets/images/ch07/c07-fig-kinds-functions.png){ width="640" }
 

@@ -59,6 +59,12 @@ CELLS = [
     ('code', 'print(alice_list[3], alice_dict["full_time"])'),
     ('md', '## 4. Changed in place, or a new object? (section 7.6)\n\n`id()` gives an object\'s identity number. If it is '
            'the same before and after, the same object was changed.'),
+    ('md', '**Two names, then a new value** (Chapter 7 v17). The owner keeps last week\'s figure in a second name. '
+           '**Predict first:** after `sales = 50`, does `last_week` change too?'),
+    ('code', '# My prediction:\nsales = 45\nlast_week = sales      # a second name, the same object\nfirst_id = id(sales)\n'
+             'sales = 50             # a new value for sales\nprint(sales, last_week)\n'
+             'print(id(sales) == first_id, id(last_week) == first_id)'),
+    ('md', 'A new value moves only the tag `sales`; `last_week` still leads to the old 45. Now an item of a list:'),
     ('code', 'sales = 45\nfirst = id(sales)\nsales = 50\nprint(id(sales) == first)     # a new object?\n\n'
              'list_id = id(alice_list)\nalice_list[3] = False\nprint(id(alice_list) == list_id)   # the same object?'),
     ('error', 'name = "Alice"\nname[0] = "a"', 'TypeError'),
@@ -77,9 +83,9 @@ CELLS = [
     ('md', '### Part A: Predict the output (tasks 1–6)\n\nRead the program, **do not run it**, and type the output you '
            'expect as text, for example `answer_1 = "7 7.0"`.'),
 ]
-PRED = [(1, 'print(int(9.7), float(9))'), (2, 'print("4" * 3)'), (3, 'print(bool(""), bool(" "))'),
+PRED = [(1, 'print(int(9.7), float(9))'), (2, 'print("4" * 3)'), (3, 'print(bool("0.0"), bool([]))'),
         (4, 'row = ["Dave", 39, 40175.25, True]\nprint(row[1] + 1)'), (5, 'd = {"sales": 28}\nd["sales"] = 30\nprint(d["sales"])'),
-        (6, 'print(round(3.5), round(4.5))')]
+        (6, 'sales = 28\nlast_week = sales\nsales = 30\nprint(sales, last_week)')]
 for k, prog in PRED:
     CELLS += predict_task(k, prog)
 CELLS.append(('md', '### Part B: Write the code (tasks 7–11)'))
@@ -135,6 +141,7 @@ def main():
     n = sum(1 for c in CELLS if c[0] == 'check')
     C6.ok(out[False].count('Well done') == 0, 'a blank answer passed')
     C6.ok(out[True].count('Well done') == n == 15, f'{out[True].count("Well done")} of {n}')
+    C6.ok('50 45\nTrue False' not in out[True] and '50 45\nFalse True' in out[True], 'two names')
     C6.ok('0.30000000000000004' in out[True] and "<class 'str'>" in out[True] and 'Commission: Rs 1447.52' in out[True])
     (NB / FNAME).write_text(json.dumps(C6.to_nb(CELLS), ensure_ascii=False, indent=1), encoding='utf-8')
     print('wrote', FNAME, len(CELLS), 'cells;', n, 'self-checks')
@@ -146,7 +153,7 @@ def main():
          '| 1 | Ask Python for the types of the store\'s values (section 7.2) |\n'
          '| 2 | See 0.1 + 0.2, and an int with 302 digits (section 7.3) |\n'
          '| 3 | Keep Alice\'s row as a list and as a dictionary; read items (section 7.5) |\n'
-         '| 4 | Test with `id()` what changes in place and what does not (section 7.6) |\n'
+         '| 4 | Two names, then a new value for one; test with `id()` what changes in place and what does not (section 7.6) |\n'
          '| 5 | Type into `input()`; convert; work out a commission (sections 7.8–7.9) |\n'
          '| 6 | 15 tasks (predict, write the code, find the error), each with a self-check: Well done! or Not yet |\n\n'
          '## How to use it\n\n1. Run the first cells with **Shift + Enter**.\n2. **Predict first:** before running a cell '

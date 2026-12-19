@@ -57,12 +57,14 @@ BOXES = [
         ('c', ex('L = [45, 52]\ni = id(L)\nL[0] = 50\nprint(L, id(L) == i)')),
         ('c', ex('x = 45\ni = id(x)\nx = 50\nprint(x, id(x) == i)')),
         ('t', 'Mutable: <b>list, dict</b>. Immutable: int, float, complex, bool, <b>str, tuple</b>. '
-              '<code>name[0] = "a"</code> is a TypeError.'),
+              '<code>name[0] = "a"</code> is a TypeError. Two names, one list: after <code>b = a</code>, a change through '
+              '<code>b</code> shows through <code>a</code>; a new value for <code>b</code> moves only <code>b</code>.'),
     ]),
     ('print() and input() (7.7, 7.8)', [
         ('c', ex('result = print("Hi")\nprint(result)')),
         ('t', '<code>print()</code>: a space between values, a new line at the end; returns <code>None</code>. '
-              '<code>input(prompt)</code>: shows the prompt, waits for Enter, returns a <b>str</b>, always.'),
+              '<code>input(prompt)</code>: shows the prompt, waits for Enter, returns a <b>str</b>, always. '
+              '<code>raw_input()</code> was Python 2; in Python 3 it is a NameError.'),
     ]),
     ('Conversion (7.9)', [
         ('c', ex('print(int(7.9), int("16"), float("12.5"), str(2.5))')),

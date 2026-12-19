@@ -1,10 +1,10 @@
 # Online for 7.5: collections
 
-*Chapter 7 · section 7.5. More on the four collections, the mapping and the families of types.*
+*Chapter 7 · section 7.5. One linked page and six short notes for the section on collections.*
 
 | Online page | What you will find |
 |---|---|
-| [Sets](beyond-sets.md) | The fifth collection, not in the syllabus: no order, no repeats |
+| [Beyond syllabus: Sets](beyond-sets.md) | The fifth collection, not in the syllabus: no order, no repeats |
 
 ## Why a dictionary is called a mapping
 
@@ -36,6 +36,8 @@ Does a dictionary work both ways, like the paper map? A paper map does: from a p
     In Class XI Mathematics, a function links each element of one set to exactly one element of another, drawn as arrows, as in the figure above. A dictionary is such a function, written as pairs: it works one way, and one key cannot have two values (a key written twice keeps its last value).
 
 ## The families of types as sets
+
+![The built-in data types, with the chapter that teaches each; the mutable types in orange](../../assets/images/ch07/c07-v2-types-tree-v16-3.png){ width="720" }
 
 A family is a group of types that allow the same operations: every number can do arithmetic; every sequence has positions and `len()`; a mapping finds a value by its key. A family is like a **set** in Mathematics. The family *Numbers* is the set {`int`, `float`, `complex`}: every `int` is a number, but not every number is an `int`. The syllabus lists Boolean as a family of its own, but inside Python `bool` is a kind of `int` (section 7.4), so in the picture beside it `bool` sits inside `int`. *Where Python differs from Mathematics:* in Mathematics every whole number is also a real number, but in Python `5` is an `int`, not a `float`, because the two are stored differently.
 

@@ -9,6 +9,8 @@ import shutil
 from html import escape
 from pathlib import Path
 
+from chapter_map_page import built_url  # 19 Dec 2026: links inside raw HTML need the built address
+
 REPO = Path(__file__).resolve().parent.parent
 BOOK = REPO / 'book'
 PAGE = BOOK / 'unit-2' / '006-ch06-getting-started-with-python' / 'revise-chapter-map.md'
@@ -175,7 +177,7 @@ def concept_html(c, idea, points, analogy, mistake, exam, links, sec):
         rows.append(f'<p><span class="cm-tag cm-p">!</span> <b>Common mistake:</b> {md_inline(mistake)}</p>')
     if exam:
         rows.append(f'<p><b>Exam:</b> {escape(EX[exam])}</p>')
-    more = [f'book, section {sec}'] + [f'<a href="{t}">{escape(n)}</a>' for n, t in links]
+    more = [f'book, section {sec}'] + [f'<a href="{built_url(t)}">{escape(n)}</a>' for n, t in links]
     rows.append('<p class="cm-more"><b>Read more:</b> ' + ' · '.join(more) + '</p>')
     return (f'<div class="cm-row"><div class="cm-concept">{escape(c)}</div>'
             f'<div class="cm-detail">{"".join(rows)}</div></div>')

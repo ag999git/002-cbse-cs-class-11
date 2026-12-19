@@ -32,6 +32,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f"><code>int</code></div><div class="b">a whole number of any size (7.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Item</div><div class="b">one value inside a collection (7.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Key</div><div class="b">the name by which a dictionary finds a value (7.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f"><code>len()</code></div><div class="b">the built-in function that gives how many items a collection holds; a dictionary counts its pairs (7.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f"><code>list</code></div><div class="b">items in order in square brackets; mutable (7.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Mapping</div><div class="b">key: value pairs, each key leading to one value (7.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Mutable</div><div class="b">can be changed in place, keeping its identity (7.6).</div></div>
@@ -43,6 +44,8 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Prompt</div><div class="b">the message that tells the user what to type (7.8).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Return value</div><div class="b">the value a function gives back (7.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Sequence</div><div class="b">an ordered collection: items in numbered places (7.5).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Set</div><div class="b">an unordered collection in curly brackets with no repeats and no positions; In NCERT, not in the syllabus (7.5).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Significant digits</div><div class="b">the digits of a number that carry its value, from the first digit that is not 0 (7.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">String (<code>str</code>)</div><div class="b">text in quotes; a sequence (7.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Truth value</div><div class="b">whether a value counts as True or False (7.9).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f"><code>tuple</code></div><div class="b">items in order in round brackets; immutable (7.5).</div></div>
@@ -65,4 +68,8 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">input() returns</div><div class="b">a str, always</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">int(7.9)</div><div class="b">7: int() cuts off (explicit conversion can lose information)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Implicit conversion is also called</div><div class="b">coercion: 3 + 2.5 gives 5.5</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int or float? Three signs</div><div class="b">a point (7.0), an e (1e3) or a / (10 / 5) makes a float, even when the value is whole</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: true, false, none in find the error</div><div class="b">names, not values: NameError; correct them with the capital letter</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: differentiate mutable and immutable</div><div class="b">basis first (changed in place, same identity?), then list, dict | int, str, tuple</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int(&quot;abc&quot;) and int(None)</div><div class="b">ValueError (right type, wrong characters) and TypeError (type cannot be converted)</div></div>
 </div>

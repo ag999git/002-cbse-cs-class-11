@@ -25,6 +25,7 @@ Input,data that comes into a program while it runs (7.8).
 int,a whole number of any size (7.3).
 Item,one value inside a collection (7.2).
 Key,the name by which a dictionary finds a value (7.2).
+len(),the built-in function that gives how many items a collection holds; a dictionary counts its pairs (7.5).
 list,items in order in square brackets; mutable (7.5).
 Mapping,"key: value pairs, each key leading to one value (7.5)."
 Mutable,"can be changed in place, keeping its identity (7.6)."
@@ -36,6 +37,8 @@ Position (index),"an item's place in a sequence, from 0 (7.2)."
 Prompt,the message that tells the user what to type (7.8).
 Return value,the value a function gives back (7.1).
 Sequence,an ordered collection: items in numbered places (7.5).
+Set,"an unordered collection in curly brackets with no repeats and no positions; In NCERT, not in the syllabus (7.5)."
+Significant digits,"the digits of a number that carry its value, from the first digit that is not 0 (7.3)."
 String (str),text in quotes; a sequence (7.5).
 Truth value,whether a value counts as True or False (7.9).
 tuple,items in order in round brackets; immutable (7.5).
@@ -58,3 +61,7 @@ The id() test,"the same identity number: the same object, changed in place"
 input() returns,"a str, always"
 int(7.9),7: int() cuts off (explicit conversion can lose information)
 Implicit conversion is also called,coercion: 3 + 2.5 gives 5.5
+Exam Byte: int or float? Three signs,"a point (7.0), an e (1e3) or a / (10 / 5) makes a float, even when the value is whole"
+"Exam Byte: true, false, none in find the error","names, not values: NameError; correct them with the capital letter"
+Exam Byte: differentiate mutable and immutable,"basis first (changed in place, same identity?), then list, dict | int, str, tuple"
+"Exam Byte: int(""abc"") and int(None)","ValueError (right type, wrong characters) and TypeError (type cannot be converted)"

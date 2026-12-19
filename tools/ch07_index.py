@@ -9,14 +9,20 @@ D = ROOT / 'book' / 'unit-2' / '007-ch07-data-types-input-output'
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch07'
 
 PAGES = [  # (file, title, label, section)
-    ('revise-chapter-map.md', 'The whole chapter map', 'Revise', 'page 1'),
-    # v12 of the chapter (30 Nov 2026): one page per section, each opened by the section's QR code
+    # v17 of the chapter (19 Dec 2026): the nine section pages first, each opened by the section's QR code
     ('more-7-1-functions.md', 'Online for 7.1: functions', 'More', '7.1'),
+    ('more-7-2-data-types.md', 'Online for 7.2: data types', 'More', '7.2'),
     ('more-7-3-numbers.md', 'Online for 7.3: numbers', 'More', '7.3'),
+    ('more-7-4-true-false-none.md', 'Online for 7.4: True, False and None', 'More', '7.4'),
     ('more-7-5-collections.md', 'Online for 7.5: collections', 'More', '7.5'),
     ('more-7-6-mutable.md', 'Online for 7.6: mutable and immutable types', 'More', '7.6'),
+    ('more-7-7-print.md', 'Online for 7.7: print()', 'More', '7.7'),
+    ('more-7-8-input.md', 'Online for 7.8: input()', 'More', '7.8'),
     ('more-7-9-conversion.md', 'Online for 7.9: type conversion', 'More', '7.9'),
     ('practise-and-revise.md', 'Practise and revise', 'Practice', 'end of the chapter'),
+    ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Practice', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes', 'Revise', '7.3, 7.4, 7.6, 7.9'),
+    ('revise-chapter-map.md', 'The whole chapter map (online only)', 'Revise', 'the whole chapter'),
     ('helps-why-0-1-plus-0-2.md', 'Why 0.1 + 0.2 is not 0.3', 'Helps you understand', '7.3'),
     ('sometimes-asked-big-ints-big-floats.md', 'Big ints and big floats', 'Sometimes asked', '7.3'),
     ('sometimes-asked-complex-numbers.md', 'Complex numbers: .real, .imag, complex()', 'Sometimes asked', '7.3'),
@@ -42,13 +48,13 @@ NCERT = [
     ('5.7 Data types', '7.2 (why types; `type()`)'),
     ('5.7.1 Number (int, float, complex; bool)', '7.3; `bool` in 7.4'),
     ('5.7.2 Sequence (string, list, tuple)', '7.5 (a first look; Chapters 12 to 14 in full)'),
-    ('5.7.3 Set', 'Online only (not in the syllabus): the 7.5 page'),
+    ('5.7.3 Set', '7.5: two printed lines, *In NCERT* (not in the syllabus); more on the 7.5 page'),
     ('5.7.4 None', '7.4'),
     ('5.7.5 Mapping (dictionary)', '7.5 (a first look; Chapter 15 in full)'),
     ('5.7.6 Mutable and immutable data types', '7.6'),
     ('5.7.7 Deciding usage of data types', '7.5, the table of the four collections ("Choose it when")'),
     ('5.11 Input and output', '7.7 `print()`, 7.8 `input()`; `sep` and `end` in Chapter 10 (online now: this chapter\'s page)'),
-    ('5.12.1 Explicit conversion', '7.9'),
+    ('5.12.1 Explicit conversion', '7.9 (`chr()` and `ord()` named there; used in Chapter 12)'),
     ('5.12.2 Implicit conversion', 'Named in 7.9; taught in Chapter 8 with the operators'),
     ('(not a section in NCERT) Calling a function', '7.1, first, because every section uses `type()`, `print()`, `input()`'),
     ('(examples throughout NCERT) Complete programs', 'Chapter 8, section 8.8: six programs with steps (after the operators)'),
@@ -79,8 +85,11 @@ def main():
           'is taught.\n\n| NCERT Class XI, chapter 5 | In this book |\n|---|---|\n'
           + ''.join(f'| {a} | {b} |\n' for a, b in NCERT) +
           '\n## The chapter at a glance\n\n'
+          'The picture shows the sections and concepts of the chapter as printed up to v16 of the book. The '
+          '[whole chapter map](revise-chapter-map.md) has every concept of the current book, with everything about each.\n\n'
           f'![The opening map of Chapter 7](../../assets/images/ch07/{pic.name}){{ width="720" }}\n')
     (D / 'index.md').write_text(t, encoding='utf-8')
+    assert [f for f, *_ in PAGES[:9]] == sorted(f for f in (x.name for x in D.glob('more-7-*.md'))), 'section pages'
     print('wrote index.md:', len(PAGES) + 1, 'rows')
 
 

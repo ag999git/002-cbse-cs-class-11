@@ -57,14 +57,15 @@ print(ok)
 **Q5.** Find the error and correct it. *(M · 7.2–7.9)*
 
 ```python
-name = "Riya"
-name[0] = "P"
+price = "499"
+print(price * 2 + 1)
 ```
 
-**Answer.** Python stops with `TypeError: 'str' object does not support item assignment`. *Why:* a string cannot be changed in place; make a new string. *Correct:*
+**Answer.** Python stops with `TypeError: can only concatenate str (not "int") to str`. *Why:* price is a string: * repeats it, and + cannot join a string and an int. *Correct:*
 
 ```python
-name = "Priya"
+price = int("499")
+print(price * 2 + 1)
 ```
 
 **Q6.** Find the error and correct it. *(M · 7.2–7.9)*

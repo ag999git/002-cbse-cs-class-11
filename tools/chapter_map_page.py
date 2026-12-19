@@ -14,7 +14,7 @@ Reads, from the chapter folder of the book:
         Read: Link text -> page.md; Other text -> ../../get-started/x.md      (optional)
 Writes book/<unit>/<chapter folder>/revise-chapter-map.md and copies the opening-map picture.
 Checks: the details cover exactly the concepts of the map table, in order; every link points to a page that exists.
-Run from the repository:  python tools/chapter_map_page.py 1
+Run from the repository:  python tools/chapter_map_page.py 1   (add --nopicture for a chapter whose book prints no map)
 """
 import re
 import shutil
@@ -26,6 +26,17 @@ REPO = Path(__file__).resolve().parent.parent
 BOOK = REPO / 'book'
 CHAPTERS = REPO.parent.parent / '01-all-chapters-of-cbse-11'
 
+
+
+def built_url(t):
+    """19 Dec 2026: a link inside raw HTML is not converted by MkDocs, so "x.md" led nowhere on the built site.
+    The page is served at .../revise-chapter-map/, so "x.md" becomes "../x/" and "a/index.md" becomes "../a/"."""
+    path, _, frag = t.partition('#')
+    if path.endswith('index.md'):
+        path = path[:-len('index.md')]
+    elif path.endswith('.md'):
+        path = path[:-3] + '/'
+    return '../' + path + ('#' + frag if frag else '')
 
 def md_inline(s):
     parts = re.split(r'(`[^`]+`)', s)
@@ -89,13 +100,13 @@ def concept_html(name, d):
         rows.append(f'<p><span class="cm-tag cm-p">!</span> <b>Common mistake:</b> {md_inline(d["Mistake"])}</p>')
     if 'Exam' in d:
         rows.append(f'<p><b>Exam:</b> {md_inline(d["Exam"])}</p>')
-    more = [f'book, section {d["sec"]}'] + [f'<a href="{t}">{escape(n)}</a>' for n, t in d['links']]
+    more = [f'book, section {d["sec"]}'] + [f'<a href="{built_url(t)}">{escape(n)}</a>' for n, t in d['links']]
     rows.append('<p class="cm-more"><b>Read more:</b> ' + ' · '.join(more) + '</p>')
     return (f'<div class="cm-row"><div class="cm-concept">{escape(name)}</div>'
             f'<div class="cm-detail">{"".join(rows)}</div></div>')
 
 
-def build(n):
+def build(n, picture=True):
     folder = next(CHAPTERS.glob(f'ch{n:02d}-*'))
     # 30 Nov 2026: the newest version by NUMBER (v10 after v9), and the opening-map picture of the same version
     vnum = lambda p: [int(x) for x in re.findall(r'\d+', p.stem.split('-v')[-1])]
@@ -116,14 +127,19 @@ def build(n):
             assert (page_dir / t).resolve().exists(), f'{c}: link {t} does not exist'
     img_dir = BOOK / 'assets' / 'images' / f'ch{n:02d}'
     img_dir.mkdir(exist_ok=True)
-    shutil.copy(folder / 'images' / open_png, img_dir / open_png)
-    out = ['---', 'hide:', '  - toc', '---', '', f'# Chapter {n}: the whole map', '',
-           f'This is the map from the first page of Chapter {n}, {escape(title)}, with **everything about every '
-           'concept**. Below the picture, each section has its own map, read from left to right: the section, its '
-           'concepts, and for each concept the idea in one line, the key points, the analogy (**A**), the common '
-           'mistake (**!**), how often the exam asks it, and where to read more. Use it to revise before a test, or '
-           'to find where something was explained.', '',
-           f'![The opening map of Chapter {n}](../../assets/images/ch{n:02d}/{open_png})', '']
+    out = ['---', 'hide:', '  - toc', '---', '', f'# Chapter {n}: the whole map', '']
+    rest = ('the section, its concepts, and for each concept the idea in one line, the key points, the analogy '
+            '(**A**), the common mistake (**!**), how often the exam asks it, and where to read more. Use it to revise '
+            'before a test, or to find where something was explained.')
+    if picture:
+        shutil.copy(folder / 'images' / open_png, img_dir / open_png)
+        out += [f'This is the map from the first page of Chapter {n}, {escape(title)}, with **everything about every '
+                'concept**. Below the picture, each section has its own map, read from left to right: ' + rest, '',
+                f'![The opening map of Chapter {n}](../../assets/images/ch{n:02d}/{open_png})', '']
+    else:
+        # 19 Dec 2026: the book prints no map from this chapter's review on (rule 6.24; S1, S2); the map is online only
+        out += [f'This is the map of Chapter {n}, {escape(title)}, with **everything about every concept**. Each '
+                'section has its own map, read from left to right: ' + rest, '']
     if inward:
         items = []
         for concept, where in inward:
@@ -139,4 +155,4 @@ def build(n):
 
 
 if __name__ == '__main__':
-    build(int(sys.argv[1]))
+    build(int(sys.argv[1]), picture='--nopicture' not in sys.argv)

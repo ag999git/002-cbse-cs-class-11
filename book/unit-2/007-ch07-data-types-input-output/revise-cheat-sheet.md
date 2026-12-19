@@ -97,7 +97,7 @@ print(x, id(x) == i)
 
 *Output:* `50 False`
 
-Mutable: **list, dict**. Immutable: int, float, complex, bool, **str, tuple**. `name[0] = "a"` is a TypeError.
+Mutable: **list, dict**. Immutable: int, float, complex, bool, **str, tuple**. `name[0] = "a"` is a TypeError. Two names, one list: after `b = a`, a change through `b` shows through `a`; a new value for `b` moves only `b`.
 
 ## print() and input() (7.7, 7.8)
 
@@ -109,7 +109,7 @@ print(result)
 *Output:* `Hi
 None`
 
-`print()`: a space between values, a new line at the end; returns `None`. `input(prompt)`: shows the prompt, waits for Enter, returns a **str**, always.
+`print()`: a space between values, a new line at the end; returns `None`. `input(prompt)`: shows the prompt, waits for Enter, returns a **str**, always. `raw_input()` was Python 2; in Python 3 it is a NameError.
 
 ## Conversion (7.9)
 

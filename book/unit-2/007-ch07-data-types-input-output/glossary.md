@@ -29,6 +29,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **`int`**: a whole number of any size (7.3).
 - **Item**: one value inside a collection (7.2).
 - **Key**: the name by which a dictionary finds a value (7.2).
+- **`len()`**: the built-in function that gives how many items a collection holds; a dictionary counts its pairs (7.5).
 - **`list`**: items in order in square brackets; mutable (7.5).
 - **Mapping**: key: value pairs, each key leading to one value (7.5).
 - **Mutable**: can be changed in place, keeping its identity (7.6).
@@ -40,6 +41,8 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Prompt**: the message that tells the user what to type (7.8).
 - **Return value**: the value a function gives back (7.1).
 - **Sequence**: an ordered collection: items in numbered places (7.5).
+- **Set**: an unordered collection in curly brackets with no repeats and no positions; *In NCERT*, not in the syllabus (7.5).
+- **Significant digits**: the digits of a number that carry its value, from the first digit that is not 0 (7.3).
 - **String (`str`)**: text in quotes; a sequence (7.5).
 - **Truth value**: whether a value counts as True or False (7.9).
 - **`tuple`**: items in order in round brackets; immutable (7.5).

@@ -22,7 +22,9 @@ ECHO = ('import builtins\n_vals = iter({vals!r})\n'
 
 # the printed questions (Chapter 7 v9), so that none is repeated here
 PRINTED = {'int(13.25 + 4 / 2)', 'type(10 / 5)', 'round(2.5)', 'int(-7.9)', 'bool("")', 'bool("0")', 'int("12.5")',
-           'int("25") + 5', 'int("a")', 'int("Enter value for x:")', 'print("Total: " + 50)'}
+           'int("25") + 5', 'int("a")', 'int("Enter value for x:")', 'print("Total: " + 50)',
+           # added from Chapter 7 v17
+           'round(4.5)', 'bool(" ")', '"5" + "5"'}
 
 
 def ok(cond, msg=''):
@@ -140,7 +142,7 @@ def p01():
         o, a = opts(f'`{t}`', types)
         i += 1
         body += mcq_line(i, f'The type of `{lit}` is:', o, a, why + '.', 'E · 7.2–7.5')
-    exprs = [('round(4.5)', 'exact halves go to the even neighbour'), ('round(5.5)', 'exact halves go to the even neighbour'),
+    exprs = [('round(6.5)', 'exact halves go to the even neighbour'), ('round(5.5)', 'exact halves go to the even neighbour'),
              ('int(-3.99)', 'int() cuts off the fraction, towards 0'), ('float("3")', 'float() of a whole number gives a point'),
              ('bool([])', 'an empty list counts as False'), ('bool([[]])', 'the list holds one item (an empty list), so it is not empty'),
              ('str(3.0)', 'str() writes the float as Python shows it'), ('len("New Delhi")', 'the space is a character too'),
@@ -198,13 +200,13 @@ def p02():
         ('`len([3, 6, 9, 12])` is ______.', '`4`', 'four items.', 'E · 7.5'),
         ('`type(2 ** 100)` is ______.', "`<class 'int'>`", 'an int has no size limit.', 'E · 7.3'),
         ('`1e2` is the float ______.', '`100.0`', '1 × 10².', 'E · 7.3'),
-        ('`bool(" ")` is ______.', '`True`', 'a space is a character: the string is not empty.', 'M · 7.9'),
+        ('`bool("0.0")` is ______.', '`True`', 'the string holds three characters, so it is not empty; only the empty string is False.', 'M · 7.9'),
         ('`round(3.14159, 3)` is ______.', '`3.142`', 'three digits after the point.', 'E · 7.1'),
         ('`abs(-15)` is ______.', '`15`', 'the distance from 0.', 'E · 7.1'),
         ('`(3 + 4j) + (2 - 1j)` is ______.', '`(5+3j)`', 'real with real, imaginary with imaginary.', 'M · 7.3'),
         ('`{"a": 1, "a": 2}["a"]` is ______.', '`2`', 'a key written twice keeps its last value.', 'H · 7.5'),
         ('The function that converts a value to text is ______.', '`str()`', 'it works on every value.', 'E · 7.9'),
-        ('`"5" + "5"` is ______, not 10.', "`'55'`", '+ joins two strings.', 'E · 7.2'),
+        ('`"7" * 3` is ______, not 21.', "`'777'`", '* with a string and an int repeats the string.', 'E · 7.2'),
         ('The message that tells a user what to type is called the ______.', 'prompt', 'the text in the brackets of input().', 'E · 7.8'),
         ('A value that is very close to the true value but not equal to it is an ______.', 'approximation', 'as most floats are.', 'E · 7.3'),
         ('`int("  7  ")` is ______.', '`7`', 'spaces at the two ends are allowed.', 'M · 7.9'),
@@ -325,7 +327,7 @@ def p05():
         ('Which values count as False?', 'Zero (0, 0.0), the empty string, None, False, and an empty list, tuple or dictionary.'),
         ('What is a function call? Name its parts in `round(2.718, 2)`.', 'Using a function: its name `round`, brackets, and the arguments `2.718` and `2`; the return value 2.72 takes the place of the call.'),
         ('What are the three kinds of function?', 'Built-in (always ready), in modules (import first, Chapter 16), user-defined (written with `def`, Class XII).'),
-        ('What does `print()` give back?', 'None: its job is to show values, not to work something out.'),
+        ('What is the difference between showing a value and returning it?', '`print()` shows a value on the screen and gives back `None`, so nothing useful can be stored from it; `round(7.65)` returns 8, which can be stored in a name and used again.'),
         ('Why is a PIN code kept as a string?', 'Nobody does arithmetic with it, and as a number a leading 0 would be lost.'),
         ('Why do apps keep money in paise?', 'A float such as 10.10 is stored only approximately; 1010 paise, an int, is exact.'),
     ]
@@ -476,7 +478,7 @@ def p10():
         ('print("Total: " + 75)', [], 'print("Total: " + str(75))', '+ cannot join a str and an int; convert, or use a comma.'),
         ('x = int("3.5")', [], 'x = float("3.5")', 'int() of a string needs a whole number.'),
         ('ok = true\nprint(ok)', [], 'ok = True\nprint(ok)', 'true is an unknown name; the value is True.'),
-        ('name = "Riya"\nname[0] = "P"', [], 'name = "Priya"', 'a string cannot be changed in place; make a new string.'),
+        ('price = "499"\nprint(price * 2 + 1)', [], 'price = int("499")\nprint(price * 2 + 1)', 'price is a string: * repeats it, and + cannot join a string and an int.'),
         ('t = (1, 2, 3)\nt[0] = 5', [], 't = (5, 2, 3)', 'a tuple cannot be changed; make a new tuple.'),
         ('d = {"a": 1}\nprint(d[0])', [], 'd = {"a": 1}\nprint(d["a"])', 'a dictionary is read by key, not position.'),
         ('L = [1, 2, 3]\nprint(L[3])', [], 'L = [1, 2, 3]\nprint(L[2])', 'positions are 0, 1, 2: position 3 does not exist.'),

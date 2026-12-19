@@ -50,9 +50,9 @@
 
 **Answer.** `100.0`. *Why:* 1 × 10².
 
-**Q13.** `bool(" ")` is ______. *(M · 7.9)*
+**Q13.** `bool("0.0")` is ______. *(M · 7.9)*
 
-**Answer.** `True`. *Why:* a space is a character: the string is not empty.
+**Answer.** `True`. *Why:* the string holds three characters, so it is not empty; only the empty string is False.
 
 **Q14.** `round(3.14159, 3)` is ______. *(E · 7.1)*
 
@@ -74,9 +74,9 @@
 
 **Answer.** `str()`. *Why:* it works on every value.
 
-**Q19.** `"5" + "5"` is ______, not 10. *(E · 7.2)*
+**Q19.** `"7" * 3` is ______, not 21. *(E · 7.2)*
 
-**Answer.** `'55'`. *Why:* + joins two strings.
+**Answer.** `'777'`. *Why:* * with a string and an int repeats the string.
 
 **Q20.** The message that tells a user what to type is called the ______. *(E · 7.8)*
 

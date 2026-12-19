@@ -109,7 +109,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0626 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-2/006-ch06-getting-started-with-python/revise-chapter-map.md |
 | 0627 | Practice | Program flowcharts | Questions with answers | **Flowcharts of the programs.** | unit-2/006-ch06-getting-started-with-python/practice-flowcharts-of-the-programs.md |
 | 0701 | Index | All online pages | Start | **In Chapter 6 you wrote your first statements | unit-2/007-ch07-data-types-input-output/index.md |
-| 0702 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-2/007-ch07-data-types-input-output/revise-chapter-map.md |
+| 0702 | Revise | Whole chapter map | Start (out of print from Chapter 7 v17; page kept) | **The map of this chapter, online.** | unit-2/007-ch07-data-types-input-output/revise-chapter-map.md |
 | 0703 | Helps you understand | Why 0.1 + 0.2 | 7.3 | A Python float has the same problem, in binary. | unit-2/007-ch07-data-types-input-output/helps-why-0-1-plus-0-2.md |
 | 0704 | Sometimes asked | Big ints, floats | 7.3 | What does overflow mean? In C and Java | unit-2/007-ch07-data-types-input-output/sometimes-asked-big-ints-big-floats.md |
 | 0705 | Sometimes asked | Complex numbers | 7.3 | The third kind of number has no place in the owner's table | unit-2/007-ch07-data-types-input-output/sometimes-asked-complex-numbers.md |
@@ -117,7 +117,7 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0707 | Sometimes asked | More conversions | 7.9 | One last point. Sometimes Python converts by itself | unit-2/007-ch07-data-types-input-output/sometimes-asked-more-conversions.md |
 | 0708 | Explained | Two names, one list | 7.6 | **Online: "Two names, one list".** | unit-2/007-ch07-data-types-input-output/explained-two-names-one-list.md |
 | 0709 | Beyond syllabus | Sets | 7.5 | There is one more collection you may meet: the **set**. | unit-2/007-ch07-data-types-input-output/beyond-sets.md |
-| 0710 | Compare | Types in Java | 7.4 | You may ask: could I give `true` a value, then? | unit-2/007-ch07-data-types-input-output/compare-types-in-java-and-javascript.md |
+| 0710 | Compare | Types in Java | 7.4 (out of print from Chapter 7 v17: linked from the 7.4 page; page kept) | You may ask: could I give `true` a value, then? | unit-2/007-ch07-data-types-input-output/compare-types-in-java-and-javascript.md |
 | 0711 | Practice | Ten more programs | 8.8 (was 7.10; moved 1 Dec 2026, not printed) | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/practice-ten-more-programs.md |
 | 0712 | Practice | Colab notebook | Chapter 7, the whole chapter (not printed; stays with Chapter 7 on 1 Dec 2026) | (not printed: linked from the Chapter 7 index) | unit-2/007-ch07-data-types-input-output/practice-colab-notebook.md |
 | 0713 | Practice | About 300 questions | Questions with answers | These questions are for **learning** | unit-2/007-ch07-data-types-input-output/questions/index.md |
@@ -129,6 +129,11 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0719 | Online | More on 7.9 | 7.9 | **Online for 7.9:** | unit-2/007-ch07-data-types-input-output/more-7-9-conversion.md |
 | 0720 | Online | Programs, now 8.8 | 8.8 (was 7.10; printed only in Chapter 7 v15 check copies; Chapter 8 gets its own codes) | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md |
 | 0721 | Practice | Practise, revise | End | **Practise and revise online.** | unit-2/007-ch07-data-types-input-output/practise-and-revise.md |
+| 0722 | Online | More on 7.1 | 7.1 | **Online for 7.1.** | unit-2/007-ch07-data-types-input-output/more-7-1-functions.md |
+| 0723 | Online | More on 7.2 | 7.2 | **Online for 7.2.** | unit-2/007-ch07-data-types-input-output/more-7-2-data-types.md |
+| 0724 | Online | More on 7.4 | 7.4 | **Online for 7.4.** | unit-2/007-ch07-data-types-input-output/more-7-4-true-false-none.md |
+| 0725 | Online | More on 7.7 | 7.7 | **Online for 7.7.** | unit-2/007-ch07-data-types-input-output/more-7-7-print.md |
+| 0726 | Online | More on 7.8 | 7.8 | **Online for 7.8.** | unit-2/007-ch07-data-types-input-output/more-7-8-input.md |
 | 0801 | Index | All online pages | Start | **In Chapter 7 you met the kinds of value | unit-2/008-ch08-operators-and-expressions/index.md |
 | 0802 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-2/008-ch08-operators-and-expressions/revise-chapter-map.md |
 | 0803 | Online | More on 8.2 | 8.2 | **Online for 8.2:** | unit-2/008-ch08-operators-and-expressions/more-8-2-arithmetic.md |
