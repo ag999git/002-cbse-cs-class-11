@@ -1,14 +1,18 @@
 # Online for 8.2: arithmetic operators
 
-*Chapter 8 · section 8.2. The lift in colour, other names, floats, negative divisors and the bitwise operators.*
+*Chapter 8 · section 8.2. Five items for the section on arithmetic operators: the lift in colour, other names, `//` and `%` with floats, a negative divisor, and the bitwise operators.*
 
-## The lift with basements, in colour
+*The book's picture for this section, larger:*
+
+![17 // 5 and 17 % 5: 17 shirts packed 5 to a box give 3 full boxes and 2 shirts left over](../../assets/images/ch08/c08-w1-floor-mod-v10-2.png){ width="480" }
+
+## See it: The lift in colour
 
 ![The lift with basements: // goes down to the floor at or below the exact answer](../../assets/images/ch08/c08-lift-colour.png){ width="560" }
 
 **Reading the picture.** The exact answer of −7 ÷ 2 is −3.5, between basement 3 and basement 4. `//` always takes the lift **down** to the floor at or below the exact answer, so `-7 // 2` is −4. For 3.5 the floor below is 3, so for positive numbers nothing looks strange.
 
-## Other names of the operators
+## Explained: Other names of the operators
 
 Books and papers use more than one name for some operators. All are right.
 
@@ -22,7 +26,7 @@ Books and papers use more than one name for some operators. All are right.
 | `%` | modulus | modulo, remainder |
 | `**` | exponent | exponentiation, power |
 
-## `//` and `%` with floats
+## Explained: `//` and `%` with floats
 
 If either operand is a `float`, `//` and `%` give a `float`. The floor and the remainder work as with whole numbers.
 
@@ -39,7 +43,7 @@ If either operand is a `float`, `//` and `%` give a `float`. The floor and the r
 
 The last answer is not exactly 1.2: 7.2 cannot be stored exactly in binary, so a tiny error shows (section 7.3). Round such a result before you show it.
 
-## `%` and `//` with a negative divisor
+## Explained: A negative divisor
 
 One rule always holds: `a == (a // b) * b + a % b`. `//` goes down; the remainder is what is left, and it **takes the sign of the divisor** `b`.
 
@@ -56,7 +60,7 @@ One rule always holds: `a == (a // b) * b + a % b`. `//` goes down; the remainde
 
 For 7 and −2: the exact answer is −3.5, so `7 // -2` goes down to −4; then (−4) × (−2) is 8, and 7 is 1 less than 8, so `7 % -2` is −1. C and Java give 1 here, because they cut towards 0 (section 8.2 of the book).
 
-## Bitwise operators *(beyond the syllabus; sometimes asked in older papers)*
+## Beyond the syllabus: Bitwise operators *(sometimes asked in older papers)*
 
 These operators work on the **bits** of whole numbers, one pair of bits at a time: the gates of Chapter 3 on the binary numbers of Chapter 4. `bin()` shows a number in binary.
 

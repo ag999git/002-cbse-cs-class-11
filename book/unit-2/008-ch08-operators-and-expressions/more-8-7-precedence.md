@@ -1,8 +1,8 @@
 # Online for 8.7: precedence and evaluation
 
-*Chapter 8 · section 8.7. The full table, kinds of expression, type promotion and divmod().*
+*Chapter 8 · section 8.7. Five items for the section on precedence: the full table, kinds of expression, type promotion, `divmod()`, and the Expression stepper.*
 
-## The full precedence table
+## Explained: The full precedence table
 
 The book's Table 8.7 has the operators of the syllabus. Here they are with the bitwise operators (section 8.2 online) in their places, from Python's own reference, highest first.
 
@@ -37,7 +37,7 @@ True
 
 Read them with the table: `-2 ** 2` is `-(2 ** 2)`, because `**` is stronger than the unary minus; `1 + 2 << 1` is `(1 + 2) << 1`; and `&` is stronger than `==`, so `5 & 3 == 1` means `(5 & 3) == 1`. When in doubt, write brackets.
 
-## Kinds of expression
+## Explained: Kinds of expression
 
 An expression is named after its operators. The smallest parts are **atoms**: names, literals, and values in brackets.
 
@@ -52,7 +52,7 @@ An expression is named after its operators. The smallest parts are **atoms**: na
 
 (with `price = 499.0`, `qty = 2`, `total = 1500`, `member = False`)
 
-## Type promotion
+## Explained: Type promotion
 
 When two numbers of different types meet, the narrower one is converted to the wider: `bool` → `int` → `float` → `complex`. Nothing is lost.
 
@@ -67,7 +67,7 @@ When two numbers of different types meet, the narrower one is converted to the w
 <class 'float'>
 ```
 
-## `divmod()`: both answers at once *(sometimes asked)*
+## Sometimes asked: `divmod()`, both answers at once
 
 `divmod(a, b)` gives the quotient and the remainder together, as a pair in round brackets (a tuple, Chapter 14): `(a // b, a % b)`.
 
@@ -83,7 +83,7 @@ When two numbers of different types meet, the narrower one is converted to the w
 5
 ```
 
-## Try any expression
+## See it: Try any expression
 
 The [Expression stepper](see-it-expression-stepper.md) works out any expression of this chapter one step at a time.
 

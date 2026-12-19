@@ -199,6 +199,8 @@ plugins:
         'q/0808.md': 'unit-2/008-ch08-operators-and-expressions/more-8-7-precedence.md'
         'q/0809.md': 'unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md'
         'q/0810.md': 'unit-2/008-ch08-operators-and-expressions/practise-and-revise.md'
+        'q/0811.md': 'unit-2/008-ch08-operators-and-expressions/more-8-1-operators.md'
+        'q/0812.md': 'unit-2/008-ch08-operators-and-expressions/more-8-5-augmented.md'
         'q/0901.md': 'unit-2/009-ch09-conditional-statements/index.md'
         'q/0902.md': 'unit-2/009-ch09-conditional-statements/revise-chapter-map.md'
         'q/0903.md': 'unit-2/009-ch09-conditional-statements/more-9-2-blocks.md'

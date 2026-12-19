@@ -1,8 +1,8 @@
 # Online for 8.3: relational operators
 
-*Chapter 8 · section 8.3. Strings compared, more; drills; values of different types; floats.*
+*Chapter 8 · section 8.3. Four items for the section on relational operators: how strings are compared, twenty drills, values of different types, and floats with a tolerance.*
 
-## How strings are compared
+## Explained: How strings are compared
 
 Python compares two strings character by character, from the left, by the **code** of each character (Chapter 4); the first difference decides. `ord()` gives a character's code (Chapter 12 uses it more).
 
@@ -11,6 +11,42 @@ Python compares two strings character by character, from the left, by the **code
 | Code | 32 | 48 | 57 | 65 | 90 | 97 | 122 |
 
 So: a space comes before every digit and letter; digits come before capitals; capitals come before small letters. And a string that is the start of a longer one is the smaller: `"app" < "apple"`.
+
+**Every code from the space to `z`.** Read down each pair of columns. The smaller code comes first in a comparison, so `"#" < "A"` and `"Z" < "_" < "a"`.
+
+| Char | Code | Char | Code | Char | Code |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| (space) | 32 | `?` | 63 | `^` | 94 |
+| `!` | 33 | `@` | 64 | `_` | 95 |
+| `"` | 34 | `A` | 65 | `` ` `` | 96 |
+| `#` | 35 | `B` | 66 | `a` | 97 |
+| `$` | 36 | `C` | 67 | `b` | 98 |
+| `%` | 37 | `D` | 68 | `c` | 99 |
+| `&` | 38 | `E` | 69 | `d` | 100 |
+| `'` | 39 | `F` | 70 | `e` | 101 |
+| `(` | 40 | `G` | 71 | `f` | 102 |
+| `)` | 41 | `H` | 72 | `g` | 103 |
+| `*` | 42 | `I` | 73 | `h` | 104 |
+| `+` | 43 | `J` | 74 | `i` | 105 |
+| `,` | 44 | `K` | 75 | `j` | 106 |
+| `-` | 45 | `L` | 76 | `k` | 107 |
+| `.` | 46 | `M` | 77 | `l` | 108 |
+| `/` | 47 | `N` | 78 | `m` | 109 |
+| `0` | 48 | `O` | 79 | `n` | 110 |
+| `1` | 49 | `P` | 80 | `o` | 111 |
+| `2` | 50 | `Q` | 81 | `p` | 112 |
+| `3` | 51 | `R` | 82 | `q` | 113 |
+| `4` | 52 | `S` | 83 | `r` | 114 |
+| `5` | 53 | `T` | 84 | `s` | 115 |
+| `6` | 54 | `U` | 85 | `t` | 116 |
+| `7` | 55 | `V` | 86 | `u` | 117 |
+| `8` | 56 | `W` | 87 | `v` | 118 |
+| `9` | 57 | `X` | 88 | `w` | 119 |
+| `:` | 58 | `Y` | 89 | `x` | 120 |
+| `;` | 59 | `Z` | 90 | `y` | 121 |
+| `<` | 60 | `[` | 91 | `z` | 122 |
+| `=` | 61 | `\` | 92 |  |  |
+| `>` | 62 | `]` | 93 |  |  |
 
 ```pycon
 >>> "Hello" <= "hello"
@@ -27,7 +63,7 @@ True
 32
 ```
 
-## Twenty drills (decided by Python)
+## Practice: Twenty drills (decided by Python)
 
 Cover the answer, decide, then check.
 
@@ -54,7 +90,7 @@ Cover the answer, decide, then check.
 | 19 | `"b" > "abc"` | `True` | b (98) is after a (97); the length does not matter |
 | 20 | `"Z" < "a"` | `True` | Z (90) before a (97) |
 
-## Comparing values of different types
+## Explained: Values of different types
 
 Numbers of different types compare by value; a string and a number are never equal, and `<` between them is an error.
 
@@ -69,7 +105,7 @@ False
 TypeError: '<' not supported between instances of 'str' and 'int'
 ```
 
-## Comparing floats with a tolerance
+## Explained: Comparing floats with a tolerance
 
 `0.1 + 0.2 == 0.3` is `False` (section 7.3). Ask instead whether the two values are closer than a small tolerance:
 

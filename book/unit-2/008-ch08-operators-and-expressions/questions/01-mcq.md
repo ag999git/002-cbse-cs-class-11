@@ -68,13 +68,13 @@
 
 **Answer.** (c) `0.0`. *Why:* Zero is false; `"0"`, `[0]` and `" "` are not empty, so they count as true.
 
-**Q17.** Python converts `int` to `float` by itself in `3 + 2.5`. This is called: (a) explicit conversion (b) type promotion (coercion) (c) casting (d) rounding *(M · 8.7)*
+**Q17.** Python converts `int` to `float` by itself in `4 + 0.5`. This is called: (a) explicit conversion (b) type promotion (coercion) (c) casting (d) rounding *(M · 8.7)*
 
 **Answer.** (b) type promotion (coercion). *Why:* Implicit conversion to the wider type: type promotion, or coercion.
 
-**Q18.** Which of these stops with a `TypeError`? (a) `"5" * 3` (b) `"5" + "3"` (c) `"5" + 3` (d) `5 + 3.0` *(E · 8.7)*
+**Q18.** Which of these stops with a `TypeError`? (a) `"5" * 3` (b) `"5" + "3"` (c) `"10" + 5` (d) `5 + 3.0` *(E · 8.7)*
 
-**Answer.** (c) `"5" + 3`. *Why:* Python never mixes text and numbers by itself.
+**Answer.** (c) `"10" + 5`. *Why:* Python never mixes text and numbers by itself.
 
 **Q19.** Which is an operand in `total = price * qty`? (a) `*` (b) `=` (c) `qty` (d) the whole line *(E · 8.1)*
 

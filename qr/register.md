@@ -135,15 +135,17 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0725 | Online | More on 7.7 | 7.7 | **Online for 7.7.** | unit-2/007-ch07-data-types-input-output/more-7-7-print.md |
 | 0726 | Online | More on 7.8 | 7.8 | **Online for 7.8.** | unit-2/007-ch07-data-types-input-output/more-7-8-input.md |
 | 0801 | Index | All online pages | Start | **In Chapter 7 you met the kinds of value | unit-2/008-ch08-operators-and-expressions/index.md |
-| 0802 | Revise | Whole chapter map | Start | **The map of this chapter, online.** | unit-2/008-ch08-operators-and-expressions/revise-chapter-map.md |
+| 0802 | Revise | Whole chapter map | Start (out of print from Chapter 8 v11; page kept) | **The map of this chapter, online.** | unit-2/008-ch08-operators-and-expressions/revise-chapter-map.md |
 | 0803 | Online | More on 8.2 | 8.2 | **Online for 8.2:** | unit-2/008-ch08-operators-and-expressions/more-8-2-arithmetic.md |
 | 0804 | Online | More on 8.3 | 8.3 | **Online for 8.3:** | unit-2/008-ch08-operators-and-expressions/more-8-3-relational.md |
 | 0805 | Online | More on 8.4 | 8.4 | **Online for 8.4:** | unit-2/008-ch08-operators-and-expressions/more-8-4-logical.md |
 | 0806 | Online | More on 8.6 | 8.6 | **Online for 8.6:** | unit-2/008-ch08-operators-and-expressions/more-8-6-identity.md |
 | 0807 | See it | Expression stepper | 8.7 | BODMAS is not new to you. | unit-2/008-ch08-operators-and-expressions/see-it-expression-stepper.md |
 | 0808 | Online | More on 8.7 | 8.7 | **Online for 8.7:** | unit-2/008-ch08-operators-and-expressions/more-8-7-precedence.md |
-| 0809 | Online | More on 8.8 | 8.8 | What does a complete program look like? | unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md |
+| 0809 | Online | More on 8.8 | 8.8 | **Online for 8.8.** | unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md |
 | 0810 | Practice | Practise, revise | End | **Practise and revise online.** | unit-2/008-ch08-operators-and-expressions/practise-and-revise.md |
+| 0811 | Online | More on 8.1 | 8.1 | **Online for 8.1.** | unit-2/008-ch08-operators-and-expressions/more-8-1-operators.md |
+| 0812 | Online | More on 8.5 | 8.5 | **Online for 8.5.** | unit-2/008-ch08-operators-and-expressions/more-8-5-augmented.md |
 | 0901 | Index | All online pages | Start | **Until now, every program you wrote | unit-2/009-ch09-conditional-statements/index.md |
 | 0902 | Revise | Whole chapter map | End | **The map of this chapter, online.** | unit-2/009-ch09-conditional-statements/revise-chapter-map.md |
 | 0903 | Online | More on 9.2 | 9.2 | **Online for 9.2:** | unit-2/009-ch09-conditional-statements/more-9-2-blocks.md |

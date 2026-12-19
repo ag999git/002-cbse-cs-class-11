@@ -4,6 +4,7 @@ Binary operator,"an operator with two operands, one on each side, such as + in 3
 Condition,"an expression whose value is True or False, such as total > 999 (8.3)."
 Evaluation,working out the value of an expression (8.7).
 Exponent,"(**) power, also called exponentiation: 2 ** 3 is 2 × 2 × 2 (8.2)."
+Expression,"values, names and operators that Python works out to one value; a value alone (100) or a name alone (price) is an expression too, but an operator alone is not (8.1)."
 Floor division,"(//, also called integer division) division that gives the whole number at or below the exact answer (8.2)."
 Identity operator,is or is not: asks whether two names are tied to the same object (8.6).
 Implicit conversion,"(coercion) a conversion Python makes by itself, such as int to float in 3 + 2.5 (8.7)."
@@ -32,3 +33,11 @@ x++ in Python,a SyntaxError: write x += 1
 is or ==?,== for values; is for None (x is None)
 The precedence levels,"( ), , unary,  / // %, + -, comparisons, not, and, or"
 Type promotion,bool → int → float → complex: 3 + 2.5 is 5.5
+"int(""ff"", 16) and int(""101"", 2)",255 and 5: int() reads a number in another base
+"s = ""ab""; s = 3","s is ""ababab"": = with a string repeats it"
+"An operator alone, such as +",not an expression: a SyntaxError
+++x in Python,runs and changes nothing: two unary pluses
+Exam Byte: not is weaker than ==,"not 3 == 4 is not (3 == 4), True; 3 == not 4 is a SyntaxError"
+"Exam Byte: and before or, always",True or False and False is True or (False and False): True
+"Exam Byte: """" in ""Riya""","True: the empty string is in every string (but not in [""S"", ""M""])"
+Exam Byte: convert before you calculate,"input() gives a str: ""5""  2 is ""55"", not 10"

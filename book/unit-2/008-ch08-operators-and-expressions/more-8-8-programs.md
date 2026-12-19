@@ -1,37 +1,19 @@
 # Online for 8.8: complete programs
 
-*Chapter 8 · section 8.8. More programs to read, run and change. (Until 1 Dec 2026 these programs were section 7.10 of Chapter 7.)*
+*Chapter 8 · section 8.8. Three items for the section on complete programs: more programs, the flowcharts of the programs, and the Colab notebook. (Until 1 Dec 2026 these programs were section 7.10 of Chapter 7.)*
 
 | Online page | What you will find |
 |---|---|
-| [Ten more programs](practice-ten-more-programs.md) | Input, process, output: each with its steps, flowchart and run |
-| [Programs notebook](practice-colab-notebook.md) | Run and change the programs of section 8.8 in your browser |
-| [More programs, below](#more-programs) | A staff member's commission; the cost of petrol for a trip |
-| [Kilometres to miles](practice-ten-more-programs.md#4-kilometres-to-miles) | Program 4 of the ten more |
+| [Practice: More programs, below](#practice-more-programs) | A staff member's commission and the cost of petrol for a trip, each with its flowchart and a run |
+| [Practice: Ten more programs](practice-ten-more-programs.md) | Input, process, output: each with its steps, flowchart and run (kilometres to miles is number 4) |
+| [Practice: Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter and of its questions as a flowchart with its line numbers, and what Python does line by line |
+| [Try it: the Colab notebook](practice-colab-notebook.md) | Run and change the programs of section 8.8 in your browser |
 
-## Flowcharts of Programs 2 to 5
+*The book's picture of Program 6, larger:*
 
-The book prints the flowcharts of Program 1 (the bill) and Program 6 (swap), which has a shape of its own. Programs 2 to 5 have the same shape as Program 1: five boxes from Start to Stop. Here are their flowcharts; the boxes have the numbers of the steps printed beside each program.
+![The swap with a third name: the value that changes at each line is orange](../../assets/images/ch08/c08-w3-swap-third-v10-2.png){ width="720" }
 
-### Program 2: simple and compound interest
-
-![Program 2: simple and compound interest: the flowchart](../../assets/images/ch08/c08-flow-interest.png){ width="252" }
-
-### Program 3: Celsius to Fahrenheit
-
-![Program 3: Celsius to Fahrenheit: the flowchart](../../assets/images/ch08/c08-flow-celsius.png){ width="229" }
-
-### Program 4: balls into overs
-
-![Program 4: balls into overs: the flowchart](../../assets/images/ch08/c08-flow-overs.png){ width="225" }
-
-### Program 5: the digits of a three-digit number
-
-![Program 5: the digits of a three-digit number: the flowchart](../../assets/images/ch08/c08-flow-digits.png){ width="225" }
-
-**Reading the figures.** Only what is inside the boxes changes; the shape, input, process, output between Start and Stop, is the skeleton of every program in this section. From Chapter 9 on, decisions add branches to it.
-
-## More programs
+## Practice: More programs
 
 ### A staff member's commission
 

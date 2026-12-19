@@ -286,28 +286,29 @@ line 4 rounds the total to two places, the paise, before showing it.
 
 
 def section_page():
-    t = ('# Online for 8.8: complete programs\n\n*Chapter 8 · section 8.8. More programs to read, run and change. '
-         '(Until 1 Dec 2026 these programs were section 7.10 of Chapter 7.)*\n\n'
+    # 19 Dec 2026, book v11 (plan ch08-online-plan-v11-1.md, O-B, O-D, O-H): the page has the three items its printed
+    # "Online for 8.8" paragraph names; the flowcharts of Programs 2-5 are printed in v11, and every program of the
+    # chapter is drawn on practice-flowcharts-of-the-programs.md (tools/ch08_flow.py); W3 of the book, larger
+    import shutil
+    w3 = 'c08-w3-swap-third-v10-2.png'
+    shutil.copy(ROOT.parent.parent / '01-all-chapters-of-cbse-11' / 'ch08-operators-and-expressions' / 'images' / w3, IMG / w3)
+    t = ('# Online for 8.8: complete programs\n\n*Chapter 8 · section 8.8. Three items for the section on complete '
+         'programs: more programs, the flowcharts of the programs, and the Colab notebook. (Until 1 Dec 2026 these '
+         'programs were section 7.10 of Chapter 7.)*\n\n'
          '| Online page | What you will find |\n|---|---|\n'
-         '| [Ten more programs](practice-ten-more-programs.md) | Input, process, output: each with its steps, flowchart and run |\n'
-         '| [Programs notebook](practice-colab-notebook.md) | Run and change the programs of section 8.8 in your browser |\n'
-         '| [More programs, below](#more-programs) | A staff member\'s commission; the cost of petrol for a trip |\n'
-         '| [Kilometres to miles](practice-ten-more-programs.md#4-kilometres-to-miles) | Program 4 of the ten more |\n\n'
-         '## Flowcharts of Programs 2 to 5\n\nThe book prints the flowcharts of Program 1 (the bill) and Program 6 (swap), '
-         'which has a shape of its own. Programs 2 to 5 have the same shape as Program 1: five boxes from Start to Stop. '
-         'Here are their flowcharts; the boxes have the numbers of the steps printed beside each program.\n\n')
-    for name, title, steps, types, vals, want in FLOWS:
+         '| [Practice: More programs, below](#practice-more-programs) | A staff member\'s commission and the cost of petrol for a trip, each with its flowchart and a run |\n'
+         '| [Practice: Ten more programs](practice-ten-more-programs.md) | Input, process, output: each with its steps, flowchart and run (kilometres to miles is number 4) |\n'
+         '| [Practice: Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter and of its questions as a flowchart with its line numbers, and what Python does line by line |\n'
+         '| [Try it: the Colab notebook](practice-colab-notebook.md) | Run and change the programs of section 8.8 in your browser |\n\n'
+         '*The book\'s picture of Program 6, larger:*\n\n'
+         f'![The swap with a third name: the value that changes at each line is orange]({REL}/{w3}){{ width="720" }}\n\n')
+    for name, title, steps, types, vals, want in FLOWS:      # the printed strips of Programs 2-5 are still tested here
         a = make(f'c08-flow-{name}', title, steps, tests=[(vals, want)], types=types)
         got, _ = a.run(vals)
         ok(got == want, (name, got, want))
         ok(a.run_python(vals) == got, name)
         ok(len(a.nodes) == 5, (name, 'five boxes, as the printed steps'))
-        img, w, h = a.draw(IMG)
-        width = min(640, int(w * 96 * 1.3))
-        t += f'### {title}\n\n![{title}: the flowchart]({REL}/{img.name}){{ width="{width}" }}\n\n'
-    t += ('**Reading the figures.** Only what is inside the boxes changes; the shape, input, process, output between Start '
-          'and Stop, is the skeleton of every program in this section. From Chapter 9 on, decisions add branches to it.\n\n'
-          '## More programs\n\n')
+    t += '## Practice: More programs\n\n'
     for name, title, setting, steps, types, prog, vals, note in MORE:
         typed = [conv(v, types[k]) for k, v in zip([x for s in steps if s[0] == 'in' for x in s[1]], vals)]
         a = make(f'c08-prog-{name}', title, steps, types=types)

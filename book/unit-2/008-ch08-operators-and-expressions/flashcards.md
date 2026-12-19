@@ -11,6 +11,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Condition</div><div class="b">an expression whose value is <code>True</code> or <code>False</code>, such as <code>total &gt; 999</code> (8.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Evaluation</div><div class="b">working out the value of an expression (8.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exponent</div><div class="b">(<code>**</code>) power, also called exponentiation: <code>2 ** 3</code> is 2 × 2 × 2 (8.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Expression</div><div class="b">values, names and operators that Python works out to one value; a value alone (<code>100</code>) or a name alone (<code>price</code>) is an expression too, but an operator alone is not (8.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Floor division</div><div class="b">(<code>//</code>, also called integer division) division that gives the whole number at or below the exact answer (8.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Identity operator</div><div class="b"><code>is</code> or <code>is not</code>: asks whether two names are tied to the same object (8.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Implicit conversion</div><div class="b">(coercion) a conversion Python makes by itself, such as <code>int</code> to <code>float</code> in <code>3 + 2.5</code> (8.7).</div></div>
@@ -39,4 +40,12 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">is or ==?</div><div class="b">== for values; is for None (x is None)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">The precedence levels</div><div class="b">( ), , unary,  / // %, + -, comparisons, not, and, or</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Type promotion</div><div class="b">bool → int → float → complex: 3 + 2.5 is 5.5</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">int(&quot;ff&quot;, 16) and int(&quot;101&quot;, 2)</div><div class="b">255 and 5: int() reads a number in another base</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">s = &quot;ab&quot;; s = 3</div><div class="b">s is &quot;ababab&quot;: = with a string repeats it</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">An operator alone, such as +</div><div class="b">not an expression: a SyntaxError</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">++x in Python</div><div class="b">runs and changes nothing: two unary pluses</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: not is weaker than ==</div><div class="b">not 3 == 4 is not (3 == 4), True; 3 == not 4 is a SyntaxError</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: and before or, always</div><div class="b">True or False and False is True or (False and False): True</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;&quot; in &quot;Riya&quot;</div><div class="b">True: the empty string is in every string (but not in [&quot;S&quot;, &quot;M&quot;])</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: convert before you calculate</div><div class="b">input() gives a str: &quot;5&quot;  2 is &quot;55&quot;, not 10</div></div>
 </div>

@@ -8,6 +8,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Condition**: an expression whose value is `True` or `False`, such as `total > 999` (8.3).
 - **Evaluation**: working out the value of an expression (8.7).
 - **Exponent**: (`**`) power, also called exponentiation: `2 ** 3` is 2 × 2 × 2 (8.2).
+- **Expression**: values, names and operators that Python works out to one value; a value alone (`100`) or a name alone (`price`) is an expression too, but an operator alone is not (8.1).
 - **Floor division**: (`//`, also called integer division) division that gives the whole number at or below the exact answer (8.2).
 - **Identity operator**: `is` or `is not`: asks whether two names are tied to the **same object** (8.6).
 - **Implicit conversion**: (coercion) a conversion Python makes by itself, such as `int` to `float` in `3 + 2.5` (8.7).

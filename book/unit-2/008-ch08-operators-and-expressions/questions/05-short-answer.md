@@ -10,9 +10,9 @@
 
 **Answer.** `/` gives the exact quotient, always a float: `7 / 2` is 3.5. `//` gives the floor of it: `7 // 2` is 3, and `-7 // 2` is −4.
 
-**Q3.** Why is `-7 // 2` equal to −4 and not −3? *(2 marks · 8.2)*
+**Q3.** Why is `-11 // 4` equal to −3 and not −2? *(2 marks · 8.2)*
 
-**Answer.** −7 ÷ 2 is −3.5; `//` goes down to the floor at or below it, which is −4. `int(-3.5)` would cut towards 0 and give −3.
+**Answer.** −11 ÷ 4 is −2.75; `//` goes down to the floor at or below it, which is −3. `int(-2.75)` would cut towards 0 and give −2.
 
 **Q4.** Differentiate between `=` and `==`. *(2 marks · 8.3)*
 
@@ -62,17 +62,17 @@
 
 **Answer.** Precedence: which operator is worked out first (the higher level). Associativity: which of two operators of the same level first (the left one, except `**`).
 
-**Q16.** Why is `2 ** 3 ** 2` 512 and not 64? *(2 marks · 8.7)*
+**Q16.** Why is `2 ** 2 ** 3` 256 and not 64? *(2 marks · 8.7)*
 
-**Answer.** `**` groups from the right: `3 ** 2` is 9 first, and `2 ** 9` is 512.
+**Answer.** `**` groups from the right: `2 ** 3` is 8 first, and `2 ** 8` is 256. From the left it would be `4 ** 3`, 64.
 
 **Q17.** What is implicit conversion? Give an example. *(2 marks · 8.7)*
 
-**Answer.** A conversion Python makes by itself, to the wider type: in `3 + 2.5` the int 3 becomes 3.0, and the result is 5.5.
+**Answer.** A conversion Python makes by itself, to the wider type: in `4 + 0.5` the int 4 becomes 4.0, and the result is 4.5.
 
-**Q18.** Why does `"5" + 3` give an error? *(2 marks · 8.7)*
+**Q18.** Why does `"Size " + 10` give an error? *(2 marks · 8.7)*
 
-**Answer.** Python never converts between text and numbers by itself; `+` cannot join a str and an int (TypeError). Write `int("5") + 3` or `"5" + str(3)`.
+**Answer.** Python never converts between text and numbers by itself; `+` cannot join a str and an int (TypeError). Write `"Size " + str(10)`, which gives `'Size 10'`.
 
 **Q19.** Name the kinds of expression with an example of each. *(2 marks · 8.7)*
 

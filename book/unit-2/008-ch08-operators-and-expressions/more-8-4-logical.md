@@ -1,8 +1,12 @@
 # Online for 8.4: logical operators
 
-*Chapter 8 · section 8.4. and and or with any values; not; short-circuit drills; evaluating in steps.*
+*Chapter 8 · section 8.4. Four items for the section on logical operators: `and` and `or` with any values, `not` and comparisons, short-circuit drills, and evaluating in steps.*
 
-## `and` and `or` with any values
+*The book's picture for this section, larger:*
+
+![1 or 0 and 1: and first; at each step the operand that decides is given back](../../assets/images/ch08/c08-w2-or-and-v10-2.png){ width="720" }
+
+## Practice: `and` and `or` with any values
 
 `and` gives back the first operand that counts as false, or the last one; `or` gives back the first operand that counts as true, or the last one. Only `not` always gives a `bool`.
 
@@ -19,7 +23,7 @@
 | `not 5` | `False` | `not` always gives a bool |
 | `not ""` | `True` | the empty string counts as false, so `not` gives True |
 
-## `not` and comparisons
+## Explained: `not` and comparisons
 
 `not` is weaker than every comparison, so `not a == b` means `not (a == b)`. But `not` cannot stand on the right of `==` without brackets: `a == not b` is a `SyntaxError`; write `a == (not b)`.
 
@@ -33,7 +37,7 @@ SyntaxError: invalid syntax
 False
 ```
 
-## Short-circuit drills
+## Practice: Short-circuit drills
 
 Which lines stop with an error? The right side of `and` is worked out only when the left side is true; the right side of `or` only when the left side is false.
 
@@ -45,9 +49,9 @@ Which lines stop with an error? The right side of `and` is worked out only when 
 | `0 or 1 / 0` | `ZeroDivisionError` (the division is worked out) |
 | `1 / 0 or 1` | `ZeroDivisionError` (the division is worked out) |
 
-## Evaluating in steps
+## Practice: Evaluating in steps
 
-Each expression below is worked out one operator at a time, in Python's own order, as in section 8.7 of the book. Try it first, then compare.
+Each of the four long expressions below is worked out one operator at a time, in Python's own order, as in section 8.7 of the book. Try it first, then compare.
 
 `(5 < 10) and (10 < 5) or (3 < 18) and not 8 < 18`
 
@@ -72,11 +76,6 @@ Each expression below is worked out one operator at a time, in Python's own orde
 2. `False or 2 == 2`
 3. `2 == 2`
 4. `True`
-
-`0 or 9 and 4`
-
-1. `9 and 4`
-2. `4`
 
 `5 > 3 and 2 ** 3 == 8`
 

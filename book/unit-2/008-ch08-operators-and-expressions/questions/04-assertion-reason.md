@@ -4,15 +4,15 @@
 
 Choose: (a) both true, R explains A; (b) both true, R does not explain A; (c) A true, R false; (d) A false, R true.
 
-**Q1.** A: `-9 // 2` is −5. R: `//` goes down to the floor at or below the exact answer. *(M · 8)*
+**Q1.** A: `-13 // 5` is −3. R: `//` goes down to the floor at or below the exact answer. *(M · 8)*
 
-**Answer.** (a). *Why:* −4.5 goes down to −5; R is the reason.
+**Answer.** (a). *Why:* −2.6 goes down to −3; R is the reason.
 
 **Q2.** A: `3 * 2 ** 2` is 12. R: `*` has a higher precedence than `**`. *(M · 8)*
 
 **Answer.** (c). *Why:* A is true (2 ** 2 first, then 3 * 4), R is false: `**` is higher.
 
-**Q3.** A: `0 and 1 / 0` gives 0 with no error. R: `and` does not work out its right side when the left side counts as false. *(M · 8)*
+**Q3.** A: `[] and 5 % 0` gives `[]` with no error. R: `and` does not work out its right side when the left side counts as false. *(M · 8)*
 
 **Answer.** (a). *Why:* short-circuit is exactly the reason.
 

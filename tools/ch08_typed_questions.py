@@ -24,7 +24,11 @@ checks = 0
 BOOK = {'5 + 3 * 2 ** 2 // 4 - 1', '2 ** 3 ** 2', '63 // 5 * 2 ** 2', '5 // 4 * 8 + 6', '(3 + 3) ** (3 - 1) / 4',
         '7 and not 7 or 0', '(4 + 6) * (3 and 0)', 'not (5 > 3) or 2 == 2', '10 - 6 // 4 * 2 ** 2', '3 ** 2 ** 2',
         '19 // 2 * 3 + 1.0', '-9 // 2', '8 % 3 * 2', '-7 // 2', '17 // 5', '-17 // 5', '15 % 4', '2 + 3 * 4',
-        '(9 >= 8) and (not False) or (7 < 3)', '7 // 2 + 0.5', '0 or 9', '4 and 9', 'not ((True or False) and False)'}
+        '(9 >= 8) and (not False) or (7 < 3)', '7 // 2 + 0.5', '0 or 9', '4 and 9', 'not ((True or False) and False)',
+        # added from Chapter 8 v11 (19 Dec 2026), so that no online question repeats a printed one (rule 6.37)
+        '0 or 3 and 5', '5 and not 0', '24 // 4 // 2', '23 // 4', '23 % 4', '23 / 4', '10 // 3 * 3 + 10 % 3',
+        '1 == 2 == 0', '3 + 4 == 5 + 5 == 8', '2 < -2 == 5 > 6', '0 or None and "or"', '3 or 10 / 0', 'x / y * y',
+        '3 + 2.5', '"5" + 3', '0 and 1 / 0'}
 
 
 def ok(cond, msg=''):
@@ -151,8 +155,8 @@ def mcq():
         ('In `A and B`, when is `B` NOT worked out?', ['when A counts as true', 'when A counts as false', 'never', 'always'], 1, 'If A is false, `and` is already false: short-circuit.', 'M', '8.4'),
         ('In `A or B`, when is `B` NOT worked out?', ['when A counts as true', 'when A counts as false', 'never', 'always'], 0, 'If A is true, `or` is already true.', 'M', '8.4'),
         ('Which value counts as false?', ['`"0"`', '`[0]`', '`0.0`', '`" "`'], 2, 'Zero is false; `"0"`, `[0]` and `" "` are not empty, so they count as true.', 'M', '8.4'),
-        ('Python converts `int` to `float` by itself in `3 + 2.5`. This is called:', ['explicit conversion', 'type promotion (coercion)', 'casting', 'rounding'], 1, 'Implicit conversion to the wider type: type promotion, or coercion.', 'M', '8.7'),
-        ('Which of these stops with a `TypeError`?', ['`"5" * 3`', '`"5" + "3"`', '`"5" + 3`', '`5 + 3.0`'], 2, 'Python never mixes text and numbers by itself.', 'E', '8.7'),
+        ('Python converts `int` to `float` by itself in `4 + 0.5`. This is called:', ['explicit conversion', 'type promotion (coercion)', 'casting', 'rounding'], 1, 'Implicit conversion to the wider type: type promotion, or coercion.', 'M', '8.7'),
+        ('Which of these stops with a `TypeError`?', ['`"5" * 3`', '`"5" + "3"`', '`"10" + 5`', '`5 + 3.0`'], 2, 'Python never mixes text and numbers by itself.', 'E', '8.7'),
         ('Which is an operand in `total = price * qty`?', ['`*`', '`=`', '`qty`', 'the whole line'], 2, 'Operands are the values operators work on: `price` and `qty`.', 'E', '8.1'),
         ('`x++` in Python gives:', ['x + 1', 'a SyntaxError', 'x', '0'], 1, 'Python has no `++`; write `x += 1`.', 'E', '8.5'),
     ]
@@ -232,9 +236,9 @@ def true_false():
 
 def assertion_reason():
     items = [
-        ('`-9 // 2` is −5.', '`//` goes down to the floor at or below the exact answer.', 'a', '−4.5 goes down to −5; R is the reason.'),
+        ('`-13 // 5` is −3.', '`//` goes down to the floor at or below the exact answer.', 'a', '−2.6 goes down to −3; R is the reason.'),
         ('`3 * 2 ** 2` is 12.', '`*` has a higher precedence than `**`.', 'c', 'A is true (2 ** 2 first, then 3 * 4), R is false: `**` is higher.'),
-        ('`0 and 1 / 0` gives 0 with no error.', '`and` does not work out its right side when the left side counts as false.', 'a', 'short-circuit is exactly the reason.'),
+        ('`[] and 5 % 0` gives `[]` with no error.', '`and` does not work out its right side when the left side counts as false.', 'a', 'short-circuit is exactly the reason.'),
         ('`"10" < "9"` is True.', 'Strings are compared as numbers.', 'c', 'A is true, R is false: they are compared character by character, by code.'),
         ('`5 / 1` is `5`.', '`/` always gives a float.', 'd', 'A is false (it is 5.0); R is true and is why.'),
         ('`x = None` followed by `x is None` gives True.', 'There is only one `None` object.', 'a', 'R explains A.'),
@@ -250,7 +254,7 @@ def assertion_reason():
     ]
     fixed = {7: ('d', 'A is false (TypeError: Python never joins text and a number); R is false too. When both are false, choose (d) only if R is true: here neither (a)–(d) fits exactly; the nearest is (d), A false.'),
              11: ('d', 'A is false (it is 3.0, because 7.0 is a float); R is false too (`//` with a float gives a float). As in Q8, the nearest choice is (d).')}
-    ok(eval('-9 // 2') == -5 and eval('3 * 2 ** 2') == 12 and eval('"10" < "9"') and eval('5 / 1') == 5.0 and type(5 / 1) is float)
+    ok(eval('-13 // 5') == -3 and eval('[] and 5 % 0') == [] and eval('3 * 2 ** 2') == 12 and eval('"10" < "9"') and eval('5 / 1') == 5.0 and type(5 / 1) is float)
     ok(eval('2 + True') == 3 and eval('7.0 // 2') == 3.0 and (not 3 == 3) is False and (1 < 3 > 2))
     body, n = 'Choose: (a) both true, R explains A; (b) both true, R does not explain A; (c) A true, R false; (d) A false, R true.\n\n', 0
     for i, (a, rr, ans, why) in enumerate(items):
@@ -265,7 +269,7 @@ def short_answer():
     items = [
         ('What is an operator? What is an operand? Give an example.', 'An operator tells Python what to do with values; the values are its operands. In `a + 5`, `+` is the operator and `a` and 5 are the operands.', '8.1'),
         ('Differentiate between `/` and `//` with an example.', '`/` gives the exact quotient, always a float: `7 / 2` is 3.5. `//` gives the floor of it: `7 // 2` is 3, and `-7 // 2` is −4.', '8.2'),
-        ('Why is `-7 // 2` equal to −4 and not −3?', '−7 ÷ 2 is −3.5; `//` goes down to the floor at or below it, which is −4. `int(-3.5)` would cut towards 0 and give −3.', '8.2'),
+        ('Why is `-11 // 4` equal to −3 and not −2?', '−11 ÷ 4 is −2.75; `//` goes down to the floor at or below it, which is −3. `int(-2.75)` would cut towards 0 and give −2.', '8.2'),
         ('Differentiate between `=` and `==`.', '`=` assigns: it ties a name to a value and gives no answer. `==` compares two values and gives True or False.', '8.3'),
         ('What does `"abc" < "abd"` give, and why?', 'True: the first difference is c (99) and d (100), and 99 < 100.', '8.3'),
         ('Why should two floats not be compared with `==`?', 'Floats are approximations in binary: `0.1 + 0.2 == 0.3` is False. Ask whether they are close: `abs(a - b) < 0.000001`.', '8.3'),
@@ -278,9 +282,9 @@ def short_answer():
         ('When should `is` be used?', 'With `None` (`x is None`), with types (`type(x) is int`) and when you mean the same object.', '8.6'),
         ('Give two uses of the `in` operator.', 'Is a value one of a list\'s items (`"M" in sizes`); does a piece of text appear in a string (`"@" in email`).', '8.6'),
         ('What is precedence? What is associativity?', 'Precedence: which operator is worked out first (the higher level). Associativity: which of two operators of the same level first (the left one, except `**`).', '8.7'),
-        ('Why is `2 ** 3 ** 2` 512 and not 64?', '`**` groups from the right: `3 ** 2` is 9 first, and `2 ** 9` is 512.', '8.7'),
-        ('What is implicit conversion? Give an example.', 'A conversion Python makes by itself, to the wider type: in `3 + 2.5` the int 3 becomes 3.0, and the result is 5.5.', '8.7'),
-        ('Why does `"5" + 3` give an error?', 'Python never converts between text and numbers by itself; `+` cannot join a str and an int (TypeError). Write `int("5") + 3` or `"5" + str(3)`.', '8.7'),
+        ('Why is `2 ** 2 ** 3` 256 and not 64?', '`**` groups from the right: `2 ** 3` is 8 first, and `2 ** 8` is 256. From the left it would be `4 ** 3`, 64.', '8.7'),
+        ('What is implicit conversion? Give an example.', 'A conversion Python makes by itself, to the wider type: in `4 + 0.5` the int 4 becomes 4.0, and the result is 4.5.', '8.7'),
+        ('Why does `"Size " + 10` give an error?', 'Python never converts between text and numbers by itself; `+` cannot join a str and an int (TypeError). Write `"Size " + str(10)`, which gives `\'Size 10\'`.', '8.7'),
         ('Name the kinds of expression with an example of each.', 'Arithmetic `a + b`; relational `a > b`; logical `a > b and c`; string `"Hi " + name`; one that mixes them is compound.', '8.7'),
         ('Write the Python expression for: x is even and between 10 and 20.', '`x % 2 == 0 and 10 <= x <= 20`', '8.7'),
         ('Write the Python expression for the average of a, b, c rounded to 2 places.', '`round((a + b + c) / 3, 2)` (the brackets make Python add first).', '8.7'),
@@ -289,7 +293,7 @@ def short_answer():
         ('Why do we round a float before showing money?', 'A float may carry tiny errors in its last digits (section 7.3); nobody pays in fractions of a paisa.', '8.8'),
         ('State the input, process and output of a program that converts km to miles.', 'Input: the distance in km (float). Process: miles = km × 0.621371. Output: the miles, rounded to 2 places.', '8.8'),
     ]
-    ok(("abc" < "abd") and 2 ** 3 ** 2 == 512)
+    ok(("abc" < "abd") and 2 ** 2 ** 3 == 256 and (2 ** 2) ** 3 == 64 and -11 // 4 == -3 and int(-2.75) == -2)
     body = ''.join(f'**Q{i}.** {q} *(2 marks · {s})*\n\n**Answer.** {a}\n\n' for i, (q, a, s) in enumerate(items, 1))
     return page('05-short-answer.md', 'Short-answer questions', 'Two marks each.', body, len(items))
 
@@ -307,7 +311,7 @@ def long_answer():
         ('Explain identity and membership operators with examples, and when `is` is the right choice.',
          '`is`/`is not` ask about the object; `in`/`not in` about items or a piece of text. Use `is` with None and types; compare values with `==`.'),
         ('Explain implicit and explicit conversion in expressions, with examples of each and of an error.',
-         'Implicit: `3 + 2.5` → 5.5 (type promotion). Explicit: `int("5") + 3` → 8. Error: `"5" + 3` → TypeError.'),
+         'Implicit: `4 + 0.5` → 4.5 (type promotion). Explicit: `int("7") + 3` → 10. Error: `"7" + 3` → TypeError.'),
         ('Write a program that reads a number of minutes and shows it as hours and minutes. Explain the operators used.',
          '`h = m // 60` (whole hours) and `r = m % 60` (minutes left); for 135: 2 hours 15 minutes.'),
         ('Explain augmented assignment operators and write a program that keeps a running total of three prices.',

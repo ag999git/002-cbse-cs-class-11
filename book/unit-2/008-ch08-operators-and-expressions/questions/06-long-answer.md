@@ -24,7 +24,7 @@
 
 **Q6.** Explain implicit and explicit conversion in expressions, with examples of each and of an error. *(4–5 marks · 8)*
 
-**Answer.** Implicit: `3 + 2.5` → 5.5 (type promotion). Explicit: `int("5") + 3` → 8. Error: `"5" + 3` → TypeError.
+**Answer.** Implicit: `4 + 0.5` → 4.5 (type promotion). Explicit: `int("7") + 3` → 10. Error: `"7" + 3` → TypeError.
 
 **Q7.** Write a program that reads a number of minutes and shows it as hours and minutes. Explain the operators used. *(4–5 marks · 8)*
 

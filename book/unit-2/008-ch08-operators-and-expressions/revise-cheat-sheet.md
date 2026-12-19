@@ -6,7 +6,7 @@
 
 ## Operators and operands (8.1)
 
-An **operator** tells Python what to do with its **operands**: in `price * qty`, `*` works on `price` and `qty`. **Unary**: one operand (`-5`, `not x`); **binary**: two. Six families: arithmetic, relational, logical, assignment, identity, membership.
+An **operator** tells Python what to do with its **operands**: in `price * qty`, `*` works on `price` and `qty`. **Unary**: one operand (`-5`, `not x`); **binary**: two. Six families: arithmetic, relational, logical, assignment, identity, membership. A value or a name alone is an **expression** too; an operator alone is a **SyntaxError**.
 
 ## Arithmetic (8.2)
 
@@ -69,10 +69,20 @@ print(count != 0 and 100 / count > 5)
 x = 10
 x += 5
 x //= 4
-print(x)
+s = "ab"
+s *= 3
+print(x, s)
 ```
 
-*Output:* `3`
+*Output:* `3 ababab`
+
+```python
+a, b = 499, 999
+a, b = b, a
+print(a, b)
+```
+
+*Output:* `999 499`
 
 ```python
 a = [1, 2]
@@ -115,6 +125,12 @@ print(3 + 2.5, True + 1, 2 + 3j + 1.5)
 ```
 
 *Output:* `5.5 2 (3.5+3j)`
+
+```python
+print(int("101", 2), int("ff", 16))
+```
+
+*Output:* `5 255`
 
 | Program | Python says |
 |---|---|
