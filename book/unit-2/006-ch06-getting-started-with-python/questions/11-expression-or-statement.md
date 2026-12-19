@@ -1,6 +1,6 @@
 # Chapter 6: Getting Started with Python: Expression or statement? Size of a string? (20)
 
-*Chapter 6 · Questions (online). The kinds of question some school papers ask (written in our own words); every answer was decided by Python (`ast`, `len`). Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). The kinds of question some school papers ask (written in our own words); every answer was decided by Python (`ast`, `len`). Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Expression or statement?
 

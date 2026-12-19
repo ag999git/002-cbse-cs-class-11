@@ -19,4 +19,6 @@
 - [Find the error: 25](10-find-the-error.md)
 - [Expression or statement? Size of a string?: 20](11-expression-or-statement.md)
 
+- [The flowcharts of every program of the chapter, line by line: 35](../practice-flowcharts-of-the-programs.md)
+
 More: [Tricky assignments and `None` (25)](../practice-tricky-assignments-and-none.md)

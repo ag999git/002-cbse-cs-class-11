@@ -1,6 +1,6 @@
 # Chapter 6: Getting Started with Python: Case studies (8)
 
-*Chapter 6 · Questions (online). Each case has three parts. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). Each case has three parts. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Case studies
 

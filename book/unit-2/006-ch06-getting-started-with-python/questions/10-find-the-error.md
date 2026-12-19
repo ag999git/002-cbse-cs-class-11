@@ -1,6 +1,6 @@
 # Chapter 6: Getting Started with Python: Find the error (25)
 
-*Chapter 6 · Questions (online). Every error message is the real one from Python; every corrected program was run without error. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). Every error message is the real one from Python; every corrected program was run without error. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Find the error
 

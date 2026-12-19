@@ -137,7 +137,7 @@ def mcq():
             ('In `x = 5  # five`, the part `# five` is:', ['a literal', 'a comment, which is not a token', 'an operator', 'a keyword'], 1, 'Python skips it before cutting the line into tokens.', 'E', '6.4'),
             ('In `if a >= b:`, the token `>=` is:', ['a punctuator', 'an operator', 'a keyword', 'a literal'], 1, 'it does work on two values: a comparison.', 'E', '6.4'),
             ('In `if a >= b:`, the token `:` is:', ['an operator', 'a punctuator', 'a literal', 'an identifier'], 1, 'it ends a line that starts a block.', 'E', '6.4'),
-            ('`"33"` is:', ['an integer literal', 'a string literal', 'an identifier', 'a keyword'], 1, 'quotes make it text.', 'E', '6.4'),
+            ('`True`, written without quotes, is:', ['a string literal', 'a Boolean literal (and a keyword)', 'an identifier you made', 'an operator'], 1, 'True is one of the three keywords that start with a capital; with quotes, "True" would be a string.', 'E', '6.6'),
             ('Hindi or Tamil letters may appear in a Python program in:', ['nowhere', 'strings and comments (and even names)', 'only in keywords', 'only in numbers'], 1, 'Python uses Unicode (Chapter 4).', 'M', '6.4'),
         ],
         'Keywords and identifiers (6.5)': [
@@ -197,7 +197,7 @@ def fill():
         ('The IDLE menu command that runs a script is Run → ______.', 'Run Module.', 'E', '6.3'),
         ('The keyboard shortcut to save a file in IDLE is ______.', 'Ctrl+S.', 'E', '6.3'),
         ('The ______ line of an error message names the error and its cause.', 'last.', 'E', '6.3'),
-        ('The set of characters that Python accepts is its ______.', 'character set.', 'E', '6.4'),
+        ('In IDLE, the key that runs the program in the open file is ______.', 'F5 (Run → Run Module).', 'E', '6.3'),
         ('The five kinds of token are keyword, identifier, literal, operator and ______.', 'punctuator.', 'E', '6.4'),
         ('A word that Python reserves for its own use is a ______.', 'keyword.', 'E', '6.5'),
         ('A name chosen by the programmer is an ______.', 'identifier.', 'E', '6.5'),
@@ -286,9 +286,9 @@ def true_false():
 def assertion_reason():
     ok(run('a = 5\nb = a\na = 6\nprint(b)')[0] == '5' and run('x = 1,234\nprint(type(x).__name__)')[0] == 'tuple')
     items = [
-        ('A Python program written on Windows runs on Linux without change.', 'Python is cross-platform.', 'a', 'cross-platform means exactly this.'),
+        ('The same program gives the same output in IDLE and in VS Code.', 'Both pass the program to the same Python interpreter.', 'a', 'the IDE is only where you write and run the program; the interpreter runs it.'),
         ('Interactive mode is good for testing one statement.', 'Work in interactive mode is saved in a file.', 'c', 'shell work is lost when the shell closes.'),
-        ('In a script, `7 + 5` on its own line shows nothing.', 'A script shows a value only when it is printed.', 'a', 'the shell is different: it shows bare values.'),
+        ('In the shell, typing `"Hi"` shows `\'Hi\'`, with quotes.', 'The shell shows a value the way it would be written in a program.', 'a', 'a string is written with quotes, so the shell keeps them; `print("Hi")` shows Hi without them.'),
         ('Python is an interpreted language.', 'Python translates and runs one statement at a time.', 'a', 'that is what an interpreter does.'),
         ('`print "Hi"` fails in Python 3.', 'In Python 3, print is a function and needs brackets.', 'a', 'Python 2\'s print statement was removed.'),
         ('Google Colab needs the internet.', 'Colab runs your code on Google\'s computers.', 'a', 'your typing must reach them.'),
@@ -296,7 +296,7 @@ def assertion_reason():
         ('`my-marks` is not a valid identifier.', '`-` is the minus operator.', 'a', 'Python would read my minus marks.'),
         ('`print` can be used as a variable name.', '`print` is not a keyword.', 'a', 'legal, but poor style: it hides the function.'),
         ('`True` is a keyword.', 'All keywords begin with a capital letter.', 'c', 'only True, False and None do.'),
-        ('A comment is not a token.', 'Python skips comments before cutting a line into tokens.', 'a', 'a token must mean something to Python.'),
+        ('Python reads `price=20` and `price = 20` the same way.', 'The spaces around `=` are not tokens; they only separate tokens.', 'a', 'both lines have the same three tokens: `price`, `=` and `20`.'),
         ('`"Asha\'s"` is a valid string literal.', 'A single quote may appear inside double quotes.', 'a', 'the double quotes mark the start and end.'),
         ('`1,234` makes a tuple of two numbers.', 'A comma separates values.', 'a', 'Python reads (1, 234), not one thousand two hundred and thirty-four.'),
         ('`x = 10` is not an equation.', '`=` gives the value on the right to the name on the left.', 'a', 'read `=` as "becomes".'),
@@ -324,7 +324,7 @@ def short():
     ok([type(eval(v)).__name__ for v in ('5', '"5"', '5.0')] == ['int', 'str', 'float'] and len('a\tb') == 3)
     ok(run('a = [1]\nb = a\nprint(id(a) == id(b))')[0] == 'True')
     items = [
-        ('Why is Python called an interpreted language?', 'Its interpreter translates and runs one statement at a time, while the program runs, and stops at the first error it meets; there is no separate translation of the whole program first.', 'E', '6.1'),
+        ('For the line `area = 3.14 * r * r`, write a single-line comment above it and an inline comment after it.', 'Above it, on a line of its own: `# Area of a circle of radius r`. After it: `area = 3.14 * r * r  # pi taken as 3.14`, two spaces before the `#`. Python skips both: everything from `#` to the end of the line.', 'E', '6.8'),
         ('Give two differences between Python 2 and Python 3.', '(1) `print` is a statement in Python 2 (`print "Hi"`) and a function in Python 3 (`print("Hi")`). (2) `7 / 2` gives 3 in Python 2 and 3.5 in Python 3. (Also: Python 3 uses Unicode text by default; Python 2 is no longer supported.)', 'M', '6.1'),
         ('Write two advantages and two limits of Python.', 'Advantages: easy to read; free and open source (also: cross-platform, large library). Limits: slower than C/C++ for heavy calculation; types are not fixed on names, so some mistakes appear only when a line runs.', 'M', '6.1'),
         ('What is an IDE? Name two IDEs for Python.', 'An Integrated Development Environment: one program to write, run and correct programs (editor, Run button, error messages, debugger). IDLE and Thonny (also VS Code, PyCharm).', 'E', '6.2'),
@@ -342,7 +342,7 @@ def short():
         ('Differentiate between a naming rule and a naming convention, with one example of each.', 'A rule is enforced by Python: break it and the program does not run (a name cannot begin with a digit). A convention is followed by programmers: break it and the program runs but reads badly (snake_case for variables).', 'M', '6.5'),
         ('What are snake_case and camelCase? Which does Python prefer?', 'snake_case: small letters joined by `_` (`roll_no`). camelCase: words joined with a capital at each new word (`rollNo`). Python prefers snake_case (PEP 8).', 'E', '6.5'),
         ('Why should `l`, `O` and `I` not be used as one-letter names?', 'They are legal but look like the digits 1 and 0; `l1` may be read as "one-one".', 'E', '6.5'),
-        ('What are literals? Name four kinds, with an example of each.', 'Fixed values written in a program: string `"Pass"`, integer `33`, float `3.14`, Boolean `True` (also complex `2+3j`, special `None`).', 'E', '6.6'),
+        ('Name the kind of literal in each: `"7"`, `7`, `7.0`, `None`.', 'A string literal (the quotes make it text), an integer literal, a floating-point literal (it has a decimal point), and the special literal `None`.', 'E', '6.6'),
         ('How are `5`, `"5"` and `5.0` different?', '`5` is an integer (`int`), `"5"` is a string (`str`, text), `5.0` is a floating-point number (`float`).', 'E', '6.6'),
         ('What are an operator and an operand? Give an example.', 'An operator does work on values; the values it works on are operands. In `price * 2`, `*` is the operator; `price` and `2` are the operands.', 'E', '6.6'),
         ('What are punctuators? Name four.', 'Symbols that group or separate parts of a statement: `( )`, `[ ]`, `,`, `:` (also `.`, `{ }`, `;`).', 'E', '6.6'),
@@ -352,9 +352,9 @@ def short():
         ('Show with an example that two names can refer to one object.', '`a = [1]` then `b = a`: `id(a) == id(b)` prints True; one object, two tags.', 'M', '6.7'),
         ('Give two differences between static and dynamic typing.', '(1) *Who has the type:* static (C++, Java): the variable (box); dynamic (Python): only the object. (2) *When types are checked:* static: before the program runs; dynamic: while it runs.', 'M', '6.7'),
         ('Why is it wrong to call Python "weakly typed"?', 'Python never mixes types quietly: `"5" + 3` stops with TypeError. It is dynamically typed (names have no type) but strongly typed (values are not mixed).', 'H', '6.7'),
-        ('What is swapping? Why does it usually need a third variable?', 'Exchanging the values of two variables. Writing `x = y` first would wipe out the old value of x, so it is first saved in a third variable: `t = x`, `x = y`, `y = t`.', 'M', '6.7'),
+        ('After `x, y = 4, 9` and then `x, y = y, x`, what are x and y? Why is no value lost?', 'x is 9 and y is 4. Python works out the whole right side first (the pair 9, 4) before it ties either name, so neither value is overwritten too early.', 'M', '6.7'),
         ('Why is `x = x + 1` correct in Python but impossible in mathematics?', 'In Python `=` is an assignment: work out x + 1, then tie x to the result. In mathematics `=` says both sides are equal, and no number equals itself plus 1.', 'M', '6.7'),
-        ('What are an expression and a statement? Give one example of each.', 'An expression gives a value: `price * 2`. A statement is an instruction that does something: `total = price * 2`.', 'E', '6.3'),
+        ('Which of these are expressions: `5 + 3`, `x = 5`, `x`, `"Hi"`? Why?', '`5 + 3`, `x` and `"Hi"`: each gives a value. `x = 5` is a statement (an assignment): it ties `x` to 5 and gives no value of its own.', 'E', '6.3'),
         ('Differentiate between a `#` comment and a triple-quoted note.', 'A `#` comment runs to the end of the line and is skipped by Python. A triple-quoted note is a string that may run over many lines; on its own line it is made and thrown away.', 'M', '6.8'),
         ('What is a docstring?', 'A triple-quoted note as the first statement of a program (or function), telling a user what it does and how to use it.', 'E', '6.8'),
         ('What are physical and logical lines?', 'A physical line is a line as you see it; a logical line is one whole statement as Python reads it. One logical line may run over several physical lines inside brackets or after `\\`.', 'M', '6.3'),
@@ -508,7 +508,7 @@ PREDICT = [
     'a = 3\nb = a\na = 4\nprint(a, b)',
     'name = "Asha"\nName = "Ravi"\nprint(name, Name)',
     'x, y = 2, 9\nprint(y, x)',
-    'a = b = 7\nb = b + 1\nprint(a, b)',
+    'n = 3\nn = n * n\nn = n + 1\nprint(n)',
     'p, q = 4, 6\np, q = q, p\nprint(p - q)',
     'print(type(7), type(7.0))',
     'print(type("7"), type(True))',

@@ -38,6 +38,8 @@ A **statement** does something: `total = price * 2`, `import math`, `pass`.
 
 Long statement: continue it inside brackets `( )`; avoid `;` between statements.
 
+Each line you see is a **physical line**; one whole statement, even over several lines, is one **logical line**.
+
 ## Tokens: the five kinds
 
 | Kind | Examples |
@@ -90,6 +92,8 @@ print(len("a\tb\n"))
 
 `\n` new line, `\t` tab: one character each.
 
+`0b` binary, `0o` octal, `0x` hex; `e` means × 10 to the power, always a float. `1,234` is a tuple, not a number.
+
 ## Variables: a name tied to an object
 
 ```python
@@ -119,6 +123,8 @@ print(type(n))
 *Output:* `<class 'str'>`
 
 **L-value** (left of `=`): a name. **R-value**: anything that gives a value. `=` means "becomes", not "equals". Dynamic typing: the **object** has the type.
+
+No declaration: the first assignment makes the name (**implicit declaration**).
 
 ## Comments and notes
 

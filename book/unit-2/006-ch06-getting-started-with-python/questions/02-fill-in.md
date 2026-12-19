@@ -1,6 +1,6 @@
 # Chapter 6: Getting Started with Python: Fill in the blanks (35)
 
-*Chapter 6 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Fill in the blanks
 
@@ -48,9 +48,9 @@
 
 **Answer.** last.
 
-**Q12.** The set of characters that Python accepts is its ______. *(E · 6.4)*
+**Q12.** In IDLE, the key that runs the program in the open file is ______. *(E · 6.3)*
 
-**Answer.** character set.
+**Answer.** F5 (Run → Run Module).
 
 **Q13.** The five kinds of token are keyword, identifier, literal, operator and ______. *(E · 6.4)*
 

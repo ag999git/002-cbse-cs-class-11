@@ -66,6 +66,7 @@ BOXES = [
         ('t', 'An <b>expression</b> gives a value: <code>7 + 5</code>, <code>price * 2</code>, <code>marks &gt;= 33</code>.'),
         ('t', 'A <b>statement</b> does something: <code>total = price * 2</code>, <code>import math</code>, <code>pass</code>.'),
         ('t', 'Long statement: continue it inside brackets <code>( )</code>; avoid <code>;</code> between statements.'),
+        ('t', 'Each line you see is a <b>physical line</b>; one whole statement, even over several lines, is one <b>logical line</b>.'),
     ]),
     ('Tokens: the five kinds', [
         ('tab', [('keyword', '<code>if</code> <code>for</code> <code>True</code> <code>and</code>'),
@@ -90,6 +91,7 @@ BOXES = [
         ('c', ex('print(0b101, 0o17, 0x1F, 2.5e3)')),
         ('c', ex('print(len("a\\tb\\n"))')),
         ('t', '<code>\\n</code> new line, <code>\\t</code> tab: one character each.'),
+        ('t', '<code>0b</code> binary, <code>0o</code> octal, <code>0x</code> hex; <code>e</code> means × 10 to the power, always a float. <code>1,234</code> is a tuple, not a number.'),
     ]),
     ('Variables: a name tied to an object', [
         ('c', ex('x = 3\ny = x\nx = x + 2\nprint(x, y)')),
@@ -97,6 +99,7 @@ BOXES = [
         ('c', ex('n = 5\nn = "five"\nprint(type(n))')),
         ('t', '<b>L-value</b> (left of <code>=</code>): a name. <b>R-value</b>: anything that gives a value. '
               '<code>=</code> means "becomes", not "equals". Dynamic typing: the <b>object</b> has the type.'),
+        ('t', 'No declaration: the first assignment makes the name (<b>implicit declaration</b>).'),
     ]),
     ('Comments and notes', [
         ('c', ex('# a note for people\nprint("ok")  # an inline comment')),

@@ -1,6 +1,6 @@
 # Chapter 6: Getting Started with Python: Multiple-choice questions (50)
 
-*Chapter 6 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Meet Python (6.1)
 
@@ -122,9 +122,9 @@
 
 **Answer.** (b) a punctuator. *Why:* it ends a line that starts a block.
 
-**Q29.** `"33"` is: (a) an integer literal (b) a string literal (c) an identifier (d) a keyword *(E · 6.4)*
+**Q29.** `True`, written without quotes, is: (a) a string literal (b) a Boolean literal (and a keyword) (c) an identifier you made (d) an operator *(E · 6.6)*
 
-**Answer.** (b) a string literal. *Why:* quotes make it text.
+**Answer.** (b) a Boolean literal (and a keyword). *Why:* True is one of the three keywords that start with a capital; with quotes, "True" would be a string.
 
 **Q30.** Hindi or Tamil letters may appear in a Python program in: (a) nowhere (b) strings and comments (and even names) (c) only in keywords (d) only in numbers *(M · 6.4)*
 

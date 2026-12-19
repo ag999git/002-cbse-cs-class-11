@@ -1,20 +1,20 @@
 # Chapter 6: Getting Started with Python: Assertion and reason (20)
 
-*Chapter 6 · Questions (online). One mark each. Choose: **(a)** both true, R explains A; **(b)** both true, R does not explain A; **(c)** A true, R false; **(d)** A false, R true. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). One mark each. Choose: **(a)** both true, R explains A; **(b)** both true, R does not explain A; **(c)** A true, R false; **(d)** A false, R true. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Assertion and reason
 
-**Q1.** **A:** A Python program written on Windows runs on Linux without change. **R:** Python is cross-platform.
+**Q1.** **A:** The same program gives the same output in IDLE and in VS Code. **R:** Both pass the program to the same Python interpreter.
 
-**Answer.** (a). *Why:* cross-platform means exactly this.
+**Answer.** (a). *Why:* the IDE is only where you write and run the program; the interpreter runs it.
 
 **Q2.** **A:** Interactive mode is good for testing one statement. **R:** Work in interactive mode is saved in a file.
 
 **Answer.** (c). *Why:* shell work is lost when the shell closes.
 
-**Q3.** **A:** In a script, `7 + 5` on its own line shows nothing. **R:** A script shows a value only when it is printed.
+**Q3.** **A:** In the shell, typing `"Hi"` shows `'Hi'`, with quotes. **R:** The shell shows a value the way it would be written in a program.
 
-**Answer.** (a). *Why:* the shell is different: it shows bare values.
+**Answer.** (a). *Why:* a string is written with quotes, so the shell keeps them; `print("Hi")` shows Hi without them.
 
 **Q4.** **A:** Python is an interpreted language. **R:** Python translates and runs one statement at a time.
 
@@ -44,9 +44,9 @@
 
 **Answer.** (c). *Why:* only True, False and None do.
 
-**Q11.** **A:** A comment is not a token. **R:** Python skips comments before cutting a line into tokens.
+**Q11.** **A:** Python reads `price=20` and `price = 20` the same way. **R:** The spaces around `=` are not tokens; they only separate tokens.
 
-**Answer.** (a). *Why:* a token must mean something to Python.
+**Answer.** (a). *Why:* both lines have the same three tokens: `price`, `=` and `20`.
 
 **Q12.** **A:** `"Asha's"` is a valid string literal. **R:** A single quote may appear inside double quotes.
 

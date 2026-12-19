@@ -1,12 +1,12 @@
 # Chapter 6: Getting Started with Python: Short-answer questions (35)
 
-*Chapter 6 · Questions (online). Two or three marks each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). Two or three marks each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Short answers
 
-**Q1.** Why is Python called an interpreted language? *(E · 6.1)*
+**Q1.** For the line `area = 3.14 * r * r`, write a single-line comment above it and an inline comment after it. *(E · 6.8)*
 
-**Answer.** Its interpreter translates and runs one statement at a time, while the program runs, and stops at the first error it meets; there is no separate translation of the whole program first.
+**Answer.** Above it, on a line of its own: `# Area of a circle of radius r`. After it: `area = 3.14 * r * r  # pi taken as 3.14`, two spaces before the `#`. Python skips both: everything from `#` to the end of the line.
 
 **Q2.** Give two differences between Python 2 and Python 3. *(M · 6.1)*
 
@@ -76,9 +76,9 @@
 
 **Answer.** They are legal but look like the digits 1 and 0; `l1` may be read as "one-one".
 
-**Q19.** What are literals? Name four kinds, with an example of each. *(E · 6.6)*
+**Q19.** Name the kind of literal in each: `"7"`, `7`, `7.0`, `None`. *(E · 6.6)*
 
-**Answer.** Fixed values written in a program: string `"Pass"`, integer `33`, float `3.14`, Boolean `True` (also complex `2+3j`, special `None`).
+**Answer.** A string literal (the quotes make it text), an integer literal, a floating-point literal (it has a decimal point), and the special literal `None`.
 
 **Q20.** How are `5`, `"5"` and `5.0` different? *(E · 6.6)*
 
@@ -116,17 +116,17 @@
 
 **Answer.** Python never mixes types quietly: `"5" + 3` stops with TypeError. It is dynamically typed (names have no type) but strongly typed (values are not mixed).
 
-**Q29.** What is swapping? Why does it usually need a third variable? *(M · 6.7)*
+**Q29.** After `x, y = 4, 9` and then `x, y = y, x`, what are x and y? Why is no value lost? *(M · 6.7)*
 
-**Answer.** Exchanging the values of two variables. Writing `x = y` first would wipe out the old value of x, so it is first saved in a third variable: `t = x`, `x = y`, `y = t`.
+**Answer.** x is 9 and y is 4. Python works out the whole right side first (the pair 9, 4) before it ties either name, so neither value is overwritten too early.
 
 **Q30.** Why is `x = x + 1` correct in Python but impossible in mathematics? *(M · 6.7)*
 
 **Answer.** In Python `=` is an assignment: work out x + 1, then tie x to the result. In mathematics `=` says both sides are equal, and no number equals itself plus 1.
 
-**Q31.** What are an expression and a statement? Give one example of each. *(E · 6.3)*
+**Q31.** Which of these are expressions: `5 + 3`, `x = 5`, `x`, `"Hi"`? Why? *(E · 6.3)*
 
-**Answer.** An expression gives a value: `price * 2`. A statement is an instruction that does something: `total = price * 2`.
+**Answer.** `5 + 3`, `x` and `"Hi"`: each gives a value. `x = 5` is a statement (an assignment): it ties `x` to 5 and gives no value of its own.
 
 **Q32.** Differentiate between a `#` comment and a triple-quoted note. *(M · 6.8)*
 

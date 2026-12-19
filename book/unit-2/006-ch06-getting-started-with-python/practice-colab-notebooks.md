@@ -5,8 +5,8 @@
 | Notebook | What you do | Open |
 |---|---|---|
 | **Notebook 6-1: First steps** | cells vs the shell vs a script (the Colab trap); `print()`; comments; reading an error message | [Open in Colab](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch06-1-first-steps.ipynb) |
-| **Notebook 6-2: Tokens lab** | see the tokens of any line; the 35 keywords; a name checker; the types of literals; escape sequences | [Open in Colab](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch06-2-tokens-lab.ipynb) |
-| **Notebook 6-3: Names and objects lab** | two names, one object; re-assigning; dynamic typing; swaps; the errors of section 6.7 | [Open in Colab](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch06-3-names-and-objects.ipynb) |
+| **Notebook 6-2: Tokens lab** | see the tokens of any line; the 35 keywords; a name checker; the types of literals; escape sequences; literals up close, with 3 self-checks | [Open in Colab](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch06-2-tokens-lab.ipynb) |
+| **Notebook 6-3: Names and objects lab** | two names, one object; re-assigning; dynamic typing; swaps; the errors of section 6.7; right side first, with 2 self-checks | [Open in Colab](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch06-3-names-and-objects.ipynb) |
 | **Notebook 6-4: Practice and self-check** | 25 tasks (predict, names, write the code, find the error), each with a self-check: Well done! or Not yet | [Open in Colab](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch06-4-practice.ipynb) |
 
 ## How to use them

@@ -1,9 +1,9 @@
 """Chapter 6: the online chapter map (QR 0626; P1 decided by Anurag, 29 Nov 2026).
 The opening map of the book at the top; then, for each section, a left-to-right map: section -> concepts -> everything
 about each concept (the idea in one line, key points, analogy, common mistake, how often the exam asks it, where to
-read more). No space limit online; split into one map per section. Every fact is taken from Chapter 6 (v16).
+read more). No space limit online; split into one map per section. Every fact is taken from Chapter 6 (v17; 19 Dec 2026: map v2, three concepts added, no opening-map picture: v17 prints no map).
 Checks: every link points to a page that exists; every concept of the book's map table (ch06-map-v1.md) is here, in
-the same order. Run from the repository:  python tools/ch06_map_page.py"""
+the same order (ch06-map-v2.md). Run from the repository:  python tools/ch06_map_page.py"""
 import re
 import shutil
 from html import escape
@@ -19,7 +19,7 @@ GS = '../../get-started/'
 EX = {'feat': '★ (in 1–3 of the 20 recent papers) · 1–2 marks: four features; who developed Python',
       'idle': '★★ (in 4–7 of the 20 recent papers) · 1–3 marks: what IDLE stands for; the two modes',
       'tok': '★★ · 1–3 marks: define a token; name the five kinds; identify them',
-      'kw': '★★ · 1–2 marks: name a keyword; keyword vs identifier',
+      'kw': '★ · 1–2 marks: name a keyword; keyword vs identifier',
       'id': '★★ · 1–2 marks: which of these names are valid, and why',
       'var': '★★ · 1–3 marks: dynamic typing; swapping; L-value and R-value',
       'com': '★★ · 1–2 marks: which symbol starts a comment; why comment'}
@@ -65,13 +65,18 @@ S = [
          None, 'Reading only the first lines of a long message: they say where Python was; the last line says what '
          'went wrong.', None, [('Reading an error message', 'explained-reading-an-error-message.md'),
                                ('When things go wrong', GS + 'when-things-go-wrong.md'),
-                               ('Statements over several lines', 'helps-statements-over-several-lines.md')])]),
+                               ('Statements over several lines', 'helps-statements-over-several-lines.md')]),
+        ('Physical, logical line', 'Each line you see in the file is a physical line; one complete statement, even '
+         'over several physical lines, is one logical line.',
+         ['A statement continues onto the next line inside brackets: `total = (90 + 85` … `+ 88)` is two physical '
+          'lines and one logical line.', 'A `#` comment lasts only to the end of its own physical line.'],
+         None, None, None, [('Statements over several lines', 'helps-statements-over-several-lines.md')])]),
     ('6.4', 'Character set, tokens', [
         ('Character set', 'The characters Python accepts: letters, digits, special symbols, white space; Unicode in '
          'strings and comments.',
          ['नमस्ते and வணக்கம் print correctly inside strings.',
           'The characters that build the program (quotes, brackets, operators) must be the plain keyboard ones.'],
-         None, 'Pasting code from Word or WhatsApp: they change straight quotes " into curly quotes “ ”, and Python '
+         None, 'Pasting code from a word processor or a chat app: they change straight quotes " into curly quotes “ ”, and Python '
          'stops. Type the quotes again.', None, []),
         ('Tokens (5 kinds)', 'A token is the smallest meaningful unit of a program: keyword, identifier, literal, '
          'operator, punctuator.',
@@ -96,7 +101,13 @@ S = [
         ('Operator', 'A symbol or word that works on values, its operands: `+` in `a + b`.',
          ['Chapter 8 teaches all the operators.'], None, None, None, []),
         ('Punctuator', 'A symbol that groups or separates: brackets, colon, comma, quotes.',
-         ['In `print("Pass")`, the brackets and quotes are punctuators.'], None, None, None, [])]),
+         ['In `print("Pass")`, the brackets and quotes are punctuators.'], None, None, None, []),
+        ('Literals up close', 'A number can be written in other bases and in exponent form.',
+         ['`0b101`, `0o17`, `0x1F` are 5, 15 and 31 (binary, octal, hexadecimal; Chapter 4).',
+          '`2.5e3` is 2.5 × 10³ = 2500.0: a literal in exponent form is always a `float`.',
+          '`1,234` is not a number: the comma makes a tuple, `(1, 234)`. `1_000_000` is one million; `_` only helps you read.'],
+         None, '`0o28` is an error: 8 is not an octal digit.', None,
+         [('Literals up close', 'sometimes-asked-literals-up-close.md')])]),
     ('6.7', 'Variables', [
         ('Object', 'Every value is kept in memory as an object, with an identity, a type and a value.',
          ['Identity: a number that tells this object apart from every other (`id()`).',
@@ -110,6 +121,11 @@ S = [
          'A price tag on a shirt: the tag is not the shirt, and it can be tied to another shirt.',
          'Reading `=` as "equals": it is the assignment operator. Python tests equality with `==` (Chapter 8).',
          'var', [('See it: names and objects', 'see-it-names-and-objects.md')]),
+        ('Implicit declaration', 'In Python the first assignment to a name makes the name; no line announces it '
+         'or its type first.',
+         ['`marks = 92` is enough: Python makes the name `marks` and ties it to 92.',
+          'C++ and Java need a declaration first, which gives the name and its type: `int marks;`.'],
+         None, None, 'var', []),
         ('Dynamic typing', 'A Python name has no type; the object it is tied to has one.',
          ['The same name may be tied to an `int`, then to a `str`.',
           'Static typing (C++, Java): the variable has a type, fixed when the program is written.',
@@ -166,7 +182,7 @@ def concept_html(c, idea, points, analogy, mistake, exam, links, sec):
 
 
 def build():
-    data = (CH / 'ch06-map-v1.md').read_text(encoding='utf-8')
+    data = (CH / 'ch06-map-v2.md').read_text(encoding='utf-8')
     book_concepts = [r.split('|')[3].strip() for r in data.splitlines()
                      if re.match(r'^\| (6\.\d)? *\|', r)]
     here = [c[0] for _, _, cs in S for c in cs]
@@ -175,15 +191,12 @@ def build():
         for c in cs:
             for _, t in c[6]:
                 assert (PAGE.parent / t).resolve().exists(), t
-    img = BOOK / 'assets' / 'images' / 'ch06'
-    shutil.copy(CH / 'images' / 'c06-map-open-v1.png', img / 'c06-map-open-v1.png')
     out = ['---', 'hide:', '  - toc', '---', '', '# Chapter 6: the whole map', '',
-           'This is the map from the first page of Chapter 6, with **everything about every concept**. Below the '
-           'picture, each section has its own map, read from left to right: the section, its concepts, and for each '
+           'This is the map of Chapter 6, with **everything about every concept**. Each section has its own map, '
+           'read from left to right: the section, its concepts, and for each '
            'concept the idea in one line, the key points, the analogy (**A**), the common mistake (**!**), how often '
            'the exam asks it, and where to read more. Use it to revise before a test, or to find where something was '
            'explained.', '',
-           '![The opening map of Chapter 6](../../assets/images/ch06/c06-map-open-v1.png)', '',
            '**Before you start**, from earlier chapters: RAM keeps data while a program runs (Chapter 1, section 1.6) · '
            'an interpreter runs one statement at a time (Chapter 2, section 2.4) · every character is stored as a code, '
            'Unicode (Chapter 4, section 4.5) · a program is an algorithm written in a language (Chapter 5, section 5.1).',

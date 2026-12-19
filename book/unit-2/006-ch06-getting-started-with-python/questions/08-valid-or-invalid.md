@@ -1,6 +1,6 @@
 # Chapter 6: Getting Started with Python: Valid or invalid? (40)
 
-*Chapter 6 · Questions (online). Generated drills: every answer was decided by Python itself (`str.isidentifier()`, `keyword` and Python's own parser). None repeats a name or literal printed in the book or on the "Literals up close" page. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7 (`tools/ch06_typed_questions.py`).*
+*Chapter 6 · Questions (online). Generated drills: every answer was decided by Python itself (`str.isidentifier()`, `keyword` and Python's own parser). None repeats a name or literal printed in the book or on the "Literals up close" page. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0 (`tools/ch06_typed_questions.py`).*
 
 ## Is it valid? (identifiers)
 

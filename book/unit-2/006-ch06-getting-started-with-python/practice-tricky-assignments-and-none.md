@@ -1,6 +1,6 @@
 # Practice: Tricky assignments and `None`
 
-*Chapter 6 · Practice. Section 6.7 swaps two values with `x, y = y, x`. Here are harder ones: several names on the left, the same name twice, and the special value `None`. Every output was made by running Python 3.12.7.*
+*Chapter 6 · Practice. Section 6.7 swaps two values with `x, y = y, x`. Here are harder ones: several names on the left, the same name twice, and the special value `None`. Every output was made by running Python 3.12.0.*
 
 **The one rule:** Python works out the **whole right side first**, from left to right, using the values the names have **before** the line; then it ties the names on the left, from left to right. If a name appears twice on the left, the last value wins.
 

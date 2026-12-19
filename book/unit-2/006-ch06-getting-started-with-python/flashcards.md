@@ -6,6 +6,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 
 <div markdown="0">
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Assignment</div><div class="b">giving a value to a name with <code>=</code>; in Python the name is tied to the object (6.7).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Bytecode</div><div class="b">Java&#x27;s in-between code: the Java compiler turns the whole program into bytecode, which the Java Virtual Machine then runs (6.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Case-sensitive</div><div class="b">capital and small letters differ (6.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Character set</div><div class="b">the characters Python accepts (6.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cloud</div><div class="b">computers on the internet that run programs for you (6.2).</div></div>
@@ -14,6 +15,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Docstring</div><div class="b">a triple-quoted note at the top of a program (6.8).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Dynamic typing</div><div class="b">a variable takes its object&#x27;s type (6.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Error message</div><div class="b">Python&#x27;s report of a mistake (6.3).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exponent form</div><div class="b">a number written with <code>e</code>, always a <code>float</code>: <code>2.5e3</code> is 2.5 × 10³ = 2500.0 (6.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Expression</div><div class="b">anything that gives a value (6.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Feature</div><div class="b">a quality of a language (6.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Garbage collection</div><div class="b">Python freeing, by itself, the memory of objects that no name points to any more.</div></div>
@@ -21,17 +23,20 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">IDE</div><div class="b">one program to write, run and correct programs (6.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Identifier</div><div class="b">a name chosen by the programmer (6.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">IDLE</div><div class="b">Python&#x27;s own simple IDE (6.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Implicit declaration</div><div class="b">in Python, the first assignment to a name makes the name; no line announces it first (6.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Inline comment</div><div class="b">a comment after a statement (6.8).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Interactive mode</div><div class="b">the shell, one statement at a time (6.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Keyword</div><div class="b">a word reserved by Python (6.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">L-value</div><div class="b">the name on the left of <code>=</code> (6.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Literal</div><div class="b">a fixed value written in a program (6.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Logical line</div><div class="b">one complete statement, even when it runs over several physical lines (6.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Multi-line comment</div><div class="b">a note over several lines (6.8).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Notebook</div><div class="b">cells of code and text (6.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Object</div><div class="b">a value in memory, with a type (6.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Open source</div><div class="b">code anyone may study and change (6.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Operand</div><div class="b">a value an operator uses (6.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Operator</div><div class="b">a symbol or word that works on values (6.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Physical line</div><div class="b">a line as you see it in the file (6.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Programming language</div><div class="b">a language with exact rules, in which every statement has one meaning, for writing programs.</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Prompt</div><div class="b">the shell&#x27;s <code>&gt;&gt;&gt;</code> (6.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Punctuator</div><div class="b">a symbol that groups or separates (6.6).</div></div>
@@ -66,4 +71,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">x, y = y, x</div><div class="b">swaps: the whole right side is worked out first</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">After b = a; a = 6, does b change?</div><div class="b">no: only the tag a moves</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Two ways to write a note over several lines</div><div class="b"># on each line, or triple quotes</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;identify the valid identifiers&quot;</div><div class="b">write the reason beside every invalid name; _ and NONE are valid</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: which error comes first?</div><div class="b">a SyntaxError, before anything runs; NameError or TypeError only when the line runs</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: print(&quot;#5&quot;)  # 5 prints</div><div class="b">#5: a # inside quotes is text, not a comment</div></div>
 </div>

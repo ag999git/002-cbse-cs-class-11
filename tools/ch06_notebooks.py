@@ -89,6 +89,28 @@ NB1 = ('ch06-1-first-steps.ipynb', 'Notebook 6-1: First steps', [
 ])
 
 
+def out_of(prog):
+    """What a program prints (one line), made by running it here."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        exec(prog, {})
+    o = buf.getvalue().strip()
+    ok('\n' not in o, prog)
+    return o
+
+
+def predict_tasks(items):
+    """19 Dec 2026 (v17): predict-first tasks with self-checks for notebooks 6-2 and 6-3: (task, program)."""
+    cells = [('code', CHECKER)]
+    for k, prog in items:
+        o = out_of(prog)
+        cells += [('md', f'**Task {k}.** Predict the output, type it in quotes, then run the check.'),
+                  ('code', '# The program (do not run it yet):\n# ' + prog.replace('\n', '\n# ')),
+                  ('task', f'answer_{k} = None   # type the output here, in quotes', f'answer_{k} = {o!r}'),
+                  ('check', f'check("{k}", answer_{k}, "{h(o)}")')]
+    return cells
+
+
 # ================================================================= 6-2 tokens lab
 NB2 = ('ch06-2-tokens-lab.ipynb', 'Notebook 6-2: Tokens lab', [
     ('md', '# Notebook 6-2: Tokens lab\n\n' + HEAD),
@@ -132,6 +154,14 @@ for name in ["marks", "2nd_rank", "my marks", "for", "For", "_total", "sum$", "à
     ('code', 'for value in [33, 3.5, "33", True, None, 2+3j, 0b101, 0o17, 0x1F, 2.5e3]:\n    print(repr(value), type(value))'),
     ('md', '## 5. Escape sequences\n\nPredict the output and the length, then run.'),
     ('code', '# My prediction:\ntext = "Name:\\tAsha\\nClass:\\tXI"\nprint(text)\nprint(len(text))'),
+    ('md', '## 6. Literals up close\n\n*Added for the printed chapter v17, section 6.6.* A number can be written in '
+           'other bases (`0b` binary, `0o` octal, `0x` hexadecimal, Chapter 4) and in exponent form (`e` means "times ten '
+           'to the power"; the result is always a `float`). A comma makes a tuple, not a big number; `_` only helps you read.'),
+    ('code', 'print(0b101, 0o17, 0x1F)\nprint(2.5e3, 1.5E-2)\nx = 1,234\nprint(x, type(x))\nprint(1_000_000)'),
+    ('md', 'Run this cell and read the last line of the error: 8 is not an octal digit.'),
+    ('error', 'n = 0o28', 'SyntaxError'),
+    ('md', '**Self-check.** First run the helper cell below; then predict, type and check tasks L1 to L3.'),
+] + predict_tasks([('L1', 'print(0o10)'), ('L2', 'print(1e2)'), ('L3', 'x = 5,000\nprint(x)')]) + [
     ('md', '## Your turn\n\n**Make:** use `show_tokens` on three lines from your own programs. Which kind of token is most '
            'common?'),
     ('code', 'show_tokens("x, y = y, x")'),
@@ -159,6 +189,13 @@ NB3 = ('ch06-3-names-and-objects.ipynb', 'Notebook 6-3: Names and objects lab', 
     ('error', '10 = x', 'SyntaxError'),
     ('md', '## 6. A name used before it has a value'),
     ('error', 'print(totl)', 'NameError'),
+    ('md', '## 7. Right side first\n\n*Added for the printed chapter v17, section 6.7.* In a line with several names, '
+           'Python works out the **whole right side first**, with the values the names have before the line; only then '
+           'does it tie the names on the left, in order.'),
+    ('code', 'x, y = 3, 8\nx, y = y, x + 2\nprint(x, y)'),
+    ('md', 'The right side `y, x + 2` was worked out as `8, 5` before `x` changed. **Self-check:** run the helper cell, '
+           'then predict tasks R1 and R2.'),
+] + predict_tasks([('R1', 'a, b = 2, 5\na, b = b, a * b\nprint(a, b)'), ('R2', 'p = 4\np, q = p + 1, p * 2\nprint(p, q)')]) + [
     ('md', '## Your turn\n\n**Make:** a shop sells pens at â‚¹10. Tie `price` to 10 and `bill` to `price * 3`. Then change '
            '`price` to 12 and print `bill`. Predict first: does the bill change? Why?'),
     ('code', '# My prediction:\n'),
@@ -307,8 +344,8 @@ def page():
          'your work. Every cell was run before the notebook was published.*\n\n'
          '| Notebook | What you do | Open |\n|---|---|---|\n')
     rows = [(NB1, 'cells vs the shell vs a script (the Colab trap); `print()`; comments; reading an error message'),
-            (NB2, 'see the tokens of any line; the 35 keywords; a name checker; the types of literals; escape sequences'),
-            (NB3, 'two names, one object; re-assigning; dynamic typing; swaps; the errors of section 6.7'),
+            (NB2, 'see the tokens of any line; the 35 keywords; a name checker; the types of literals; escape sequences; literals up close, with 3 self-checks'),
+            (NB3, 'two names, one object; re-assigning; dynamic typing; swaps; the errors of section 6.7; right side first, with 2 self-checks'),
             (NB4, '25 tasks (predict, names, write the code, find the error), each with a self-check: Well done! or Not yet')]
     for (fname, title, _), what in rows:
         t += f'| **{title}** | {what} | [Open in Colab]({COLAB}{fname}) |\n'
@@ -327,7 +364,9 @@ if __name__ == '__main__':
     full2 = run_nb(NB2[2], True)
     ok('9 tokens' in full2 and '35' in full2 and "['False', 'None', 'True']" in full2)
     full3 = run_nb(NB3[2], True)
-    ok('5 3' in full3 and '7 5' in full3)
+    ok('5 3' in full3 and '7 5' in full3 and '8 5' in full3)
+    ok(out_of('print(0o10)') == '8' and out_of('print(1e2)') == '100.0' and out_of('x = 5,000\nprint(x)') == '(5, 0)')
+    ok(out_of('a, b = 2, 5\na, b = b, a * b\nprint(a, b)') == '5 10' and out_of('p = 4\np, q = p + 1, p * 2\nprint(p, q)') == '5 8')
     ok(len([c for c in NB4[2] if c[0] == 'check']) == 25)
     page()
     print(f'{checks} checks, 0 wrong (Python {PYV})')
