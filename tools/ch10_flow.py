@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent.parent
 CH = PROJECT / '01-all-chapters-of-cbse-11' / 'ch10-loops'
-MD = (CH / 'ch10-loops-v7.md').read_text(encoding='utf-8')   # 20 Dec 2026: book v7 (v4 before)
+MD = (CH / 'ch10-loops-v8.md').read_text(encoding='utf-8')   # 20 Dec 2026: book v8 (v7, v4 before)
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch10'
 IMG.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(PROJECT / '50-tools'))
@@ -709,7 +709,9 @@ def chapter_items():
         'The inner loop prints the stars of one row; print() ends the row.')
     add('pattern2', 'Pattern 2 (10.8)', block('label=Pattern 2}'), [[]], 'section 10.8', '10.8', '')
     add('pattern3', 'Pattern 3 (10.8)', block('label=Pattern 3}'), [[]], 'section 10.8', '10.8', '')
-    add('series2', 'series2.py (10.9): two more series', block('label=series2.py}'), [['2', '4'], ['1', '1']], 'section 10.9, Program 1', '10.9', '')
+    add('pyramid', 'pyramid.py (10.8): a pattern with spaces', block('label=pyramid.py}'), [[]], 'section 10.8', '10.8',
+        'Row r: n − r spaces, then 2r − 1 stars, both made by a string repeated.')
+    add('series2', 'series2.py (10.9): three more series', block('label=series2.py}'), [['2', '4'], ['1', '1']], 'section 10.9, Program 1', '10.9', '')
     add('fibonacci', 'fibonacci.py (10.9): Fibonacci terms', block('label=fibonacci.py}'), [['10'], ['1'], ['2']],
         'section 10.9, Program 2', '10.9', 'a and b move one step along the series at every iteration.')
     add('prime', 'prime.py (10.9): prime or composite', block('label=prime.py}'), [['91'], ['97'], ['2'], ['1'], ['0'], ['4']],
@@ -720,6 +722,9 @@ def chapter_items():
         'section 10.9, Program 5', '10.9', '')
     add('perfect', 'perfect.py (10.9): a perfect number', block('label=perfect.py}'), [['28'], ['12'], ['6']],
         'section 10.9, Program 5', '10.9', '')
+    add('gcd', 'gcd.py (10.9): the GCD and the LCM', block('label=gcd.py}'), [['30', '21'], ['12', '18'], ['7', '5'],
+        ['21', '30']], 'section 10.9, Program 6', '10.9',
+        "Euclid's method: the pair (x, y) becomes (y, x % y) until y is 0; the last x is the GCD.")
 
 
 def question_items():
@@ -820,10 +825,6 @@ MORE = {
                  '    x = float(input("Number: "))\n    if x > big:\n        second = big\n        big = x\n'
                  '    elif x > second:\n        second = x\n    i = i + 1\nprint("Largest:", big, "Second:", second)\n',
                  'A new largest pushes the old largest down to second place.'),
-    'm-gcd': ("The GCD and LCM (Euclid's method)", '10.9', [['30', '21'], ['12', '18'], ['7', '5']],
-              'a = int(input("a: "))\nb = int(input("b: "))\nx = a\ny = b\nwhile y != 0:\n    x, y = y, x % y\n'
-              'print("GCD:", x)\nprint("LCM:", a * b // x)\n',
-              'Each iteration replaces the pair by (smaller, remainder) until the remainder is 0.'),
     'm-fizzbuzz': ('FizzBuzz', '10.9', [[]],
                    'for n in range(1, 16):\n    if n % 15 == 0:\n        print("FizzBuzz")\n    elif n % 3 == 0:\n        print("Fizz")\n'
                    '    elif n % 5 == 0:\n        print("Buzz")\n    else:\n        print(n)\n',

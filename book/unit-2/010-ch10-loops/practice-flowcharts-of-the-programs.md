@@ -30,12 +30,14 @@
 | Pattern 1 (10.8) | 10.8 | [on the 10.8 page](more-10-8-patterns.md#pattern1) |
 | Pattern 2 (10.8) | 10.8 | [on the 10.8 page](more-10-8-patterns.md#pattern2) |
 | Pattern 3 (10.8) | 10.8 | [on the 10.8 page](more-10-8-patterns.md#pattern3) |
-| series2.py (10.9): two more series | 10.9 | [on the 10.9 page](more-10-9-programs.md#series2) |
+| pyramid.py (10.8): a pattern with spaces | 10.8 | [on the 10.8 page](more-10-8-patterns.md#pyramid) |
+| series2.py (10.9): three more series | 10.9 | [on the 10.9 page](more-10-9-programs.md#series2) |
 | fibonacci.py (10.9): Fibonacci terms | 10.9 | [on the 10.9 page](more-10-9-programs.md#fibonacci) |
 | prime.py (10.9): prime or composite | 10.9 | [on the 10.9 page](more-10-9-programs.md#prime) |
 | digits.py (10.9): the digits of a number | 10.9 | [on the 10.9 page](more-10-9-programs.md#digits) |
 | armstrong.py (10.9): an Armstrong number | 10.9 | [on the 10.9 page](more-10-9-programs.md#armstrong) |
 | perfect.py (10.9): a perfect number | 10.9 | [on the 10.9 page](more-10-9-programs.md#perfect) |
+| gcd.py (10.9): the GCD and the LCM | 10.9 | [on the 10.9 page](more-10-9-programs.md#gcd) |
 
 ## The programs of the sections
 
@@ -1379,7 +1381,7 @@ n: 3
 
 *Q30 [4].* Draw the flowchart and write the program to find the sum of the first n natural numbers.
 
-![The book's Figure 10.8: the sum of the first n natural numbers](../../assets/images/ch10/c10-q30-sum-flow-v6.png){ width="420" }
+![The book's Figure 10.10: the sum of the first n natural numbers](../../assets/images/ch10/c10-q30-sum-flow-v6.png){ width="420" }
 
 ![Flowchart of Q30: the sum of the first n natural numbers: the path of 5 in orange](../../assets/images/ch10/c10-web-q30-path.png){ width="480" }
 
@@ -1410,7 +1412,7 @@ n: 5
 Sum: 15
 ```
 
-**Answer.** The book's Figure 10.8, larger, is first; below it the same program is drawn from its lines, with the path of 5 in orange. Box 3 is lines 2 and 3, box 4 the test of line 4, boxes 5 and 6 the body and the update; the arrow goes back to the test, and its No leads to box 7, the output. For 5: 1 + 2 + 3 + 4 + 5 = 15; for 100, 5050.
+**Answer.** The book's Figure 10.10, larger, is first; below it the same program is drawn from its lines, with the path of 5 in orange. Box 3 is lines 2 and 3, box 4 the test of line 4, boxes 5 and 6 the body and the update; the arrow goes back to the test, and its No leads to box 7, the output. For 5: 1 + 2 + 3 + 4 + 5 = 15; for 100, 5050.
 
 *Other inputs:* 1 → `Sum: 1`; 0 → `Sum: 0`.
 

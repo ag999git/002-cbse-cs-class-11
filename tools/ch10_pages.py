@@ -1,4 +1,4 @@
-"""Chapter 10 online pages (20 Dec 2026, book v7: online plan ch10-online-plan-v7-1.md, O-A to O-I approved: the 10.1 page, the joint 10.2/10.3 page split, every heading with its printed label, the repeats of printed Q26, Q27, Q29 taken out. First made 3 Dec 2026; online plan ch10-online-plan-v4-1.md, O1-O19, approved "76 Ch10-6": yes to
+"""Chapter 10 online pages (20 Dec 2026, book v8: the 10.8 and 10.9 pages for G1, G2, V3 (ch10-STATUS v8); before it, book v7: online plan ch10-online-plan-v7-1.md, O-A to O-I approved: the 10.1 page, the joint 10.2/10.3 page split, every heading with its printed label, the repeats of printed Q26, Q27, Q29 taken out. First made 3 Dec 2026; online plan ch10-online-plan-v4-1.md, O1-O19, approved "76 Ch10-6": yes to
 O-A to O-G; O-H: the loop-faults table and the NCERT exercises page now).
   index.md                         O1  every page (QR 1001); for teachers: NCERT's order
   more-10-2-10-3-while.md          O3  flowcharts of 10.2-10.3; infinite loops and how to stop them; the safety limit;
@@ -88,7 +88,10 @@ PROBLEMS = {
     'pattern1': 'Print a triangle of stars: one star in the first row, two in the second, up to five.',
     'pattern2': 'Print 12345, 1234, 123, 12, 1, one row per line.',
     'pattern3': 'Print A, AB, ABC, ABCD, ABCDE, taking the letters from the string "ABCDE" and leaving its loop with break.',
-    'series2': 'Read x and n and print the sums of the two series 1 − x + x² − … (n + 1 terms) and x + x²/2! + … + xⁿ/n!.',
+    'series2': 'Read x and n and print the sums of the three series 1 − x + x² − … (n + 1 terms), x + x²/2! + … + xⁿ/n! '
+               'and x + x²/2 + … + xⁿ/n.',
+    'pyramid': 'Print a pyramid of stars with 4 rows: row r starts with n − r spaces and has 2r − 1 stars.',
+    'gcd': 'Read two positive whole numbers and print their GCD (by Euclid\'s method, as in Chapter 5) and their LCM.',
     'fibonacci': 'Read n and print the first n terms of 0, 1, 1, 2, 3, 5, 8, …, where each term is the sum of the two before it.',
     'prime': 'Read a whole number and say whether it is prime, composite or neither (0 and 1).',
     'digits': 'Read a positive whole number; print the sum of its digits, the number reversed, and whether it is a palindrome.',
@@ -102,7 +105,6 @@ PROBLEMS.update({
     'm-valid': 'Read marks; while they are below 0 or above 100, say so and ask again.',
     'm-evenodd': 'Read n and print the sum of the even numbers and the sum of the odd numbers from 1 to n.',
     'm-second': 'Read how many numbers (2 or more), then the numbers; print the largest and the second largest.',
-    'm-gcd': 'Read two positive whole numbers and print their GCD (by Euclid\'s method, as in Chapter 5) and their LCM.',
     'm-fizzbuzz': 'For 1 to 15 print "Fizz" for multiples of 3, "Buzz" for multiples of 5, "FizzBuzz" for multiples of '
                   'both, and the number otherwise.',
     'm-handshakes': 'Each of n people shakes hands once with every other person. Count the handshakes with two loops.',
@@ -133,6 +135,9 @@ ANSWERS = {
                 'only the inner loop, after `r` letters.',
     'prime': 'The `while` tries the divisors 2, 3, … while d × d ≤ n; the `break` leaves at the first divisor found.',
     'digits': '`m % 10` is the last digit and `m // 10` drops it; three accumulators grow at each iteration.',
+    'gcd': 'Each iteration replaces the pair (x, y) by (y, x % y); when y is 0 the loop ends and x is the GCD. '
+           'GCD × LCM = a × b, so the LCM needs no loop.',
+    'pyramid': 'One loop over the rows; the spaces and the stars of each row are strings repeated (section 8.2).',
 }
 
 
@@ -405,7 +410,8 @@ PATTERNS = [
     ('The row number r times', 'n = 5\nfor r in range(1, n + 1):\n    for c in range(r):\n        print(r, end=" ")\n    print()\n', 'row r: r, r times'),
     ('Counting on (Floyd\'s triangle)', 'n = 4\nk = 1\nfor r in range(1, n + 1):\n    for c in range(r):\n        print(k, end=" ")\n        k = k + 1\n    print()\n', 'k never restarts'),
     ('Letters A, AB, ABC', 'n = 5\nfor r in range(1, n + 1):\n    for c in range(r):\n        print(chr(65 + c), end="")\n    print()\n', 'chr(65) is "A" (Chapter 12)'),
-    ('A pyramid (spaces first)', 'n = 4\nfor r in range(1, n + 1):\n    print(" " * (n - r) + "*" * (2 * r - 1))\n', 'n − r spaces, 2r − 1 stars'),
+    ('An upside-down pyramid', 'n = 4\nfor r in range(n, 0, -1):\n    print(" " * (n - r) + "*" * (2 * r - 1))\n',
+     'the book\'s pyramid with its rows counted down: n − r spaces, 2r − 1 stars'),
 ]
 
 
@@ -413,7 +419,7 @@ def page_108():
     t = head('Online for 10.8: nested loops, patterns, sep and end', 'section 10.8',
              'A nested loop as a digital clock; how to plan any pattern; seven more patterns, each with its row rule; the '
              'print() playground for sep and end; the flowcharts of the section\'s programs. NCERT\'s two exercise '
-             'patterns are printed in the book (Q26 and Q29).')
+             'patterns are printed in the book (Q26 and Q29), and so is the pyramid with its row table (10.8).')
     t += ('## Explained: How to plan any pattern\n\n1. Count the **rows**: that is the outer loop.\n2. For row `r`, write down what it '
           'holds: how many spaces, how many symbols, which numbers. Find the rule in terms of `r`.\n3. The inner loop (or a '
           'string repeated with `*`) prints one row; `print()` ends the row.\n\n'
@@ -435,30 +441,30 @@ def page_108():
     t += ('\n**Common mistake:** writing `end` before the values (`print(end="", "A")`) or without its name: '
           f'`{error_of("print(end=" + chr(34) + chr(34) + ", " + chr(34) + "A" + chr(34) + ")")}`.\n\n')
     t += flows(['twoloops'], heading='## Flowchart: Two loops',
-               intro='*The book\'s Figure 10.7, larger:* the nested loop of Two loops; the inner loop (boxes 5–8) is the '
+               intro='*The book\'s Figure 10.8, larger:* the nested loop of Two loops; the inner loop (boxes 5–8) is the '
                      'body of the outer loop.\n\n'
                      '![A nested loop: the inner loop (boxes 5-8) is the body of the outer loop](../../assets/images/ch10/c10-w2-nested-v5-2.png){ width="420" }\n\n')
-    t += flows(['pattern1', 'pattern2', 'pattern3'], heading='## Also here: the flowcharts of Patterns 1, 2 and 3', intro='')
+    t += flows(['pattern1', 'pattern2', 'pattern3', 'pyramid'],
+               heading='## Also here: the flowcharts of Patterns 1, 2 and 3 and of pyramid.py', intro='')
     write('more-10-8-patterns.md', t)
 
 
 # ================================================================ O9: 10.9
 def page_109():
     t = head('Online for 10.9: more programs, each with its flowchart', 'section 10.9',
-             'Six more programs of the practical kind (GCD and LCM, FizzBuzz, handshakes, the store\'s offer, two sums), '
-             'a challenge, all the Armstrong numbers below 1000, and the flowcharts of the section\'s six programs. The '
-             'primes between two numbers are printed in the book (Q27).')
-    t += ('Each program is drawn box by box with the path of one input in orange. GCD and LCM come from Chapter '
-          '5\'s Euclid (section 5.5), now in Python.\n\n')
-    t += more(['m-gcd', 'm-fizzbuzz', 'm-handshakes', 'm-buy8', 'm-fracsum', 'm-mult35', 'm-hailstone'], level='##')
+             'Five more programs of the practical kind (FizzBuzz, handshakes, the store\'s offer, two sums), '
+             'a challenge, all the Armstrong numbers below 1000, and the flowcharts of the section\'s seven programs. The '
+             'primes between two numbers are printed in the book (Q27), and so are the GCD and the LCM (Program 6).')
+    t += 'Each program is drawn box by box with the path of one input in orange.\n\n'
+    t += more(['m-fizzbuzz', 'm-handshakes', 'm-buy8', 'm-fracsum', 'm-mult35', 'm-hailstone'], level='##')
     src = ('for n in range(1, 1000):\n    k = len(str(n))\n    total = 0\n    m = n\n    while m > 0:\n'
            '        total = total + (m % 10) ** k\n        m = m // 10\n    if total == n:\n        print(n, end=" ")\nprint()\n')
     o = out_of(src)
     ok(o.split() == ['1', '2', '3', '4', '5', '6', '7', '8', '9', '153', '370', '371', '407'])
     t += ('## Explained: All the Armstrong numbers below 1000\n\narmstrong.py tests one number; put it inside a `for` loop to test '
           'them all. Every one-digit number is an Armstrong number (n¹ = n).\n\n' + code(src) + '\n' + code(o, 'text') + '\n')
-    t += flows(['series2', 'fibonacci', 'prime', 'digits', 'armstrong', 'perfect'],
-               heading='## Flowcharts: the six programs of this section')
+    t += flows(['series2', 'fibonacci', 'prime', 'digits', 'armstrong', 'perfect', 'gcd'],
+               heading='## Flowcharts: the seven programs of this section')
     write('more-10-9-programs.md', t)
 
 
@@ -722,8 +728,9 @@ def promises():
         ok(want == labelled, (sec, want, labelled))
         ok(len(labelled) == words[m.group(1)], (sec, m.group(1), len(labelled)))
     t9 = (D / pages['10.9']).read_text(encoding='utf-8')
-    for k in ('GCD', 'FizzBuzz', 'Handshakes', 'Buy 8', '1/2 + 2/3', 'multiples of 3 or 5'):
+    for k in ('FizzBuzz', 'Handshakes', 'Buy 8', '1/2 + 2/3', 'multiples of 3 or 5', 'gcd.py'):
         ok(k in t9)
+    ok('Program: The GCD' not in t9)   # v8: printed as Program 6, so not an online program any more
     t8 = (D / pages['10.8']).read_text(encoding='utf-8')
     ok(len(re.findall(r'(?m)^### ', t8.split('## Practice: Seven more patterns', 1)[1].split('\n## ', 1)[0])) == 7)
     t6 = (D / pages['10.6']).read_text(encoding='utf-8')

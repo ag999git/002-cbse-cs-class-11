@@ -1,6 +1,6 @@
 # Online for 10.8: nested loops, patterns, sep and end
 
-*Chapter 10 · section 10.8. A nested loop as a digital clock; how to plan any pattern; seven more patterns, each with its row rule; the print() playground for sep and end; the flowcharts of the section's programs. NCERT's two exercise patterns are printed in the book (Q26 and Q29).*
+*Chapter 10 · section 10.8. A nested loop as a digital clock; how to plan any pattern; seven more patterns, each with its row rule; the print() playground for sep and end; the flowcharts of the section's programs. NCERT's two exercise patterns are printed in the book (Q26 and Q29), and so is the pyramid with its row table (10.8).*
 
 ## Explained: A nested loop is a digital clock
 
@@ -163,23 +163,23 @@ ABCDE
 
 </div>
 
-### A pyramid (spaces first)
+### An upside-down pyramid
 
-*Rule:* n − r spaces, 2r − 1 stars.
+*Rule:* the book's pyramid with its rows counted down: n − r spaces, 2r − 1 stars.
 
 <div class="grid" markdown>
 
 ```python
 n = 4
-for r in range(1, n + 1):
+for r in range(n, 0, -1):
     print(" " * (n - r) + "*" * (2 * r - 1))
 ```
 
 ```text
-   *
-  ***
- *****
 *******
+ *****
+  ***
+   *
 ```
 
 </div>
@@ -204,7 +204,7 @@ for r in range(1, n + 1):
 
 ## Flowchart: Two loops
 
-*The book's Figure 10.7, larger:* the nested loop of Two loops; the inner loop (boxes 5–8) is the body of the outer loop.
+*The book's Figure 10.8, larger:* the nested loop of Two loops; the inner loop (boxes 5–8) is the body of the outer loop.
 
 ![A nested loop: the inner loop (boxes 5-8) is the body of the outer loop](../../assets/images/ch10/c10-w2-nested-v5-2.png){ width="420" }
 
@@ -249,7 +249,7 @@ Each program of the book is drawn here box by box, with the path of one input in
 
 *Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Two loops (10.8): a nested loop".*
 
-## Also here: the flowcharts of Patterns 1, 2 and 3
+## Also here: the flowcharts of Patterns 1, 2 and 3 and of pyramid.py
 
 Each program of the book is drawn here box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs print. A `for` loop over a range is drawn in its `while` form (section 10.6). To watch any of them run with your own inputs, open [Watch the loop](see-it-watch-the-loop.md).
 
@@ -383,6 +383,44 @@ ABCDE
 **Answer.** Two loops: the outer one counts the rows, the inner one takes the letters of "ABCDE"; the `break` leaves only the inner loop, after `r` letters.
 
 *Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Pattern 3 (10.8)".*
+
+### pyramid.py (10.8): a pattern with spaces {#pyramid}
+
+*In the book: section 10.8.* Print a pyramid of stars with 4 rows: row r starts with n − r spaces and has 2r − 1 stars.
+
+![Flowchart of pyramid.py (10.8): a pattern with spaces: its path in orange](../../assets/images/ch10/c10-web-pyramid-path.png){ width="480" }
+
+*The orange path is the run of the program (it reads nothing).*
+
+```text
+ 1  n = 4
+ 2  for r in range(1, n + 1):
+ 3      sp = " " * (n - r)
+ 4      st = "*" * (2 * r - 1)
+ 5      print(sp + st)
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | n = 4 | 1: `n = 4` |
+| 3 | r = 1 | 2: `for r in range(1, n + 1):` |
+| 4 | r ≤ n? | 2: `for r in range(1, n + 1):` |
+| 5 | sp = " " × (n - r) st = "*" × (2 × r - 1) | 3: `sp = " " * (n - r)`; 4: `st = "*" * (2 * r - 1)` |
+| 6 | Print sp + st | 5: `print(sp + st)` |
+| 7 | r = r + 1 | 2: `for r in range(1, n + 1):` |
+
+*The screen:*
+
+```text
+   *
+  ***
+ *****
+*******
+```
+
+**Answer.** One loop over the rows; the spaces and the stars of each row are strings repeated (section 8.2).
+
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "pyramid.py (10.8): a pattern with spaces".*
 
 
 ---

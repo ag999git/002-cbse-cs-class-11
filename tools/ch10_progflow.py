@@ -1,4 +1,4 @@
-"""Chapter 10, book v7 (20 Dec 2026; online plan ch10-online-plan-v7-1.md, O-D approved: "O-A to O-I approved, build
+"""Chapter 10, book v8 (20 Dec 2026: pyramid.py and gcd.py added); book v7 (20 Dec 2026; online plan ch10-online-plan-v7-1.md, O-D approved: "O-A to O-I approved, build
 the online pages"): the page "Practice: the flowcharts of the programs" (QR 1011, "Program flowcharts"), which replaces
 the page of the question flowcharts of 3 Dec (practice-question-flowcharts.md, now forwarding here).
 
@@ -34,10 +34,11 @@ SECTIONS = [
     ('middle', '10.7', 'more-10-7-break-continue.md'), ('last', '10.7', 'more-10-7-break-continue.md'),
     ('calculator', '10.7', 'more-10-7-break-continue.md'), ('twoloops', '10.8', 'more-10-8-patterns.md'),
     ('pattern1', '10.8', 'more-10-8-patterns.md'), ('pattern2', '10.8', 'more-10-8-patterns.md'),
-    ('pattern3', '10.8', 'more-10-8-patterns.md'), ('series2', '10.9', 'more-10-9-programs.md'),
+    ('pattern3', '10.8', 'more-10-8-patterns.md'), ('pyramid', '10.8', 'more-10-8-patterns.md'),
+    ('series2', '10.9', 'more-10-9-programs.md'),
     ('fibonacci', '10.9', 'more-10-9-programs.md'), ('prime', '10.9', 'more-10-9-programs.md'),
     ('digits', '10.9', 'more-10-9-programs.md'), ('armstrong', '10.9', 'more-10-9-programs.md'),
-    ('perfect', '10.9', 'more-10-9-programs.md'),
+    ('perfect', '10.9', 'more-10-9-programs.md'), ('gcd', '10.9', 'more-10-9-programs.md'),
 ]
 SEC_PROBLEM = {
     'oneloop': 'Print Note 1 to Note 4 with one loop instead of four print() lines.',
@@ -120,10 +121,10 @@ def build():
                 q, a = q + ' (b): `for n in range(1, 8):` with `if n % 2 == 0: continue` and `print(n)`.', \
                     V7[b + 4:V7.index('\n', b)].strip()
             if key == 'q30':
-                a = ("The book's Figure 10.8, larger, is first; below it the same program is drawn from its lines, with "
+                a = ("The book's Figure 10.10, larger, is first; below it the same program is drawn from its lines, with "
                      'the path of 5 in orange. ' + a)
         if key == 'q30':
-            body_q = ('![The book\'s Figure 10.8: the sum of the first n natural numbers](../../assets/images/ch10/'
+            body_q = ('![The book\'s Figure 10.10: the sum of the first n natural numbers](../../assets/images/ch10/'
                       'c10-q30-sum-flow-v6.png){ width="420" }\n\n')
         else:
             body_q = ''

@@ -1,51 +1,8 @@
 # Online for 10.9: more programs, each with its flowchart
 
-*Chapter 10 · section 10.9. Six more programs of the practical kind (GCD and LCM, FizzBuzz, handshakes, the store's offer, two sums), a challenge, all the Armstrong numbers below 1000, and the flowcharts of the section's six programs. The primes between two numbers are printed in the book (Q27).*
+*Chapter 10 · section 10.9. Five more programs of the practical kind (FizzBuzz, handshakes, the store's offer, two sums), a challenge, all the Armstrong numbers below 1000, and the flowcharts of the section's seven programs. The primes between two numbers are printed in the book (Q27), and so are the GCD and the LCM (Program 6).*
 
-Each program is drawn box by box with the path of one input in orange. GCD and LCM come from Chapter 5's Euclid (section 5.5), now in Python.
-
-## Program: The GCD and LCM (Euclid's method) {#m-gcd}
-
-*Online program.* Read two positive whole numbers and print their GCD (by Euclid's method, as in Chapter 5) and their LCM.
-
-![Flowchart of Program: The GCD and LCM (Euclid's method): the path of 30, 21 in orange](../../assets/images/ch10/c10-web-m-gcd-path.png){ width="480" }
-
-*The orange path is the run with the input 30, 21.*
-
-```text
- 1  a = int(input("a: "))
- 2  b = int(input("b: "))
- 3  x = a
- 4  y = b
- 5  while y != 0:
- 6      x, y = y, x % y
- 7  print("GCD:", x)
- 8  print("LCM:", a * b // x)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input a, b | 1: `a = int(input("a: "))`; 2: `b = int(input("b: "))` |
-| 3 | x = a y = b | 3: `x = a`; 4: `y = b` |
-| 4 | y ≠ 0? | 5: `while y != 0:` |
-| 5 | x, y = y, x % y | 6: `x, y = y, x % y` |
-| 6 | Print "GCD:", x | 7: `print("GCD:", x)` |
-| 7 | Print "LCM:", a × b // x | 8: `print("LCM:", a * b // x)` |
-
-*The screen for 30, 21:*
-
-```text
-a: 30
-b: 21
-GCD: 3
-LCM: 210
-```
-
-**Answer.** Each iteration replaces the pair by (smaller, remainder) until the remainder is 0.
-
-*Other inputs:* 12, 18 → `GCD: 6` / `LCM: 36`; 7, 5 → `GCD: 1` / `LCM: 35`.
-
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Program: The GCD and LCM (Euclid's method)".*
+Each program is drawn box by box with the path of one input in orange.
 
 ## Program: FizzBuzz {#m-fizzbuzz}
 
@@ -347,15 +304,15 @@ print()
 1 2 3 4 5 6 7 8 9 153 370 371 407
 ```
 
-## Flowcharts: the six programs of this section
+## Flowcharts: the seven programs of this section
 
 Each program of the book is drawn here box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs print. A `for` loop over a range is drawn in its `while` form (section 10.6). To watch any of them run with your own inputs, open [Watch the loop](see-it-watch-the-loop.md).
 
-### series2.py (10.9): two more series {#series2}
+### series2.py (10.9): three more series {#series2}
 
-*In the book: section 10.9, Program 1.* Read x and n and print the sums of the two series 1 − x + x² − … (n + 1 terms) and x + x²/2! + … + xⁿ/n!.
+*In the book: section 10.9, Program 1.* Read x and n and print the sums of the three series 1 − x + x² − … (n + 1 terms), x + x²/2! + … + xⁿ/n! and x + x²/2 + … + xⁿ/n.
 
-![Flowchart of series2.py (10.9): two more series: the path of 2, 4 in orange](../../assets/images/ch10/c10-web-series2-path.png){ width="480" }
+![Flowchart of series2.py (10.9): three more series: the path of 2, 4 in orange](../../assets/images/ch10/c10-web-series2-path.png){ width="480" }
 
 *The orange path is the run with the input 2, 4.*
 
@@ -372,8 +329,12 @@ Each program of the book is drawn here box by box, with the path of one input in
 10  for i in range(1, n + 1):
 11      term = term * x / i
 12      s2 = s2 + term
-13  print("1 - x + x^2 ... :", s1)
-14  print("x + x^2/2! ... :", s2)
+13  s3 = 0
+14  for i in range(1, n + 1):
+15      s3 = s3 + x ** i / i
+16  print("1 - x + x^2 ... :", s1)
+17  print("x + x^2/2! ... :", s2)
+18  print("x + x^2/2 ... :", s3)
 ```
 
 | Box | What it does | Line of the program |
@@ -389,8 +350,14 @@ Each program of the book is drawn here box by box, with the path of one input in
 | 10 | i ≤ n? | 10: `for i in range(1, n + 1):` |
 | 11 | term = term × x / i s2 = s2 + term | 11: `term = term * x / i`; 12: `s2 = s2 + term` |
 | 12 | i = i + 1 | 10: `for i in range(1, n + 1):` |
-| 13 | Print "1 - x + x^2 ... :", s1 | 13: `print("1 - x + x^2 ... :", s1)` |
-| 14 | Print "x + x^2/2! ... :", s2 | 14: `print("x + x^2/2! ... :", s2)` |
+| 13 | s3 = 0 | 13: `s3 = 0` |
+| 14 | i = 1 | 14: `for i in range(1, n + 1):` |
+| 15 | i ≤ n? | 14: `for i in range(1, n + 1):` |
+| 16 | s3 = s3 + x ** i / i | 15: `s3 = s3 + x ** i / i` |
+| 17 | i = i + 1 | 14: `for i in range(1, n + 1):` |
+| 18 | Print "1 - x + x^2 ... :", s1 | 16: `print("1 - x + x^2 ... :", s1)` |
+| 19 | Print "x + x^2/2! ... :", s2 | 17: `print("x + x^2/2! ... :", s2)` |
+| 20 | Print "x + x^2/2 ... :", s3 | 18: `print("x + x^2/2 ... :", s3)` |
 
 *The screen for 2, 4:*
 
@@ -399,13 +366,14 @@ x: 2
 n: 4
 1 - x + x^2 ... : 11
 x + x^2/2! ... : 6.0
+x + x^2/2 ... : 10.666666666666666
 ```
 
 **Answer.** See the book for the explanation.
 
-*Other inputs:* 1, 1 → `1 - x + x^2 ... : 0` / `x + x^2/2! ... : 1.0`.
+*Other inputs:* 1, 1 → `1 - x + x^2 ... : 0` / `x + x^2/2! ... : 1.0` / `x + x^2/2 ... : 1.0`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "series2.py (10.9): two more series".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "series2.py (10.9): three more series".*
 
 ### fibonacci.py (10.9): Fibonacci terms {#fibonacci}
 
@@ -630,6 +598,49 @@ True
 *Other inputs:* 12 → `False`; 6 → `True`.
 
 *Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "perfect.py (10.9): a perfect number".*
+
+### gcd.py (10.9): the GCD and the LCM {#gcd}
+
+*In the book: section 10.9, Program 6.* Read two positive whole numbers and print their GCD (by Euclid's method, as in Chapter 5) and their LCM.
+
+![Flowchart of gcd.py (10.9): the GCD and the LCM: the path of 30, 21 in orange](../../assets/images/ch10/c10-web-gcd-path.png){ width="480" }
+
+*The orange path is the run with the input 30, 21.*
+
+```text
+ 1  a = int(input("First: "))
+ 2  b = int(input("Second: "))
+ 3  x = a
+ 4  y = b
+ 5  while y != 0:
+ 6      x, y = y, x % y
+ 7  print("GCD:", x)
+ 8  print("LCM:", a * b // x)
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | Input a, b | 1: `a = int(input("First: "))`; 2: `b = int(input("Second: "))` |
+| 3 | x = a y = b | 3: `x = a`; 4: `y = b` |
+| 4 | y ≠ 0? | 5: `while y != 0:` |
+| 5 | x, y = y, x % y | 6: `x, y = y, x % y` |
+| 6 | Print "GCD:", x | 7: `print("GCD:", x)` |
+| 7 | Print "LCM:", a × b // x | 8: `print("LCM:", a * b // x)` |
+
+*The screen for 30, 21:*
+
+```text
+First: 30
+Second: 21
+GCD: 3
+LCM: 210
+```
+
+**Answer.** Each iteration replaces the pair (x, y) by (y, x % y); when y is 0 the loop ends and x is the GCD. GCD × LCM = a × b, so the LCM needs no loop.
+
+*Other inputs:* 12, 18 → `GCD: 6` / `LCM: 36`; 7, 5 → `GCD: 1` / `LCM: 35`; 21, 30 → `GCD: 3` / `LCM: 210`.
+
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "gcd.py (10.9): the GCD and the LCM".*
 
 
 ---
