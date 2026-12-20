@@ -94,4 +94,4 @@ In Class XI the aim is to **find and correct** errors: the syllabus names the th
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

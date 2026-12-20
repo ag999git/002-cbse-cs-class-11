@@ -2,7 +2,7 @@
 
 *Chapter 11 · section 11.2. Every syntax error a Class XI program meets, each with Python's message and the cure; why it is also called a compile-time error; how IDLE warns you before you run.*
 
-## Why it is also called a compile-time error
+## Explained: Why it is also called a compile-time error
 
 Before Python runs a program, it reads the whole file and translates it into simpler instructions for itself (called **bytecode**). This translation is called **compiling**. A line that breaks a writing rule cannot be translated, so the translation stops, and with it the whole program: **no line runs**, not even the first. That is why some books and papers call syntax errors **compile-time errors**: they are found at the time the program is compiled, before it runs. In Python the two names mean the same thing.
 
@@ -26,9 +26,9 @@ SyntaxError: expected ':'
 
 Compare a **run-time** error: there the lines before the bad line **have** run (section 11.3). Languages such as Java and C find even more mistakes while compiling, such as a misspelt name: see the [Compare page](compare-errors-in-java-and-c.md).
 
-## 34 syntax errors, with Python's message and the cure
+## Practice: 34 syntax errors, with Python's message and the cure
 
-Each line below was given to Python 3.12.7; the middle column is the last line of what it printed. `⏎` marks a new line and `→` a tab.
+Each line below was given to Python 3.12.0; the middle column is the last line of what it printed. `⏎` marks a new line and `→` a tab.
 
 | What was written | What Python 3.12 says | The cure |
 |---|---|---|
@@ -67,9 +67,9 @@ Each line below was given to Python 3.12.7; the middle column is the last line o
 | `else if x > 5: ⏎     print(x)` | `SyntaxError: invalid syntax` | `elif`, one word, and only after an `if` block |
 | `print("Total:" + )` | `SyntaxError: invalid syntax` | Something after `+`, or no `+`: `print("Total:")` |
 
-**Messages differ between versions.** These messages are Python 3.12.7's. Another version of Python may word some of them differently, or put the arrow `^` in another place. The rule of section 11.6 works with every version: read the last line, then look at the line named and the line above it.
+**Messages differ between versions.** These messages are Python 3.12.0's. Another version of Python may word some of them differently, or put the arrow `^` in another place. The rule of section 11.6 works with every version: read the last line, then look at the line named and the line above it.
 
-## Where the arrow points
+## Explained: Where the arrow points
 
 Python puts the arrow `^` where it **noticed** the problem. For a missing colon that is the end of the line; for a bracket that is never closed, it is the bracket itself, even if the line where you meant to close it is further down:
 
@@ -108,7 +108,7 @@ SyntaxError: unterminated string literal (detected at line 1)
 SyntaxError: invalid syntax. Perhaps you forgot a comma?
 ```
 
-## IDLE warns you before you run
+## Explained: IDLE warns you before you run
 
 IDLE colours the words of a program as you type: **keywords orange** (`if`, `while`, `for`, `else`), **strings green**, **built-in functions purple** (`print`, `input`, `int`), **comments red**. A misspelt keyword such as `whlie` stays **black**: if a word you meant as a keyword does not turn orange, it is misspelt. A string whose closing quote is missing turns the rest of the line green.
 
@@ -119,4 +119,4 @@ IDLE colours the words of a program as you type: **keywords orange** (`if`, `whi
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

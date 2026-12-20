@@ -3,7 +3,7 @@ BM12 and the two Class XII true/false ideas). About 250 questions on 11 pages in
 book/unit-2/011-ch11-errors-and-debugging/questions/. Every output, every error message and every kind of error is made
 here by running Python (a fresh interpreter for each program, ch11_common); every corrected program is run and must end
 without an error. None repeats a printed question of Chapter 11 v4 (Anurag, 3 Dec: printed questions appear online only
-with their flowcharts, on practice-question-flowcharts.md).
+with their flowcharts, on practice-flowcharts-of-the-programs.md since book v6).
 Run from the repository root:  py -3.12 tools/ch11_typed_questions.py"""
 import sys
 from pathlib import Path
@@ -285,7 +285,7 @@ def assertion_reason():
     items = [
         ('A syntax error on the last line stops even the first line from running.',
          'Python checks the whole program before it runs any line.', 'a', 'E', '11.2'),
-        ('`Print("Hi")` is found only when its line runs.', '`Print` is not a keyword, so the line breaks no writing rule.',
+        ('`Len("SALE")` is found only when its line runs.', '`Len` is not a keyword, so the line breaks no writing rule.',
          'a', 'M', '11.3'),
         ('Logical errors are the most dangerous kind.', 'A wrong answer with no message can go unnoticed.', 'a', 'M', '11.5'),
         ('`int("3.5")` gives a `ValueError`.', '`int()` cannot convert text that has a decimal point.', 'a', 'M', '11.3'),
@@ -307,7 +307,7 @@ def assertion_reason():
         ('`whlie x > 0:` gives a `NameError`.', 'A misspelt keyword is an ordinary name to Python.', 'd', 'H', '11.2'),
     ]
     ok(result('int("3.5")')[2].startswith('ValueError') and result('"5" + 5')[2].startswith('TypeError'))
-    ok(result('Print("Hi")')[0] == 'run-time' and result('x = 1\nwhlie x > 0:\n    x = 0')[0] == 'syntax')
+    ok(result('Len("SALE")')[0] == 'run-time' and result('x = 1\nwhlie x > 0:\n    x = 0')[0] == 'syntax')
     ok(result('10 / 0')[0] == 'run-time')
     body = f'*Choose:* {AR_KEY}\n\n'
     for i, (a, r, k, d, s) in enumerate(items, 1):
@@ -603,8 +603,9 @@ def identify():
          'The program is right; the word "seven" is not digits, so `int()` cannot convert it.'),
         ('Print the square of the number typed.', 'n = int(input("n: "))\nprint(n * n)', ['-7'], None,
          'A negative whole number is fine for `int()`, and (−7)² = 49.'),
-        ('Print the average of 9 and 4.', 'a = 9\nb = 4\nprint("Average:", a + b / 2)', [],
-         'a = 9\nb = 4\nprint("Average:", (a + b) / 2)', '`/` is done before `+`, so this is 9 + 2.0.'),
+        ('Print the price of one shirt when 4 cost ₹2000 together.', 'total = 2000\nshirts = 4\nprint("One shirt:", shirts / total)', [],
+         'total = 2000\nshirts = 4\nprint("One shirt:", total / shirts)', 'The division is the wrong way round: 4 / 2000 is 0.002, '
+         'but one shirt costs 2000 / 4 = 500.0.'),
         ('Print the size of -5.', 'print(abs("-5"))', [], None, '`abs()` needs a number; `"-5"` is a string.'),
         ('Count three iterations.', 'count = 0\nfor i in range(3):\n    count = count + 1\nprint(count)', [], None,
          'The counter starts at 0 and goes up once in each of the three iterations.'),
@@ -685,7 +686,7 @@ def find_error():
         ('k = 12\nif k % 4 = 0:\n    print("yes")', [], 'k = 12\nif k % 4 == 0:\n    print("yes")', '`=` gives a value; '
          '`==` compares.'),
         ('Print("Welcome")', [], 'print("Welcome")', '`print` is in small letters; `Print` is an unknown name.'),
-        ('x = 5\nwhile x > 0\n    x = x - 1', [], 'x = 5\nwhile x > 0:\n    x = x - 1', 'The `while` header has no colon.'),
+        ('stock = 5\nwhile stock >= 1\n    stock = stock - 1', [], 'stock = 5\nwhile stock >= 1:\n    stock = stock - 1', 'The `while` header has no colon.'),
         ('name = "Ravi\nprint(name)', [], 'name = "Ravi"\nprint(name)', 'The string is never closed.'),
         ('price = float(input("Price: "))\nprint(price * 1.18)', ['five hundred'], None,
          'The program is correct; the input is not a number. Type 500.'),
@@ -714,7 +715,7 @@ def find_error():
 # ================================================================ 10 predict the output or the error
 def predict():
     items = [
-        ('print("A")\nprint(5 / 0)\nprint("B")', [], 'Line 1 runs; line 2 stops the program, so B is never printed.'),
+        ('print("A")\nprint(45 / 0)\nprint("B")', [], 'Line 1 runs; line 2 stops the program, so B is never printed.'),
         ('print("A")\nprint("B"\nprint("C")', [], 'A syntax error: nothing is printed, not even A.'),
         ('x = "4"\nprint(x * 3)', [], 'A string times 3 repeats it.'),
         ('x = "4"\nprint(int(x) * 3)', [], 'Converted first, then multiplied.'),
@@ -858,8 +859,8 @@ def main():
            'is directly below its question, with the reason. None of them repeats a question printed in the chapter. '
            f'Every output, every error message and every kind of error was made by running Python {PYV}; every corrected '
            'program was run.\n\n| Page | Questions |\n|---|:-:|\n' + ''.join(f'| [{t}]({f}) | {c} |\n' for f, t, c in counts)
-           + '\nThe flowcharts of the **printed** questions are on their own page: [the question flowcharts]'
-           '(../practice-question-flowcharts.md). To practise the four kinds with buttons, try [Which kind of error?]'
+           + '\nThe flowcharts of the **printed** programs and questions are on their own page: [the flowcharts of the '
+           'programs](../practice-flowcharts-of-the-programs.md). To practise the four kinds with buttons, try [Which kind of error?]'
            '(../see-it-which-kind-of-error.md).\n')
     (Q / 'index.md').write_text(idx, encoding='utf-8')
     print('total', total, checks[0], 'checks')

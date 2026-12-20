@@ -2,7 +2,7 @@
 
 *Chapter 11 · section 11.4. Twenty-one logical errors from Chapters 7 to 10, each with the test input that finds it; choosing tests that a wrong formula cannot pass by luck; the flowcharts and trace tables of the section's programs.*
 
-## Twenty-one logical errors, each with the test that finds it
+## Practice: Twenty-one logical errors, each with the test that finds it
 
 Every program below runs and ends normally: no message. Only the test shows the error: the answer worked out by hand does not match what the program prints. Each wrong and corrected program was run with the test input shown.
 
@@ -423,7 +423,7 @@ price = price - price * 10 / 100
 print(price)
 ```
 
-## Tests that a wrong formula cannot pass by luck
+## Explained: Tests that a wrong formula cannot pass by luck
 
 The book's warning: a program that works out the price of one item as `items / total` instead of `total / items` passes a test with 5 items for ₹5, because then both give 1.0. Choose test values that are **different from each other** and **not 0 or 1**, so that a wrong formula gives a different answer:
 
@@ -434,7 +434,7 @@ The book's warning: a program that works out the price of one item as `items / t
 | 4 items for ₹100 | 25.0 | 0.04 | Yes |
 | 3 items for ₹750 | 250.0 | 0.004 | Yes |
 
-## The flowcharts of this section's programs
+## Flowcharts: the three test marks and "meant to add 1 to n", before and after the correction, with their trace tables
 
 Each program of the book is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. When the program stops with a run-time error, the path ends at the box where Python stops.
 
@@ -467,6 +467,13 @@ Test 3: 50
 Total: 453850
 ```
 
+*The trace table for 45, 38, 50* (a value in bold has just changed):
+
+| Step | Box | `t1` | `t2` | `t3` | Answer or output |
+|:-:|---|:-:|:-:|:-:|---|
+| 1 | 2: Input t1, t2, t3 | **'45'** | **'38'** | **'50'** |  |
+| 2 | 3: Print "Total:", t1 + t2 + t3 | '45' | '38' | '50' | Total: 453850 |
+
 **Answer.** input() gives strings, so + joins them.
 
 ### Three test marks added, corrected (11.4) {#marks3-fixed}
@@ -497,6 +504,13 @@ Test 2: 38
 Test 3: 50
 Total: 133
 ```
+
+*The trace table for 45, 38, 50* (a value in bold has just changed):
+
+| Step | Box | `t1` | `t2` | `t3` | Answer or output |
+|:-:|---|:-:|:-:|:-:|---|
+| 1 | 2: Input t1, t2, t3 | **45** | **38** | **50** |  |
+| 2 | 3: Print "Total:", t1 + t2 + t3 | 45 | 38 | 50 | Total: 133 |
 
 **Answer.** int() round every input(): the total is 133.
 
@@ -532,6 +546,25 @@ Total: 133
 n: 4
 Total: 6
 ```
+
+*The trace table for 4* (a value in bold has just changed):
+
+| Step | Box | `n` | `total` | `i` | Answer or output |
+|:-:|---|:-:|:-:|:-:|---|
+| 1 | 2: Input n | **4** |  |  |  |
+| 2 | 3: total = 0 | 4 | **0** |  |  |
+| 3 | 4: i = 1 | 4 | 0 | **1** |  |
+| 4 | 5: i < n? | 4 | 0 | 1 | Yes |
+| 5 | 6: total = total + i | 4 | **1** | 1 |  |
+| 6 | 7: i = i + 1 | 4 | 1 | **2** |  |
+| 7 | 5: i < n? | 4 | 1 | 2 | Yes |
+| 8 | 6: total = total + i | 4 | **3** | 2 |  |
+| 9 | 7: i = i + 1 | 4 | 3 | **3** |  |
+| 10 | 5: i < n? | 4 | 3 | 3 | Yes |
+| 11 | 6: total = total + i | 4 | **6** | 3 |  |
+| 12 | 7: i = i + 1 | 4 | 6 | **4** |  |
+| 13 | 5: i < n? | 4 | 6 | 4 | No |
+| 14 | 8: Print "Total:", total | 4 | 6 | 4 | Total: 6 |
 
 **Answer.** range(1, n) stops before n: 4 is never added.
 
@@ -570,6 +603,28 @@ n: 4
 Total: 10
 ```
 
+*The trace table for 4* (a value in bold has just changed):
+
+| Step | Box | `n` | `total` | `i` | Answer or output |
+|:-:|---|:-:|:-:|:-:|---|
+| 1 | 2: Input n | **4** |  |  |  |
+| 2 | 3: total = 0 | 4 | **0** |  |  |
+| 3 | 4: i = 1 | 4 | 0 | **1** |  |
+| 4 | 5: i ≤ n? | 4 | 0 | 1 | Yes |
+| 5 | 6: total = total + i | 4 | **1** | 1 |  |
+| 6 | 7: i = i + 1 | 4 | 1 | **2** |  |
+| 7 | 5: i ≤ n? | 4 | 1 | 2 | Yes |
+| 8 | 6: total = total + i | 4 | **3** | 2 |  |
+| 9 | 7: i = i + 1 | 4 | 3 | **3** |  |
+| 10 | 5: i ≤ n? | 4 | 3 | 3 | Yes |
+| 11 | 6: total = total + i | 4 | **6** | 3 |  |
+| 12 | 7: i = i + 1 | 4 | 6 | **4** |  |
+| 13 | 5: i ≤ n? | 4 | 6 | 4 | Yes |
+| 14 | 6: total = total + i | 4 | **10** | 4 |  |
+| 15 | 7: i = i + 1 | 4 | 10 | **5** |  |
+| 16 | 5: i ≤ n? | 4 | 10 | 5 | No |
+| 17 | 8: Print "Total:", total | 4 | 10 | 5 | Total: 10 |
+
 **Answer.** range(1, n + 1): 10 for n = 4.
 
 *Other inputs:* 1 → `Total: 1`; 5 → `Total: 15`.
@@ -577,4 +632,4 @@ Total: 10
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

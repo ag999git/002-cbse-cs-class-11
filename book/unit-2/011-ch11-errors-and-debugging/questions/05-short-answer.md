@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Short-answer questions (25)
 
-*Chapter 11 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 **Q1.** What is a bug? Where does the word come from? *(E · 11.1)*
 

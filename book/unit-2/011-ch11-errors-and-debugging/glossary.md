@@ -18,6 +18,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Step**: in a debugger, run the next line and pause (11.7).
 - **Syntax**: the rules for writing statements in a language (11.2).
 - **Syntax error**: a line that breaks Python's writing rules; found before the program runs, and nothing runs (11.1).
+- **TabError**: the syntax error of a block indented with a tab on one line and spaces on another (11.2).
 - **Test case**: an input together with the answer you know it should give (11.4).
 - **Test inputs**: inputs chosen to show whether a program is right: typical, at the edge, and wrong (11.7).
 - **Trace table**: a table of every variable's value after each step of a dry run (11.4).

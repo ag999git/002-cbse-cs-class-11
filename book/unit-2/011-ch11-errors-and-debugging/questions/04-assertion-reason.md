@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Assertion and reason (15)
 
-*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 *Choose:* (a) Both A and R are true, and R is the correct explanation of A. (b) Both are true, but R is not the correct explanation. (c) A is true, R is false. (d) A is false, R is true.
 
@@ -8,7 +8,7 @@
 
 **Answer.** (a)
 
-**Q2.** **Assertion (A):** `Print("Hi")` is found only when its line runs. **Reason (R):** `Print` is not a keyword, so the line breaks no writing rule. *(M · 11.3)*
+**Q2.** **Assertion (A):** `Len("SALE")` is found only when its line runs. **Reason (R):** `Len` is not a keyword, so the line breaks no writing rule. *(M · 11.3)*
 
 **Answer.** (a)
 

@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Identify the kind (30)
 
-*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 Each program says what it is meant to do. Is it a syntax error, a run-time error, a logical error, or no error? Where something is typed, it is given.
 
@@ -175,18 +175,18 @@ n: -7
 49
 ```
 
-**Q17.** Meant to: print the average of 9 and 4. *(M · 11.4)*
+**Q17.** Meant to: print the price of one shirt when 4 cost ₹2000 together. *(M · 11.4)*
 
 ```python
-a = 9
-b = 4
-print("Average:", a + b / 2)
+total = 2000
+shirts = 4
+print("One shirt:", shirts / total)
 ```
 
-**Answer.** A logical error: no message, but a wrong answer. `/` is done before `+`, so this is 9 + 2.0. It prints:
+**Answer.** A logical error: no message, but a wrong answer. The division is the wrong way round: 4 / 2000 is 0.002, but one shirt costs 2000 / 4 = 500.0. It prints:
 
 ```text
-Average: 11.0
+One shirt: 0.002
 ```
 
 **Q18.** Meant to: print the size of -5. *(E · 11.3)*

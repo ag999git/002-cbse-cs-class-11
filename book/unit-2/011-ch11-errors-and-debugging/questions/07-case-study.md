@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Case studies (5)
 
-*Chapter 11 · Questions (online). Three short questions on each case. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). Three short questions on each case. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 ## Case 1: Riya's bill *(M · 11.4)*
 

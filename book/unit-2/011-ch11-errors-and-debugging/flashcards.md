@@ -21,6 +21,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Step</div><div class="b">in a debugger, run the next line and pause (11.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Syntax</div><div class="b">the rules for writing statements in a language (11.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Syntax error</div><div class="b">a line that breaks Python&#x27;s writing rules; found before the program runs, and nothing runs (11.1).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">TabError</div><div class="b">the syntax error of a block indented with a tab on one line and spaces on another (11.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Test case</div><div class="b">an input together with the answer you know it should give (11.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Test inputs</div><div class="b">inputs chosen to show whether a program is right: typical, at the edge, and wrong (11.7).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Trace table</div><div class="b">a table of every variable&#x27;s value after each step of a dry run (11.4).</div></div>
@@ -46,4 +47,11 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Stop a program that never ends</div><div class="b">Ctrl+C</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">IDLE debugger</div><div class="b">Debug → Debugger; Step, Over, Out, Go, Quit</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Test a limit such as 33</div><div class="b">with 32, 33 and 34</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: how many kinds of error?</div><div class="b">three: syntax, run-time, logical (logical = semantic); no &quot;FloatingError&quot;</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;an illegal operation during execution&quot;</div><div class="b">the papers&#x27; phrase for a run-time error</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int(&quot;17.5&quot;)</div><div class="b">ValueError; float(&quot;17.5&quot;) is 17.5, int(17.5) is 17</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: when are logical errors detected?</div><div class="b">during testing, when the output is compared with the right answer</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a syntax error hides every other error</div><div class="b">no line runs while one is left: correct syntax errors first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a &quot;rewrite&quot; answer</div><div class="b">write every line; underline only what you changed</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: Python&#x27;s own debugger</div><div class="b">pdb (python -m pdb program.py); in IDLE: Debug → Debugger</div></div>
 </div>

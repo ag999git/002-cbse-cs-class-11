@@ -2,7 +2,7 @@
 
 *Chapter 11 · section 11.7. IDLE's debugger step by step; code tracing compared; halving the search on a 29-line program; the troubleshooting guide by symptom; choosing test inputs.*
 
-## IDLE's debugger, step by step
+## Explained: IDLE's debugger, step by step
 
 The program of section 11.4, which joins the test marks instead of adding them:
 
@@ -47,7 +47,7 @@ To skip straight to a line, **right-click** it in the editor and choose **Set Br
 
 Turn the debugger off with **Debug → Debugger** again (the shell prints `[DEBUG OFF]`).
 
-## Code tracing: three ways compared
+## Explained: Code tracing, three ways compared
 
 Following a program line by line, to see what each line does to the variables, is called **code tracing**. There are three ways to do it:
 
@@ -57,7 +57,7 @@ Following a program line by line, to see what each line does to the variables, i
 | Printing values | `print()` lines at chosen places, with `type()` when the kind of value matters | Any program; finding the half where a value goes wrong | Extra lines to add and then remove |
 | A debugger | IDLE: Debug → Debugger, Step/Over, Locals | Watching every variable without changing the code | Not available on paper in the exam |
 
-## Halving the search
+## Program: Halving the search
 
 This 29-line program works out a bill: 3 shirts at ₹1200, 10% off, 18% GST, delivery ₹49 below ₹500, ₹100 from the wallet, then a coupon of ₹50 **off**. Its output:
 
@@ -124,7 +124,7 @@ To pay: 3673.2
 Change: 326.8
 ```
 
-## The troubleshooting guide, by symptom
+## Explained: The troubleshooting guide, by symptom
 
 | What you see | The likely cause | What to do |
 |---|---|---|
@@ -144,7 +144,7 @@ Change: 326.8
 | `Pass` for 32 or `Fail` for 33 | `>` for `>=` at the edge | Test the edge values |
 | The right answer for one test, wrong for others | A wrong formula that passed by luck | Test with several, unequal values |
 
-## Choosing test inputs: three more programs
+## Practice: Choosing test inputs for three more programs
 
 **A grade program** (A from 75, B from 40, C below 40; marks 0 to 100):
 
@@ -172,4 +172,4 @@ Change: 326.8
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

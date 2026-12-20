@@ -69,12 +69,14 @@ def check(name, value, wanted):
 
 # Part 2: (what it should do, program with one bug, the corrected program, hint)
 BUGS = [
-    ('The average of 40 and 50 is 45.0.',
-     'a = 40\nb = 50\naverage = a + b / 2\ncheck("average", average, 45.0)',
-     'a = 40\nb = 50\naverage = (a + b) / 2\ncheck("average", average, 45.0)', 'Which is done first, `+` or `/`?'),
-    ('The sum of 1 to 10 is 55.',
-     'total = 0\nfor i in range(1, 10):\n    total = total + i\ncheck("total", total, 55)',
-     'total = 0\nfor i in range(1, 11):\n    total = total + i\ncheck("total", total, 55)', 'Is 10 one of the values?'),
+    # book v6 (20 Dec 2026): C1 of section 11.4, a division the wrong way round (replaces the `a + b / 2` bug, which
+    # printed Q8 asks), and a range() stop (replaces `range(1, 10)`, which section 11.5 prints)
+    ('5 items cost ₹500 together: one item costs 100.0.',
+     'items = 5\ntotal = 500\none = items / total\ncheck("one", one, 100.0)',
+     'items = 5\ntotal = 500\none = total / items\ncheck("one", one, 100.0)', 'Which number is divided by which?'),
+    ('The multiples of 5 up to 50 add up to 275.',
+     'total = 0\nfor m in range(5, 50, 5):\n    total = total + m\ncheck("total", total, 275)',
+     'total = 0\nfor m in range(5, 51, 5):\n    total = total + m\ncheck("total", total, 275)', 'Is 50 one of the values?'),
     ('Two prices typed as text, added: 799 + 1499 = 2298.',
      'a = "799"\nb = "1499"\nbill = a + b\ncheck("bill", bill, 2298)',
      'a = "799"\nb = "1499"\nbill = int(a) + int(b)\ncheck("bill", bill, 2298)', 'What does `+` do to two strings?'),

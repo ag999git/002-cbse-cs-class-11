@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: questions (248)
 
-These questions are for **learning**: every answer is directly below its question, with the reason. None of them repeats a question printed in the chapter. Every output, every error message and every kind of error was made by running Python 3.12.7; every corrected program was run.
+These questions are for **learning**: every answer is directly below its question, with the reason. None of them repeats a question printed in the chapter. Every output, every error message and every kind of error was made by running Python 3.12.0; every corrected program was run.
 
 | Page | Questions |
 |---|:-:|
@@ -16,4 +16,4 @@ These questions are for **learning**: every answer is directly below its questio
 | [Predict the output or the error](10-predict-the-output.md) | 30 |
 | [Correct the code](11-correct-the-code.md) | 15 |
 
-The flowcharts of the **printed** questions are on their own page: [the question flowcharts](../practice-question-flowcharts.md). To practise the four kinds with buttons, try [Which kind of error?](../see-it-which-kind-of-error.md).
+The flowcharts of the **printed** programs and questions are on their own page: [the flowcharts of the programs](../practice-flowcharts-of-the-programs.md). To practise the four kinds with buttons, try [Which kind of error?](../see-it-which-kind-of-error.md).

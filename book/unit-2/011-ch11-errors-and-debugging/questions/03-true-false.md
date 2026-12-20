@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: True or false (30)
 
-*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 **Q1.** A syntax error message names a line number. *(E · 11.2)*
 

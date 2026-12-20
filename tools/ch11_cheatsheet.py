@@ -34,19 +34,21 @@ BOXES = [
               '(<code>whlie</code>) is a syntax error.'),
     ]),
     ('Run-time errors (11.3)', [
-        ('tab', [('<code>ZeroDivisionError</code>', '<code>5 / 0</code>, <code>5 // 0</code>, <code>5 % 0</code>'),
-                 ('<code>ValueError</code>', '<code>int("12a")</code>, <code>int("4.5")</code>'),
+        # book v6 (20 Dec 2026): in the order of Figure 11.3, the order in which Python meets the problems
+        ('tab', [('<code>NameError</code>', '<code>Print("x")</code>, a name never given a value'),
                  ('<code>TypeError</code>', '<code>"Bill: " + 50</code>, <code>len(25)</code>'),
-                 ('<code>NameError</code>', '<code>Print("x")</code>, a name never given a value'),
+                 ('<code>ZeroDivisionError</code>', '<code>5 / 0</code>, <code>5 // 0</code>, <code>5 % 0</code>'),
+                 ('<code>ValueError</code>', '<code>int("12a")</code>, <code>int("4.5")</code>'),
                  ('<code>IndexError</code>', '<code>[4, 8][2]</code>'),
                  ('<code>KeyError</code>', '<code>{"S": 4}["M"]</code>')]),
-        ('t', 'Python calls them <b>exceptions</b>. A misspelt <b>name</b> is a <code>NameError</code>, found only when '
-              'its line runs.'),
+        ('t', 'Which one? Ask in this order (names, then types, then values). Python calls them <b>exceptions</b>. A '
+              'misspelt <b>name</b> is a <code>NameError</code>, found only when its line runs.'),
     ]),
     ('Logical errors (11.4)', [
         ('c', ex('print(4 + 6 / 2)')),
         ('c', ex('print(list(range(1, 4)))')),
-        ('t', 'Meant the average, <code>(4 + 6) / 2</code>, and 1 to 4. Also called <b>semantic</b> errors. Test with '
+        ('t', 'Meant the average, <code>(4 + 6) / 2</code>, and 1 to 4. A division the wrong way round, '
+              '<code>5 / 500</code> for <code>500 / 5</code>, is one too. Also called <b>semantic</b> errors. Test with '
               '<b>answers worked out by hand</b> (<b>test cases</b>).'),
     ]),
     ('Reading a message (11.5, 11.6)', [

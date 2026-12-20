@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Find the error and the reason (25)
 
-*Chapter 11 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 Each program stops with an error. Find the line, give the kind of error and the reason, and correct it. The message was made by running the program.
 
@@ -388,17 +388,17 @@ Welcome
 **Q21.** *(E · 11.2)*
 
 ```python
-x = 5
-while x > 0
-    x = x - 1
+stock = 5
+while stock >= 1
+    stock = stock - 1
 ```
 
 **Answer.** Line 2, a syntax error: `SyntaxError: expected ':'`. *Why:* The `while` header has no colon. Corrected:
 
 ```python
-x = 5
-while x > 0:
-    x = x - 1
+stock = 5
+while stock >= 1:
+    stock = stock - 1
 ```
 
 ```text

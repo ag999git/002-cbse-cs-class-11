@@ -48,7 +48,6 @@ With the bug `total = m` (the total is replaced, not added to):
 Traceback (most recent call last):
   File "program.py", line 4, in <module>
     assert total == 133, "the total is wrong"
-           ^^^^^^^^^^^^
 AssertionError: the total is wrong
 ```
 
@@ -107,4 +106,4 @@ Each `>` line shows the file, the line number in brackets and the line that runs
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

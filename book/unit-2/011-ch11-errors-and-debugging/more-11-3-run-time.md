@@ -2,7 +2,7 @@
 
 *Chapter 11 · section 11.3. Every run-time error of Class XI with several examples; what "crash" means; error and exception; a first look at catching an exception; the flowcharts of the section's programs.*
 
-## The run-time errors of Class XI
+## Explained: The run-time errors of Class XI
 
 Each example was run in Python; the message is the last line of what Python printed. `⏎` marks a new line.
 
@@ -17,7 +17,11 @@ Each example was run in Python; the message is the last line of what Python prin
 | `EOFError` | `input()` with nothing left to read | `x = input()` → `EOFError: EOF when reading a line` | Give the input |
 | `OverflowError` | A float too large | `print(10.0 ** 400)` → `OverflowError: (34, 'Result too large')`<br>`print(2.0 ** 10000)` → `OverflowError: (34, 'Result too large')` | Use an `int` if you can: `10 ** 400` works, an `int` never overflows |
 
-## What "crash" and "abnormal end" mean
+**Which run-time error is it?** The figure of section 11.3 (Figure 11.3), larger: six questions in the order in which Python itself meets the problems. Ask them in this order when a paper asks you to name the error of a line.
+
+![Which run-time error is it? Six questions, in the order in which Python meets the problems](../../assets/images/ch11/c11-w4-which-runtime-v5-2.png){ width="760" }
+
+## Explained: What "crash" and "abnormal end" mean
 
 When a run-time error stops a program, people say the program **crashed**, or **ended abnormally**: it did not reach its last line, and it stopped without doing all its work. A program that ends normally reaches its last line. Python shows a crash with a traceback (section 11.6); the output printed before the bad line stays on the screen:
 
@@ -35,7 +39,7 @@ ValueError: invalid literal for int() with base 10: '3 pieces'
 
 Line 1 ran; line 3 crashed the program; line 4 never ran.
 
-## Error or exception: more examples
+## Explained: Error or exception: more examples
 
 Books use the two words in this way. An **error** is a mistake in the program: the programmer corrects it by changing the code. An **exception** is something unusual that happens while a correct program runs, often caused from outside: the program cannot prevent it, but it can be made ready for it. In Python every run-time error is raised as an exception, whatever its cause.
 
@@ -81,7 +85,7 @@ The program no longer crashes. This is not in the Class XI syllabus; the whole s
 
 </div>
 
-## The flowcharts of this section's programs
+## Flowcharts: the percentage calculator and the class with no students
 
 Each program of the book is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. When the program stops with a run-time error, the path ends at the box where Python stops.
 
@@ -156,4 +160,4 @@ ZeroDivisionError: float division by zero
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

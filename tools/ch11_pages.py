@@ -4,8 +4,13 @@ Python 3.12 only).
   more-11-3-run-time.md             O4  every run-time error with examples, crash (BM2), error vs exception (BM4),
                                         FileNotFoundError (BM5), a first try-except in a blue box (H5), flowcharts (QR 1104)
   more-11-4-logical.md              O5  twenty logical errors, each with the test that finds it; flowcharts (QR 1105)
-  more-11-5-11-6-reading-errors.md  O6  the whole traceback part by part (G8), a second three-kinds program, the eight
-                                        tracebacks, the mistake that is earlier; flowcharts (QR 1106)
+  more-11-1-errors-and-debugging.md  book v6 (20 Dec 2026, plan v6-1 O-A): shell or file, name the kind (15 lines),
+                                        testing and debugging, Figure 11.2 larger (QR 1112)
+  more-11-5-three-kinds.md          book v6: one more program with three kinds, keyword or name? (12 words); flowcharts
+                                        (QR 1113)
+  more-11-6-reading-errors.md       O6  the whole traceback part by part with Figure 11.4 larger, the eight tracebacks,
+                                        the mistake that is earlier; flowcharts (QR 1106)
+  revise-exam-bytes.md              book v6 (O-G): the seven Exam Bytes, each fact checked by Python
   more-11-7-debugging.md            O7  IDLE's debugger step by step, code tracing (BM3), halving the search, the
                                         troubleshooting guide by symptom (L5), choosing test inputs (QR 1107)
   more-11-8-correcting-code.md      O8  30 more "rewrite after removing the errors", every kind checked by running;
@@ -32,15 +37,16 @@ sys.path.insert(0, str(PROJECT / '50-tools'))
 from algo_lib import Algo, Edge, Node  # noqa: E402,F401
 
 
-def flows(keys, intro=''):
+def flows(keys, heading, intro='', trace=()):
     items = F.items()
-    t = ('## The flowcharts of this section\'s programs\n\n' + intro +
+    t = (f'## Flowcharts: {heading}\n\n' + intro +
          'Each program of the book is drawn box by box, with the path of one input in orange, a table of which box is which '
          'line, the screen, and what other inputs give. When the program stops with a run-time error, the path ends at the '
          'box where Python stops.\n\n')
     for k in keys:
         it = items[k]
-        t += render(it, f'In the book: {it.where}', PROBLEMS[k], it.hint or ANSWERS.get(k, ''), level='###')
+        t += render(it, f'In the book: {it.where}', PROBLEMS[k], it.hint or ANSWERS.get(k, ''), level='###',
+                    trace=k in trace)
     return t
 
 
@@ -56,6 +62,8 @@ PROBLEMS = {
     'three-fixed': 'The same with all three mistakes corrected.',
     'line2': 'Read the number of items and their prices; print the average price (as printed in the book: with the error).',
     'line2-fixed': 'The same, corrected.',
+    'average': 'The program of Figure 11.4 (`average.py`): add three bills and print their total and average. Line 2 gives '
+               '`count` the value 0 instead of 3.',
     'we1': 'Read a number and print whether it is even or odd.',
     'we2': 'Print the sum of 1 to 5.',
     'we3': 'Read the price of a shirt and print the cost of 3.',
@@ -123,7 +131,7 @@ def page_112():
     kind, out, msg, line = outcome(first)
     ok(kind == 'syntax' and out == '' and msg == "SyntaxError: expected ':'" and line == 3)
     _, tb = traceback_of(first)
-    t += ('## Why it is also called a compile-time error\n\nBefore Python runs a program, it reads the whole file and '
+    t += ('## Explained: Why it is also called a compile-time error\n\nBefore Python runs a program, it reads the whole file and '
           'translates it into simpler instructions for itself (called **bytecode**). This translation is called '
           '**compiling**. A line that breaks a writing rule cannot be translated, so the translation stops, and with it the '
           'whole program: **no line runs**, not even the first. That is why some books and papers call syntax errors '
@@ -134,17 +142,17 @@ def page_112():
           'as Java and C find even more mistakes while compiling, such as a misspelt name: see the '
           '[Compare page](compare-errors-in-java-and-c.md).\n\n')
     rows, n = syntax_rows()
-    t += (f'## {n} syntax errors, with Python\'s message and the cure\n\nEach line below was given to Python {PYV}; the '
+    t += (f'## Practice: {n} syntax errors, with Python\'s message and the cure\n\nEach line below was given to Python {PYV}; the '
           'middle column is the last line of what it printed. `⏎` marks a new line and `→` a tab.\n\n' + rows + '\n')
     t += ('**Messages differ between versions.** These messages are Python ' + PYV + '\'s. Another version of Python may word some of them differently, or put the arrow `^` in another place. The rule of section 11.6 works with every version: read the last line, then look at the line named and the line above it.\n\n')
-    t += ('## Where the arrow points\n\nPython puts the arrow `^` where it **noticed** the problem. For a missing colon that '
+    t += ('## Explained: Where the arrow points\n\nPython puts the arrow `^` where it **noticed** the problem. For a missing colon that '
           'is the end of the line; for a bracket that is never closed, it is the bracket itself, even if the line where you '
           'meant to close it is further down:\n\n')
     for src in ['total = (450 + 1200\nprint(total)\n', 'name = "Asha\nprint(name)\n', 'marks = [45, 38 50]\n']:
         _, tb = traceback_of(src)
         ok(tb.strip().splitlines()[-1].startswith('SyntaxError'))
         t += code(numbered(src), 'text') + '\n' + code(tb, 'text') + '\n'
-    t += ('## IDLE warns you before you run\n\nIDLE colours the words of a program as you type: **keywords orange** '
+    t += ('## Explained: IDLE warns you before you run\n\nIDLE colours the words of a program as you type: **keywords orange** '
           '(`if`, `while`, `for`, `else`), **strings green**, **built-in functions purple** (`print`, `input`, `int`), '
           '**comments red**. A misspelt keyword such as `whlie` stays **black**: if a word you meant as a keyword does not '
           'turn orange, it is misspelt. A string whose closing quote is missing turns the rest of the line green.\n\n'
@@ -193,11 +201,15 @@ def page_113():
     t = head('Online for 11.3: run-time errors', 'section 11.3',
              'Every run-time error of Class XI with several examples; what "crash" means; error and exception; a first look '
              'at catching an exception; the flowcharts of the section\'s programs.')
-    t += ('## The run-time errors of Class XI\n\nEach example was run in Python; the message is the last line of what '
+    t += ('## Explained: The run-time errors of Class XI\n\nEach example was run in Python; the message is the last line of what '
           'Python printed. `⏎` marks a new line.\n\n' + runtime_table() + '\n')
+    t += ('**Which run-time error is it?** The figure of section 11.3 (Figure 11.3), larger: six questions in the order in '
+          'which Python itself meets the problems. Ask them in this order when a paper asks you to name the error of a '
+          'line.\n\n' + wfig('c11-w4-which-runtime-v5-2.png', 'Which run-time error is it? Six questions, in the order in '
+          'which Python meets the problems') + '\n')
     big = 10 ** 400
     ok(len(str(big)) == 401)
-    t += ('## What "crash" and "abnormal end" mean\n\nWhen a run-time error stops a program, people say the program '
+    t += ('## Explained: What "crash" and "abnormal end" mean\n\nWhen a run-time error stops a program, people say the program '
           '**crashed**, or **ended abnormally**: it did not reach its last line, and it stopped without doing all its work. '
           'A program that ends normally reaches its last line. Python shows a crash with a traceback (section 11.6); the '
           'output printed before the bad line stays on the screen:\n\n')
@@ -205,7 +217,7 @@ def page_113():
     out, err = screen(prog)
     ok(out == 'Bill for 3 items\n' and err.startswith('ValueError'))
     t += code(numbered(prog), 'text') + '\n' + code(out + err, 'text') + '\nLine 1 ran; line 3 crashed the program; line 4 never ran.\n\n'
-    t += ('## Error or exception: more examples\n\nBooks use the two words in this way. An **error** is a mistake in the '
+    t += ('## Explained: Error or exception: more examples\n\nBooks use the two words in this way. An **error** is a mistake in the '
           'program: the programmer corrects it by changing the code. An **exception** is something unusual that happens '
           'while a correct program runs, often caused from outside: the program cannot prevent it, but it can be made ready '
           'for it. In Python every run-time error is raised as an exception, whatever its cause.\n\n'
@@ -230,7 +242,7 @@ def page_113():
                      '`except`:\n\n' + code(tryprog) + '\n*With `4o`:*\n\n' + code(out1, 'text') + '\n*With `40`:*\n\n'
                      + code(out2, 'text') + '\nThe program no longer crashes. This is not in the Class XI syllabus; the '
                      'whole story is on the page [try and except](beyond-try-except.md).')
-    t += flows(['percent', 'noclass'])
+    t += flows(['percent', 'noclass'], 'the percentage calculator and the class with no students')
     write('more-11-3-run-time.md', t)
 
 
@@ -312,7 +324,7 @@ def page_114():
     t = head('Online for 11.4: logical errors', 'section 11.4',
              'Twenty-one logical errors from Chapters 7 to 10, each with the test input that finds it; choosing tests that a '
              'wrong formula cannot pass by luck; the flowcharts and trace tables of the section\'s programs.')
-    t += ('## Twenty-one logical errors, each with the test that finds it\n\nEvery program below runs and ends normally: '
+    t += ('## Practice: Twenty-one logical errors, each with the test that finds it\n\nEvery program below runs and ends normally: '
           'no message. Only the test shows the error: the answer worked out by hand does not match what the program '
           'prints. Each wrong and corrected program was run with the test input shown.\n\n')
     for i, ((meant, wrong, right, typed, want), why) in enumerate(zip(LOGICAL, LOGICAL_WHY), 1):
@@ -324,7 +336,7 @@ def page_114():
               f'prints: **{w.replace(chr(10), " / ")}**. *Why:* {why}\n\n*Corrected:*\n\n' + code(right) + '\n')
     # the price-per-item warning of the book
     ok(5 / 5 == 1.0 and 4 / 100 != 100 / 4)
-    t += ('## Tests that a wrong formula cannot pass by luck\n\nThe book\'s warning: a program that works out the price of '
+    t += ('## Explained: Tests that a wrong formula cannot pass by luck\n\nThe book\'s warning: a program that works out the price of '
           'one item as `items / total` instead of `total / items` passes a test with 5 items for ₹5, because then both '
           'give 1.0. Choose test values that are **different from each other** and **not 0 or 1**, so that a wrong formula '
           'gives a different answer:\n\n| Test | `total / items` (right) | `items / total` (wrong) | Does the test catch it? |\n'
@@ -333,22 +345,22 @@ def page_114():
         right, wrong = total / items_, items_ / total
         t += f'| {items_} items for ₹{total} | {right} | {wrong} | {"No" if right == wrong else "Yes"} |\n'
     t += '\n'
-    t += flows(['marks3', 'marks3-fixed', 'sum1n', 'sum1n-fixed'])
+    t += flows(['marks3', 'marks3-fixed', 'sum1n', 'sum1n-fixed'], 'the three test marks and "meant to add 1 to n", before '
+               'and after the correction, with their trace tables', trace=('marks3', 'marks3-fixed', 'sum1n', 'sum1n-fixed'))
     write('more-11-4-logical.md', t)
 
 
 # ================================================================ O6: 11.5 and 11.6
-def page_115_116():
-    t = head('Online for 11.5 and 11.6: the three kinds together, and reading an error message', 'sections 11.5 and 11.6',
-             'A whole traceback, part by part; a second program with all three kinds; the tracebacks of the eight run-time '
-             'errors; three more programs whose mistake is on an earlier line.')
+def page_116():
+    t = head('Online for 11.6: reading an error message', 'section 11.6',
+             'A whole traceback, part by part, with the figure of the book larger; the tracebacks of the eight run-time '
+             'errors of section 11.3; three more programs whose mistake is on an earlier line; the flowcharts of the '
+             'section\'s programs.')
     prog = ('marks = [45, 38, 50]\ntotal = 0\nfor m in marks:\n    total = total + m\naverage = total / len(marks)\n'
             'print("Average:", average)\nprint("Best:", marks[3])\n')
     out, tb = traceback_of(prog)
     ok(out == 'Average: 44.333333333333336\n' and tb.strip().endswith('IndexError: list index out of range'))
-    src_fig = CH / 'images' / 'c11-traceback-v1.png'
-    shutil.copy(src_fig, IMG / 'c11-traceback-v1.png')
-    t += ('## A whole traceback, part by part\n\nThis program prints the average of three marks, then the best mark, '
+    t += ('## Explained: A whole traceback, part by part\n\nThis program prints the average of three marks, then the best mark, '
           'but asks for position 3 of a list whose positions are 0, 1 and 2:\n\n' + code(numbered(prog), 'text') +
           '\n*What Python shows:*\n\n' + code(out + tb, 'text') + '\n')
     tl = tb.strip().splitlines()
@@ -360,34 +372,15 @@ def page_115_116():
           f'| {c(tl[2].strip())} | The line itself, copied, so you need not look for it |\n'
           + (f'| {c(tl[3].strip())} | The marks `^` under the part of the line that failed |\n' if len(tl) > 4 else '') +
           f'| {c(tl[-1])} | **Read this first**: the kind of error (`IndexError`) and what went wrong |\n\n'
-          '![A traceback with its parts labelled](../../assets/images/ch11/c11-traceback-v1.png){ width="560" }\n\n'
-          '*The figure that this page replaces in the printed book: the parts of a traceback labelled.*\n\n'
+          + '\nThe book\'s Figure 11.4, larger: the traceback of `average.py`, whose mistake is on line 2, with its parts '
+          'labelled. Its flowchart is at the end of this page.\n\n'
+          + wfig('c11-w2-traceback-v5-2.png', 'A traceback with its parts labelled: the line where the program stopped and '
+                 'the kind of error') + '\n' +
           'In Class XII, when programs have functions, a traceback has several `File … line …` pairs, one for each function '
           'that was running; the last one is still where the program stopped.\n\n')
-    # a second program with all three kinds, one at a time
-    v1 = ('items = int(input("Items: "))\ntotal = 0\nfor i in range(items)\n    total = total + float(input("Price: "))\n'
-          'print("Average:", totl / items)\nprint("With 10% off:", total - 10 / 100)\n')
-    typed = ['2', '100', '300']
-    k1, _, m1, l1 = outcome(v1, typed)
-    v2 = v1.replace('range(items)\n', 'range(items):\n')
-    k2, o2, m2, l2 = outcome(v2, typed)
-    v3 = v2.replace('totl', 'total')
-    k3, o3, m3, _ = outcome(v3, typed)
-    v4 = v3.replace('total - 10 / 100', 'total - total * 10 / 100')
-    k4, o4, m4, _ = outcome(v4, typed)
-    ok(k1 == 'syntax' and m1 == "SyntaxError: expected ':'" and l1 == 3)
-    ok(k2 == 'run-time' and m2.startswith("NameError: name 'totl' is not defined") and l2 == 5)
-    ok(k3 == 'none' and 'With 10% off: 399.9' in o3)
-    ok(k4 == 'none' and 'With 10% off: 360.0' in o4)
-    t += ('## One more program, three kinds, one at a time\n\nMeant: read the number of items and their prices, print the '
-          'average price and the total after 10% off. Typed each time: 2, 100, 300.\n\n' + code(numbered(v1), 'text') +
-          f'\n- **Run 1:** `{m1}` on line {l1}: nothing runs, not even line 1. Add the colon.\n'
-          f'- **Run 2:** the prices are read, then `{m2}` on line {l2}. Correct `totl` to `total`.\n'
-          f'- **Run 3:** no message. It prints `Average: 200.0` and `With 10% off: 399.9`, but 10% off ₹400 is ₹360: a '
-          'logical error. `total - 10 / 100` takes away 0.1. Correct it to `total - total * 10 / 100`; now it prints '
-          '`With 10% off: 360.0`.\n\n')
     # the eight tracebacks
-    t += ('## The tracebacks of the eight run-time errors\n\nEach program is two or three lines; each traceback is exactly '
+    t += ('## Practice: The tracebacks of the eight run-time errors\n\nThe eight errors of section 11.3, each in a program of '
+          'two or three lines; each traceback is exactly '
           'what Python printed. Read the last line first.\n\n')
     for name, prog_, typed_ in [
             ('ZeroDivisionError', 'students = 0\ntotal = 900\nprint(total / students)\n', []),
@@ -404,11 +397,11 @@ def page_115_116():
     t += ('`EOFError` appears when a program asks for input and none can come: here the program was run with nothing to '
           'read. In IDLE you will rarely see it, because the shell waits for you to type.\n\n')
     # the mistake is earlier
-    t += ('## Three more programs whose mistake is on an earlier line\n\nIn each, the line named in the message looks '
+    t += ('## Practice: Three more programs whose mistake is on an earlier line\n\nIn each, the line named in the message looks '
           'correct. Look above it, at where its values came from.\n\n')
     for prog_, typed_, cure in [
             ('price = input("Price: ")\nqty = 3\ntotal = price * qty * 1.18\nprint("With GST:", total)\n', ['499'],
-             'Line 1 should be `price = float(input("Price: "))`. The message names line 3, where the string was used.'),
+             'Line 1 should be `price = float(input("Price: "))`: line 3 is only where the string was used.'),
             ('marks = [45, 38, 50]\nlast = len(marks)\nprint("Last mark:", marks[last])\n', [],
              'Line 2 should be `last = len(marks) - 1`: the last position is one less than the length.'),
             ('total_marks = 0\nfor m in [45, 38, 50]:\n    total = total + m\nprint(total)\n', [],
@@ -418,8 +411,222 @@ def page_115_116():
         line = re.findall(r'line (\d+)', tb_)[-1]
         ok(int(line) > 1)
         t += code(numbered(prog_), 'text') + '\n' + code(tb_.strip().splitlines()[-1], 'text') + f'\nThe message names line {line}. {cure}\n\n'
-    t += flows(['three', 'three-fixed', 'line2', 'line2-fixed'])
-    write('more-11-5-11-6-reading-errors.md', t)
+    t += flows(['line2', 'line2-fixed', 'average'], 'the program whose mistake is on line 2, before and after the correction',
+               'The last chart is `average.py` of Figure 11.4: its path ends at box 4, where Python stops, although the '
+               'mistake is in box 2. ')
+    write('more-11-6-reading-errors.md', t)
+
+
+KEYWORD_OR_NAME = [  # (what was written, the word meant); the kind and the message are Python's
+    ('wihle stock > 0:\n    stock = stock - 1\n', 'while'),
+    ('pirnt("Sale starts today")\n', 'print'),
+    ('in_stock = Ture\nprint(in_stock)\n', 'True'),
+    ('size = "M"\nif size == "M":\n    print("Medium")\nesle:\n    print("Other")\n', 'else'),
+    ('Print("Welcome")\n', 'print'),
+    ('size = "S"\nif size == "M":\n    print("Medium")\nElif size == "S":\n    print("Small")\n', 'elif'),
+    ('for i in rnage(3):\n    print(i)\n', 'range'),
+    ('for i in range(3):\n    brek\n', 'break'),
+    ('size = inptu("Size: ")\n', 'input'),
+    ('discount = none\nprint(discount)\n', 'None'),
+    ('fro i in range(3):\n    print(i)\n', 'for'),
+    ('stock = 4\niff stock > 0:\n    print("In stock")\n', 'if'),
+]
+
+
+def page_115():
+    t = head('Online for 11.5: the three kinds together', 'section 11.5',
+             'One more program with all three kinds, corrected one at a time; twelve misspelt words, each a syntax error or '
+             'a run-time error depending on what the word was; the flowcharts of the section\'s program.')
+    # a second program with all three kinds, one at a time
+    v1 = ('items = int(input("Items: "))\ntotal = 0\nfor i in range(items)\n    total = total + float(input("Price: "))\n'
+          'print("Average:", totl / items)\nprint("With 10% off:", total - 10 / 100)\n')
+    typed = ['2', '100', '300']
+    k1, _, m1, l1 = outcome(v1, typed)
+    v2 = v1.replace('range(items)\n', 'range(items):\n')
+    k2, o2, m2, l2 = outcome(v2, typed)
+    v3 = v2.replace('totl', 'total')
+    k3, o3, m3, _ = outcome(v3, typed)
+    v4 = v3.replace('total - 10 / 100', 'total - total * 10 / 100')
+    k4, o4, m4, _ = outcome(v4, typed)
+    ok(k1 == 'syntax' and m1 == "SyntaxError: expected ':'" and l1 == 3)
+    ok(k2 == 'run-time' and m2.startswith("NameError: name 'totl' is not defined") and l2 == 5)
+    ok(k3 == 'none' and 'With 10% off: 399.9' in o3)
+    ok(k4 == 'none' and 'With 10% off: 360.0' in o4)
+    t += ('## Explained: One more program, three kinds, one at a time\n\nMeant: read the number of items and their prices, print the '
+          'average price and the total after 10% off. Typed each time: 2, 100, 300.\n\n' + code(numbered(v1), 'text') +
+          f'\n- **Run 1:** `{m1}` on line {l1}: nothing runs, not even line 1. Add the colon.\n'
+          f'- **Run 2:** the prices are read, then `{m2}` on line {l2}. Correct `totl` to `total`.\n'
+          f'- **Run 3:** no message. It prints `Average: 200.0` and `With 10% off: 399.9`, but 10% off ₹400 is ₹360: a '
+          'logical error. `total - 10 / 100` takes away 0.1. Correct it to `total - total * 10 / 100`; now it prints '
+          '`With 10% off: 360.0`.\n\n')
+    # keyword or name? (book v6, 11.5)
+    t += ('## Practice: Keyword or name?\n\nA misspelt word gives a **syntax error** when the word was meant to be a '
+          '**keyword** (`while`, `else`, `for`): Python reads the whole file first, finds a line that breaks its rules, and '
+          'nothing runs. It gives a **run-time error**, a `NameError`, when the misspelt word is taken as a **name** (of a '
+          'function such as `print`, or a value such as `True` written wrongly): every rule is kept, and Python finds out '
+          'only when the line runs that the name has no value. Cover the answers and decide each one first.\n\n')
+    kinds = {'syntax': 0, 'run-time': 0}
+    for i, (prog_, meant) in enumerate(KEYWORD_OR_NAME, 1):
+        k, out_, msg, line = outcome(prog_, ['M'] if 'inptu' in prog_ else [])
+        ok(k in kinds, (prog_, k))
+        kinds[k] += 1
+        ok((k == 'run-time') == msg.startswith('NameError'), (prog_, msg))
+        why = ('the word was meant to be a keyword, so the line breaks a rule: Python finds it before any line runs'
+               if k == 'syntax' else
+               'the word is taken as a name; the rules are kept, and only when the line runs does Python find that the name '
+               'has no value')
+        t += (f'**{i}.** Meant: `{meant}`.\n\n' + code(numbered(prog_), 'text') + f'\n??? note "Answer {i}"\n\n'
+              f'    A **{k} error** on line {line}: `{msg}`. Why: {why}.\n\n')
+    ok(kinds == {'syntax': 5, 'run-time': 7}, kinds)
+    t += ('Two traps in the list. `Ture` looks like the keyword `True`, but it is not a keyword, so Python takes it as a '
+          'name and stops with a `NameError` when the line runs. `brek` on a line of its own is also a name to look up, '
+          'not a keyword: the loop starts, and stops at once with a `NameError`.\n\n')
+    t += flows(['three', 'three-fixed'], 'the program with three mistakes, after each correction')
+    write('more-11-5-three-kinds.md', t)
+
+
+# ================================================================ book v6: 11.1 (QR 1112)
+NAME_THE_KIND = [  # (what it should do, the program, the corrected program); the kind is decided by running both
+    ('Print a notice', 'print("Sale starts today)\n', 'print("Sale starts today")\n'),
+    ('Print each item', 'for item in ["shirt", "jeans"]\n    print(item)\n', 'for item in ["shirt", "jeans"]:\n    print(item)\n'),
+    ('Say when a size is sold out', 'stock = 0\nif stock = 0:\n    print("Sold out")\n', 'stock = 0\nif stock == 0:\n    print("Sold out")\n'),
+    ('Read a quantity', 'qty = int(input("Qty: ")\nprint(qty)\n', 'qty = int(input("Qty: "))\nprint(qty)\n'),
+    ('Keep the class of a student', 'class = "XI"\nprint(class)\n', 'grade = "XI"\nprint(grade)\n'),
+    ('Welcome a shopper', 'Print("Welcome")\n', 'print("Welcome")\n'),
+    ('Share ₹1200 of sales among the staff on duty', 'staff = 0\nprint(1200 / staff)\n', 'staff = 3\nprint(1200 / staff)\n'),
+    ('Print the third colour', 'colours = ["red", "blue"]\nprint(colours[2])\n', 'colours = ["red", "blue", "green"]\nprint(colours[2])\n'),
+    ('Turn a price into a whole number', 'price = int("499.50")\nprint(price)\n', 'price = int(float("499.50"))\nprint(price)\n'),
+    ('Look up the price of jeans', 'prices = {"shirt": 1200, "cap": 300}\nprint(prices["jeans"])\n', 'prices = {"shirt": 1200, "cap": 300, "jeans": 1800}\nprint(prices["jeans"])\n'),
+    ('Print the cost of 3 shirts at ₹1200', 'price = 1200\nqty = 3\nprint("Total:", price + qty)\n', 'price = 1200\nqty = 3\nprint("Total:", price * qty)\n'),
+    ('Print 10% of ₹2500', 'print("10% of 2500 is", 2500 * 10)\n', 'print("10% of 2500 is", 2500 * 10 / 100)\n'),
+    ('Print the seven days of a sale', 'for day in range(1, 7):\n    print("Day", day)\n', 'for day in range(1, 8):\n    print("Day", day)\n'),
+    ('Change 100 °C to Fahrenheit', 'celsius = 100\nprint("Fahrenheit:", celsius * 9 / 5 - 32)\n', 'celsius = 100\nprint("Fahrenheit:", celsius * 9 / 5 + 32)\n'),
+    ('Count the items in a cart', 'count = 0\nfor item in ["shirt", "jeans", "cap"]:\n    count = 1\nprint(count)\n',
+     'count = 0\nfor item in ["shirt", "jeans", "cap"]:\n    count = count + 1\nprint(count)\n'),
+]
+
+
+def shell_session(lines):
+    """What Python's own shell shows for these lines typed one after another: the real shell (python -i) is run, and each
+    typed line is put back after the prompt (>>> or ...) that read it, as on the screen."""
+    r = subprocess.run([sys.executable, '-i', '-q', '-X', 'utf8'], input=''.join(ln + '\n' for ln in lines),
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', timeout=30)
+    todo, t = list(lines), ''
+    for part in re.split(r'(>>> |\.\.\. )', r.stdout):
+        if part in ('>>> ', '... '):
+            if todo:
+                t += part + todo.pop(0) + '\n'
+        else:
+            t += part
+    ok(not todo, lines)
+    return t.rstrip().removesuffix('>>>').rstrip() + '\n'
+
+
+def page_111():
+    t = head('Online for 11.1: errors and debugging', 'section 11.1',
+             'When Python checks a line in the shell and in a file; fifteen more lines whose kind you name; one program '
+             'tested with four inputs, then debugged; the figure of the book larger.')
+    # Explained: Shell or file?
+    s1 = shell_session(['print("A")', 'prnt "B"', 'print("C")'])
+    ok(s1.count('>>> ') == 3 and 'A\n' in s1 and 'SyntaxError' in s1 and s1.rstrip().endswith('C'), s1)
+    f1 = 'print("A")\nprnt "B"\nprint("C")\n'
+    k1, o1, m1, l1 = outcome(f1)
+    ok(k1 == 'syntax' and o1 == '' and l1 == 2)
+    s2 = shell_session(['total = (450 + 1200', '+ 799)', 'print(total)'])
+    ok('... + 799)' in s2 and s2.rstrip().endswith('2449'), s2)
+    f2 = 'total = (450 + 1200\nprint(total)\n'
+    k2, o2, m2, l2 = outcome(f2)
+    ok(k2 == 'syntax' and m2 == "SyntaxError: '(' was never closed" and o2 == '')
+    s3 = shell_session(['print("Bill")', 'if 1497 > 1000', 'print("Done")'])
+    ok("SyntaxError: expected ':'" in s3 and s3.rstrip().endswith('Done'), s3)
+    t += ('## Explained: Shell or file?\n\nSection 11.1 says that a syntax error stops a program **before any line runs**, '
+          'and its NCERT box says that the shell checks **one statement at a time**. Here are both, run in Python '
+          f'{PYV}. In the shell (the `>>>` prompt, which IDLE\'s window imitates) each statement is checked when you press '
+          'Enter and run at once:\n\n' + code(s1, 'text') +
+          '\n`A` was printed before the bad statement was even typed; the error stopped only `prnt "B"`; `print("C")` still '
+          'ran. The same three lines saved in a file and run (F5):\n\n' + code(numbered(f1), 'text') +
+          f'\n*What the screen shows:* only the message, `{m1}`, for line {l1}. Nothing is printed, not even `A`: Python '
+          'checked the whole file before it ran line 1.\n\n'
+          '**A bracket left open.** The shell does not give an error at once: it shows `...` and waits for the rest of the '
+          'statement.\n\n' + code(s2, 'text') +
+          f'\nIn a file, the next line is read as part of the bracket, and the file stops before it runs: `{m2}`.\n\n'
+          '**A colon left out.** In the shell the error comes as soon as you press Enter on the header; the statements '
+          'after it still run:\n\n' + code(s3, 'text') +
+          '\nIn the exam, answer for a program in a file: a syntax error is found before the program runs, so no line '
+          'runs.\n\n')
+    # W1 larger
+    t += ('**One program, three runs.** The figure of section 11.1 (Figure 11.2), larger: the same bill program run three '
+          'times, each time with one mistake.\n\n' + wfig('c11-w1-three-runs-v5-2.png', 'One program, three mistakes: '
+          'which lines run, and what the screen shows') + '\n')
+    # Practice: Name the kind
+    t += ('## Practice: Name the kind\n\nFifteen more lines from the store\'s programs, five of each kind, mixed. For each, '
+          'say whether it has a **syntax**, a **run-time** or a **logical** error, and why. Each was run in Python '
+          f'{PYV}; a logical error is one that runs without a message and prints something other than the corrected '
+          'program.\n\n')
+    order = [0, 5, 10, 1, 6, 11, 2, 7, 12, 3, 8, 13, 4, 9, 14]
+    count = {'syntax': 0, 'run-time': 0, 'logical': 0}
+    for i, j in enumerate(order, 1):
+        meant, prog_, fixed = NAME_THE_KIND[j]
+        typed = ['3'] if 'input(' in prog_ else []
+        k, out_, msg, line = outcome(prog_, typed)
+        kf, outf, msgf, _ = outcome(fixed, typed)
+        ok(kf == 'none', (fixed, msgf))
+        if k == 'none':
+            ok(out_ != outf, prog_)
+            k = 'logical'
+        count[k] += 1
+        if k == 'syntax':
+            why = f'Python stops before any line runs, with `{msg}` on line {line}.'
+        elif k == 'run-time':
+            why = f'the program starts, and stops on line {line} with `{msg}`.'
+        else:
+            why = (f'no message: it prints `{out_.strip().replace(chr(10), " / ")}`, but the answer should be '
+                   f'`{outf.strip().replace(chr(10), " / ")}`.')
+        t += (f'**{i}.** It should {meant[0].lower() + meant[1:]}.\n\n' + code(numbered(prog_), 'text') + f'\n??? note "Answer {i}"\n\n'
+              f'    **{k.capitalize()} error:** {why}\n\n    *Corrected:*\n\n'
+              + '\n'.join('    ' + ln for ln in code(fixed).split('\n')) + '\n\n')
+    ok(count == {'syntax': 5, 'run-time': 5, 'logical': 5}, count)
+    # Explained: Testing and debugging
+    bill = 'bill = float(input("Bill: "))\nif bill > 1000:\n    bill = bill - bill * 10 / 100\nprint("To pay:", bill)\n'
+    fixed = bill.replace('bill > 1000', 'bill >= 1000')
+    tests = [('500', 'To pay: 500.0'), ('2000', 'To pay: 1800.0'), ('1000', 'To pay: 900.0'), ('999', 'To pay: 999.0')]
+    rows, rows2, fails = '', '', []
+    for typed, want in tests:
+        o, e = screen(bill, [typed])
+        got = o.strip().split('\n')[-1]
+        ok(e == '')
+        rows += f'| {typed} | {want} | {got} | {"Yes" if got == want else "**No**"} |\n'
+        if got != want:
+            fails.append(typed)
+        o2, e2 = screen(fixed, [typed])
+        got2 = o2.strip().split('\n')[-1]
+        ok(got2 == want and e2 == '')
+        rows2 += f'| {typed} | {want} | {got2} | Yes |\n'
+    ok(fails == ['1000'])
+    ok((1000 > 1000) is False and (1000 >= 1000) is True)
+    t += ('## Explained: Testing and debugging\n\nThe store gives **10% off on a bill of ₹1000 or more**. A developer wrote '
+          'this program:\n\n' + code(numbered(bill), 'text') +
+          '\n**Testing** tells you *that* something is wrong. Choose inputs whose answers you can work out by hand: a '
+          'typical value below the limit, one above it, the edge (exactly 1000), and the value just below the edge. Work '
+          'out each answer first, then run the program.\n\n| Typed | Worked out by hand | The program prints | Right? |\n'
+          '|:-:|---|---|:-:|\n' + rows +
+          '\nThe tests found a bug: 1000 should get the discount and does not. No message appeared, so it is a logical '
+          'error.\n\n**Debugging** finds *where and why*, and mends it. Follow the run for 1000 line by line:\n\n'
+          '1. Line 1 gives `bill` the value 1000.0.\n'
+          '2. Line 2 asks `1000.0 > 1000`: **False**, because 1000 is not greater than 1000. So line 3 is skipped.\n'
+          '3. Line 4 prints 1000.0: no discount.\n\n'
+          'The rule says "1000 **or more**", so the test must be `>=`. Change line 2 to `if bill >= 1000:`, then run **all '
+          'four tests again**, not only the one that failed (a correction can break another case):\n\n'
+          '| Typed | Worked out by hand | The corrected program prints | Right? |\n|:-:|---|---|:-:|\n' + rows2 +
+          '\nAll four pass. This is why the edge value is always one of your tests (section 11.7): the mistake was exactly '
+          'at the edge.\n\n')
+    write('more-11-1-errors-and-debugging.md', t)
+
+
+def wfig(name, alt):
+    """A figure of the book (W1–W4 of book v6), copied from the chapter's images folder and shown larger."""
+    shutil.copy(CH / 'images' / name, IMG / name)
+    return f'![{alt}](../../assets/images/ch11/{name}){{ width="760" }}\n'
 
 
 # ================================================================ O7: 11.7 debugging
@@ -470,7 +677,7 @@ def page_117():
     marks = 't1 = input("Test 1: ")\nt2 = input("Test 2: ")\nt3 = input("Test 3: ")\nprint("Total:", t1 + t2 + t3)\n'
     out, err = screen(marks, ['45', '38', '50'])
     ok(err == '' and out.endswith('Total: 453850\n'))
-    t += ("## IDLE's debugger, step by step\n\nThe program of section 11.4, which joins the test marks instead of adding "
+    t += ("## Explained: IDLE's debugger, step by step\n\nThe program of section 11.4, which joins the test marks instead of adding "
           'them:\n\n' + code(numbered(marks), 'text') + '\n')
     steps = [
         ('c11-col-dbg-1.png', 'Open the debugger', 'In the **shell** window choose **Debug → Debugger**. The shell prints '
@@ -496,7 +703,7 @@ def page_117():
           'into the function and **Over** runs the whole call at once. In Class XI programs use **Over**: it never takes '
           "you into Python's own code. **Out** finishes the function you are in.\n\n"
           'Turn the debugger off with **Debug → Debugger** again (the shell prints `[DEBUG OFF]`).\n\n')
-    t += ('## Code tracing: three ways compared\n\nFollowing a program line by line, to see what each line does to the '
+    t += ('## Explained: Code tracing, three ways compared\n\nFollowing a program line by line, to see what each line does to the '
           'variables, is called **code tracing**. There are three ways to do it:\n\n'
           '| Way | How | Best for | Its limit |\n|---|---|---|---|\n'
           '| A dry run with a trace table | On paper: one row per step, one column per variable | The exam; short programs; '
@@ -515,7 +722,7 @@ def page_117():
     p20 = probe(20, 'to_pay')
     ok(p13 == 'bill = 3823.2' and p18 == 'to_pay = 3723.2' and p20 == 'to_pay = 3773.2', (p13, p18, p20))
     ok(1200 * 3 * 0.9 * 1.18 == 3823.2 or abs(1200 * 3 * 0.9 * 1.18 - 3823.2) < 1e-9)
-    t += ('## Halving the search\n\nThis 29-line program works out a bill: 3 shirts at ₹1200, 10% off, 18% GST, delivery '
+    t += ('## Program: Halving the search\n\nThis 29-line program works out a bill: 3 shirts at ₹1200, 10% off, 18% GST, delivery '
           '₹49 below ₹500, ₹100 from the wallet, then a coupon of ₹50 **off**. Its output:\n\n'
           + code(numbered(HALVE), 'text') + '\n' + code(full_out, 'text') +
           '\nWorked out by hand: 3600 less 10% is 3240; with 18% GST, 3823.20; less ₹100 and ₹50, **3673.20**. The program '
@@ -535,7 +742,7 @@ def page_117():
     ok('To pay:' in fo)
     t += '*After the correction the program prints:*\n\n' + code(fo, 'text') + '\n'
     # troubleshooting by symptom
-    t += ('## The troubleshooting guide, by symptom\n\n| What you see | The likely cause | What to do |\n|---|---|---|\n'
+    t += ('## Explained: The troubleshooting guide, by symptom\n\n| What you see | The likely cause | What to do |\n|---|---|---|\n'
           '| Nothing runs; a message with `^` | A syntax error | Go to the line named and the line above it; check colons, '
           'brackets, quotes, spelling, `==` |\n'
           '| `IndentationError` or `TabError` | Spaces wrong at the start of a line | Four spaces for each level; no tabs; '
@@ -561,7 +768,7 @@ def page_117():
           '| The right answer for one test, wrong for others | A wrong formula that passed by luck | Test with several, '
           'unequal values |\n\n')
     # choosing test inputs
-    t += ('## Choosing test inputs: three more programs\n\n'
+    t += ('## Practice: Choosing test inputs for three more programs\n\n'
           '**A grade program** (A from 75, B from 40, C below 40; marks 0 to 100):\n\n'
           '| Kind | Inputs | Why |\n|---|---|---|\n| Typical | 90, 60, 20 | One for each grade |\n'
           '| At the edges | 75, 74, 40, 39, 0, 100 | `>` for `>=` shows only here |\n| Wrong | -1, 101, `abc` | Should be refused |\n\n'
@@ -745,7 +952,7 @@ def page_118():
           'The kind of each error was found by running the program with **only that mistake** left in: if Python refuses '
           'to start, it is a syntax error; if it stops with a message, a run-time error; if it ends with a wrong answer, a '
           'logical error.\n\n')
-    t += ('## The papers\' "syntax errors"\n\nThe question often says "remove the **syntax** errors", but the code usually '
+    t += ('## Explained: The papers\' "syntax errors"\n\nThe question often says "remove the **syntax** errors", but the code usually '
           'hides run-time errors too. These lines come from school papers (rewritten); each was run:\n\n'
           '| Line in the question | What Python 3.12 really does | The correction |\n|---|---|---|\n')
     for line, pre, cure in [
@@ -761,7 +968,10 @@ def page_118():
         t += f'| {c(line)} | {kind}: {c(msg)} | {cure} |\n'
     t += '\nCorrect every error you find, whatever its kind; that is what the marking scheme rewards.\n\n'
     t += '<style>.c11-fix{text-decoration:underline;text-decoration-color:#C55A11;text-decoration-thickness:2px;color:#C55A11;font-weight:700}</style>\n\n'
-    t += '## Thirty more questions\n\nTry each before you open its answer.\n\n'
+    t += ('**Eight questions to ask of every line.** The figure of section 11.8 (Figure 11.7), larger: the checklist for a '
+          '"rewrite the code" question.\n\n' + wfig('c11-w3-eight-questions-v5-2.png', 'Eight questions to ask of every '
+          'line of a "rewrite the code" question') + '\n')
+    t += '## Practice: Thirty more "rewrite the code" questions\n\nTry each before you open its answer.\n\n'
     assert len(RQ) == 30
     for i, (task, typed, fixed, corr) in enumerate(RQ, 1):
         out, err = traceback_of(fixed, typed)
@@ -787,7 +997,9 @@ def page_118():
               f'\n??? note "Answer {i}"\n\n' +
               '\n'.join('    ' + ln for ln in (underline(fixed, corr) + f'\n*Output{inp}:*\n\n' + code(shown, 'text') +
                         '\n| Line | Was | Corrected to | Kind of error |\n|:-:|---|---|---|\n' + rows).split('\n')) + '\n\n')
-    t += '## The flowcharts of the worked examples\n\nThe given programs never run (each has a syntax error), so the flowcharts are of the corrected programs.\n\n'
+    t += ('## Flowcharts: the three worked examples, as given and corrected\n\nEach worked example is printed in the book as '
+          'given and corrected. The given programs never run (each has a syntax error), so they have no path: each '
+          'flowchart is of the corrected program, and its table matches the boxes to the lines.\n\n')
     items = F.items()
     for k in ['we1', 'we2', 'we3']:
         it = items[k]
@@ -1000,15 +1212,18 @@ def page_tools():
 # ================================================================ O1 index (H4), O20 practise and revise
 PAGES = [  # file, title, group, section
     ('revise-chapter-map.md', 'The whole chapter map', 'syllabus', 'the whole chapter'),
+    ('more-11-1-errors-and-debugging.md', 'Online for 11.1: shell or file, name the kind, testing and debugging', 'syllabus', '11.1'),
     ('more-11-2-syntax.md', 'Online for 11.2: every syntax error, compile-time errors, IDLE\'s warnings', 'syllabus', '11.2'),
     ('more-11-3-run-time.md', 'Online for 11.3: every run-time error, crash, error and exception', 'syllabus', '11.3'),
     ('more-11-4-logical.md', 'Online for 11.4: twenty-one logical errors and the tests that find them', 'syllabus', '11.4'),
-    ('more-11-5-11-6-reading-errors.md', 'Online for 11.5 and 11.6: a whole traceback, the eight tracebacks', 'syllabus', '11.5, 11.6'),
+    ('more-11-5-three-kinds.md', 'Online for 11.5: one more program with three kinds, keyword or name?', 'syllabus', '11.5'),
+    ('more-11-6-reading-errors.md', 'Online for 11.6: a whole traceback, the eight tracebacks, the earlier mistake', 'syllabus', '11.6'),
     ('more-11-7-debugging.md', "Online for 11.7: IDLE's debugger step by step, halving the search, troubleshooting", 'syllabus', '11.7'),
     ('more-11-8-correcting-code.md', 'Online for 11.8: thirty more "rewrite after removing the errors"', 'syllabus', '11.8'),
     ('see-it-which-kind-of-error.md', 'Which kind of error?', 'syllabus', '11.1–11.5'),
     ('practice-break-it-on-purpose.md', 'Break it on purpose', 'syllabus', '11.1–11.6'),
-    ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'syllabus', 'questions'),
+    ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'syllabus', 'every section, the questions'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the seven short facts of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'About 250 questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -1027,6 +1242,93 @@ NCERT = [('5.13 Debugging', '11.1'), ('5.13.1 Syntax errors', '11.2'), ('5.13.2 
          ('5.13.3 Runtime error', '11.3'), ('Program 5-11 (runtime errors)', '11.3')]
 
 
+def exam_bytes():
+    """O-G of plan v6-1 (20 Dec 2026): the seven Exam Bytes of book v6, in the order of the book, each fact checked by
+    Python. Each byte is found by its first words, not by its position (Chapter 10's page is the model)."""
+    t = ('# Revise: Exam Bytes of Chapter 11\n\n*Chapter 11 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all seven of them, with their sections.*\n\n')
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', F.MD, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            blocks.append((sec, m.group(2)))
+    ok(len(blocks) == 7, len(blocks))
+    for sec, b in blocks:
+        mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
+        ok(mt, b[:40])
+        where = (f'Section {sec.split()[0]}' if re.match(r'11\.\d ', sec) else
+                 'Questions' if sec.startswith('Questions') else 'End of the chapter')
+        title, body = mt.group(1).rstrip('.:,'), mt.group(2).strip()
+        if body[:1].islower() or body[:1] in '(`,;':        # the bold words begin the sentence: keep them in the text
+            body = f'**{mt.group(1)}**' + ('' if body[:1] in ',;' else ' ') + body
+        t += f'## {where}: {title}\n\n{body}\n\n'
+    B = [b for _, b in blocks]
+
+    def by(start):
+        hit = [b for b in B if b.startswith('**' + start)]
+        ok(len(hit) == 1, start)
+        return hit[0] if hit else ''
+
+    import builtins
+    ok(not hasattr(builtins, 'FloatingError') and 'Three: syntax, run-time and logical' in by('How many kinds'))
+    k, o, m, line = outcome('print("Bill")\nprint(10 / 0)\n')
+    ok(k == 'run-time' and o == 'Bill\n' and 'carried out' in by('"An illegal operation'))
+    ok(message_of('int("17.5")').startswith('ValueError') and float('17.5') == 17.5 and int(17.5) == 17
+       and 'gives 17.5' in by('`int("17.5")`') and 'gives 17' in by('`int("17.5")`'))
+    k, o, m, line = outcome('print("Total:", 450 + 1200 / 2)\n')
+    ok(k == 'none' and o == 'Total: 1050.0\n' and 'During testing' in by('When are logical errors'))
+    k, o, m, line = outcome('print(10 / 0)\nprint(totl)\nif 5 > 2\n    print("yes")\n')
+    ok(k == 'syntax' and o == '' and line == 3 and 'no line runs' in by('A syntax error hides'))
+    ok('underline only what you changed' in by('In a "rewrite" answer'))
+    r = subprocess.run([sys.executable, '-I', '-c', 'import pdb; print(pdb.__name__)'], capture_output=True, text=True)
+    ok(r.stdout == 'pdb\n' and 'python -m pdb program.py' in by("Python's own debugger"))
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-I of plan v6-1, 20 Dec 2026): every "Online for 11.x" paragraph of book v6 gives the real number of
+    items, and each item it names is a labelled heading of its page, in the printed order; the page has no other labelled
+    heading. The counts the paragraphs give are checked too."""
+    pages = {'11.1': 'more-11-1-errors-and-debugging.md', '11.2': 'more-11-2-syntax.md', '11.3': 'more-11-3-run-time.md',
+             '11.4': 'more-11-4-logical.md', '11.5': 'more-11-5-three-kinds.md', '11.6': 'more-11-6-reading-errors.md',
+             '11.7': 'more-11-7-debugging.md', '11.8': 'more-11-8-correcting-code.md'}
+    words = {'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5, 'Six': 6}
+    lab = r'(Explained|Practice|Program|Compare|Beyond|See it|Flowcharts)'
+    for sec, f in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(sec) + r'\.\*\* (\w+) items?\. (.*)', F.MD)
+        ok(m, sec)
+        para = m.group(2)
+        heads = [h.replace('`', '') for h in re.findall(r'(?m)^## (.*?)(?: \{#[^}]*\})?$', (D / f).read_text(encoding='utf-8'))]
+        labelled = [h for h in heads if re.match(lab + ':', h)]
+        named = re.findall(r'\*(' + lab + r':[^*]*)\*', para)
+        want = []
+        for full, kind in named:
+            item = full.rstrip(':. ').replace('`', '')
+            if item == 'Flowcharts':
+                want += [h for h in labelled if h.startswith('Flowcharts:')][:1]
+            else:
+                hit = [h for h in labelled if h.lower().rstrip('?').startswith(item.lower().rstrip('?'))]
+                ok(hit, f'{sec}: "{item}" is not a heading of {f}')
+                want += hit[:1]
+        ok(want == labelled, (sec, want, labelled))
+        ok(len(labelled) == words.get(m.group(1), 0), (sec, m.group(1), len(labelled)))
+
+    def part(f, h):
+        return (D / f).read_text(encoding='utf-8').split('## ' + h, 1)[1].split('\n## ', 1)[0]
+    ok(len(re.findall(r'(?m)^\*\*\d+\.\*\* It should', part(pages['11.1'], 'Practice: Name the kind'))) == 15)
+    ok(part(pages['11.1'], 'Explained: Testing and debugging').count('| 1000 |') == 2)
+    ok(len(re.findall(r'(?m)^\| `', part(pages['11.2'], 'Practice: 34 syntax errors'))) == 34)
+    ok(len(re.findall(r'(?m)^### ', part(pages['11.4'], 'Practice: Twenty-one logical errors'))) == 21)
+    ok(len(re.findall(r'(?m)^\*\*\d+\.\*\* Meant', part(pages['11.5'], 'Practice: Keyword or name?'))) == 12)
+    ok(len(re.findall(r'(?m)^\*\*`\w+Error`\*\*$', part(pages['11.6'], 'Practice: The tracebacks of the eight'))) == 8)
+    ok(len(re.findall(r'(?m)^The message names line', part(pages['11.6'], 'Practice: Three more programs'))) == 3)
+    ok(len(re.findall(r'c11-col-dbg-\d', part(pages['11.7'], "Explained: IDLE's debugger"))) >= 5)
+    ok(len(re.findall(r'(?m)^### Question \d+$', part(pages['11.8'], 'Practice: Thirty more'))) == 30)
+    ok(part(pages['11.4'], 'Flowcharts:').count('*The trace table for') == 4)
+    print('promises: 8 paragraphs match their pages')
+
+
 def index():
     t = ('# Chapter 11: Errors and Debugging\n\nThe online pages of Chapter 11 of *Computer Science with Python, CBSE Class '
          'XI*, in three groups. The tag says whether a page is for the exam.\n\n')
@@ -1040,9 +1342,7 @@ def index():
         for f, ti, s in rows:
             t += f'| [{ti}]({f}) | <span class="syl-tag syl-tag--{g}">{tag}</span> | {s} |\n'
         t += '\n'
-    t += ('Section 11.1 (the three kinds at a glance) has no page of its own: its ideas are on the '
-          '[whole chapter map](revise-chapter-map.md) and in [Which kind of error?](see-it-which-kind-of-error.md).\n\n'
-          "## For teachers: this chapter in NCERT's order\n\nNCERT teaches errors in section 5.13, at the end of its chapter "
+    t += ("## For teachers: this chapter in NCERT's order\n\nNCERT teaches errors in section 5.13, at the end of its chapter "
           '5, "Getting Started with Python". This book gives them a chapter of their own, after Loops, so that the errors '
           'of every construct (`if`, loops, conversions) can be shown.\n\n| NCERT Class XI | This book |\n|---|---|\n'
           + ''.join(f'| {a} | {b} |\n' for a, b in NCERT) +
@@ -1056,7 +1356,8 @@ def index():
                 ('see-it-which-kind-of-error.md', 'Which kind of error?', 'See a program, choose the kind of its error, see what Python really did'),
                 ('practice-break-it-on-purpose.md', 'Break it on purpose', 'Working programs broken one way at a time'),
                 ('more-11-8-correcting-code.md', 'Thirty more "rewrite after removing the errors"', 'The exam\'s favourite question, with answers underlined'),
-                ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'Every printed question with a program: flowchart, program matched to the boxes, answer'),
+                ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'Every program of the chapter: flowchart, program matched to the boxes, answer'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The seven short facts of the chapter, section by section'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
                 ('practice-colab-notebook.md', 'Find-the-bug notebook', 'Correct the bug, run the self-check'),
@@ -1071,11 +1372,15 @@ if __name__ == '__main__':
     page_112()
     page_113()
     page_114()
-    page_115_116()
+    page_111()
+    page_115()
+    page_116()
     page_117()
     page_118()
     page_break()
     page_try()
     page_tools()
     index()
+    exam_bytes()
+    promises()
     print(f'{checks[0]} checks (Python {PYV})')

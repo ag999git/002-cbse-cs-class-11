@@ -43,14 +43,14 @@ Also `IndentationError`. Some books: **compile-time error**. A misspelt **keywor
 
 | | |
 |---|---|
+| `NameError` | `Print("x")`, a name never given a value |
+| `TypeError` | `"Bill: " + 50`, `len(25)` |
 | `ZeroDivisionError` | `5 / 0`, `5 // 0`, `5 % 0` |
 | `ValueError` | `int("12a")`, `int("4.5")` |
-| `TypeError` | `"Bill: " + 50`, `len(25)` |
-| `NameError` | `Print("x")`, a name never given a value |
 | `IndexError` | `[4, 8][2]` |
 | `KeyError` | `{"S": 4}["M"]` |
 
-Python calls them **exceptions**. A misspelt **name** is a `NameError`, found only when its line runs.
+Which one? Ask in this order (names, then types, then values). Python calls them **exceptions**. A misspelt **name** is a `NameError`, found only when its line runs.
 
 ## Logical errors (11.4)
 
@@ -74,7 +74,7 @@ print(list(range(1, 4)))
 [1, 2, 3]
 ```
 
-Meant the average, `(4 + 6) / 2`, and 1 to 4. Also called **semantic** errors. Test with **answers worked out by hand** (**test cases**).
+Meant the average, `(4 + 6) / 2`, and 1 to 4. A division the wrong way round, `5 / 500` for `500 / 5`, is one too. Also called **semantic** errors. Test with **answers worked out by hand** (**test cases**).
 
 ## Reading a message (11.5, 11.6)
 

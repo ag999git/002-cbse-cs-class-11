@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Multiple-choice questions (40)
 
-*Chapter 11 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 **Q1.** `print("Done"` gives: (a) a syntax error (b) a run-time error (c) a logical error (d) `Done` *(E · 11.2)*
 

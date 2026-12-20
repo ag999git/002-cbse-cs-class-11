@@ -1,8 +1,8 @@
-# Online for 11.5 and 11.6: the three kinds together, and reading an error message
+# Online for 11.6: reading an error message
 
-*Chapter 11 · sections 11.5 and 11.6. A whole traceback, part by part; a second program with all three kinds; the tracebacks of the eight run-time errors; three more programs whose mistake is on an earlier line.*
+*Chapter 11 · section 11.6. A whole traceback, part by part, with the figure of the book larger; the tracebacks of the eight run-time errors of section 11.3; three more programs whose mistake is on an earlier line; the flowcharts of the section's programs.*
 
-## A whole traceback, part by part
+## Explained: A whole traceback, part by part
 
 This program prints the average of three marks, then the best mark, but asks for position 3 of a list whose positions are 0, 1 and 2:
 
@@ -35,32 +35,16 @@ IndexError: list index out of range
 | `~~~~~^^^` | The marks `^` under the part of the line that failed |
 | `IndexError: list index out of range` | **Read this first**: the kind of error (`IndexError`) and what went wrong |
 
-![A traceback with its parts labelled](../../assets/images/ch11/c11-traceback-v1.png){ width="560" }
 
-*The figure that this page replaces in the printed book: the parts of a traceback labelled.*
+The book's Figure 11.4, larger: the traceback of `average.py`, whose mistake is on line 2, with its parts labelled. Its flowchart is at the end of this page.
+
+![A traceback with its parts labelled: the line where the program stopped and the kind of error](../../assets/images/ch11/c11-w2-traceback-v5-2.png){ width="760" }
 
 In Class XII, when programs have functions, a traceback has several `File … line …` pairs, one for each function that was running; the last one is still where the program stopped.
 
-## One more program, three kinds, one at a time
+## Practice: The tracebacks of the eight run-time errors
 
-Meant: read the number of items and their prices, print the average price and the total after 10% off. Typed each time: 2, 100, 300.
-
-```text
- 1  items = int(input("Items: "))
- 2  total = 0
- 3  for i in range(items)
- 4      total = total + float(input("Price: "))
- 5  print("Average:", totl / items)
- 6  print("With 10% off:", total - 10 / 100)
-```
-
-- **Run 1:** `SyntaxError: expected ':'` on line 3: nothing runs, not even line 1. Add the colon.
-- **Run 2:** the prices are read, then `NameError: name 'totl' is not defined. Did you mean: 'total'?` on line 5. Correct `totl` to `total`.
-- **Run 3:** no message. It prints `Average: 200.0` and `With 10% off: 399.9`, but 10% off ₹400 is ₹360: a logical error. `total - 10 / 100` takes away 0.1. Correct it to `total - total * 10 / 100`; now it prints `With 10% off: 360.0`.
-
-## The tracebacks of the eight run-time errors
-
-Each program is two or three lines; each traceback is exactly what Python printed. Read the last line first.
+The eight errors of section 11.3, each in a program of two or three lines; each traceback is exactly what Python printed. Read the last line first.
 
 **`ZeroDivisionError`**
 
@@ -185,7 +169,7 @@ OverflowError: (34, 'Result too large')
 
 `EOFError` appears when a program asks for input and none can come: here the program was run with nothing to read. In IDLE you will rarely see it, because the shell waits for you to type.
 
-## Three more programs whose mistake is on an earlier line
+## Practice: Three more programs whose mistake is on an earlier line
 
 In each, the line named in the message looks correct. Look above it, at where its values came from.
 
@@ -200,7 +184,7 @@ In each, the line named in the message looks correct. Look above it, at where it
 TypeError: can't multiply sequence by non-int of type 'float'
 ```
 
-The message names line 3. Line 1 should be `price = float(input("Price: "))`. The message names line 3, where the string was used.
+The message names line 3. Line 1 should be `price = float(input("Price: "))`: line 3 is only where the string was used.
 
 ```text
  1  marks = [45, 38, 50]
@@ -227,65 +211,9 @@ NameError: name 'total' is not defined
 
 The message names line 3. Line 1 gave a value to `total_marks`, but the loop uses `total`. Use one name in both places.
 
-## The flowcharts of this section's programs
+## Flowcharts: the program whose mistake is on line 2, before and after the correction
 
-Each program of the book is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. When the program stops with a run-time error, the path ends at the box where Python stops.
-
-### One program, three mistakes (11.5): run 3, after the two names are corrected {#three}
-
-*In the book: section 11.5.* Print the cost of 10 pens at ₹5 each. Run 3 of the book: the two names corrected, `price` still the string "5".
-
-![Flowchart of One program, three mistakes (11.5): run 3, after the two names are corrected: its path in orange](../../assets/images/ch11/c11-web-three-path.png){ width="480" }
-
-*The orange path is the run of the program (it reads nothing).*
-
-```text
- 1  price = "5"
- 2  qty = 10
- 3  total = qty * price
- 4  print("Total:", total)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | price = "5" qty = 10 total = qty × price | 1: `price = "5"`; 2: `qty = 10`; 3: `total = qty * price` |
-| 3 | Print "Total:", total | 4: `print("Total:", total)` |
-
-*The screen:*
-
-```text
-Total: 5555555555
-```
-
-**Answer.** No message, but 10 * "5" repeats the string ten times: a logical error.
-
-### One program, three mistakes (11.5): all three corrected {#three-fixed}
-
-*In the book: section 11.5.* The same with all three mistakes corrected.
-
-![Flowchart of One program, three mistakes (11.5): all three corrected: its path in orange](../../assets/images/ch11/c11-web-three-fixed-path.png){ width="480" }
-
-*The orange path is the run of the program (it reads nothing).*
-
-```text
- 1  price = 5
- 2  qty = 10
- 3  total = qty * price
- 4  print("Total:", total)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | price = 5 qty = 10 total = qty × price | 1: `price = 5`; 2: `qty = 10`; 3: `total = qty * price` |
-| 3 | Print "Total:", total | 4: `print("Total:", total)` |
-
-*The screen:*
-
-```text
-Total: 50
-```
-
-**Answer.** price is a number: Total: 50.
+The last chart is `average.py` of Figure 11.4: its path ends at box 4, where Python stops, although the mistake is in box 2. Each program of the book is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. When the program stops with a run-time error, the path ends at the box where Python stops.
 
 ### The mistake is on line 2 (11.6) {#line2}
 
@@ -369,7 +297,37 @@ Average: 816.3333333333334
 
 *Other inputs:* 2, 100, 300 → `Average: 200.0`.
 
+### average.py (11.6, Figure 11.4): the mistake is on line 2 {#average}
+
+*In the book: section 11.6, Figure 11.4.* The program of Figure 11.4 (`average.py`): add three bills and print their total and average. Line 2 gives `count` the value 0 instead of 3.
+
+![Flowchart of average.py (11.6, Figure 11.4): the mistake is on line 2: its path in orange](../../assets/images/ch11/c11-web-average-path.png){ width="480" }
+
+*The orange path is the run with the input . It ends at box 4: Python cannot carry out that line and stops with `ZeroDivisionError: division by zero`. The pale boxes were never reached.*
+
+```text
+ 1  total = 450 + 1200 + 799
+ 2  count = 0
+ 3  print("Total:", total)
+ 4  print("Average:", total / count)
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | total = 450 + 1200 + 799 count = 0 | 1: `total = 450 + 1200 + 799`; 2: `count = 0` |
+| 3 | Print "Total:", total | 3: `print("Total:", total)` |
+| 4 | Print "Average:", total / count | 4: `print("Average:", total / count)` |
+
+*The screen:*
+
+```text
+Total: 2449
+ZeroDivisionError: division by zero
+```
+
+**Answer.** count is 0, so the division fails; the mistake is count = 0 (it should be 3).
+
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

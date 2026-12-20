@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Correct the code (15)
 
-*Chapter 11 · Questions (online). Two or three marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). Two or three marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 Rewrite each program after removing **all** its errors (syntax, run-time and logical) and list the corrections. Each corrected program was run; its output is shown.
 

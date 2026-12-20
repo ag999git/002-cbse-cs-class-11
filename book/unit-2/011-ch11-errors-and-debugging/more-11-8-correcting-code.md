@@ -4,7 +4,7 @@
 
 **How these were checked.** Each corrected program was run with the input shown and gives the right answer. The kind of each error was found by running the program with **only that mistake** left in: if Python refuses to start, it is a syntax error; if it stops with a message, a run-time error; if it ends with a wrong answer, a logical error.
 
-## The papers' "syntax errors"
+## Explained: The papers' "syntax errors"
 
 The question often says "remove the **syntax** errors", but the code usually hides run-time errors too. These lines come from school papers (rewritten); each was run:
 
@@ -22,7 +22,11 @@ Correct every error you find, whatever its kind; that is what the marking scheme
 
 <style>.c11-fix{text-decoration:underline;text-decoration-color:#C55A11;text-decoration-thickness:2px;color:#C55A11;font-weight:700}</style>
 
-## Thirty more questions
+**Eight questions to ask of every line.** The figure of section 11.8 (Figure 11.7), larger: the checklist for a "rewrite the code" question.
+
+![Eight questions to ask of every line of a "rewrite the code" question](../../assets/images/ch11/c11-w3-eight-questions-v5-2.png){ width="760" }
+
+## Practice: Thirty more "rewrite the code" questions
 
 Try each before you open its answer.
 
@@ -1013,9 +1017,9 @@ Rewrite the following code after removing the errors. Underline each correction.
     | 2 | `for i in range(2)` | `for i in range(2):` | syntax: `SyntaxError: expected ':'` |
     
 
-## The flowcharts of the worked examples
+## Flowcharts: the three worked examples, as given and corrected
 
-The given programs never run (each has a syntax error), so the flowcharts are of the corrected programs.
+Each worked example is printed in the book as given and corrected. The given programs never run (each has a syntax error), so they have no path: each flowchart is of the corrected program, and its table matches the boxes to the lines.
 
 ### Worked example 1 (11.8): even or odd, corrected {#we1}
 
@@ -1118,4 +1122,4 @@ Total: 1497.0
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

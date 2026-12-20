@@ -19,7 +19,9 @@ function fail(...a) { console.log(...a); bad++; }
 if ((($('select').innerHTML.match(/<option/g)) || []).length !== data.length) fail('options', data.length);
 data.forEach((it, i) => {
   $('select').value = String(i); $('select').onchange();
-  if (!$('purpose').innerHTML.includes(esc(it.purpose))) fail('purpose', it.key);
+  // the page writes "It should: print …": the purpose with its first letter small
+  const want = it.purpose.charAt(0).toLowerCase() + it.purpose.slice(1);
+  if (!$('purpose').innerHTML.includes(esc(want))) fail('purpose', it.key);
   if ($('answer').innerHTML !== '') fail('answer not cleared', it.key);
   if (it.typed.length && !it.typed.every((v) => $('typed').innerHTML.includes(esc(v)))) fail('typed', it.key);
   for (const k of ['syntax', 'run-time', 'logical', 'none']) {

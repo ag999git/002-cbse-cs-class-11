@@ -7,15 +7,18 @@ The online pages of Chapter 11 of *Computer Science with Python, CBSE Class XI*,
 | Online page | Tag | In the book |
 |---|---|---|
 | [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Online for 11.1: shell or file, name the kind, testing and debugging](more-11-1-errors-and-debugging.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.1 |
 | [Online for 11.2: every syntax error, compile-time errors, IDLE's warnings](more-11-2-syntax.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.2 |
 | [Online for 11.3: every run-time error, crash, error and exception](more-11-3-run-time.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.3 |
 | [Online for 11.4: twenty-one logical errors and the tests that find them](more-11-4-logical.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.4 |
-| [Online for 11.5 and 11.6: a whole traceback, the eight tracebacks](more-11-5-11-6-reading-errors.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.5, 11.6 |
+| [Online for 11.5: one more program with three kinds, keyword or name?](more-11-5-three-kinds.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.5 |
+| [Online for 11.6: a whole traceback, the eight tracebacks, the earlier mistake](more-11-6-reading-errors.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.6 |
 | [Online for 11.7: IDLE's debugger step by step, halving the search, troubleshooting](more-11-7-debugging.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.7 |
 | [Online for 11.8: thirty more "rewrite after removing the errors"](more-11-8-correcting-code.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.8 |
 | [Which kind of error?](see-it-which-kind-of-error.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.1–11.5 |
 | [Break it on purpose](practice-break-it-on-purpose.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 11.1–11.6 |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | questions |
+| [The flowcharts of the programs](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | every section, the questions |
+| [Exam Bytes: the seven short facts of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [About 250 questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
@@ -36,8 +39,6 @@ The online pages of Chapter 11 of *Computer Science with Python, CBSE Class XI*,
 | [try and except (Class XII)](beyond-try-except.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> | 11.3 |
 | [More debugging tools: VS Code, Colab, assert, pdb](beyond-more-debugging-tools.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> | 11.7 |
 | [Errors in Python, Java and C](compare-errors-in-java-and-c.md) | <span class="syl-tag syl-tag--further">Not in syllabus</span> | 11.2, 11.3 |
-
-Section 11.1 (the three kinds at a glance) has no page of its own: its ideas are on the [whole chapter map](revise-chapter-map.md) and in [Which kind of error?](see-it-which-kind-of-error.md).
 
 ## For teachers: this chapter in NCERT's order
 

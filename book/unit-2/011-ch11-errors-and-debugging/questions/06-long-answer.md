@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Long-answer questions (7)
 
-*Chapter 11 · Questions (online). Four or five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). Four or five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Explain the three kinds of error, with a short program for each: when it is found, what the screen shows, and who finds it. *(E · 11.1–11.5)*
 

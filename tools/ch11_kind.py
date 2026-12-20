@@ -27,11 +27,12 @@ P = [
      'length = 5\nwidth = 3\nprint("Area:", length * width)\n',
      'Two things given to `print()` must be separated by a comma. Without it, Python cannot read line 3, so it runs '
      'nothing at all: not even lines 1 and 2.'),
-    ('even-eq', 'syntax', 'Print "Even" when the number typed is even.',
-     'n = int(input("Number: "))\nif n % 2 = 0:\n    print("Even")\n', ['4'],
-     'n = int(input("Number: "))\nif n % 2 == 0:\n    print("Even")\n',
+    ('points-eq', 'syntax', 'Print "Gold member" when a shopper has exactly 100 points.',
+     'points = int(input("Points: "))\nif points = 100:\n    print("Gold member")\n', ['100'],
+     'points = int(input("Points: "))\nif points == 100:\n    print("Gold member")\n',
      'A test compares with `==`; a single `=` gives a value to a name and cannot stand in a test. The program never '
-     'asks for the number: a syntax error stops everything before line 1 runs.'),
+     'asks for the points: a syntax error stops everything before line 1 runs. (Book v6, 20 Dec 2026: this replaces an '
+     'even-or-odd item that was the same as printed Worked example 1.)'),
     ('welcome', 'syntax', 'Print a welcome line.',
      'print("Welcome to the store)\n', [],
      'print("Welcome to the store")\n',
@@ -93,10 +94,11 @@ P = [
      'price = float(input("Price: "))\nprint("With GST:", price * 1.18)\n',
      'The program is right; what was typed is not a number: `float()` cannot turn "₹500" into a number. Typed as '
      '500, the same program prints 590.0. (The corrected run below types 500.)'),
-    ('sizes', 'run-time', 'Print the last of the three sizes.',
-     'sizes = ["S", "M", "L"]\nprint(sizes[3])\n', [],
-     'sizes = ["S", "M", "L"]\nprint(sizes[2])\n',
-     'Three items have the positions 0, 1 and 2 (section 7.5). There is no position 3.'),
+    ('sale', 'run-time', 'Print the sales of the last day of a three-day sale.',
+     'sales = [12000, 15500, 9800]\nprint("Last day:", sales[3])\n', [],
+     'sales = [12000, 15500, 9800]\nprint("Last day:", sales[2])\n',
+     'Three days have the positions 0, 1 and 2 (section 7.5). Position 3 would be a fourth day, which the list does not '
+     'have. (Book v6, 20 Dec 2026: this replaces an item that was the same as printed Q10 (b).)'),
     ('stock', 'run-time', 'Print how many shirts of size L are in stock.',
      'stock = {"S": 4, "M": 0}\nprint(stock["L"])\n', [],
      'stock = {"S": 4, "M": 0, "L": 7}\nprint(stock["L"])\n',
@@ -129,10 +131,11 @@ P = [
      'marks = 45\nprint(marks - 5)\n',
      '`"45"` in quotes is a string, not a number. `-` has no meaning between a string and a number.'),
     # ------------------------------------------------------------------ logical errors
-    ('average', 'logical', 'Print the average of 40 and 50.',
-     'a = 40\nb = 50\nprint("Average:", a + b / 2)\n', [],
-     'a = 40\nb = 50\nprint("Average:", (a + b) / 2)\n',
-     '`/` is done before `+` (section 8.6), so this is 40 + 25. Brackets make the addition come first.'),
+    ('average3', 'logical', 'Print the average of the three marks 40, 50 and 60.',
+     'total = 40 + 50 + 60\nprint("Average:", total / 2)\n', [],
+     'total = 40 + 50 + 60\nprint("Average:", total / 3)\n',
+     'There are three marks, so the total must be divided by 3: 150 / 2 is 75.0, but the average is 50.0. (Book v6, 20 Dec '
+     '2026: this replaces an `a + b / 2` item, which printed Q8 asks.)'),
     ('gst', 'logical', 'Print the price of ₹1000 with 18% GST.',
      'price = 1000\nprint("With GST:", price + 18 / 100)\n', [],
      'price = 1000\nprint("With GST:", price + price * 18 / 100)\n',
@@ -142,11 +145,12 @@ P = [
      'n = int(input("Number: "))\nif n % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")\n',
      'A number is even when the remainder on dividing by 2 is 0. The test asks the opposite, so every answer is '
      'the wrong way round.'),
-    ('sum10', 'logical', 'Print the sum 1 + 2 + … + 10.',
-     'total = 0\nfor i in range(1, 10):\n    total = total + i\nprint(total)\n', [],
-     'total = 0\nfor i in range(1, 11):\n    total = total + i\nprint(total)\n',
-     '`range(1, 10)` stops before 10, so 10 is never added: 45 instead of 55. The stop of `range()` is not included '
-     '(section 10.4).'),
+    ('mult5', 'logical', 'Print the multiples of 5 up to 50.',
+     'for m in range(5, 50, 5):\n    print(m)\n', [],
+     'for m in range(5, 55, 5):\n    print(m)\n',
+     '`range(5, 50, 5)` stops before 50, so the last line printed is 45. The stop of `range()` is not included (section '
+     '10.4): use a stop beyond 50, such as 55 (or 51). (Book v6, 20 Dec 2026: this replaces a `range(1, 10)` item, which '
+     'section 11.5 prints.)'),
     ('join', 'logical', 'Ask for two numbers and print their sum.',
      'a = input("First: ")\nb = input("Second: ")\nprint("Sum:", a + b)\n', ['12', '30'],
      'a = int(input("First: "))\nb = int(input("Second: "))\nprint("Sum:", a + b)\n',
@@ -227,10 +231,15 @@ def build():
     printed = (ROOT.parent.parent / '01-all-chapters-of-cbse-11' / 'ch11-errors-and-debugging')
     chapter = sorted(printed.glob('ch11-errors-and-debugging-v*.md'), key=lambda p: int(p.stem.split('-v')[-1]))[-1]
     text = chapter.read_text(encoding='utf-8')
+    printed_lines = set(text.split('\n'))
     for key, kind, purpose, src, typed, fix, why in P:
         ok(key not in seen, key)
         seen.add(key)
-        ok(src.split('\n')[0] not in text or len(src.split('\n')[0]) < 18, ('printed program?', key))
+        # book v6 (20 Dec 2026): no item repeats a printed question; the line that holds the error is compared (the lines of
+        # the program that the correction changes), and the first line as before
+        err_lines = [ln for ln in src.split('\n') if fix is not None and ln not in fix.split('\n')]
+        ok(src.rstrip('\n') not in text, ('printed program?', key))
+        ok(not [ln for ln in err_lines if len(ln.strip()) >= 12 and ln in printed_lines], ('printed error line?', key, err_lines))
         k, out, msg, line = outcome(src, typed)
         scr, err = screen_and_error(src, typed)
         right = None

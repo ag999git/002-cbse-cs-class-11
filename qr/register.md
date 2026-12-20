@@ -174,16 +174,18 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1013 | Online | More on 10.1 | 10.1 | **Online for 10.1.** | unit-2/010-ch10-loops/more-10-1-why-loops.md |
 | 1014 | Online | More on 10.2 | 10.2 | **Online for 10.2.** | unit-2/010-ch10-loops/more-10-2-while.md |
 | 1101 | Index | All online pages | Start | **Every programmer makes mistakes; | unit-2/011-ch11-errors-and-debugging/index.md |
-| 1102 | Revise | Whole chapter map | End | **The map of this chapter, online.** | unit-2/011-ch11-errors-and-debugging/revise-chapter-map.md |
-| 1103 | Online | More on 11.2 | 11.2 | **Python helps you.** | unit-2/011-ch11-errors-and-debugging/more-11-2-syntax.md |
-| 1104 | Online | More on 11.3 | 11.3 | **Error or exception?** | unit-2/011-ch11-errors-and-debugging/more-11-3-run-time.md |
-| 1105 | Online | More on 11.4 | 11.4 | The table shows `i` stopping at 3 | unit-2/011-ch11-errors-and-debugging/more-11-4-logical.md |
-| 1106 | Online | More on 11.5, 11.6 | 11.6 | A run-time error comes with a message | unit-2/011-ch11-errors-and-debugging/more-11-5-11-6-reading-errors.md |
-| 1107 | Online | More on 11.7 | 11.7 | **IDLE's debugger** | unit-2/011-ch11-errors-and-debugging/more-11-7-debugging.md |
-| 1108 | Online | More on 11.8 | 11.8 | **The papers' words.** | unit-2/011-ch11-errors-and-debugging/more-11-8-correcting-code.md |
+| 1102 | Revise | Whole chapter map | End (out of print from Chapter 11 v6; page kept) | **The map of this chapter, online.** | unit-2/011-ch11-errors-and-debugging/revise-chapter-map.md |
+| 1103 | Online | More on 11.2 | 11.2 | **Online for 11.2.** | unit-2/011-ch11-errors-and-debugging/more-11-2-syntax.md |
+| 1104 | Online | More on 11.3 | 11.3 | **Online for 11.3.** | unit-2/011-ch11-errors-and-debugging/more-11-3-run-time.md |
+| 1105 | Online | More on 11.4 | 11.4 | **Online for 11.4.** | unit-2/011-ch11-errors-and-debugging/more-11-4-logical.md |
+| 1106 | Online | More on 11.6 | 11.6 | **Online for 11.6.** | unit-2/011-ch11-errors-and-debugging/more-11-6-reading-errors.md |
+| 1107 | Online | More on 11.7 | 11.7 | **Online for 11.7.** | unit-2/011-ch11-errors-and-debugging/more-11-7-debugging.md |
+| 1108 | Online | More on 11.8 | 11.8 | **Online for 11.8.** | unit-2/011-ch11-errors-and-debugging/more-11-8-correcting-code.md |
 | 1109 | See it | Which kind of error? | 11.5 | **Identify the kind.** | unit-2/011-ch11-errors-and-debugging/see-it-which-kind-of-error.md |
-| 1110 | Practice | Question flowcharts | Questions | **Flowcharts online.** | unit-2/011-ch11-errors-and-debugging/practice-question-flowcharts.md |
+| 1110 | Practice | Program flowcharts | Questions | **Flowcharts of the programs, online.** | unit-2/011-ch11-errors-and-debugging/practice-flowcharts-of-the-programs.md |
 | 1111 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/011-ch11-errors-and-debugging/practise-and-revise.md |
+| 1112 | Online | More on 11.1 | 11.1 | **Online for 11.1.** | unit-2/011-ch11-errors-and-debugging/more-11-1-errors-and-debugging.md |
+| 1113 | Online | More on 11.5 | 11.5 | **Online for 11.5.** | unit-2/011-ch11-errors-and-debugging/more-11-5-three-kinds.md |
 | 1201 | Index | All online pages | Start | **Almost everything a person types | unit-2/012-ch12-strings/index.md |
 | 1202 | Online | More on 12.1 | 12.1 | A **string** is a row of characters | unit-2/012-ch12-strings/more-12-1-strings.md |
 | 1203 | Online | More on 12.2 | 12.2 | Each character of a string has a **position** | unit-2/012-ch12-strings/more-12-2-indexing.md |

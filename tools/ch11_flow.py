@@ -82,7 +82,7 @@ def add(key, title, program, examples, where, section, hint=''):
     return ITEMS[key]
 
 
-def walk(item, typed):
+def walk(item, typed, rec=None):
     """Box by box with Chapter 10's walk; on an error, the box that failed is the last of the path."""
     al, stream, env, text, boxes = item.algo, list(typed), {}, '', []
 
@@ -99,15 +99,21 @@ def walk(item, typed):
         try:
             if x.kind == 'stop':
                 return boxes, text, None, None
+            res = ''
             if x.kind == 'input':
                 for v in x.reads:
                     env[v] = F10.conv(item.kinds.get(v, 'str'), stream.pop(0))
             elif x.kind == 'process':
                 exec(x.do, g, env)
             elif x.kind == 'output':
-                text += str(eval(x.show, g, env)) + getattr(x, 'end', '\n')
+                res = str(eval(x.show, g, env))
+                text += res + getattr(x, 'end', '\n')
             elif x.kind == 'decision':
-                nxt = x.yes if bool(eval(x.test, g, env)) else x.no
+                yes = bool(eval(x.test, g, env))
+                res = 'Yes' if yes else 'No'
+                nxt = x.yes if yes else x.no
+            if rec is not None and x.kind != 'start':
+                rec.append((x.num, x.kind, x.text, {k: v for k, v in env.items() if not k.startswith('__')}, res))
         except Exception as e:  # noqa: BLE001
             return boxes, text, f'{type(e).__name__}: {e}', x.num
         n = nxt
@@ -154,17 +160,38 @@ def items():
     add('we2', 'Worked example 2 (11.8): the sum of 1 to 5, corrected', corrected[1], [[]], 'section 11.8, Worked example 2', '11.8')
     add('we3', 'Worked example 3 (11.8): the cost of 3 shirts, corrected', corrected[2], [['499'], ['1299.5']],
         'section 11.8, Worked example 3', '11.8')
-    # ---------------- questions (O11)
+    # ---------------- questions (book v6: the numbers of v6; O-D of ch11-online-plan-v6-1.md, 20 Dec 2026)
     add('q-ec', 'Exam Corner, rewrite: pass or fail, corrected', corrected[3], [['33'], ['32']], 'Exam Corner', 'Q')
-    add('q5', 'Q5: the even numbers up to n, corrected', corrected[4], [['4'], ['1'], ['7']], 'Q5', 'Q')
-    add('q6', 'Q6: the bills until 0, corrected', corrected[5], [['450', '1200', '0'], ['0']], 'Q6', 'Q')
-    m = re.search(r'\*\*Q7\.\*\*.*?```python \{lines norun\}\n(.*?)\n```', MD, re.S)
-    q7 = m.group(1) + '\n'
-    add('q7', 'Q7: as given (average and ratio)', q7, [['450', '1200'], ['6', '0']], 'Q7', 'Q')
-    add('q7-fixed', 'Q7: corrected', q7.replace('a + b / 2', '(a + b) / 2').replace(
-        'print("Ratio:", a / b)', 'if b != 0:\n    print("Ratio:", a / b)'), [['450', '1200'], ['6', '0']], 'Q7', 'Q')
-    add('q8', 'Q8: the largest until 0, as written', blocks('As written')[0], [['9', '4', '2', '0'], ['4', '9', '12', '0']], 'Q8', 'Q')
-    add('q8-fixed', 'Q8: the largest until 0, corrected', corrected[6], [['9', '4', '2', '0'], ['4', '9', '12', '0']], 'Q8', 'Q')
+    add('q6', 'Q6: the even numbers up to n, corrected', corrected[4], [['4'], ['1'], ['7']], 'Q6', 'Q')
+    add('q7', 'Q7: the bills until 0, corrected', corrected[5], [['450', '1200', '0'], ['0']], 'Q7', 'Q')
+    m = re.search(r'\*\*Q8\.\*\*.*?```python \{lines norun\}\n(.*?)\n```', MD, re.S)
+    q8 = m.group(1) + '\n'
+    add('q8', 'Q8: as given (average and ratio)', q8, [['450', '1200'], ['6', '0']], 'Q8', 'Q')
+    add('q8-fixed', 'Q8: corrected', q8.replace('a + b / 2', '(a + b) / 2').replace(
+        'print("Ratio:", a / b)', 'if b != 0:\n    print("Ratio:", a / b)'), [['450', '1200'], ['6', '0']], 'Q8', 'Q')
+    prime = corrected[6]
+    assert 'is prime' in prime, prime
+    add('q11-flag', 'Q11: prime or not, only the syntax errors corrected (Flag left as given)',
+        prime.replace('        flag = 1', '        Flag = 1'), [['9'], ['7']], 'Q11', 'Q')
+    add('q11', 'Q11: prime or not, corrected', prime, [['9'], ['7'], ['2']], 'Q11', 'Q')
+    add('q12', 'Q12: the largest until 0, as written', blocks('As written')[0], [['9', '4', '2', '0'], ['4', '9', '12', '0']], 'Q12', 'Q')
+    add('q12-fixed', 'Q12: the largest until 0, corrected', corrected[7], [['9', '4', '2', '0'], ['4', '9', '12', '0']], 'Q12', 'Q')
+    # ---------------- the Check yourself questions with code (book v6 promises them: "the Check yourself questions included")
+    add('cy-112', 'Check yourself 11.2 (2): `while n > 0`, corrected', 'n = int(input("n: "))\nwhile n > 0:\n    print(n)\n    n = n - 1\n',
+        [['3'], ['0']], 'Check yourself, section 11.2', 'CY')
+    add('cy-113', 'Check yourself 11.3 (1): `print("Marks: " + 45)`', 'print("Marks: " + 45)\n', [[]], 'Check yourself, section 11.3', 'CY')
+    add('cy-114', 'Check yourself 11.4 (2): the average, as given', 'a = int(input("a: "))\nb = int(input("b: "))\naverage = a + b / 2\nprint(average)\n',
+        [['450', '1200']], 'Check yourself, section 11.4', 'CY')
+    add('cy-114-fixed', 'Check yourself 11.4 (2): the average, corrected', 'a = int(input("a: "))\nb = int(input("b: "))\naverage = (a + b) / 2\nprint(average)\n',
+        [['450', '1200']], 'Check yourself, section 11.4', 'CY')
+    add('cy-115', 'Check yourself 11.5 (2): `print(totl)`', 'total = 50\nprint(totl)\n', [[]], 'Check yourself, section 11.5', 'CY')
+    add('cy-118', 'Check yourself 11.8 (1): `while x > 0`, corrected', 'x = int(input("x: "))\nwhile x > 0:\n    print(x)\n    x = x - 1\n',
+        [['3'], ['0']], 'Check yourself, section 11.8', 'CY')
+    add('cy-118b', 'Check yourself 11.8 (2): `print("Total" + 50)`', 'print("Total" + 50)\n', [[]], 'Check yourself, section 11.8', 'CY')
+    # ---------------- 11.6: the program of Figure 11.4 (W2, the labelled traceback)
+    add('average', 'average.py (11.6, Figure 11.4): the mistake is on line 2',
+        'total = 450 + 1200 + 799\ncount = 0\nprint("Total:", total)\nprint("Average:", total / count)\n', [[]],
+        'section 11.6, Figure 11.4', '11.6', 'count is 0, so the division fails; the mistake is count = 0 (it should be 3).')
     return ITEMS
 
 
@@ -180,7 +207,8 @@ def verify(item):
         out, perr = run_py(item.program, typed)
         assert text == out, (item.key, typed, text, out)
         if perr:
-            assert err == perr, (item.key, typed, err, perr)
+            # Python 3.12 adds "Did you mean: ...?" to a NameError; the flowchart's own run cannot know the hint
+            assert err == perr or perr.startswith(err + '. Did you mean'), (item.key, typed, err, perr)
             # the box where the flowchart stops holds the line where Python stops
             line = int(re.search(r'line (\d+)', run_trace(item.program, typed)).group(1))
             assert stop_box is not None and line in item.lines[stop_box], (item.key, typed, stop_box, line)

@@ -1,6 +1,6 @@
 # Chapter 11: Errors and Debugging: Predict the output or the error (30)
 
-*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.7.*
+*Chapter 11 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and every error message on this page was made by running Python 3.12.0.*
 
 Write exactly what the screen shows. If the program stops with an error, write the lines printed before it and the last line of the message. Where something is typed, it is given.
 
@@ -8,7 +8,7 @@ Write exactly what the screen shows. If the program stops with an error, write t
 
 ```python
 print("A")
-print(5 / 0)
+print(45 / 0)
 print("B")
 ```
 
