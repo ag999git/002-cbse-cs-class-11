@@ -46,18 +46,25 @@ while x != 1.0 adding 0.1,never stops: use x < 1.0
 Rewrite for → while,"start = first assignment, stop = test, step = update"
 Exam Byte: while i <= 5 without its colon,SyntaxError: expected ':' (nothing runs)
 Exam Byte: how often is the while test asked?,once more than the body runs: the last answer is No
+"Exam Byte: ""5 iterations"" and ""runs 5 times""",the same: the body ran 5 times
 "Exam Byte: while n: with n = 3, n = n - 1","prints 3, 2, 1: the loop stops when n is 0"
 Exam Byte: total = 0 inside the loop,wrong: only the last value is left; start it before the loop
+Exam Byte: total + price on its own line,changes nothing: write total = total + price
 Exam Byte: count += 1,the same as count = count + 1
+"Exam Byte: range(1, 5.0)",TypeError: 'float' object cannot be interpreted as an integer
 Exam Byte: i after for i in range(5) / after while i < 5,4 / 5
 Exam Byte: while i <= 9 as a range,"range(1, 10): the stop is never reached"
 Exam Byte: break(),SyntaxError: break and continue take no brackets
 Exam Byte: break outside a loop,SyntaxError: 'break' outside loop
 Exam Byte: while true:,NameError: name 'true' is not defined (write True)
+Exam Byte: while True: without a break,an infinite loop: only a break ends it
 "Exam Byte: inner runs, 3 outer × range(4) / range(i) for i in range(3)",12 / 0 + 1 + 2 = 3
 "Exam Byte: end="" "" in a pattern row",keeps the row on one line; an empty print() ends it
+Exam Byte: print() under the inner / the outer loop (3 × 4),runs 12 times / 3 times
 Exam Byte: is 1 prime? which even prime?,1 is not prime; 2 is the only even prime
 Exam Byte: digit sum of -4721 with while m > 0,0: the loop runs 0 times
+Exam Byte: test a write-code answer with,n = 0 (body runs 0 times) and n = 1 (once)
 "Exam Byte: range(input(""n: ""))",TypeError: convert with int() first
+Exam Byte: a sentinel (the negative number that ends input),"a stop signal only: test it first, do not count or add it"
 Exam Byte: pattern row r,"a formula first: stars 2r - 1, spaces n - r"
 Exam Byte: predict the output,"count the iterations first, then one line each"

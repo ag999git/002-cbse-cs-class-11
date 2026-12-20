@@ -635,16 +635,17 @@ BUILT_LATER = {'practice-flowcharts-of-the-programs.md', 'revise-exam-bytes.md',
 
 
 def exam_bytes():
-    """O-G (20 Dec 2026): all 17 Exam Bytes of book v7, in the order of the book, each fact checked by Python."""
+    """O-G (20 Dec 2026): all the Exam Bytes of the book (24 in v9: the 17 of v7 and seven more), in the order of the
+    book, each fact checked by Python. Each byte is found by its first words, not by its position."""
     t = ('# Revise: Exam Bytes of Chapter 10\n\n*Chapter 10 · Revise. The book prints short exam tips in boxes marked '
-         '**Exam Byte**: where marks are won or lost. Here are all 17 of them, with their sections.*\n\n')
+         '**Exam Byte**: where marks are won or lost. Here are all 24 of them, with their sections.*\n\n')
     sec, blocks = '', []
     for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', F.MD, re.S):
         if m.group(1):
             sec = m.group(1)
         else:
             blocks.append((sec, m.group(2)))
-    ok(len(blocks) == 17, len(blocks))
+    ok(len(blocks) == 24, len(blocks))
     for sec, b in blocks:
         mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
         ok(mt, b[:40])
@@ -660,9 +661,15 @@ def exam_bytes():
             body = f'**{mt.group(1)}** {body}'
         t += f'## {where}: {title}\n\n{body}\n\n'
     B = [b for _, b in blocks]
+
+    def by(start):
+        hit = [b for b in B if b.startswith('**' + start)]
+        ok(len(hit) == 1, start)
+        return hit[0] if hit else ''
+
     # the facts of the bytes, by Python
     e = error_of('i = 1\nwhile i <= 5\n    print(i)\n    i = i + 1\n')
-    ok(e == "SyntaxError: expected ':'" and e in B[0], e)
+    ok(e == "SyntaxError: expected ':'" and e in by('A `while` line ends'), e)
     asked, n = 0, 0
     spam = 0
     while True:
@@ -670,19 +677,19 @@ def exam_bytes():
         if not spam < 3:
             break
         spam, n = spam + 1, n + 1
-    ok((asked, n) == (4, 3) and 'four times' in B[1])
+    ok((asked, n) == (4, 3) and 'four times' in by('A `while` test is asked'))
     ok(run_script('n = 3\nwhile n:\n    print(n)\n    n = n - 1\n')[0].split() == ['3', '2', '1'])
     ok(run_script('for b in [10, 20, 30]:\n    total = 0\n    total = total + b\nprint(total)\n')[0] == '30\n')
     ok(run_script('c = 5\nc += 1\nd = 5\nd = d + 1\nprint(c == d)\n')[0] == 'True\n')
     ok(run_script('for i in range(5):\n    pass\nprint(i)\ni = 0\nwhile i < 5:\n    i = i + 1\nprint(i)\n')[0].split() == ['4', '5'])
     a = run_script('i = 1\nwhile i <= 9:\n    print(i)\n    i = i + 1\n')[0].split()
-    ok(a == [str(x) for x in range(1, 10)] and 'range(1, 10)' in B[6])
+    ok(a == [str(x) for x in range(1, 10)] and 'range(1, 10)' in by('The stop of `range()`'))
     for kw in ('break', 'continue'):
         ok(error_of(f'for i in range(3):\n    {kw}()\n').startswith('SyntaxError'))
-    ok(error_of('if 1 > 0:\n    break\n') == "SyntaxError: 'break' outside loop" and "SyntaxError: 'break' outside loop" in B[8])
-    ok(error_of('if 1 > 0:\n    continue\n') == "SyntaxError: 'continue' not properly in loop" and "'continue' not properly in loop" in B[8])
+    ok(error_of('if 1 > 0:\n    break\n') == "SyntaxError: 'break' outside loop" and "SyntaxError: 'break' outside loop" in by('`break` and `continue` work only'))
+    ok(error_of('if 1 > 0:\n    continue\n') == "SyntaxError: 'continue' not properly in loop" and "'continue' not properly in loop" in by('`break` and `continue` work only'))
     e = error_of('while true:\n    break\n')
-    ok(e.startswith("NameError: name 'true' is not defined") and "NameError: name 'true' is not defined" in B[9], e)
+    ok(e.startswith("NameError: name 'true' is not defined") and "NameError: name 'true' is not defined" in by('`True` has a capital T'), e)
     ok(sum(1 for i in range(3) for j in range(4)) == 12 and sum(1 for i in range(3) for j in range(i)) == 3)
     ok(run_script('for r in range(1, 3):\n    for c in range(r):\n        print("*", end=" ")\n    print()\n')[0] == '* \n* * \n')
     factors = lambda k: [d for d in range(1, k + 1) if k % d == 0]   # noqa: E731
@@ -691,11 +698,21 @@ def exam_bytes():
                    '    rev = rev * 10 + d\n    m = m // 10\nprint(total, rev)\n')[0]
     ok(o == '0 0\n', o)
     _, e = run_script('n = range("5")\n')
-    ok(e == "TypeError: 'str' object cannot be interpreted as an integer" and e in B[14], e)
+    ok(e == "TypeError: 'str' object cannot be interpreted as an integer" and e in by('Convert the input'), e)
     for n in (1, 4):
         rows = [(2 * r - 1, n - r) for r in range(1, n + 1)]
         ok(rows[0] == (1, n - 1) and rows[-1] == (2 * n - 1, 0))
-    ok('count the iterations first' in B[16])
+    ok('count the iterations first' in by('Predict-the-output'))
+    # v9: the seven new bytes
+    ok('5 times' in by('One run of the body'))
+    ok(run_script('total = 10\nprice = 5\ntotal + price\nprint(total)\n')[0] == '10\n' and 'throws it away' in by('`total + price`'))
+    _, e = run_script('r = range(1, 5.0)\n')
+    ok(e == "TypeError: 'float' object cannot be interpreted as an integer" and e in by('`range()` takes whole numbers'), e)
+    ok(run_script('n = 0\nwhile True:\n    n = n + 1\n    if n == 3:\n        break\nprint(n)\n')[0] == '3\n' and 'infinite loop' in by('`while True:` is not an error'))
+    o = run_script('for i in range(3):\n    for j in range(4):\n        print("a")\n    print("b")\n')[0].split()
+    ok(o.count('a') == 12 and o.count('b') == 3 and '12 times' in by('Indentation decides') and '3 times' in by('Indentation decides'))
+    ok(run_script('for n in (0, 1):\n    c = 0\n    for i in range(1, n + 1):\n        c = c + 1\n    print(c)\n')[0].split() == ['0', '1'] and 'n = 0 and n = 1' in by('Write-code answers'))
+    ok(run_script('c = 0\nwhile True:\n    x = int(input())\n    if x < 0:\n        break\n    c = c + 1\nprint(c)\n', '4\n6\n-1\n')[0] == '2\n' and 'stop signal' in by('A sentinel ends the input'))
     write('revise-exam-bytes.md', t)
 
 
@@ -765,7 +782,7 @@ def index():
                 ('practice-colab-notebook.md', 'Loops notebook', 'Predict the number of iterations, then run; self-checks'),
                 ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
                 ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The 17 Exam Bytes of the chapter: short tips on where marks are won or lost'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 24 Exam Bytes of the chapter: short tips on where marks are won or lost'),
                 ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common mistakes')])
     (D / 'practise-and-revise.md').write_text(p, encoding='utf-8')
     print('wrote practise-and-revise.md')
