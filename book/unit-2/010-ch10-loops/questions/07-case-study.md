@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Case studies (5)
 
-*Chapter 10 · Questions (online). Four to five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). Four to five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 ## Case 1: The store's loyalty points
 

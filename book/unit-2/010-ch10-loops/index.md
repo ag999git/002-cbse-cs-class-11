@@ -4,8 +4,9 @@ The online pages of Chapter 10 of *Computer Science with Python, CBSE Class XI*.
 
 | Online page | Label | In the book |
 |---|---|---|
-| [The whole chapter map](revise-chapter-map.md) | Revise | the whole chapter |
-| [Online for 10.2 and 10.3: flowcharts, infinite loops, the safety limit, even and odd sums, the second largest](more-10-2-10-3-while.md) | More | 10.2, 10.3 |
+| [Online for 10.1: counting or conditional?, loops in other languages](more-10-1-why-loops.md) | More | 10.1 |
+| [Online for 10.2: a while loop from daily life, Squares, day.py](more-10-2-while.md) | More | 10.2 |
+| [Online for 10.3: infinite loops, the safety limit, even and odd sums, the second largest](more-10-3-counting.md) | More | 10.3 |
 | [Online for 10.4: range() in full](more-10-4-range.md) | More | 10.4 |
 | [Online for 10.5: for over a range, a string, a list; iterables](more-10-5-for.md) | More | 10.5 |
 | [Online for 10.6: ten rewrite pairs, run both ways](more-10-6-rewrite.md) | More | 10.6 |
@@ -15,7 +16,7 @@ The online pages of Chapter 10 of *Computer Science with Python, CBSE Class XI*.
 | [Watch the loop](see-it-watch-the-loop.md) | See it | 10.2–10.9 |
 | [else on a loop](beyond-loop-else.md) | Beyond syllabus | 10.7, 10.9 |
 | [Loops in Python, C, Java and JavaScript](compare-loops-in-c-java-javascript.md) | Compare | 10.2–10.7 |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | Practice | questions |
+| [Flowcharts of the programs: sections and questions](practice-flowcharts-of-the-programs.md) | Practice | 10.1–10.9, Q1–Q30 |
 | [The commonest loop faults](practice-loop-faults.md) | Practice | 10.2–10.8 |
 | [NCERT's loop exercises, answered](practice-ncert-exercises.md) | Practice | for teachers |
 | [Loops notebook ("predict the number of iterations")](practice-colab-notebook.md) | Practice | the whole chapter |
@@ -25,9 +26,9 @@ The online pages of Chapter 10 of *Computer Science with Python, CBSE Class XI*.
 | [Chapter 10 cheat sheet (printable A4)](revise-cheat-sheet.md) | Revise | the whole chapter |
 | [Flashcards](flashcards.md) | Revise | the whole chapter |
 | [Glossary](glossary.md) | Revise | the whole chapter |
+| [Exam Bytes of Chapter 10](revise-exam-bytes.md) | Revise | 10.2–10.9, questions |
+| [The whole chapter map](revise-chapter-map.md) | Revise | the whole chapter |
 | [Practise and revise](practise-and-revise.md) | Practice | end of the chapter |
-
-Section 10.1 (why loops) has no page of its own: its ideas are on the [whole chapter map](revise-chapter-map.md).
 
 ## For teachers: this chapter in NCERT's order
 

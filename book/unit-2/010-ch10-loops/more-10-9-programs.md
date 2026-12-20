@@ -1,16 +1,14 @@
 # Online for 10.9: more programs, each with its flowchart
 
-*Chapter 10 · section 10.9. The programs of the practical list, the primes between two numbers, FizzBuzz, handshakes, the store's offer, more series, and a challenge; then the flowcharts of the section's own programs.*
+*Chapter 10 · section 10.9. Six more programs of the practical kind (GCD and LCM, FizzBuzz, handshakes, the store's offer, two sums), a challenge, all the Armstrong numbers below 1000, and the flowcharts of the section's six programs. The primes between two numbers are printed in the book (Q27).*
 
-## More programs
+Each program is drawn box by box with the path of one input in orange. GCD and LCM come from Chapter 5's Euclid (section 5.5), now in Python.
 
-Each is drawn box by box with the path of one input in orange. GCD and LCM come from Chapter 5's Euclid (section 5.5), now in Python.
-
-### Online 10.9: The GCD and LCM (Euclid's method) {#m-gcd}
+## Program: The GCD and LCM (Euclid's method) {#m-gcd}
 
 *Online program.* Read two positive whole numbers and print their GCD (by Euclid's method, as in Chapter 5) and their LCM.
 
-![Flowchart of Online 10.9: The GCD and LCM (Euclid's method): the path of 30, 21 in orange](../../assets/images/ch10/c10-web-m-gcd-path.png){ width="480" }
+![Flowchart of Program: The GCD and LCM (Euclid's method): the path of 30, 21 in orange](../../assets/images/ch10/c10-web-m-gcd-path.png){ width="480" }
 
 *The orange path is the run with the input 30, 21.*
 
@@ -47,69 +45,13 @@ LCM: 210
 
 *Other inputs:* 12, 18 → `GCD: 6` / `LCM: 36`; 7, 5 → `GCD: 1` / `LCM: 35`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: The GCD and LCM (Euclid's method)".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Program: The GCD and LCM (Euclid's method)".*
 
-### Online 10.9: The primes between two numbers {#m-primes}
-
-*Online program.* Read two numbers and print every prime between them (both included).
-
-![Flowchart of Online 10.9: The primes between two numbers: the path of 10, 30 in orange](../../assets/images/ch10/c10-web-m-primes-path.png){ width="480" }
-
-*The orange path is the run with the input 10, 30.*
-
-```text
- 1  low = int(input("From: "))
- 2  high = int(input("To: "))
- 3  for n in range(low, high + 1):
- 4      if n < 2:
- 5          continue
- 6      prime = True
- 7      d = 2
- 8      while d * d <= n:
- 9          if n % d == 0:
-10              prime = False
-11              break
-12          d = d + 1
-13      if prime:
-14          print(n, end=" ")
-15  print()
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input low, high | 1: `low = int(input("From: "))`; 2: `high = int(input("To: "))` |
-| 3 | n = low | 3: `for n in range(low, high + 1):` |
-| 4 | n ≤ high? | 3: `for n in range(low, high + 1):` |
-| 5 | n < 2? | 4: `if n < 2:` |
-| 6 | prime = True d = 2 | 6: `prime = True`; 7: `d = 2` |
-| 7 | d × d ≤ n? | 8: `while d * d <= n:` |
-| 8 | n % d == 0? | 9: `if n % d == 0:` |
-| 9 | prime = False | 10: `prime = False` |
-| 10 | d = d + 1 | 12: `d = d + 1` |
-| 11 | prime? | 13: `if prime:` |
-| 12 | Print n, then a space | 14: `print(n, end=" ")` |
-| 13 | n = n + 1 | 3: `for n in range(low, high + 1):` |
-| 14 | Print: end the line | 15: `print()` |
-
-*The screen for 10, 30:*
-
-```text
-From: 10
-To: 30
-11 13 17 19 23 29
-```
-
-**Answer.** prime.py inside a loop: the break leaves only the inner while.
-
-*Other inputs:* 1, 10 → `2 3 5 7 `; 24, 28 → nothing printed.
-
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: The primes between two numbers".*
-
-### Online 10.9: FizzBuzz {#m-fizzbuzz}
+## Program: FizzBuzz {#m-fizzbuzz}
 
 *Online program.* For 1 to 15 print "Fizz" for multiples of 3, "Buzz" for multiples of 5, "FizzBuzz" for multiples of both, and the number otherwise.
 
-![Flowchart of Online 10.9: FizzBuzz: its path in orange](../../assets/images/ch10/c10-web-m-fizzbuzz-path.png){ width="480" }
+![Flowchart of Program: FizzBuzz: its path in orange](../../assets/images/ch10/c10-web-m-fizzbuzz-path.png){ width="480" }
 
 *The orange path is the run of the program (it reads nothing).*
 
@@ -160,13 +102,13 @@ FizzBuzz
 
 **Answer.** n % 15 must come first: 15 is also divisible by 3.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: FizzBuzz".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Program: FizzBuzz".*
 
-### Online 10.9: Handshakes: everyone shakes hands with everyone once {#m-handshakes}
+## Program: Handshakes: everyone shakes hands with everyone once {#m-handshakes}
 
 *Online program.* Each of n people shakes hands once with every other person. Count the handshakes with two loops.
 
-![Flowchart of Online 10.9: Handshakes: everyone shakes hands with everyone once: the path of 4 in orange](../../assets/images/ch10/c10-web-m-handshakes-path.png){ width="480" }
+![Flowchart of Program: Handshakes: everyone shakes hands with everyone once: the path of 4 in orange](../../assets/images/ch10/c10-web-m-handshakes-path.png){ width="480" }
 
 *The orange path is the run with the input 4.*
 
@@ -203,13 +145,13 @@ Handshakes: 6
 
 *Other inputs:* 2 → `Handshakes: 1`; 1 → `Handshakes: 0`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: Handshakes: everyone shakes hands with everyone once".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Program: Handshakes: everyone shakes hands with everyone once".*
 
-### Online 10.9: Buy 8, get 1 free {#m-buy8}
+## Program: Buy 8, get 1 free {#m-buy8}
 
 *Online program.* The store gives every ninth item free ("buy 8, get 1 free"). Read the number of items and the price of one; print the free items and the amount to pay.
 
-![Flowchart of Online 10.9: Buy 8, get 1 free: the path of 20, 499 in orange](../../assets/images/ch10/c10-web-m-buy8-path.png){ width="480" }
+![Flowchart of Program: Buy 8, get 1 free: the path of 20, 499 in orange](../../assets/images/ch10/c10-web-m-buy8-path.png){ width="480" }
 
 *The orange path is the run with the input 20, 499.*
 
@@ -253,13 +195,13 @@ To pay: 8982.0
 
 *Other inputs:* 8, 100 → `Free items: 0` / `To pay: 800.0`; 9, 100 → `Free items: 1` / `To pay: 800.0`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: Buy 8, get 1 free".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Program: Buy 8, get 1 free".*
 
-### Online 10.9: The sum 1/2 + 2/3 + … + n/(n + 1) {#m-fracsum}
+## Program: The sum 1/2 + 2/3 + … + n/(n + 1) {#m-fracsum}
 
 *Online program.* Read n and print 1/2 + 2/3 + 3/4 + … + n/(n + 1).
 
-![Flowchart of Online 10.9: The sum 1/2 + 2/3 + … + n/(n + 1): the path of 3 in orange](../../assets/images/ch10/c10-web-m-fracsum-path.png){ width="480" }
+![Flowchart of Program: The sum 1/2 + 2/3 + … + n/(n + 1): the path of 3 in orange](../../assets/images/ch10/c10-web-m-fracsum-path.png){ width="480" }
 
 *The orange path is the run with the input 3.*
 
@@ -292,13 +234,13 @@ Sum: 1.9166666666666665
 
 *Other inputs:* 1 → `Sum: 0.5`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: The sum 1/2 + 2/3 + … + n/(n + 1)".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Program: The sum 1/2 + 2/3 + … + n/(n + 1)".*
 
-### Online 10.9: The sum of the multiples of 3 or 5 up to n {#m-mult35}
+## Program: The sum of the multiples of 3 or 5 up to n {#m-mult35}
 
 *Online program.* Read n and print the sum of the numbers from 1 to n that are multiples of 3 or of 5.
 
-![Flowchart of Online 10.9: The sum of the multiples of 3 or 5 up to n: the path of 20 in orange](../../assets/images/ch10/c10-web-m-mult35-path.png){ width="480" }
+![Flowchart of Program: The sum of the multiples of 3 or 5 up to n: the path of 20 in orange](../../assets/images/ch10/c10-web-m-mult35-path.png){ width="480" }
 
 *The orange path is the run with the input 20.*
 
@@ -333,13 +275,13 @@ Sum: 98
 
 *Other inputs:* 5 → `Sum: 8`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: The sum of the multiples of 3 or 5 up to n".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Program: The sum of the multiples of 3 or 5 up to n".*
 
-### Online 10.9: Challenge: the hailstone sequence {#m-hailstone}
+## Challenge: The hailstone sequence {#m-hailstone}
 
 *Online program.* Read a whole number. While it is not 1: halve it if it is even, otherwise make it 3 × n + 1; print every number and count the steps.
 
-![Flowchart of Online 10.9: Challenge: the hailstone sequence: the path of 6 in orange](../../assets/images/ch10/c10-web-m-hailstone-path.png){ width="480" }
+![Flowchart of Challenge: The hailstone sequence: the path of 6 in orange](../../assets/images/ch10/c10-web-m-hailstone-path.png){ width="480" }
 
 *The orange path is the run with the input 6.*
 
@@ -382,9 +324,9 @@ Steps: 8
 
 *Other inputs:* 27 → `27 82 41 124 62 31 94 47 142 71 214 107 322 161 484 242 121 364 182 91 274 137 412 206 103 310 155 466 233 700 350 175 526 263 790 395 1186 593 1780 890 445 1336 668 334 167 502 251 754 377 1132 566 283 850 425 1276 638 319 958 479 1438 719 2158 1079 3238 1619 4858 2429 7288 3644 1822 911 2734 1367 4102 2051 6154 3077 9232 4616 2308 1154 577 1732 866 433 1300 650 325 976 488 244 122 61 184 92 46 23 70 35 106 53 160 80 40 20 10 5 16 8 4 2 1` / `Steps: 111`; 1 → `1` / `Steps: 0`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Online 10.9: Challenge: the hailstone sequence".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Challenge: The hailstone sequence".*
 
-### All the Armstrong numbers below 1000
+## Explained: All the Armstrong numbers below 1000
 
 armstrong.py tests one number; put it inside a `for` loop to test them all. Every one-digit number is an Armstrong number (n¹ = n).
 
@@ -405,7 +347,7 @@ print()
 1 2 3 4 5 6 7 8 9 153 370 371 407
 ```
 
-## The flowcharts of this section's programs
+## Flowcharts: the six programs of this section
 
 Each program of the book is drawn here box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs print. A `for` loop over a range is drawn in its `while` form (section 10.6). To watch any of them run with your own inputs, open [Watch the loop](see-it-watch-the-loop.md).
 
@@ -692,4 +634,4 @@ True
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

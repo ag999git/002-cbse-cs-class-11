@@ -1,6 +1,6 @@
 # Chapter 10: Loops: How many times? (26)
 
-*Chapter 10 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 For each loop: **how many times does the marked line run?** The answers were counted by Python's line tracer while the program ran.
 

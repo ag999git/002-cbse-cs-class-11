@@ -1,4 +1,5 @@
-"""Put the ten full-colour pictures of tools/ch09_ch10_pictures.py on their section pages (3 Dec 2026; CP1-CP5 approved).
+"""(20 Dec 2026, book v7: Chapter 10's headings with their printed labels; the phone on the new 10.2 page, with its four
+parts.) Put the ten full-colour pictures of tools/ch09_ch10_pictures.py on their section pages (3 Dec 2026; CP1-CP5 approved).
 Each insertion is made once: an anchor that must occur exactly once, and a marker that must not be there yet.
 Run from the repository root:  py -3.12 tools/ch09_ch10_pictures_place.py"""
 from pathlib import Path
@@ -64,21 +65,26 @@ INSERTS = [
            'Three parabolas: one crosses the x-axis at 1 and 2, one touches it at -1, one never meets it',
            'The inputs 1, −3, 2 (d = 1), 1, 2, 1 (d = 0) and 1, 1, 1 (d = −3), with what quadratic.py prints for each.')),
     # ---------------------------------------------------------------- Chapter 10
-    (P10 / 'more-10-4-range.md', '## How the values are made\n', 'before',
-     '## The three ranges of the book, in colour\n\n'
+    (P10 / 'more-10-4-range.md', '## Explained: How the values are made\n', 'before',
+     '## See it: The three ranges in colour\n\n'
      'Each range below is drawn on a number line: a filled dot for every value the range gives, an arc for each step, and '
      'a hollow dot for the stop, which is never one of the values.\n\n'
      + pic(I10, 'c10-col-range.png',
            'range(5), range(2, 9, 2) and range(10, 0, -3) on number lines: filled values, hops of one step, the stop hollow',
            '`range(5)` gives 0, 1, 2, 3, 4; `range(2, 9, 2)` gives 2, 4, 6, 8; `range(10, 0, -3)` counts down and gives '
            '10, 7, 4, 1. In all three the stop is left out.')),
-    (P10 / 'more-10-2-10-3-while.md', '## A loop that never stops, and how to stop it\n', 'before',
-     '## A while loop from daily life: a phone charging\n\n'
+    (P10 / 'more-10-2-while.md', 'Each flowchart below is drawn box by box', 'before',
+     '## Explained: A `while` loop from daily life: a phone charging\n\n'
      '*Problem:* a phone\'s battery is at 70%. While it is below 100%, the charger adds 10% and the phone shows the new '
      'level; when it reaches 100%, the phone shows "Full".\n\n'
      '```python\nbattery = 70\nwhile battery < 100:\n    battery = battery + 10\n    print("Charging:", battery, "%")\n'
      'print("Full")\n```\n\n'
      '*Output:*\n\n```text\nCharging: 80 %\nCharging: 90 %\nCharging: 100 %\nFull\n```\n\n'
+     '*The four parts of its loop* (section 10.2):\n\n| Part | In the program | What it does |\n|---|---|---|\n'
+     '| Initialise | `battery = 70` | gives the test something to look at before the loop |\n'
+     '| Test | `while battery < 100:` | asked before every iteration: True at 70, 80, 90; False at 100 |\n'
+     '| Body | `print("Charging:", battery, "%")` | the work of one iteration |\n'
+     '| Update | `battery = battery + 10` | changes what the test looks at, so the test becomes False |\n\n'
      + pic(I10, 'c10-col-battery.png',
            'A battery at 70, 80, 90 and 100 percent; under each, the test battery < 100 and its answer',
            'The test `battery < 100` is asked before every step: True at 70, 80 and 90 (the body runs three times), '
@@ -89,8 +95,8 @@ INSERTS = [
            'IDLE: the shell fills with 1s; Ctrl+C stops the loop and Python shows KeyboardInterrupt',
            'The message is the one Python 3.12 gave when this program was stopped. The line it names (2 or 3) is the '
            'line the loop had reached when you pressed Ctrl+C, so it can differ from run to run.').rstrip('\n')),
-    (P10 / 'more-10-8-patterns.md', '## How to plan any pattern\n', 'before',
-     '## A nested loop is a digital clock\n\n'
+    (P10 / 'more-10-8-patterns.md', '## Explained: How to plan any pattern\n', 'before',
+     '## Explained: A nested loop is a digital clock\n\n'
      'A digital clock shows hours and minutes. For every single hour, the minutes go all the way from 00 to 59; only then '
      'does the hour move on by one, so a day has 24 × 60 = 1,440 minute readings. A nested loop works the same way: for '
      'every iteration of the outer loop, the inner loop makes all its iterations.\n\n'

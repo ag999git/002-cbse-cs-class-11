@@ -136,6 +136,14 @@ rep("""      var v = [];
         }).join('') + '</tbody></table>' : '<i>The trace table grows here, one row each time a loop asks its test.</i>';""")
 rep("var api = { fmt: fmt, shown: shown, evaluate: evaluate, execute: execute, convert: convert, Machine: Machine, start: start, page: page };",
     "var api = { fmt: fmt, shown: shown, evaluate: evaluate, execute: execute, convert: convert, Machine: Machine, start: start, split: split, page: page };")
+# 20 Dec 2026 (book v7, Q28 and Q29): a string repeated, " " * (n - r) and "*" * (2 * r - 1), as Python does it
+rep("    if (op === '+' && typeof a === 'string' && typeof b === 'string') return a + b;",
+    "    if (op === '+' && typeof a === 'string' && typeof b === 'string') return a + b;\n"
+    "    if (op === '*' && (typeof a === 'string') !== (typeof b === 'string')) {   /* str * int, int * str */\n"
+    "      var txt = typeof a === 'string' ? a : b, times = typeof a === 'string' ? b : a;\n"
+    "      if (!isInt(times)) throw err(\"TypeError: can't multiply sequence by non-int of type '\" + (typeof times === 'number' ? 'float' : 'str') + \"'\");\n"
+    "      return Number(times) > 0 ? txt.repeat(Number(times)) : '';\n"
+    "    }")
 rep("  root.Ch09 = api;", "  root.Ch10 = api;")
 assert 'Ch09' not in s.replace('ch09-', '').replace('ch09_', ''), [l for l in s.split('\n') if 'Ch09' in l]
 (J / 'ch10-loop.js').write_text(s, encoding='utf-8')

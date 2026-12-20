@@ -290,10 +290,10 @@ Number: 12321
 12321 is a palindrome
 ```
 
-**9. The four patterns.** Two are NCERT's own shapes (the number pyramid 1 / 2 1 2 / 3 2 1 2 3 and the hollow diamond): both are worked, with their row rules, on [the patterns page](more-10-8-patterns.md); the star and number triangles are there too.
+**9. The four patterns.** Two are NCERT's own shapes, the number pyramid 1 / 2 1 2 / 3 2 1 2 3 and the hollow diamond: both are printed in the book, with their answers (Chapter 10, Q26 and Q29), and their flowcharts are on [the flowcharts page](practice-flowcharts-of-the-programs.md#q26). The star and number triangles are on [the patterns page](more-10-8-patterns.md).
 
 Exercises 1, 4 and 10 of the same list (driving licence, leap year, grades) use `if`, not loops: they are on Chapter 9's pages.
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

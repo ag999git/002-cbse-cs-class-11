@@ -103,12 +103,12 @@ def shown_screen(it, typed):
     return out
 
 
-def render(it, lab, question, answer, level='##'):
+def render(it, lab, question, answer, level='##', title=None):
     """One block: heading, question or problem, flowchart with the orange path, program, box table, screen, answer, others."""
     ok(F.verify(it) > 0)
     _, p = F.draw(it, path=True)
     typed = it.path or []
-    t = f'{level} {it.title} {{#{it.key}}}\n\n*{lab}.* {question}\n\n'
+    t = f'{level} {title or it.title} {{#{it.key}}}\n\n*{lab}.* {question}\n\n'
     alt = f'the path of {", ".join(typed)} in orange' if typed else 'its path in orange'
     t += f'![Flowchart of {it.title}: {alt}](../../assets/images/ch10/{p.name}){{ width="480" }}\n\n'
     t += (f'*The orange path is the run with the input {", ".join(typed)}.*\n\n' if typed else
@@ -165,4 +165,4 @@ def build():
 
 
 if __name__ == '__main__':
-    build()
+    raise SystemExit('Since Chapter 10 v7 the page is written by ch10_progflow.py; this module only gives render().')

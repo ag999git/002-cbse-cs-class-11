@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Write the program (15)
 
-*Chapter 10 · Questions (online). Two to four marks each. One answer is shown; others are possible. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). Two to four marks each. One answer is shown; others are possible. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Print the numbers from 1 to 20 that are divisible by 3. *(M · 10.2–10.9)*
 

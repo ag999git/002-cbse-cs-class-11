@@ -1,20 +1,26 @@
 ﻿Accumulator,a variable that collects a running total or product (10.3).
+Argument,"a value given to a function in its brackets, as 5 in range(5) (10.4)."
 break,leaves the loop at once; the program goes on after the loop (10.7).
 Conditional loop,a loop that runs as long as a condition is true; Python's while (10.1).
 continue,ends this iteration at once; the loop goes on with the next one (10.7).
 Counter,a variable that goes up by 1 each time something happens (10.3).
 Counting loop,a loop that runs a known number of times; Python's for (10.1).
-Definite iteration,a loop whose number of iterations is fixed before it starts (10.5).
+Definite iteration,"a loop whose number of iterations is fixed before it starts, such as a for over a range (10.5)."
 Entry-controlled loop,"a loop whose condition is tested before each iteration, so it may run 0 times (10.2)."
+Indefinite iteration,"a loop that finds out only as it runs when to stop, such as a while that ends when 0 is typed (10.6)."
 Infinite loop,a loop whose condition never becomes false (10.3).
 Iterable,"anything a for can take values from, one by one, such as a range, a string or a list (10.5)."
 Iteration,one run of a loop's statements; repeating is also called iteration (10.1).
 Jump statement,"a statement that sends the program to another place, such as break and continue (10.7)."
-Keyword argument,"a value given to a function by its name, such as end="""" in print() (10.8)."
+Keyword argument,"an argument given to a function by its name, such as end="""" in print() (10.8)."
+Logical error,"a program that runs without an error message but does not do what was meant, such as a loop that never ends (10.3; Chapter 11)."
 Loop,a group of statements that runs again and again (10.1).
 Loop body,"the block under a loop's header line, the lines that are repeated (10.2)."
 Loop variable,the variable that takes the next value at every iteration of a for loop; also called the control variable (10.5).
+Middle-test loop,"a loop whose test stands inside the body, as while True: with an if …: break in the middle (10.7)."
 Nested loop,a loop inside the body of another loop (10.8).
+Post-test loop,"a loop that tests after the body, so it always runs at least once; also called exit-controlled; in Python while True: with the if …: break at the end (10.7)."
+Pre-test loop,"a loop that tests before the body, as while does; also called entry-controlled (10.7)."
 range(),"the whole numbers from start, going by step, up to but not including stop (10.4)."
 The four parts of a while loop,"initialise, test, body, update"
 Minimum runs of a while loop,0: the test comes first
@@ -38,3 +44,20 @@ Stop a loop that never ends,"Ctrl+C (IDLE, terminal)"
 "print(1, 2, sep=""-"", end=""!"")",1-2!
 while x != 1.0 adding 0.1,never stops: use x < 1.0
 Rewrite for → while,"start = first assignment, stop = test, step = update"
+Exam Byte: while i <= 5 without its colon,SyntaxError: expected ':' (nothing runs)
+Exam Byte: how often is the while test asked?,once more than the body runs: the last answer is No
+"Exam Byte: while n: with n = 3, n = n - 1","prints 3, 2, 1: the loop stops when n is 0"
+Exam Byte: total = 0 inside the loop,wrong: only the last value is left; start it before the loop
+Exam Byte: count += 1,the same as count = count + 1
+Exam Byte: i after for i in range(5) / after while i < 5,4 / 5
+Exam Byte: while i <= 9 as a range,"range(1, 10): the stop is never reached"
+Exam Byte: break(),SyntaxError: break and continue take no brackets
+Exam Byte: break outside a loop,SyntaxError: 'break' outside loop
+Exam Byte: while true:,NameError: name 'true' is not defined (write True)
+"Exam Byte: inner runs, 3 outer × range(4) / range(i) for i in range(3)",12 / 0 + 1 + 2 = 3
+"Exam Byte: end="" "" in a pattern row",keeps the row on one line; an empty print() ends it
+Exam Byte: is 1 prime? which even prime?,1 is not prime; 2 is the only even prime
+Exam Byte: digit sum of -4721 with while m > 0,0: the loop runs 0 times
+"Exam Byte: range(input(""n: ""))",TypeError: convert with int() first
+Exam Byte: pattern row r,"a formula first: stars 2r - 1, spaces n - r"
+Exam Byte: predict the output,"count the iterations first, then one line each"

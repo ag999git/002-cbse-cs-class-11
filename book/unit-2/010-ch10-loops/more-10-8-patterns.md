@@ -1,8 +1,8 @@
 # Online for 10.8: nested loops, patterns, sep and end
 
-*Chapter 10 · section 10.8. Every pattern the papers ask, each with its row and column rule; NCERT's two exercise patterns; the print() playground for sep and end; the flowcharts of the section's programs.*
+*Chapter 10 · section 10.8. A nested loop as a digital clock; how to plan any pattern; seven more patterns, each with its row rule; the print() playground for sep and end; the flowcharts of the section's programs. NCERT's two exercise patterns are printed in the book (Q26 and Q29).*
 
-## A nested loop is a digital clock
+## Explained: A nested loop is a digital clock
 
 A digital clock shows hours and minutes. For every single hour, the minutes go all the way from 00 to 59; only then does the hour move on by one, so a day has 24 × 60 = 1,440 minute readings. A nested loop works the same way: for every iteration of the outer loop, the inner loop makes all its iterations.
 
@@ -10,13 +10,17 @@ A digital clock shows hours and minutes. For every single hour, the minutes go a
 
 *The program `for hour in range(24):` / `for minute in range(60):` / `print(hour, minute)` prints 1,440 lines, from 0 0 to 23 59.*
 
-## How to plan any pattern
+## Explained: How to plan any pattern
 
 1. Count the **rows**: that is the outer loop.
 2. For row `r`, write down what it holds: how many spaces, how many symbols, which numbers. Find the rule in terms of `r`.
 3. The inner loop (or a string repeated with `*`) prints one row; `print()` ends the row.
 
 `"*" * 3` is `"***"`: a string repeated (section 8.2) prints a row without an inner loop.
+
+## Practice: Seven more patterns
+
+Each with its row rule, its program and its output (run).
 
 ### Right triangle of stars
 
@@ -180,63 +184,7 @@ for r in range(1, n + 1):
 
 </div>
 
-### NCERT: 1 / 2 1 2 / 3 2 1 2 3
-
-*Rule:* down from r to 1, then up from 2 to r.
-
-<div class="grid" markdown>
-
-```python
-n = 4
-for r in range(1, n + 1):
-    print("  " * (n - r), end="")
-    for c in range(r, 0, -1):
-        print(c, end=" ")
-    for c in range(2, r + 1):
-        print(c, end=" ")
-    print()
-```
-
-```text
-      1 
-    2 1 2 
-  3 2 1 2 3 
-4 3 2 1 2 3 4
-```
-
-</div>
-
-### NCERT: a hollow diamond
-
-*Rule:* two stars per row, except the tips.
-
-<div class="grid" markdown>
-
-```python
-n = 3
-for r in range(1, n + 1):
-    if r == 1:
-        print(" " * (n - 1) + "*")
-    else:
-        print(" " * (n - r) + "*" + " " * (2 * r - 3) + "*")
-for r in range(n - 1, 0, -1):
-    if r == 1:
-        print(" " * (n - 1) + "*")
-    else:
-        print(" " * (n - r) + "*" + " " * (2 * r - 3) + "*")
-```
-
-```text
-  *
- * *
-*   *
- * *
-  *
-```
-
-</div>
-
-## The print() playground: sep and end
+## See it: The `print()` playground
 
 `print()` puts `sep` between the values (a space unless you say otherwise) and `end` after the last one (a new line unless you say otherwise). Both are **keyword arguments**: they are given by name, after the values. Chapter 7's page [print() before Chapter 10](../007-ch07-data-types-input-output/before-chapter-10-sep-and-end.md) shows them for school tests that come before this chapter.
 
@@ -254,7 +202,11 @@ for r in range(n - 1, 0, -1):
 
 **Common mistake:** writing `end` before the values (`print(end="", "A")`) or without its name: `SyntaxError: positional argument follows keyword argument`.
 
-## The flowcharts of this section's programs
+## Flowchart: Two loops
+
+*The book's Figure 10.7, larger:* the nested loop of Two loops; the inner loop (boxes 5–8) is the body of the outer loop.
+
+![A nested loop: the inner loop (boxes 5-8) is the body of the outer loop](../../assets/images/ch10/c10-w2-nested-v5-2.png){ width="420" }
 
 Each program of the book is drawn here box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs print. A `for` loop over a range is drawn in its `while` form (section 10.6). To watch any of them run with your own inputs, open [Watch the loop](see-it-watch-the-loop.md).
 
@@ -296,6 +248,10 @@ Each program of the book is drawn here box by box, with the path of one input in
 **Answer.** The inner loop starts again from 0 for every value of the outer loop.
 
 *Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Two loops (10.8): a nested loop".*
+
+## Also here: the flowcharts of Patterns 1, 2 and 3
+
+Each program of the book is drawn here box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs print. A `for` loop over a range is drawn in its `while` form (section 10.6). To watch any of them run with your own inputs, open [Watch the loop](see-it-watch-the-loop.md).
 
 ### Pattern 1 (10.8) {#pattern1}
 
@@ -431,4 +387,4 @@ ABCDE
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

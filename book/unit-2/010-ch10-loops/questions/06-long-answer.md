@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Long-answer questions (10)
 
-*Chapter 10 · Questions (online). Three to five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). Three to five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Explain the `while` loop with its four parts, a flowchart in words, and a program that prints the even numbers from 2 to 20. *(M · 10.2)*
 

@@ -11,7 +11,7 @@
 | One too few: the stop is left out | Prints 1, 2, 3, 4 | For 1 to 5 write `range(1, 6)`. |
 | One too many: `<=` where `<` was meant (three values 0, 1, 2 wanted) | Prints 0, 1, 2, 3 | Three values from 0: the test is `i < 3`. |
 
-"Runs for ever" was checked here with a hidden safety counter that stops it after six iterations (the program as written would never stop; see [the safety limit](more-10-2-10-3-while.md)).
+"Runs for ever" was checked here with a hidden safety counter that stops it after six iterations (the program as written would never stop; see [the safety limit](more-10-3-counting.md#m-safety)).
 
 **Test every loop with three inputs:** one for which it runs 0 times, one for which it runs once, and a normal one. Most loop faults show up in the first two.
 
@@ -170,4 +170,4 @@ while i < 3:
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

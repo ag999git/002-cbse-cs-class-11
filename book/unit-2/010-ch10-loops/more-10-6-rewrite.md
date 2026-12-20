@@ -4,6 +4,10 @@
 
 Papers often ask to rewrite a loop (9 of the 20 recent papers). The rule of section 10.6: the **initial value** of the `while` is the start of `range()`, its **test** gives the stop, its **update** gives the step. With `<` the stop is the number in the test; with `<=` it is one more (going up) or one less (going down), because `range()` leaves the stop out.
 
+## Practice: Ten pairs to rewrite
+
+Each `while` loop beside its `for` loop; both are run, and the output is the same.
+
 ### Pair 1
 
 <div class="grid" markdown>
@@ -216,10 +220,10 @@ for m in range(7, 0, -2):
 
 Both print: 7 x 3 = 21, 5 x 3 = 15, 3 x 3 = 9, 1 x 3 = 3
 
-## Loops that cannot be a for over a range
+## Explained: Loops that cannot be a `for` over a range
 
 When the number of iterations is not known when the loop starts, there is no stop to give `range()`: bills typed until 0, a PIN until it is right, the digits of a number (the loop ends when the number reaches 0, however many digits it had), the hailstone sequence. These stay `while` loops. Converting a `for` into a `while` is always possible.
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

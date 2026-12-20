@@ -38,7 +38,7 @@ Four parts: **initialise, test, body, update**. The test comes first (**entry-co
 |---|---|
 | Counter | `c = 0` … `c = c + 1` |
 | Sum | starts at **0** |
-| Product | starts at **1** |
+| Product | starts at **1**; factorial: test `n < 0` first, 0! = 1 |
 | Largest so far | starts at the **first** value |
 
 **Infinite loop**: the update is missing or wrong; Ctrl+C stops it. Never test a float with `!=`: use `<`.
@@ -79,7 +79,7 @@ E
 
 ## for or while? (10.6)
 
-`for i in range(a, b, c)` = `i = a`; `while i < b:` … `i = i + c`. Unknown number of iterations (until 0 is typed): `while`.
+`for i in range(a, b, c)` = `i = a`; `while i < b:` … `i = i + c`. Unknown number of iterations (until 0 is typed): `while`. After the loops, `for` leaves 4, `while i < 5` leaves 5.
 
 ## break, continue (10.7)
 
@@ -102,7 +102,7 @@ for i in range(8):
 5
 ```
 
-`break`: leave the loop. `continue`: next iteration. No do…while: `while True:` … `if test: break`.
+`break`: leave the loop. `continue`: next iteration. No do…while: `while True:` … `if test: break`. Test before the body: **pre-test**; in the middle: **middle-test**; at the end: **post-test** (runs at least once).
 
 ## Nested loops, sep, end (10.8)
 

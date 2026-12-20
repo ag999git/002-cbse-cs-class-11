@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Which lines run? (6)
 
-*Chapter 10 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 For each program, list the **line numbers** that run, in order. Line 1 always runs. *Why this helps:* it is exactly what [Watch the loop](../see-it-watch-the-loop.md) shows.
 

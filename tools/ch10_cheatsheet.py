@@ -31,7 +31,7 @@ BOXES = [
     ]),
     ('Counting and adding up (10.3)', [
         ('tab', [('Counter', '<code>c = 0</code> … <code>c = c + 1</code>'), ('Sum', 'starts at <b>0</b>'),
-                 ('Product', 'starts at <b>1</b>'), ('Largest so far', 'starts at the <b>first</b> value')]),
+                 ('Product', 'starts at <b>1</b>; factorial: test <code>n &lt; 0</code> first, 0! = 1'), ('Largest so far', 'starts at the <b>first</b> value')]),
         ('t', '<b>Infinite loop</b>: the update is missing or wrong; Ctrl+C stops it. Never test a float with '
               '<code>!=</code>: use <code>&lt;</code>.'),
     ]),
@@ -48,12 +48,14 @@ BOXES = [
     ]),
     ('for or while? (10.6)', [
         ('t', '<code>for i in range(a, b, c)</code> = <code>i = a</code>; <code>while i &lt; b:</code> … <code>i = i + c</code>. '
-              'Unknown number of iterations (until 0 is typed): <code>while</code>.'),
+              'Unknown number of iterations (until 0 is typed): <code>while</code>. After the loops, <code>for</code> leaves 4, '
+              '<code>while i &lt; 5</code> leaves 5.'),
     ]),
     ('break, continue (10.7)', [
         ('c', ex('for i in range(8):\n    if i == 3:\n        continue\n    if i == 6:\n        break\n    print(i)')),
         ('t', '<code>break</code>: leave the loop. <code>continue</code>: next iteration. No do…while: '
-              '<code>while True:</code> … <code>if test: break</code>.'),
+              '<code>while True:</code> … <code>if test: break</code>. Test before the body: <b>pre-test</b>; in the middle: '
+              '<b>middle-test</b>; at the end: <b>post-test</b> (runs at least once).'),
     ]),
     ('Nested loops, sep, end (10.8)', [
         ('c', ex('for r in range(2):\n    for c in "ab":\n        print(r, c)')),

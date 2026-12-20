@@ -68,8 +68,8 @@ PROGS = [
      '    count = count + 1\n    bill = float(input("Bill: "))\nprint("Bills:", count, "Total:", total)\nif count > 0:\n'
      '    print("Average:", total / count)', ['450', '1200', '799.5', '0'], 'Average: 816.5',
      'Also print the largest bill: keep a `big` that starts at the first bill.'),
-    ('factorial.py (section 10.3)', 'n = int(input("n: "))\nfact = 1\ni = 1\nwhile i <= n:\n    fact = fact * i\n    i = i + 1\n'
-     'print("Factorial:", fact)', ['5'], 'Factorial: 120', 'Rewrite the loop with `for i in range(1, n + 1):` and check 0, 1 and 10.'),
+    ('factorial.py (section 10.3)', 'n = int(input("n: "))\nif n < 0:\n    print("Negative: no factorial")\nelse:\n    fact = 1\n    i = 1\n    while i <= n:\n        fact = fact * i\n        i = i + 1\n'
+     '    print("Factorial:", fact)', ['5'], 'Factorial: 120', 'Rewrite the loop with `for i in range(1, n + 1):` and check -3, 0, 1 and 10.'),
     ('prime.py (section 10.9)', 'n = int(input("Number: "))\nif n < 2:\n    print(n, "is neither")\nelse:\n    prime = True\n'
      '    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            prime = False\n            break\n        d = d + 1\n'
      '    if prime:\n        print(n, "is prime")\n    else:\n        print(n, "is composite")', ['91'], '91 is composite',

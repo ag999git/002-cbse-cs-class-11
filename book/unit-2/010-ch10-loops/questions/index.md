@@ -1,6 +1,6 @@
 # Chapter 10: Loops: questions (291)
 
-These questions are for **learning**: every answer is directly below its question, with the reason. None of them repeats a question printed in the chapter. Every output, count and error was made by running Python 3.12.7; every flowchart answer was made from its program and run against it.
+These questions are for **learning**: every answer is directly below its question, with the reason. None of them repeats a question printed in the chapter. Every output, count and error was made by running Python 3.12.0; every flowchart answer was made from its program and run against it.
 
 | Page | Questions |
 |---|:-:|
@@ -19,4 +19,4 @@ These questions are for **learning**: every answer is directly below its questio
 | [Draw the flowchart](13-draw-the-flowchart.md) | 6 |
 | [Which lines run?](14-which-lines-run.md) | 6 |
 
-The flowcharts of the **printed** questions are on their own page: [the question flowcharts](../practice-question-flowcharts.md).
+The flowcharts of the **printed** programs and questions are on their own page: [Flowcharts of the programs](../practice-flowcharts-of-the-programs.md).

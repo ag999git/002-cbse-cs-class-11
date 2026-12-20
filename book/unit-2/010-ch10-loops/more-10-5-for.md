@@ -2,7 +2,7 @@
 
 *Chapter 10 · section 10.5. for over a range, a string and a list; what an iterable is; the loop variable after the loop; counting the iterations; the flowcharts of the section's programs.*
 
-## Three things a for loop can take its values from
+## Explained: Three things a `for` loop can take its values from
 
 Anything a `for` can take values from, one by one, is called an **iterable**. In Class XI you meet three: a range, a string (its characters) and a list (its items).
 
@@ -59,7 +59,7 @@ TypeError: 'int' object is not iterable
 
 **Exam question:** "Function `range(3)` will yield an iterable sequence like ___ ." The answer is `[0, 1, 2]`: three values, from 0, leaving 3 out.
 
-## The loop variable after the loop
+## Explained: The loop variable after the loop
 
 After the loop ends, the loop variable keeps the **last value it was given**. But if the range is empty, the variable is never given a value at all:
 
@@ -83,7 +83,7 @@ print(j)
 NameError: name 'j' is not defined
 ```
 
-## Counting the iterations without running the loop
+## Practice: Count the iterations without running the loop
 
 For `range(start, stop, step)` with a positive step, the number of values is the number of steps that fit before the stop. `len()` counts them:
 
@@ -100,7 +100,7 @@ For `range(start, stop, step)` with a positive step, the number of values is the
 0
 ```
 
-## The flowcharts of this section's programs
+## Flowcharts: count.py and receipt.py
 
 Each program of the book is drawn here box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs print. A `for` loop over a range is drawn in its `while` form (section 10.6). To watch any of them run with your own inputs, open [Watch the loop](see-it-watch-the-loop.md).
 
@@ -188,4 +188,4 @@ Total: 2048.5
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

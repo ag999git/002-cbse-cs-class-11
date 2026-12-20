@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Fill in the blanks (30)
 
-*Chapter 10 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Python's two looping statements are `for` and ____. *(E · 10.1)*
 
@@ -18,15 +18,15 @@
 
 **Answer.** conditional
 
-**Q5.** The four parts of a `while` loop are initialise, test, body and ____. *(E · 10.2)*
+**Q5.** A `while` loop asks its test before the body, so it is called a ____-test loop. *(E · 10.2)*
 
-**Answer.** update
+**Answer.** pre
 
 **Q6.** A loop whose test comes before the body is an ____-controlled loop. *(E · 10.2)*
 
 **Answer.** entry
 
-**Q7.** The least number of times a `while` loop can run is ____. *(E · 10.2)*
+**Q7.** The loop `for i in range(10, 1):` makes ____ iterations. *(E · 10.4)*
 
 **Answer.** 0
 
@@ -42,9 +42,9 @@
 
 **Answer.** first
 
-**Q11.** A loop whose test never becomes false is an ____ loop. *(E · 10.3)*
+**Q11.** A loop that makes one iteration too many or too few has an ____-by-one error. *(E · 10.3)*
 
-**Answer.** infinite
+**Answer.** off
 
 **Q12.** `range(start, stop, step)`: the ____ is never one of the values. *(E · 10.4)*
 
@@ -98,9 +98,9 @@
 
 **Answer.** `True`
 
-**Q25.** A loop inside the body of another loop is a ____ loop. *(E · 10.8)*
+**Q25.** In `for ch in "loop":`, the name `ch` is called the loop ____. *(E · 10.5)*
 
-**Answer.** nested
+**Answer.** variable
 
 **Q26.** `print(1, 2, sep="+")` prints ____. *(E · 10.8)*
 

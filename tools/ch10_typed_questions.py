@@ -175,13 +175,13 @@ def fill_in():
         ('One run of a loop\'s body is one ____.', 'iteration', 'E', '10.1'),
         ('A loop that runs a known number of times is a ____ loop.', 'counting', 'E', '10.1'),
         ('A loop that runs as long as a condition is true is a ____ loop.', 'conditional', 'E', '10.1'),
-        ('The four parts of a `while` loop are initialise, test, body and ____.', 'update', 'E', '10.2'),
+        ('A `while` loop asks its test before the body, so it is called a ____-test loop.', 'pre', 'E', '10.2'),
         ('A loop whose test comes before the body is an ____-controlled loop.', 'entry', 'E', '10.2'),
-        ('The least number of times a `while` loop can run is ____.', '0', 'E', '10.2'),
+        ('The loop `for i in range(10, 1):` makes ____ iterations.', '0', 'E', '10.4'),
         ('A variable that goes up by 1 each time something happens is a ____.', 'counter', 'E', '10.3'),
         ('A variable that collects a running total is an ____.', 'accumulator', 'E', '10.3'),
         ('To find the largest of many numbers, start the largest so far at the ____ number.', 'first', 'M', '10.3'),
-        ('A loop whose test never becomes false is an ____ loop.', 'infinite', 'E', '10.3'),
+        ('A loop that makes one iteration too many or too few has an ____-by-one error.', 'off', 'E', '10.3'),
         ('`range(start, stop, step)`: the ____ is never one of the values.', 'stop', 'E', '10.4'),
         ('When only one argument is given to `range()`, the start is taken as ____.', '0', 'E', '10.4'),
         ('When no step is given to `range()`, the step is taken as ____.', '1', 'E', '10.4'),
@@ -195,7 +195,7 @@ def fill_in():
         ('The statement that leaves a loop at once is ____.', '`break`', 'E', '10.7'),
         ('The statement that ends only the current iteration is ____.', '`continue`', 'E', '10.7'),
         ('A loop with the test at the end is written in Python as `while ____:` with `break`.', '`True`', 'M', '10.7'),
-        ('A loop inside the body of another loop is a ____ loop.', 'nested', 'E', '10.8'),
+        ('In `for ch in "loop":`, the name `ch` is called the loop ____.', 'variable', 'E', '10.5'),
         ('`print(1, 2, sep="+")` prints ____.', '`1+2`', 'E', '10.8'),
         ('The keyword argument that decides what `print()` puts after the last value is ____.', '`end`', 'E', '10.8'),
         ('`n % 10` gives the ____ digit of a whole number n.', 'last', 'E', '10.9'),
@@ -270,7 +270,7 @@ def assertion_reason():
         ('`break` ends only the current iteration.', '`continue` skips the rest of the current iteration.', 'd', 'E', '10.7'),
         ('Python needs `while True:` and `break` for a loop that runs at least once.', 'Python has no `do … while` loop.', 'a', 'M', '10.7'),
         ('`range(5, 1)` is empty.', 'With the default step of 1, the values must stay below the stop.', 'a', 'M', '10.4'),
-        ('A `for` loop over a range cannot be infinite.', 'A range has a fixed number of values.', 'a', 'M', '10.6'),
+        ('`while True:` with no `break` in its body never ends.', 'The test `True` never becomes false.', 'a', 'M', '10.7'),
         ('The day\'s bills (read until 0) cannot be a `for` over a range.', '`for` cannot contain an `if`.', 'c', 'M', '10.6'),
         ('In a nested loop, a `break` in the inner loop ends the outer loop too.', '`break` leaves the loop it is written in.', 'd', 'M', '10.8'),
         ('`print("a", end="")` followed by `print("b")` prints `ab`.', '`end=""` puts nothing after the value.', 'a', 'E', '10.8'),
@@ -305,7 +305,7 @@ def short_answer():
         ('What is the value of the loop variable after `for k in range(2, 11, 3):`?', f'{[k for k in range(2, 11, 3)][-1]}: the last value it was given (2, 5, 8).', 'M', '10.5'),
         ('Rewrite `for n in range(4, 13, 4): print(n)` with `while`.', '`n = 4`, `while n < 13:`, `print(n)`, `n = n + 4`.', 'E', '10.6'),
         ('When must a loop be a `while` and not a `for`?', 'When the number of iterations is not known when the loop starts: until 0 is typed, until a PIN is right, the digits of a number.', 'E', '10.6'),
-        ('What is the difference between `break` and `continue`?', '`break` leaves the whole loop at once; `continue` ends only the current iteration and the loop goes on.', 'E', '10.7'),
+        ('Which of `break` and `continue` lets the loop go on with its next iteration? What does the other one do?', '`continue`: it skips the rest of the current iteration and the loop goes on. `break` leaves the whole loop at once.', 'E', '10.7'),
         ('What are jump statements? Name two.', 'Statements that send the program to another place: `break` and `continue`.', 'E', '10.7'),
         ('How does Python write a loop that must run at least once?', '`while True:` with the work first and `if condition: break` at the end of the body.', 'M', '10.7'),
         ('What is a nested loop? How many times does the inner body run for an outer loop of 3 and an inner loop of 4?', 'A loop inside the body of another loop; 3 × 4 = 12 times.', 'E', '10.8'),
@@ -490,7 +490,7 @@ def predict():
 # ================================================================ 09 find the error
 def find_error():
     items = [
-        ('i = 1\nwhile i <= 5\n    print(i)\n    i = i + 1\n', 'The colon after the condition is missing: `while i <= 5:`.', 'E'),
+        ('n = 10\nwhile n > 0\n    print(n)\n    n = n - 3\n', 'The colon after the condition is missing: `while n > 0:`.', 'E'),
         ('for i in range(5)\n    print(i)\n', 'The colon is missing: `for i in range(5):`.', 'E'),
         ('i = 1\nwhile i <= 5:\nprint(i)\ni = i + 1\n', 'The body is not indented (and so the update would be outside the loop).', 'E'),
         ('For i in range(3):\n    print(i)\n', 'Keywords are in small letters: `for`.', 'E'),
@@ -695,7 +695,7 @@ def main():
            'its question, with the reason. None of them repeats a question printed in the chapter. Every output, count and '
            f'error was made by running Python {PYV}; every flowchart answer was made from its program and run against it.\n\n'
            '| Page | Questions |\n|---|:-:|\n' + ''.join(f'| [{t}]({f}) | {c} |\n' for f, t, c in counts) +
-           '\nThe flowcharts of the **printed** questions are on their own page: [the question flowcharts](../practice-question-flowcharts.md).\n')
+           '\nThe flowcharts of the **printed** programs and questions are on their own page: [Flowcharts of the programs](../practice-flowcharts-of-the-programs.md).\n')
     (Q / 'index.md').write_text(idx, encoding='utf-8')
     print('total', total, checks[0], 'checks')
 

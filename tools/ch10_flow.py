@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent.parent
 CH = PROJECT / '01-all-chapters-of-cbse-11' / 'ch10-loops'
-MD = (CH / 'ch10-loops-v4.md').read_text(encoding='utf-8')
+MD = (CH / 'ch10-loops-v7.md').read_text(encoding='utf-8')   # 20 Dec 2026: book v7 (v4 before)
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch10'
 IMG.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(PROJECT / '50-tools'))
@@ -465,14 +465,14 @@ class Builder:
         wD, hD = D.wh
         nxt = self.box('process', f'{v} = the\nnext item', x, D.at[1] - hD / 2 - GAP, [st.lineno], do=f'{v} = _s[_k]\n_k = _k + 1')
         body = self.seq(st.body, x, nxt.bottom - GAP)
-        assert not body.conts
+        # 20 Dec 2026 (book v7, Q25): continue goes back to "An item left?", by a lane as in a while loop
         f = Frag(init.entry, [], ytop, body.bottom, min(body.xmin, x - wD / 2, init.xmin, nxt.xmin),
                  max(body.xmax, x + wD / 2, init.xmax, nxt.xmax), init.nums + [D.num] + nxt.nums + body.nums,
                  list(body.edges), list(body.breaks), [])
         self.connect(init.ends, D.num, f.edges)
         self.connect([End(D.num, 'Yes', 'bottom')], nxt.entry, f.edges)
         self.connect(nxt.ends, body.entry, f.edges)
-        self.back(body.ends, D.num, x, f, f.xmin - 0.25)
+        self.back(body.ends + self.cont_lane(body.conts, f), D.num, x, f, f.xmin - 0.25)
         return self.finish_loop(f, D.num, x, f.xmin, [End(D.num, 'No', 'right')])
 
     # ------------------------------------------------------------------ if / elif / else
@@ -670,17 +670,25 @@ def add(key, title, program, examples, where, section, hint=''):
 
 
 def chapter_items():
+    add('oneloop', 'One loop: the same four lines (10.1)', block('label=One loop: the same four lines}'), [[]], 'section 10.1', '10.1',
+        'note goes 1, 2, 3, 4: four iterations, then the test is false.')
+    add('withwhile', 'With while (10.2): Hello three times', block('label=With while}'), [[]], 'section 10.2', '10.2',
+        'Compare the book\'s Figure 10.2: the only difference from the if is the arrow back.')
     add('squares', 'Squares (10.2): a while loop and its trace table', block('label=Squares}'), [[]], 'section 10.2', '10.2',
         'Watch n: the test n <= 4 is asked five times, true four times.')
     add('day', "day.py (10.2): the store's day", block('label=day.py}'), [['450', '1200', '799.5', '0'], ['0'], ['100', '0']],
         'section 10.2', '10.2', 'Type 0 first: the body never runs, and the if stops the division by 0.')
-    add('factorial', 'factorial.py (10.3): a product', block('label=factorial.py}'), [['5'], ['0'], ['1'], ['10']],
-        'section 10.3', '10.3', 'fact starts at 1: try n = 0.')
+    add('factorial', 'factorial.py (10.3): a product', block('label=factorial.py}'), [['5'], ['-3'], ['0'], ['1'], ['10']],
+        'section 10.3', '10.3', 'fact starts at 1: try n = 0, and -3, which the if refuses.')
     add('series', 'series.py (10.3): 1 + x + x² + … + xⁿ', block('label=series.py}'), [['2', '4'], ['3', '2'], ['5', '0'], ['1', '5']],
         'section 10.3', '10.3', 'Each term is the one before it times x.')
     add('extremes', 'extremes.py (10.3): the largest so far', block('label=extremes.py}'),
         [['4', '450', '1200', '799.5', '250'], ['1', '300'], ['3', '500', '500', '500'], ['3', '-5', '-2', '-9']],
         'section 10.3', '10.3', 'big and small start at the first bill, not at 0.')
+    add('rw-while', 'while, rewritten with for (10.6): 1, 3, 5, 7, 9', block('label=while}'), [[]], 'section 10.6', '10.6',
+        'Its for form, range(1, 10, 2), has this same flowchart.')
+    add('rw-for', 'for, rewritten with while (10.6): 10, 7, 4, 1', block('label=for}'), [[]], 'section 10.6', '10.6',
+        'A negative step: the test is k > 0.')
     add('count', 'count.py (10.5): a for loop', block('label=count.py}'), [['3'], ['0'], ['1']], 'section 10.5', '10.5',
         'Drawn in its while form: i = 1, the test i ≤ n, the update i = i + 1 (section 10.6).')
     add('receipt', 'receipt.py (10.5): a receipt', block('label=receipt.py}'), [['3', '499', '1299.5', '250'], ['0'], ['1', '99']],
@@ -736,8 +744,50 @@ def question_items():
     add('q12', 'Q12: 1, 4, 9, 16, … and their sum', block('{lines predict side input=5}\nn = int(input("Terms'[:30]) if False else
         'n = int(input("Terms: "))\ntotal = 0\nfor i in range(1, n + 1):\n    print(i * i, end=" ")\n    total = total + i * i\n'
         'print()\nprint("Sum:", total)\n', [['5'], ['1']], 'Q12', 'Q', '')
+    add('q14', 'Q14: the four elements of a while loop', block('label=Four elements}'), [[]], 'Q14', 'Q',
+        'Initial value, test, body, update: one box each.')
+    add('q15', 'Q15: while x > 10, x = x - 3', 'x = 20\nwhile x > 10:\n    print(x)\n    x = x - 3\n', [[]], 'Q15', 'Q', '')
+    add('q16', 'Q16: a nested loop with break', 'for i in range(1, 4):\n    for j in range(1, 4):\n        if j == i:\n'
+        '            break\n        print(i, j)\n', [[]], 'Q16', 'Q', 'The break leaves the inner loop only.')
+    add('q17', 'Q17: continue and break in one loop', 'n = 0\nwhile n < 8:\n    n = n + 1\n    if n % 3 == 0:\n        continue\n'
+        '    if n == 7:\n        break\n    print(n)\n', [[]], 'Q17', 'Q', '')
+    add('q18', 'Q18: how many digits (1 for 0)', block('label=digitcount.py}'), [['4721'], ['0'], ['7']], 'Q18', 'Q',
+        'For 0 the loop runs 0 times; the if after it gives 1.')
+    add('q19', 'Q19: squares until 0 is typed', 'x = int(input("x: "))\nwhile x != 0:\n    print(x * x)\n    x = int(input("x: "))\n',
+        [['3', '5', '0'], ['0']], 'Q19', 'Q', 'The number of iterations depends on what is typed: no for over a range.')
+    add('q20a', 'Q20 (a): rewritten with while (15, 11, 7, 3)', 'i = 15\nwhile i > 0:\n    print(i)\n    i = i - 4\n', [[]], 'Q20', 'Q', '')
+    add('q20b', 'Q20 (b): rewritten with while, with continue', 'n = 0\nwhile n < 7:\n    n = n + 1\n    if n % 2 == 0:\n'
+        '        continue\n    print(n)\n', [[]], 'Q20', 'Q', 'The update comes first, so continue cannot skip it.')
+    add('q21', 'Q21: 1, 4, 7, 10, … and their sum', 'n = int(input("Terms: "))\nterm = 1\ntotal = 0\nfor i in range(n):\n'
+        '    print(term, end=" ")\n    total = total + term\n    term = term + 3\nprint()\nprint("Sum:", total)\n',
+        [['5'], ['1'], ['0']], 'Q21', 'Q', '')
+    add('q22', 'Q22: 0, 1, 2, 3, 6, 11, 20, …', 'n = int(input("Terms: "))\na, b, c = 0, 1, 2\nfor i in range(n):\n'
+        '    print(a, end=" ")\n    a, b, c = b, c, a + b + c\nprint()\n', [['8'], ['3']], 'Q22', 'Q', '')
+    add('q23', 'Q23: −5, 10, −15, 20, …', 'n = int(input("Terms: "))\nsign = -1\nfor i in range(1, n + 1):\n'
+        '    print(sign * 5 * i, end=" ")\n    sign = -sign\nprint()\n', [['6'], ['1']], 'Q23', 'Q', '')
+    add('q24', 'Q24: the sum 1 + 1/8 + 1/27 + … + 1/n³', 'n = int(input("n: "))\ntotal = 0\nfor i in range(1, n + 1):\n'
+        '    total = total + 1 / i ** 3\nprint("Sum:", total)\n', [['3'], ['1'], ['2']], 'Q24', 'Q', '')
+    add('q25', 'Q25: the pattern A / BC / CDE / DEFG', 'n = int(input("Rows: "))\nfor r in range(1, n + 1):\n    i = 0\n'
+        '    for ch in "ABCDEFGHIJKL":\n        i = i + 1\n        if i < r:\n            continue\n        if i >= 2 * r:\n'
+        '            break\n        print(ch, end="")\n    print()\n', [['4'], ['1']], 'Q25', 'Q', '')
+    add('q26', 'Q26: the pattern 1 / 2 1 2 / 3 2 1 2 3', 'n = int(input("Rows: "))\nfor r in range(1, n + 1):\n'
+        '    for c in range(r, 0, -1):\n        print(c, end=" ")\n    for c in range(2, r + 1):\n        print(c, end=" ")\n'
+        '    print()\n', [['4'], ['1']], 'Q26', 'Q', 'Two inner loops, one after the other.')
+    add('q27', 'Q27: the primes between two numbers', 'a = int(input("From: "))\nb = int(input("To: "))\nfor n in range(a, b + 1):\n'
+        '    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            break\n        d = d + 1\n'
+        '    if d * d > n and n > 1:\n        print(n, end=" ")\n', [['10', '30'], ['1', '10'], ['24', '28']], 'Q27', 'Q',
+        'prime.py inside a for: the break leaves only the inner while.')
+    add('q28', 'Q28: a diamond of stars', 'n = int(input("n: "))\nfor k in range(1, 2 * n):\n    if k <= n:\n        r = k\n'
+        '    else:\n        r = 2 * n - k\n    print(" " * (n - r) + "*" * (2 * r - 1))\n', [['3'], ['1']], 'Q28', 'Q', '')
+    add('q29', 'Q29: a hollow diamond', 'n = int(input("n: "))\nfor k in range(1, 2 * n):\n    if k <= n:\n        r = k\n'
+        '    else:\n        r = 2 * n - k\n    left = " " * (n - r) + "*"\n    if r == 1:\n        print(left)\n    else:\n'
+        '        print(left + " " * (2 * r - 3) + "*")\n', [['3'], ['2']], 'Q29', 'Q', '')
+    add('q30', 'Q30: the sum of the first n natural numbers', 'n = int(input("n: "))\ntotal = 0\ni = 1\nwhile i <= n:\n'
+        '    total = total + i\n    i = i + 1\nprint("Sum:", total)\n', [['5'], ['1'], ['0']], 'Q30', 'Q', '')
     add('cy-x10', 'Check yourself 10.2 (1): while x > 10 with x = 3', 'x = 3\nwhile x > 10:\n    x = x - 1\nprint("x:", x)\n', [[]],
         'Check yourself, section 10.2', 'Q', 'The test is false at the start: the body runs 0 times.')
+    add('cy-sum100', 'Check yourself 10.3 (1): the sum 1 to 100', 'total = 0\nfor i in range(1, 101):\n    total = total + i\n'
+        'print(total)\n', [[]], 'Check yourself, section 10.3', 'Q', '5050 = 100 × 101 ÷ 2.')
     add('cy-range', 'Check yourself 10.5 (1): range(3, 18, 4)', 'for k in range(3, 18, 4):\n    print(k)\n', [[]],
         'Check yourself, section 10.5', 'Q', '')
     add('cy-rewrite', 'Check yourself 10.6 (1): 5 down to 1 with for', 'for n in range(5, 0, -1):\n    print(n)\n', [[]],
@@ -760,7 +810,7 @@ MORE = {
                 'marks = int(input("Marks (0-100): "))\nwhile marks < 0 or marks > 100:\n    print("Not possible, type again")\n'
                 '    marks = int(input("Marks (0-100): "))\nprint("Marks accepted:", marks)\n',
                 'A good input at once: the body runs 0 times.'),
-    'm-evenodd': ('The sum of the even and of the odd numbers up to n', '10.3', [['10'], ['1'], ['0']],
+    'm-evenodd': ('The sums of the even and of the odd numbers up to n', '10.3', [['10'], ['1'], ['0']],
                   'n = int(input("n: "))\neven_sum = 0\nodd_sum = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n'
                   '        even_sum = even_sum + i\n    else:\n        odd_sum = odd_sum + i\nprint("Even:", even_sum, "Odd:", odd_sum)\n',
                   'Two accumulators; exactly one of them grows at each iteration.'),
@@ -774,11 +824,6 @@ MORE = {
               'a = int(input("a: "))\nb = int(input("b: "))\nx = a\ny = b\nwhile y != 0:\n    x, y = y, x % y\n'
               'print("GCD:", x)\nprint("LCM:", a * b // x)\n',
               'Each iteration replaces the pair by (smaller, remainder) until the remainder is 0.'),
-    'm-primes': ('The primes between two numbers', '10.9', [['10', '30'], ['1', '10'], ['24', '28']],
-                 'low = int(input("From: "))\nhigh = int(input("To: "))\nfor n in range(low, high + 1):\n    if n < 2:\n'
-                 '        continue\n    prime = True\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n'
-                 '            prime = False\n            break\n        d = d + 1\n    if prime:\n        print(n, end=" ")\nprint()\n',
-                 'prime.py inside a loop: the break leaves only the inner while.'),
     'm-fizzbuzz': ('FizzBuzz', '10.9', [[]],
                    'for n in range(1, 16):\n    if n % 15 == 0:\n        print("FizzBuzz")\n    elif n % 3 == 0:\n        print("Fizz")\n'
                    '    elif n % 5 == 0:\n        print("Buzz")\n    else:\n        print(n)\n',
@@ -797,7 +842,7 @@ MORE = {
     'm-mult35': ('The sum of the multiples of 3 or 5 up to n', '10.9', [['20'], ['5']],
                  'n = int(input("Up to: "))\ntotal = 0\nfor i in range(1, n + 1):\n    if i % 3 == 0 or i % 5 == 0:\n'
                  '        total = total + i\nprint("Sum:", total)\n', '15 is a multiple of both: or counts it once.'),
-    'm-hailstone': ('Challenge: the hailstone sequence', '10.9', [['6'], ['27'], ['1']],
+    'm-hailstone': ('Challenge: The hailstone sequence', '10.9', [['6'], ['27'], ['1']],
                     'n = int(input("Start: "))\nsteps = 0\nwhile n != 1:\n    print(n, end=" ")\n    if n % 2 == 0:\n'
                     '        n = n // 2\n    else:\n        n = 3 * n + 1\n    steps = steps + 1\nprint(n)\nprint("Steps:", steps)\n',
                     'Nobody has proved that every start reaches 1: try 27.'),
@@ -806,7 +851,7 @@ MORE = {
 
 def more_items():
     for key, (title, sec, examples, src, hint) in MORE.items():
-        add(key, f'Online {sec}: {title}', src, examples, f'online page for {sec}', sec, hint).more = True
+        add(key, title if title.startswith('Challenge') else f'Program: {title}', src, examples, f'online page for {sec}', sec, hint).more = True
 
 
 def build():

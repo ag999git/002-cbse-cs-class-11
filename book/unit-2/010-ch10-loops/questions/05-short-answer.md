@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Short-answer questions (25)
 
-*Chapter 10 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** What is a loop? Name Python's two loops. *(E · 10.1)*
 
@@ -66,9 +66,9 @@
 
 **Answer.** When the number of iterations is not known when the loop starts: until 0 is typed, until a PIN is right, the digits of a number.
 
-**Q17.** What is the difference between `break` and `continue`? *(E · 10.7)*
+**Q17.** Which of `break` and `continue` lets the loop go on with its next iteration? What does the other one do? *(E · 10.7)*
 
-**Answer.** `break` leaves the whole loop at once; `continue` ends only the current iteration and the loop goes on.
+**Answer.** `continue`: it skips the rest of the current iteration and the loop goes on. `break` leaves the whole loop at once.
 
 **Q18.** What are jump statements? Name two. *(E · 10.7)*
 

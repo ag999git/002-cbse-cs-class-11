@@ -2,7 +2,7 @@
 
 *Chapter 10 · section 10.7. Drills with break and continue, dead code after break, where the test stands, the guess-the-number game, and the flowcharts of the section's programs.*
 
-## Drills: predict, then check
+## Practice: Predict, then check
 
 | Program | Output (run) |
 |---|---|
@@ -12,7 +12,7 @@
 | <pre>for ch in "LOOPS":<br>    if ch == "P":<br>        break<br>    print(ch)</pre> | L, O, O |
 | <pre>total = 0<br>for x in [5, -2, 8, -1, 4]:<br>    if x < 0:<br>        continue<br>    total = total + x<br>print(total)</pre> | 17 |
 
-## Dead code after break
+## Explained: Dead code after `break`
 
 A line written straight after `break` (in the same block) can never run: `break` has already left the loop. Python does not complain, but the line is useless. Here "found" is never printed:
 
@@ -30,7 +30,7 @@ done
 
 The cure: put the line **before** the `break`.
 
-## Where the test stands
+## Explained: Where the test stands
 
 | Where | How it is written | Runs at least once? | Example |
 |---|---|:-:|---|
@@ -40,7 +40,7 @@ The cure: put the line **before** the `break`.
 
 C, C++, Java and JavaScript have a `do … while` loop for the last kind; Python has none and writes it with `while True:` and `break` (see the [Compare page](compare-loops-in-c-java-javascript.md)).
 
-## The guess-the-number game (uses `random`, Chapter 16)
+## Program: Guess the number (it uses `random`, Chapter 16)
 
 The computer picks a whole number from 1 to 50 and the player has five guesses, with a hint after each. It needs the `random` module, which Chapter 16 teaches; here it is run with a fixed **seed** so that the same number is picked every time and the run can be printed.
 
@@ -74,7 +74,12 @@ Guess (1-50): 37
 Right, in 3 tries
 ```
 
-## The flowcharts of this section's programs
+## Flowcharts: the five programs of this section
+
+*The book's Figures 10.5 and 10.6, larger:* the `break` and `continue` programs as flowcharts, in the shape of the `for` flowchart.
+
+![break: the Yes arrow of box 5 leaves the loop](../../assets/images/ch10/c10-w1-break-v5-2.png){ width="420" }
+![continue: the Yes arrow of box 5 goes back to box 3](../../assets/images/ch10/c10-w1-continue-v5-2.png){ width="400" }
 
 Each program of the book is drawn here box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs print. A `for` loop over a range is drawn in its `while` form (section 10.6). To watch any of them run with your own inputs, open [Watch the loop](see-it-watch-the-loop.md).
 
@@ -316,4 +321,4 @@ Bye
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

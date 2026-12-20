@@ -160,17 +160,19 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 0912 | Online | More on 9.1 | 9.1 | **Online for 9.1.** | unit-2/009-ch09-conditional-statements/more-9-1-flow.md |
 | 0913 | Online | More on 9.3 | 9.3 | **Online for 9.3.** | unit-2/009-ch09-conditional-statements/more-9-3-if.md |
 | 1001 | Index | All online pages | Start | **Chapter 9 taught a program to choose. | unit-2/010-ch10-loops/index.md |
-| 1002 | Revise | Whole chapter map | End | **The map of this chapter, online.** | unit-2/010-ch10-loops/revise-chapter-map.md |
-| 1003 | Online | More on 10.2, 10.3 | 10.3 | Line 2 reads the first bill | unit-2/010-ch10-loops/more-10-2-10-3-while.md |
-| 1004 | Online | More on 10.4 | 10.4 | **A negative step.** | unit-2/010-ch10-loops/more-10-4-range.md |
-| 1005 | Online | More on 10.5 | 10.5 | A countdown uses a negative step | unit-2/010-ch10-loops/more-10-5-for.md |
-| 1006 | Online | More on 10.6 | 10.6 | Papers often ask to **rewrite** | unit-2/010-ch10-loops/more-10-6-rewrite.md |
-| 1007 | Online | More on 10.7 | 10.7 | **Where the test stands.** | unit-2/010-ch10-loops/more-10-7-break-continue.md |
-| 1008 | Online | More on 10.8 | 10.8 | `sep` is what goes **between** | unit-2/010-ch10-loops/more-10-8-patterns.md |
-| 1009 | Online | More on 10.9 | 10.9 | Each term is made from the one before | unit-2/010-ch10-loops/more-10-9-programs.md |
+| 1002 | Revise | Whole chapter map | End (out of print from Chapter 10 v6; page kept) | **The map of this chapter, online.** | unit-2/010-ch10-loops/revise-chapter-map.md |
+| 1003 | Online | More on 10.3 | 10.3 | **Online for 10.3.** | unit-2/010-ch10-loops/more-10-3-counting.md |
+| 1004 | Online | More on 10.4 | 10.4 | **Online for 10.4.** | unit-2/010-ch10-loops/more-10-4-range.md |
+| 1005 | Online | More on 10.5 | 10.5 | **Online for 10.5.** | unit-2/010-ch10-loops/more-10-5-for.md |
+| 1006 | Online | More on 10.6 | 10.6 | **Online for 10.6.** | unit-2/010-ch10-loops/more-10-6-rewrite.md |
+| 1007 | Online | More on 10.7 | 10.7 | **Online for 10.7.** | unit-2/010-ch10-loops/more-10-7-break-continue.md |
+| 1008 | Online | More on 10.8 | 10.8 | **Online for 10.8.** | unit-2/010-ch10-loops/more-10-8-patterns.md |
+| 1009 | Online | More on 10.9 | 10.9 | **Online for 10.9.** | unit-2/010-ch10-loops/more-10-9-programs.md |
 | 1010 | See it | Watch the loop | 10.2 | The test comes **before** every iteration | unit-2/010-ch10-loops/see-it-watch-the-loop.md |
-| 1011 | Practice | Question flowcharts | Questions | **Flowcharts online.** | unit-2/010-ch10-loops/practice-question-flowcharts.md |
+| 1011 | Practice | Program flowcharts | Questions | **Flowcharts of the programs, online.** | unit-2/010-ch10-loops/practice-flowcharts-of-the-programs.md |
 | 1012 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/010-ch10-loops/practise-and-revise.md |
+| 1013 | Online | More on 10.1 | 10.1 | **Online for 10.1.** | unit-2/010-ch10-loops/more-10-1-why-loops.md |
+| 1014 | Online | More on 10.2 | 10.2 | **Online for 10.2.** | unit-2/010-ch10-loops/more-10-2-while.md |
 | 1101 | Index | All online pages | Start | **Every programmer makes mistakes; | unit-2/011-ch11-errors-and-debugging/index.md |
 | 1102 | Revise | Whole chapter map | End | **The map of this chapter, online.** | unit-2/011-ch11-errors-and-debugging/revise-chapter-map.md |
 | 1103 | Online | More on 11.2 | 11.2 | **Python helps you.** | unit-2/011-ch11-errors-and-debugging/more-11-2-syntax.md |

@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Assertion and reason (15)
 
-*Chapter 10 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 *Choose:* (a) Both A and R are true, and R is the correct explanation of A. (b) Both are true, but R is not the correct explanation. (c) A is true, R is false. (d) A is false, R is true.
 
@@ -36,7 +36,7 @@
 
 **Answer.** (a)
 
-**Q9.** **Assertion (A):** A `for` loop over a range cannot be infinite. **Reason (R):** A range has a fixed number of values. *(M · 10.6)*
+**Q9.** **Assertion (A):** `while True:` with no `break` in its body never ends. **Reason (R):** The test `True` never becomes false. *(M · 10.7)*
 
 **Answer.** (a)
 

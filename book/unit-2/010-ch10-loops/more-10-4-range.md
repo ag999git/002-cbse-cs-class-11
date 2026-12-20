@@ -2,7 +2,7 @@
 
 *Chapter 10 · section 10.4. Everything about range() for Class XI in one place: the three forms, the defaults, the formula, the negative step, empty ranges, the notation of the Python documentation, and drills.*
 
-## The three forms and their defaults
+## Explained: The three forms and their defaults
 
 `range()` can take up to three arguments, `range(start, stop, step)`; you may give one, two or all three. An argument you leave out is taken as a fixed value (a **default**): the start as 0 and the step as 1.
 
@@ -21,11 +21,11 @@ True
 [0, 1, 2, 3, 4]
 ```
 
-## The notation of the Python documentation
+### The notation of the Python documentation
 
 The Python documentation, and some books, write the function as `range([start,] stop[, step])`. Here the **square brackets are not a list**: they mean "this part may be left out". So start and step are optional and stop is not. You never type these brackets in a program.
 
-## The three ranges of the book, in colour
+## See it: The three ranges in colour
 
 Each range below is drawn on a number line: a filled dot for every value the range gives, an arc for each step, and a hollow dot for the stop, which is never one of the values.
 
@@ -33,7 +33,7 @@ Each range below is drawn on a number line: a filled dot for every value the ran
 
 *`range(5)` gives 0, 1, 2, 3, 4; `range(2, 9, 2)` gives 2, 4, 6, 8; `range(10, 0, -3)` counts down and gives 10, 7, 4, 1. In all three the stop is left out.*
 
-## How the values are made
+## Explained: How the values are made
 
 The values are start, start + step, start + 2 × step, …, that is **start + step × i** for i = 0, 1, 2, …, for as long as they have not reached the stop:
 
@@ -59,7 +59,7 @@ This is an **arithmetic progression** (Class XI Mathematics, sequences and serie
 | `range(-5)` | (none) | empty: from 0 up to −5 |
 | `range(3, 3)` | (none) | empty: start equals stop |
 
-## Three rules Python enforces
+## Explained: Three rules Python enforces
 
 All the arguments must be whole numbers, and the step cannot be 0. Each mistake below stops the program (run here):
 
@@ -70,7 +70,7 @@ All the arguments must be whole numbers, and the step cannot be 0. Each mistake 
 | `print(list(range(1, 10.0)))` | `TypeError: 'float' object cannot be interpreted as an integer` |
 | `print(list(range("5")))` | `TypeError: 'str' object cannot be interpreted as an integer` |
 
-## A range is not a list
+## Explained: A range is not a list
 
 A range keeps only three numbers, its start, stop and step, and makes each value when the loop asks for it. So even a range of a billion numbers takes almost no memory, while a list of the same numbers would need gigabytes:
 
@@ -88,7 +88,7 @@ range(0, 1000000000)
 
 `list(r)` would try to build all billion values at once. Use `list()` only to look at small ranges, as on this page.
 
-## Drills: write the range
+## Practice: Write the range
 
 | Values wanted | Answer | Check (run) |
 |---|---|---|
@@ -103,4 +103,4 @@ range(0, 1000000000)
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

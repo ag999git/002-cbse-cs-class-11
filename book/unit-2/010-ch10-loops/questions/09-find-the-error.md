@@ -1,17 +1,17 @@
 # Chapter 10: Loops: Find the error (18)
 
-*Chapter 10 · Questions (online). Two marks each. Each program was run: Python's message is given. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). Two marks each. Each program was run: Python's message is given. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Find the error(s) and correct them. *(E · 10.2–10.8)*
 
 ```python
-i = 1
-while i <= 5
-    print(i)
-    i = i + 1
+n = 10
+while n > 0
+    print(n)
+    n = n - 3
 ```
 
-**Answer.** The colon after the condition is missing: `while i <= 5:`. *Python says:* `SyntaxError: expected ':'`
+**Answer.** The colon after the condition is missing: `while n > 0:`. *Python says:* `SyntaxError: expected ':'`
 
 **Q2.** Find the error(s) and correct them. *(E · 10.2–10.8)*
 

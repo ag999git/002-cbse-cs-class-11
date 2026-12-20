@@ -1,6 +1,6 @@
 # Chapter 10: Loops: Draw the flowchart (6)
 
-*Chapter 10 · Questions (online). Two to three marks each. The answers are made from the programs and checked against them. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.7.*
+*Chapter 10 · Questions (online). Two to three marks each. The answers are made from the programs and checked against them. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output, count and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Draw a flowchart to print the even numbers from 2 to 10. *(M · 10.2–10.8)*
 
