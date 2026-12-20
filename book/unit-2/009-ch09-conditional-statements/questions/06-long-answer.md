@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Long-answer questions (8)
 
-*Chapter 9 · Questions (online). Three to five marks each. Every program was run on the inputs shown. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). Three to five marks each. Every program was run on the inputs shown. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Explain the three forms of the `if` statement with the syntax and an example of each. [5] *(E · 9.3–9.5)*
 
@@ -50,25 +50,25 @@ print("To pay:", bill - discount)
 
 A chain from the highest slab down; it decides only `rate`, and the formula is written once after it (habit 4).
 
-**Q3.** Write a program that reads the three sides of a triangle and says whether it is equilateral, isosceles or scalene (assume the sides make a triangle). [4] *(M · 9.5)*
+**Q3.** A weather app shows a word for the temperature in °C: below 0 "Freezing", below 16 "Cold", up to 30 "Pleasant", and above 30 "Hot". Write a program that reads the temperature and prints the word. [4] *(M · 9.5)*
 
 **Answer.**
 
 ```python
-a = float(input("a: "))
-b = float(input("b: "))
-c = float(input("c: "))
-if a == b == c:
-    print("Equilateral")
-elif a == b or b == c or a == c:
-    print("Isosceles")
+t = float(input("Temperature: "))
+if t < 0:
+    print("Freezing")
+elif t < 16:
+    print("Cold")
+elif t <= 30:
+    print("Pleasant")
 else:
-    print("Scalene")
+    print("Hot")
 ```
 
-*Runs:* 5, 5, 5 → `Equilateral`; 5, 5, 8 → `Isosceles`; 3, 4, 5 → `Scalene`.
+*Runs:* -3 → `Freezing`; 10 → `Cold`; 30 → `Pleasant`; 30.5 → `Hot`.
 
-Equilateral must be tested first: an equilateral triangle also has two equal sides.
+A chain from the lowest range up; each `elif` is asked only when the lines above said No, so it needs no lower limit. "Up to 30" includes 30, so the test is `<=`.
 
 **Q4.** Write a program that reads a year and a month number (1–12) and prints the number of days in that month. [5] *(H · 9.5, 9.6)*
 

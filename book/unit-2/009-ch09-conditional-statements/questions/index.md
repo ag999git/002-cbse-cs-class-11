@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: questions (285)
 
-These questions are for **learning**: every answer is directly below its question, with the reason. None of them repeats a question printed in the chapter. Every output and error was made by running Python 3.12.7; every flowchart answer was drawn by program and run on every branch.
+These questions are for **learning**: every answer is directly below its question, with the reason. None of them repeats a question printed in the chapter. Every output and error was made by running Python 3.12.0; every flowchart answer was drawn by program and run on every branch.
 
 | Page | Questions |
 |---|:-:|
@@ -17,4 +17,4 @@ These questions are for **learning**: every answer is directly below its questio
 | [Draw the flowchart](11-draw-the-flowchart.md) | 10 |
 | [Which lines run?](12-which-lines-run.md) | 20 |
 
-The flowcharts of the **printed** questions are on their own page: [the question flowcharts](../practice-question-flowcharts.md).
+The flowcharts of the **printed** programs and questions are on their own page: [the flowcharts of the programs](../practice-flowcharts-of-the-programs.md).

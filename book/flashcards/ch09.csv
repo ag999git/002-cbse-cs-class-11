@@ -10,10 +10,12 @@ else,the part of an if statement that runs when the condition is false; it has n
 Empty statement,"a statement that does nothing, also called a null statement; in Python, pass (9.2)."
 Flow of control,the order in which the statements of a program are carried out (9.1).
 Header line,the line that starts a compound statement and ends with a colon (9.2).
-Indentation,the spaces at the start of a line; Python uses them to mark blocks (9.2).
+Indentation,(leading whitespace) the spaces at the start of a line; Python uses them to mark blocks (9.2).
+Inner if,the if statement contained in the block of another one (9.6).
 Iterative flow,"(repetition, a loop) statements carried out again and again (9.1; Chapter 10)."
 Menu-driven program,"a program that shows numbered choices (a menu) and does what the user picks (9, Q12)."
 Nested if,"an if statement inside the block of another if, elif or else (9.6)."
+Outer if,the if statement that contains another one in its block (9.6).
 pass,a statement that does nothing; it fills an empty block (9.2).
 Sequential flow,"one statement after another, from top to bottom (9.1)."
 Simple statement,"a statement on one line, such as an assignment or a print() call (9.1)."
@@ -34,3 +36,6 @@ if x = 5:,a SyntaxError: compare with ==
 Leap year order,"% 400, then % 100, then % 4"
 Divisible: test first,"d == 0, before n % d"
 Largest of three: start with,big = a (not 0)
+Exam Byte: else if is not elif,Python has no else if on one line: write elif
+"Exam Byte: int(""4.5"")",ValueError: int() refuses a decimal point; use float()
+Exam Byte: if member == True:,"works, but if member: is the form to write"

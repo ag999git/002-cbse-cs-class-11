@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Predict the output (54)
 
-*Chapter 9 · Questions (online). One or two marks each. Write the output, then check. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). One or two marks each. Write the output, then check. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 ## One decision
 

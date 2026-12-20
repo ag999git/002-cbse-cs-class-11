@@ -17,10 +17,12 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Empty statement</div><div class="b">a statement that does nothing, also called a null statement; in Python, <code>pass</code> (9.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Flow of control</div><div class="b">the order in which the statements of a program are carried out (9.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Header line</div><div class="b">the line that starts a compound statement and ends with a colon (9.2).</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Indentation</div><div class="b">the spaces at the start of a line; Python uses them to mark blocks (9.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Indentation</div><div class="b">(leading whitespace) the spaces at the start of a line; Python uses them to mark blocks (9.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Inner if</div><div class="b">the <code>if</code> statement contained in the block of another one (9.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Iterative flow</div><div class="b">(repetition, a loop) statements carried out again and again (9.1; Chapter 10).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Menu-driven program</div><div class="b">a program that shows numbered choices (a menu) and does what the user picks (9, Q12).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Nested if</div><div class="b">an <code>if</code> statement inside the block of another <code>if</code>, <code>elif</code> or <code>else</code> (9.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Outer if</div><div class="b">the <code>if</code> statement that contains another one in its block (9.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">pass</div><div class="b">a statement that does nothing; it fills an empty block (9.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Sequential flow</div><div class="b">one statement after another, from top to bottom (9.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Simple statement</div><div class="b">a statement on one line, such as an assignment or a <code>print()</code> call (9.1).</div></div>
@@ -41,4 +43,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Leap year order</div><div class="b">% 400, then % 100, then % 4</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Divisible: test first</div><div class="b">d == 0, before n % d</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Largest of three: start with</div><div class="b">big = a (not 0)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: else if is not elif</div><div class="b">Python has no else if on one line: write elif</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int(&quot;4.5&quot;)</div><div class="b">ValueError: int() refuses a decimal point; use float()</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: if member == True:</div><div class="b">works, but if member: is the form to write</div></div>
 </div>

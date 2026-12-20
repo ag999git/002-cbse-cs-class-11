@@ -1,4 +1,4 @@
-"""Chapter 9 cheat sheet (2 Dec 2026; online plan ch09-online-plan-v7-1.md, O15): one printable A4 page, made by program,
+"""Chapter 9 cheat sheet (2 Dec 2026; online plan ch09-online-plan-v7-1.md, O15; 19 Dec 2026: simple statement, else if, int() of a decimal from v9, plan v9-1 O-F): one printable A4 page, made by program,
 in Chapter 6's layout (tools/ch06_cheatsheet.py: its boxes, CSS and helpers). Every code example is RUN here and its real
 output printed beside it; every error is Python's own message.
 Writes:  book/assets/cheatsheets/ch09-cheat-sheet.html, .pdf (exactly 1 page, checked with pdfinfo)
@@ -22,7 +22,8 @@ BOXES = [
     ('Flow of control (9.1)', [
         ('tab', [('Sequential', 'top to bottom, each line once'), ('Conditional', '<code>if</code>: a condition chooses (selection)'),
                  ('Iterative', '<code>while</code>, <code>for</code>: a loop (Chapter 10)')]),
-        ('t', '<b>Compound statement</b>: a header ending in a <b>colon</b> + its block.'),
+        ('t', '<b>Simple statement</b>: one line (<code>total = 2 * p</code>, <code>print(total)</code>). '
+              '<b>Compound statement</b>: a header ending in a <b>colon</b> + its block.'),
     ]),
     ('Blocks (9.2)', [
         ('t', 'A <b>block</b> (suite, body): the lines under a header, <b>4 spaces</b> in; it ends at the first line back at '
@@ -43,7 +44,8 @@ BOXES = [
     ('if–elif–else (9.5)', [
         ('c', ex('per = 80\nif per >= 90:\n    print("A")\nelif per >= 75:\n    print("B")\nelif per >= 60:\n    print("C")\nelse:\n    print("D")')),
         ('t', 'Only the <b>first true</b> condition\'s block runs; the rest are not asked. <b>Narrowest condition first</b>. '
-              'Many <code>elif</code>s, at most one <code>else</code>, last. Two <code>if</code>s: both can run.'),
+              'Many <code>elif</code>s, at most one <code>else</code>, last. Two <code>if</code>s: both can run. '
+              '<code>else if</code> on one line: SyntaxError; write <code>elif</code>.'),
     ]),
     ('Nested if (9.6)', [
         ('c', ex('a, b = 5, -1\nif a > 0:\n    if b > 0:\n        print(1)\n    else:\n        print(2)')),
@@ -62,7 +64,8 @@ BOXES = [
                  ('Divisible', 'test <code>d == 0</code> <b>first</b>, then <code>n % d == 0</code>'),
                  ('Leap year', '<code>y % 400</code>, then <code>% 100</code>, then <code>% 4</code>'),
                  ('Sort 3', 'swap if <code>a &gt; b</code>; <code>b &gt; c</code>; <code>a &gt; b</code> again'),
-                 ('Menu', 'one chain on the choice; <code>else</code>: "Not a choice"')]),
+                 ('Menu', 'one chain on the choice; <code>else</code>: "Not a choice"'),
+                 ('Typed decimals', '<code>float(input())</code>: <code>int("4.5")</code> is a ValueError')]),
         ('t', '<b>Five habits</b>: an <code>else</code> for the unexpected; nest ≤ 2 deep; name long conditions; decide a '
               'value, print once; test every branch and boundary.'),
     ]),

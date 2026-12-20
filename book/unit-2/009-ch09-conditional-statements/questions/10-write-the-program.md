@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Write the program (20)
 
-*Chapter 9 · Questions (online). Two to four marks each. Each answer was run on the inputs shown. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). Two to four marks each. Each answer was run on the inputs shown. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Read a number and print "Positive" if it is above 0. *(E · 9.3)*
 

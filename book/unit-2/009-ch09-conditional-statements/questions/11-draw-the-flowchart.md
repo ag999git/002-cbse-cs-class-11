@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Draw the flowchart (10)
 
-*Chapter 9 · Questions (online). Two marks each. The answers are drawn by program and checked against the program below each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). Two marks each. The answers are drawn by program and checked against the program below each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 Draw each flowchart yourself first: Start and Stop, input and output in parallelograms, one diamond for each condition with Yes and No. Then open the answer: it is drawn with the path of one input in orange, and the program it matches is below it.
 

@@ -2,7 +2,11 @@
 
 *Chapter 9 · section 9.7. The truth-value table and its two traps, named conditions, conditions that are never true, De Morgan drills and the five habits in full.*
 
-## Which values count as true?
+*The book's picture for this section, larger:*
+
+![Which values count as false in a condition, and which count as true](../../assets/images/ch09/c09-w3-falsy-v8-2.png){ width="900" }
+
+## Explained: Which values count as true?
 
 Any value can stand after `if`. Python asks `bool()` of it: the table was made by running `bool()` on each value.
 
@@ -56,7 +60,7 @@ else:
 
 *Output:* `Welcome, ` (with nothing after it). `" "` is not empty, so it counts as true. Chapter 12 shows `name.strip()`, which removes the spaces before the test.
 
-## Give a long condition a name
+## Explained: Give a long condition a name
 
 A condition is an expression whose value is `True` or `False`, so it can be stored in a variable with a name that says what it means. The `if` then reads like the rule.
 
@@ -82,7 +86,7 @@ No points
 
 The names `can_vote` and `gets_points` are `bool` values; by habit, such names start with `is_`, `has_` or `can_`.
 
-## Conditions that are never true (or always true)
+## Practice: Conditions never true, or always true
 
 Each condition below is a slip: checked here for every whole number from −1000 to 1000.
 
@@ -95,7 +99,7 @@ Each condition below is a slip: checked here for every whole number from −1000
 
 The last two come from turning "x is 3 or 4" round wrongly. "x is **not** 3 or 4" is `not (x == 3 or x == 4)`, which De Morgan's law turns into `x != 3 and x != 4` (below).
 
-## De Morgan drills
+## Practice: De Morgan drills
 
 De Morgan's laws (section 3.6): `not (A or B)` is `not A and not B`; `not (A and B)` is `not A or not B`. With comparisons, `not` turns each comparison round: `not x < 5` is `x >= 5`. Write each condition without `not`, then read the answer. Every pair was checked for every whole number from −1000 to 1000 (and every pair of values from −20 to 20 where there are two names).
 
@@ -124,7 +128,7 @@ De Morgan's laws (section 3.6): `not (A or B)` is `not A and not B`; `not (A and
     ??? note "Answer"
         `a <= b and b <= a`, that is, `a == b`.
 
-## The five habits, each with an example
+## Explained: The five habits, each with an example
 
 The book lists five habits for good `if` statements. Here each one is shown with a program that breaks it and one that keeps it.
 
@@ -173,4 +177,4 @@ print("Pay", bill - bill * d / 100)
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

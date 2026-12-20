@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Case studies (6)
 
-*Chapter 9 · Questions (online). Four to five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). Four to five marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 **Case 1.** **The parking app.** A mall's parking app charges ₹30 for the first 2 hours, then ₹20 for each further hour, with a cap of ₹150 for the day. (a) Write the program for whole hours. (b) What does it charge for 1, 5 and 12 hours? (c) Which condition must come first if parking is free for 15 minutes or less (0 hours)? *(M · 9.5)*
 

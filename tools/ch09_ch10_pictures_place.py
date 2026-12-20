@@ -17,7 +17,7 @@ def pic(folder, name, alt, caption, width=720):
 
 INSERTS = [
     # ---------------------------------------------------------------- Chapter 9
-    (P9 / 'more-9-2-blocks.md', '## Editors and the Tab key\n', 'before',
+    (P9 / 'more-9-2-blocks.md', '## Explained: Editors and the Tab key\n', 'before',
      '## Who indents the block?\n\n'
      'You do not count the spaces yourself. In IDLE, when a line ends with a colon and you press Enter, the cursor starts '
      'the next line four spaces in. Every line you type after that keeps the same four spaces, so it is inside the block. '
@@ -27,8 +27,8 @@ INSERTS = [
            'IDLE puts the cursor four spaces in after a line ending with a colon; Backspace ends the block',
            'Left: Enter after `if marks >= 33:` and the cursor is already four spaces in. Right: the two indented lines '
            'are the block (orange band); `print("Result shown")`, at the left edge, runs for every input.')),
-    (P9 / 'more-9-5-elif.md', '## Boundaries: who gets exactly 75?\n', 'before',
-     '## Only the first true condition counts\n\n'
+    (P9 / 'more-9-5-elif.md', '## Explained: Who gets exactly 75?\n', 'before',
+     '## Explained: Only the first true condition counts\n\n'
      'The grade program of the book: read a percentage `per`; 90 and above is Grade A, 75 and above Grade B, 60 and above '
      'Grade C, anything lower Grade D. Its ladder asks `per >= 90`, then `per >= 75`, then `per >= 60`, and the `else` '
      'catches the rest. Python asks the questions from the top and **stops at the first one that is True**. The picture '
@@ -37,7 +37,7 @@ INSERTS = [
            'The grade ladder as coloured bands from 0 to 100; for 40, 80 and 95 the questions Python asks, in order',
            'For 95 Python asks one question; for 80 two; for 40 all three, and the `else` gives Grade D. 95 is also '
            '>= 75, but that question is never asked.')),
-    (P9 / 'more-9-8-programs.md', '## Beyond the syllabus: the quadratic with complex roots\n', 'before',
+    (P9 / 'more-9-8-programs.md', '## Beyond: The quadratic with complex roots\n', 'before',
      '## Three of the book\'s programs in pictures\n\n'
      '### A triangle from three sticks\n\n'
      '*Problem (the book\'s triangle.py):* three sticks have lengths a, b and c. Can they make a triangle? Not if one '

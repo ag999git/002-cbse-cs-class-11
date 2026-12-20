@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent.parent
 CH = PROJECT / '01-all-chapters-of-cbse-11' / 'ch09-conditional-statements'
-MD = (CH / 'ch09-conditional-statements-v7.md').read_text(encoding='utf-8')
+MD = (CH / 'ch09-conditional-statements-v9.md').read_text(encoding='utf-8')
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch09'
 sys.path.insert(0, str(PROJECT / '50-tools'))
 sys.path.insert(0, str(CH / 'tools'))

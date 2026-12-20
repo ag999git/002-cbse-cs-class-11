@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: True or false (35)
 
-*Chapter 9 · Questions (online). One mark each. Say True or False, then read the reason. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). One mark each. Say True or False, then read the reason. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Python marks a block with curly brackets. *(E · 9.2)*
 

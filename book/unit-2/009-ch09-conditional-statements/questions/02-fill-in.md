@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Fill in the blanks (30)
 
-*Chapter 9 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** The three kinds of flow of control are sequential, conditional and ____. *(E · 9.1)*
 
@@ -14,9 +14,9 @@
 
 **Answer.** simple
 
-**Q4.** Every header line of an `if` statement ends with a ____. *(E · 9.2)*
+**Q4.** An `if` statement may have many `elif` parts but at most ____ `else`, and it comes last. *(E · 9.5)*
 
-**Answer.** colon (`:`)
+**Answer.** one
 
 **Q5.** The lines under a header that belong to it are called its ____ (or suite). *(E · 9.2)*
 

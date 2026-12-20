@@ -43,8 +43,8 @@ def tag(d, s):
 # ================================================================ 01 multiple choice
 def mcq():
     items = [
-        ('Which statement makes a decision in Python?', ['`for`', '`while`', '`if`', '`def`'], 2,
-         '`if` chooses which lines run; `for` and `while` repeat lines (Chapter 10).', 'E', '9.1', None),
+        ('Which of these is a simple statement?', ['`if x > 0:` and its block', '`while n > 0:` and its block', '`total = price * 2`', '`else:` and its block'], 2,
+         'An assignment is complete on one line; the other three are a header with a block under it (compound).', 'E', '9.1', None),
         ('The order in which the statements of a program run is called its:', ['syntax', 'flow of control', 'indentation', 'algorithm'], 1,
          'The flow of control: sequential, conditional or iterative.', 'E', '9.1', None),
         ('Conditional flow is also called:', ['iteration', 'repetition', 'selection', 'sequence'], 2,
@@ -146,7 +146,7 @@ def fill_in():
         ('The three kinds of flow of control are sequential, conditional and ____.', 'iterative', 'E', '9.1'),
         ('A statement made of a header line and a block is a ____ statement.', 'compound', 'E', '9.1'),
         ('An assignment such as `x = 5` is a ____ statement.', 'simple', 'E', '9.1'),
-        ('Every header line of an `if` statement ends with a ____.', 'colon (`:`)', 'E', '9.2'),
+        ('An `if` statement may have many `elif` parts but at most ____ `else`, and it comes last.', 'one', 'E', '9.5'),
         ('The lines under a header that belong to it are called its ____ (or suite).', 'block (body)', 'E', '9.2'),
         ('PEP 8 asks for ____ spaces for each level of indentation.', 'four', 'E', '9.2'),
         ('The statement that does nothing is ____.', '`pass`', 'E', '9.2'),
@@ -343,10 +343,11 @@ LONG = [
      'below. Write a program that reads the bill and prints the discount and the amount to pay. [4]', 'M', '9.5',
      'bill = float(input("Bill: "))\nif bill >= 10000:\n    rate = 15\nelif bill >= 5000:\n    rate = 10\nelif bill >= 2000:\n    rate = 5\nelse:\n    rate = 0\ndiscount = bill * rate / 100\nprint("Discount:", discount)\nprint("To pay:", bill - discount)\n',
      'A chain from the highest slab down; it decides only `rate`, and the formula is written once after it (habit 4).'),
-    ('Write a program that reads the three sides of a triangle and says whether it is equilateral, isosceles or scalene '
-     '(assume the sides make a triangle). [4]', 'M', '9.5',
-     'a = float(input("a: "))\nb = float(input("b: "))\nc = float(input("c: "))\nif a == b == c:\n    print("Equilateral")\nelif a == b or b == c or a == c:\n    print("Isosceles")\nelse:\n    print("Scalene")\n',
-     'Equilateral must be tested first: an equilateral triangle also has two equal sides.'),
+    ('A weather app shows a word for the temperature in °C: below 0 "Freezing", below 16 "Cold", up to 30 "Pleasant", and '
+     'above 30 "Hot". Write a program that reads the temperature and prints the word. [4]', 'M', '9.5',
+     't = float(input("Temperature: "))\nif t < 0:\n    print("Freezing")\nelif t < 16:\n    print("Cold")\nelif t <= 30:\n    print("Pleasant")\nelse:\n    print("Hot")\n',
+     'A chain from the lowest range up; each `elif` is asked only when the lines above said No, so it needs no lower limit. '
+     '"Up to 30" includes 30, so the test is `<=`.'),
     ('Write a program that reads a year and a month number (1–12) and prints the number of days in that month. [5]', 'H', '9.5, 9.6',
      'y = int(input("Year: "))\nm = int(input("Month (1-12): "))\nif m == 2:\n    if y % 400 == 0 or (y % 4 == 0 and y % 100 != 0):\n        print(29)\n    else:\n        print(28)\nelif m == 4 or m == 6 or m == 9 or m == 11:\n    print(30)\nelif 1 <= m <= 12:\n    print(31)\nelse:\n    print("Not a month")\n',
      'February needs the leap-year test, nested inside its branch; the 30-day months are listed with `or`; every other '
@@ -371,7 +372,7 @@ LONG = [
      'The vowels are tested first with `in` (section 8.6); every other letter is a consonant. (This program expects one '
      'character: `in` would also accept "ae".)'),
 ]
-LONG_INPUTS = [[], [['12500'], ['7000'], ['1500']], [['5', '5', '5'], ['5', '5', '8'], ['3', '4', '5']],
+LONG_INPUTS = [[], [['12500'], ['7000'], ['1500']], [['-3'], ['10'], ['30'], ['30.5']],
                [['2024', '2'], ['1900', '2'], ['2026', '4'], ['2026', '13']], [['8'], ['7'], ['0'], ['-3']],
                [['10', 'Monday'], ['30', 'Tuesday'], ['65', 'Friday']], [], [['e'], ['K'], ['7']]]
 
@@ -745,7 +746,7 @@ def main():
            'directly below its question, with the reason. None of them repeats a question printed in the chapter. Every '
            f'output and error was made by running Python {PYV}; every flowchart answer was drawn by program and run on '
            'every branch.\n\n| Page | Questions |\n|---|:-:|\n' + ''.join(f'| [{t}]({f}) | {c} |\n' for f, t, c in counts) +
-           '\nThe flowcharts of the **printed** questions are on their own page: [the question flowcharts](../practice-question-flowcharts.md).\n')
+           '\nThe flowcharts of the **printed** programs and questions are on their own page: [the flowcharts of the programs](../practice-flowcharts-of-the-programs.md).\n')
     (Q / 'index.md').write_text(idx, encoding='utf-8')
     print('total', total, checks[0], 'checks')
 

@@ -5,7 +5,8 @@
 | Online page | What you will find |
 |---|---|
 | [About 300 questions with answers](questions/index.md) | By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, predict the output, find the error, write the program, draw the flowchart |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | Every printed question with a program or a decision: flowchart, program matched to the boxes, answer |
+| [The flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter, in the sections and in the questions: flowchart, program matched to the boxes, answer |
+| [Exam Bytes](revise-exam-bytes.md) | The three Exam Bytes of the chapter: short tips on where marks are won or lost |
 | [Which branch runs?](see-it-which-branch-runs.md) | Choose a program, type the inputs, watch the path light up on the flowchart and in the code |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page, every example run in Python |

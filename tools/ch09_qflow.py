@@ -126,4 +126,6 @@ def build():
 
 
 if __name__ == '__main__':
-    build()
+    # From Chapter 9 v9 (19 Dec 2026) the page is made by ch09_progflow.py, which imports this file;
+    # practice-question-flowcharts.md forwards there (qr/moved.md). build() is kept for the record.
+    raise SystemExit('Run tools/ch09_progflow.py instead (Chapter 9 v9).')

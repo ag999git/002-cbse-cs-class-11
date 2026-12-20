@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Which lines run? (20)
 
-*Chapter 9 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 For each program, list the **line numbers** that run, in order. Line 1 always runs. *Why this helps:* it is exactly what [Which branch runs?](../see-it-which-branch-runs.md) shows.
 

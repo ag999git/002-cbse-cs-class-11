@@ -12,3 +12,5 @@ The QR tool (`tools/qr_build.py`) makes each old address forward to the new page
 | `unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-meter.md` | `unit-1/004-ch04-number-systems-and-encoding/see-it-trays-and-counter.md` |
 | `unit-2/007-ch07-data-types-input-output/more-7-10-programs.md` | `unit-2/008-ch08-operators-and-expressions/more-8-8-programs.md` |
 | `unit-2/007-ch07-data-types-input-output/practice-ten-more-programs.md` | `unit-2/008-ch08-operators-and-expressions/practice-ten-more-programs.md` |
+| `unit-2/009-ch09-conditional-statements/practice-question-flowcharts.md` | `unit-2/009-ch09-conditional-statements/practice-flowcharts-of-the-programs.md` |
+| `unit-2/009-ch09-conditional-statements/more-9-3-9-4-if-else.md` | `unit-2/009-ch09-conditional-statements/more-9-4-if-else.md` |

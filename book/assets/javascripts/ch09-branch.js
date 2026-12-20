@@ -106,6 +106,14 @@
     }
   }
 
+  /* 19 Dec 2026 (book v9, Q21): `in` and `not in` with strings, as Python */
+  function member(op, a, b) {
+    if (typeof b !== 'string') throw err("TypeError: argument of type '" + (typeof b === 'boolean' ? 'bool' : isInt(b) ? 'int' : 'float') + "' is not iterable");
+    if (typeof a !== 'string') throw err("TypeError: 'in <string>' requires string as left operand, not " + (typeof a === 'boolean' ? 'bool' : isInt(a) ? 'int' : 'float'));
+    var r = b.indexOf(a) >= 0;
+    return op === 'in' ? r : !r;
+  }
+
   /* ---------------------------------------------------------------- the expression reader */
   function tokens(s) {
     var out = [], i = 0, m;
@@ -139,9 +147,12 @@
     function notE() { if (isOp('not')) { take(); return !truthy(notE()); } return cmpE(); }
     function cmpE() {
       var a = addE(), result = null;
-      while (peek() && peek().t === 'op' && ['==', '!=', '<', '<=', '>', '>='].indexOf(peek().v) >= 0) {
-        var op = take().v, b = addE();
-        var r = compare(op, a, b);
+      while (peek() && ((peek().t === 'op' && ['==', '!=', '<', '<=', '>', '>='].indexOf(peek().v) >= 0) || isOp('in') ||
+             (isOp('not') && tk[pos + 1] && tk[pos + 1].t === 'name' && tk[pos + 1].v === 'in'))) {
+        var op = take().v;
+        if (op === 'not') { take('in'); op = 'not in'; }
+        var b = addE();
+        var r = (op === 'in' || op === 'not in') ? member(op, a, b) : compare(op, a, b);
         result = result === null ? r : (result && r);
         a = b;
       }

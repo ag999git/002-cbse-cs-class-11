@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Find the error (25)
 
-*Chapter 9 · Questions (online). Two marks each. Every message was made by running the program. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). Two marks each. Every message was made by running the program. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Find the error and correct it. *(E · 9.2–9.8)*
 

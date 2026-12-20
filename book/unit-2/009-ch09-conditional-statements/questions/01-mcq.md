@@ -1,10 +1,10 @@
 # Chapter 9: Conditional Statements: Multiple-choice questions (40)
 
-*Chapter 9 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
-**Q1.** Which statement makes a decision in Python? (a) `for` (b) `while` (c) `if` (d) `def` *(E · 9.1)*
+**Q1.** Which of these is a simple statement? (a) `if x > 0:` and its block (b) `while n > 0:` and its block (c) `total = price * 2` (d) `else:` and its block *(E · 9.1)*
 
-**Answer.** (c) `if`. *Why:* `if` chooses which lines run; `for` and `while` repeat lines (Chapter 10).
+**Answer.** (c) `total = price * 2`. *Why:* An assignment is complete on one line; the other three are a header with a block under it (compound).
 
 **Q2.** The order in which the statements of a program run is called its: (a) syntax (b) flow of control (c) indentation (d) algorithm *(E · 9.1)*
 

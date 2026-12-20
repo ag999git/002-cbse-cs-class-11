@@ -1,6 +1,6 @@
 # Chapter 9: Conditional Statements: Short-answer questions (25)
 
-*Chapter 9 · Questions (online). One to three marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.7.*
+*Chapter 9 · Questions (online). One to three marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** What is a compound statement? Give two examples. [2] *(E · 9.1)*
 

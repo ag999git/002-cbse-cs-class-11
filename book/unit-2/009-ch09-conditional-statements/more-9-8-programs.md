@@ -2,9 +2,9 @@
 
 *Chapter 9 · section 9.8. Five more programs with their flowcharts, and the quadratic with complex roots (beyond the syllabus).*
 
-Each program is stated in full, then its flowchart (the path of one input in orange) and the program with its output. All of them can be run box by box in [Which branch runs?](see-it-which-branch-runs.md) under "More programs". For "what kind of character is it?" see Q11 on the [question flowcharts](practice-question-flowcharts.md#q11) page.
+Each program is stated in full, then its flowchart (the path of one input in orange) and the program with its output. All of them can be run box by box in [Which branch runs?](see-it-which-branch-runs.md) under "More programs". For "what kind of character is it?" see Q11 on the [flowcharts of the programs](practice-flowcharts-of-the-programs.md#q11) page.
 
-## A calculator with an operator symbol
+## Program: A calculator with an operator symbol
 
 *Problem:* Read two numbers and an operator symbol (`+`, `-`, `*` or `/`), and print the result. Refuse division by 0 and any other symbol. (Compare Q12 of the book, where the user types a number from a menu, and division has a nested `if`: here one flat chain does it, with `and` in line 10.)
 
@@ -41,7 +41,7 @@ Cannot divide by 0
 
 *Other inputs:* 12, +, 5 → `17.0`; 12, *, 5 → `60.0`; 12, /, 5 → `2.4`; 12, %, 5 → `Unknown operator`.
 
-## A triangle from three angles
+## Program: A triangle from three angles
 
 *Problem:* Read three angles in degrees (whole numbers). They make a triangle only if every angle is above 0 and they add up to 180. If so, say whether the triangle is right-angled (one angle is 90), obtuse-angled (one is above 90) or acute-angled (all below 90).
 
@@ -74,7 +74,7 @@ Right-angled
 
 *Other inputs:* 60, 60, 60 → `Acute-angled`; 100, 50, 30 → `Obtuse-angled`; 90, 90, 0 → `Not a triangle`; 50, 50, 50 → `Not a triangle`.
 
-## BMI slabs
+## Program: BMI slabs
 
 *Problem:* Read a weight in kilograms and a height in metres, work out the body mass index (BMI = weight ÷ height²) and print the category: below 18.5 underweight, below 25 normal, below 30 overweight, otherwise obese.
 
@@ -108,7 +108,7 @@ Normal
 
 For 60 kg and 1.7 m: 60 ÷ (1.7 × 1.7) is about 20.76, below 25: Normal.
 
-## An electricity bill in slabs
+## Program: An electricity bill in slabs
 
 *Problem:* Read the units used. The first 100 units cost ₹5 each, the next 100 ₹7 each, and every unit above 200 ₹10. Print the bill.
 
@@ -138,7 +138,7 @@ Bill: 1700
 
 *Working for 250:* 100 × 5 = 500, 100 × 7 = 700, 50 × 10 = 500: 1700. Lines 5 and 7 start from 500 and 1200, the cost of the slabs already full.
 
-## The sum of the numbers that are not repeated
+## Program: The sum of the numbers that are not repeated
 
 *Problem:* Read three whole numbers and print the sum of those that appear only once (if all three are equal, the sum is 0).
 
@@ -202,9 +202,13 @@ Line 4 must come first: with 5, 5, 5, `a == b` is also true, and line 6 would gi
 
 *The inputs 1, −3, 2 (d = 1), 1, 2, 1 (d = 0) and 1, 1, 1 (d = −3), with what quadratic.py prints for each.*
 
-## Beyond the syllabus: the quadratic with complex roots
+## Beyond: The quadratic with complex roots
 
 The book's quadratic.py prints "No real roots" when `d` is negative. Mathematics (Class XI, complex numbers) says there are two roots then too, of the form p ± qi. Python's `complex` type (section 7.3) can print them: Python writes the imaginary unit as `j`, as engineers do. The square root of a negative `d` is the imaginary number √(−d) times j.
+
+![The quadratic with complex roots: flowchart](../../assets/images/ch09/c09-ast-complexroots-path.png){ width="420" }
+
+*The quadratic with complex roots. The orange path is the input 1, 2, 5; the boxes are numbered in the order of the program.*
 
 ```python
 a = float(input("a: "))
@@ -236,4 +240,4 @@ For x² + 2x + 5: d = 4 − 20 = −16, √16 = 4, so the roots are (−2 ± 4j)
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

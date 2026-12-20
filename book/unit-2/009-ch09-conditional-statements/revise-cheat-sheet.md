@@ -12,7 +12,7 @@
 | Conditional | `if`: a condition chooses (selection) |
 | Iterative | `while`, `for`: a loop (Chapter 10) |
 
-**Compound statement**: a header ending in a **colon** + its block.
+**Simple statement**: one line (`total = 2 * p`, `print(total)`). **Compound statement**: a header ending in a **colon** + its block.
 
 ## Blocks (9.2)
 
@@ -93,7 +93,7 @@ else:
 B
 ```
 
-Only the **first true** condition's block runs; the rest are not asked. **Narrowest condition first**. Many `elif`s, at most one `else`, last. Two `if`s: both can run.
+Only the **first true** condition's block runs; the rest are not asked. **Narrowest condition first**. Many `elif`s, at most one `else`, last. Two `if`s: both can run. `else if` on one line: SyntaxError; write `elif`.
 
 ## Nested if (9.6)
 
@@ -147,6 +147,7 @@ True
 | Leap year | `y % 400`, then `% 100`, then `% 4` |
 | Sort 3 | swap if `a > b`; `b > c`; `a > b` again |
 | Menu | one chain on the choice; `else`: "Not a choice" |
+| Typed decimals | `float(input())`: `int("4.5")` is a ValueError |
 
 **Five habits**: an `else` for the unexpected; nest ≤ 2 deep; name long conditions; decide a value, print once; test every branch and boundary.
 

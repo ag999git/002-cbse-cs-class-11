@@ -67,4 +67,4 @@ Both print the same for every choice (run here for 1, 2, 3 and 7): 2 → `Subtra
 
 ---
 
-*Every output on this page was made by running Python 3.12.7.*
+*Every output on this page was made by running Python 3.12.0.*

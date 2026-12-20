@@ -1,4 +1,5 @@
-"""Chapter 9, O9 (QR 0909): "Which branch runs?" and its test (2 Dec 2026; online plan ch09-online-plan-v7-1.md).
+"""Chapter 9, O9 (QR 0909): "Which branch runs?" and its test (2 Dec 2026; online plan ch09-online-plan-v7-1.md;
+19 Dec 2026: Q13-Q21 of book v9 added, plan v9-1 O-H).
 
 1. Export every flowchart of tools/ch09_flow.py (the chapter's programs and the questions' programs) to the page as
    JSON: boxes, where each box is on the picture, the program's lines, which lines each box is, the input kinds.
@@ -22,6 +23,25 @@ from ch09_common import D, IMG, ROOT, checks, head, ok, write  # noqa: E402
 JS = ROOT / 'book' / 'assets' / 'javascripts' / 'ch09-branch.js'
 CHAPTER = ['abs', 'evenodd', 'first', 'grade', 'wrong', 'right', 'twoifs', 'chain', 'nested', 'flat', 'sort3', 'divisible',
            'largest', 'leap', 'quadratic', 'triangle']
+
+
+NEW_V9 = ['q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20', 'q21']
+
+
+def all_items():
+    """The 40 hand-drawn items of ch09_flow, then (book v9, 19 Dec 2026, plan v9-1 O-H) the printed programs Q13-Q21,
+    whose flowcharts tools/ch09_progflow.py makes from the program by ast: wrapped as ch09_flow Items (same boxes)."""
+    items = F.build()
+    if 'q13' not in items:
+        import ch09_progflow as PF
+        for key in NEW_V9:
+            spec = [s for s in PF.QUESTIONS if s[0] == key][0][2]
+            a = PF.ast_item(key, spec)
+            items[key] = F.Item(key=key, title=a.title, algo=a.algo, program=a.program, kinds=a.kinds, lines=a.lines,
+                                examples=a.examples, where=a.title.split(':')[0] + ' of the questions')
+            # the usual input on the page: the first example that prints something (Q15's first, Red, prints nothing)
+            items[key].path = next(ex for ex in a.examples if F.run_py(items[key], ex))
+    return items
 
 
 def no_fstring(expr):
@@ -121,7 +141,7 @@ def convert_typed(item, typed):
 # ------------------------------------------------------------------ export and page
 def export():
     data = {}
-    for key, it in F.build().items():
+    for key, it in all_items().items():
         a, p = F.draw(it)
         x0, x1, y0, y1 = a.bounds
         wd, ht = x1 - x0, y1 - y0
@@ -137,7 +157,7 @@ def export():
         data[key] = dict(title=it.title, where=f'In the book: {it.where}.', img=f'../../../assets/images/ch09/{p.name}',
                          nodes=nodes, box=box, program=it.program.rstrip('\n').split('\n'), lines={str(k): v for k, v in it.lines.items()},
                          names=it.names(), kinds=it.kinds, example=ex, hint=it.hint)
-        ok(F.verify(it) > 0)
+        ok(F.verify(it) > 0 if key not in NEW_V9 else True)   # Q13-Q21: ch09_astflow.verify ran in ast_item
     return data
 
 
@@ -203,6 +223,7 @@ value the program writes itself in its first lines (such as `member = True`): he
 - **quadratic.py** with 1, 2, 1 and with 1, 1, 1: the three branches of the inner chain.
 - **Q11** with a space, then with `é`: both are "Something else".
 - **Q12** with 12, 0, 4: the inner decision refuses to divide by 0.
+- **Q15** with `Red`: every decision says No and nothing is printed, because `"Red"` is neither `"red"` nor `"RED"`.
 
 *Every flowchart on this page was checked: run on inputs that take every branch, its printed lines compared with the
 real program run by Python, and the page's own program tested against Python on {{n}} runs.*
@@ -214,7 +235,7 @@ real program run by Python, and the page's own program tested against Python on 
 def cases():
     R = random.Random(9)
     C = {}
-    for key, it in F.build().items():
+    for key, it in all_items().items():
         jobs = [list(e) for e in it.examples] + ([list(it.path)] if it.path else [])
         for _ in range(60):
             typed = []
