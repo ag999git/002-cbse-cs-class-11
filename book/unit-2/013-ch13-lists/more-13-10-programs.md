@@ -1,10 +1,10 @@
 # Online for 13.10: programs with lists
 
-*Chapter 13 · section 13.10. The flowcharts of the five programs of the section; more programs, each with its flowchart and runs; and NCERT's programming problems answered without user-defined functions.*
+*Chapter 13 · section 13.10. The flowcharts of the five programs of the section and of the menu program; NCERT's menu-driven program in full; more programs, each with its flowchart and runs; and how Java and C keep arrays.*
 
 **How the programs read a list.** The programs below that read numbers start with the four lines of `sales_line.py` (section 13.9): read the line, start an empty list, and for each word of the line append its `int()`. Programs that read words use `input(...).split()` alone.
 
-## The five programs of section 13.10
+## Flowcharts: the five programs of this section and the menu program
 
 Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -221,197 +221,242 @@ Negative: [-2, -3]
 
 **Answer.** Two lists built in one loop; `elif` leaves 0 out of both.
 
-## More programs
+### A menu-driven program (13.10, `menu.py`) {#menu-print}
 
-Each is a pattern of the chapter: "the largest so far", "start empty, loop, append", or a loop over the positions. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
+*In the book: section 13.10.* Keep a list and offer a menu of four choices (add, remove, show, exit) until the user chooses to exit.
 
-### The second largest number {#second}
+![Flowchart of A menu-driven program (13.10, menu.py): the path of "1", "25", "1", "40", "2", "25", "3", "4" in orange](../../assets/images/ch13/c13-web-menu-print-path.png){ width="480" }
 
-*Online.* Read numbers typed on one line (at least two) and print the largest and the second largest, with one loop.
-
-![Flowchart of The second largest number: the path of "12 7 15 9 15 4" in orange](../../assets/images/ch13/c13-web-second-path.png){ width="480" }
-
-*The orange path is the run with the input "12 7 15 9 15 4".*
+*The orange path is the run with the input "1", "25", "1", "40", "2", "25", "3", "4".*
 
 ```text
- 1  line = input("Numbers: ")
- 2  nums = []
- 3  for w in line.split():
- 4      nums.append(int(w))
- 5  big = max(nums[0], nums[1])
- 6  second = min(nums[0], nums[1])
- 7  for n in nums[2:]:
- 8      if n > big:
- 9          second = big
-10          big = n
-11      elif n > second:
-12          second = n
-13  print("Largest:", big, "Second largest:", second)
+ 1  # 1 add, 2 remove, 3 show, 4 exit
+ 2  L = []
+ 3  while True:
+ 4      ch = input("Choice (1-4): ")
+ 5      if ch == "1":
+ 6          L.append(int(input("Item: ")))
+ 7      elif ch == "2":
+ 8          L.remove(int(input("Value: ")))
+ 9      elif ch == "3":
+10          print(L)
+11      elif ch == "4":
+12          break
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | Input line | 1: `line = input("Numbers: ")` |
-| 3 | nums = [] | 2: `nums = []` |
-| 4 | Take the items of line.split() | 3: `for w in line.split():` |
-| 5 | An item left? | 3: `for w in line.split():` |
-| 6 | w = the next item | 3: `for w in line.split():` |
-| 7 | nums.append(int(w)) | 4: `nums.append(int(w))` |
-| 8 | big = max(nums[0], nums[1]) second = min(nums[0], nums[1]) | 5: `big = max(nums[0], nums[1])`; 6: `second = min(nums[0], nums[1])` |
-| 9 | Take the items of nums[2:] | 7: `for n in nums[2:]:` |
-| 10 | An item left? | 7: `for n in nums[2:]:` |
-| 11 | n = the next item | 7: `for n in nums[2:]:` |
-| 12 | n > big? | 8: `if n > big:` |
-| 13 | second = big big = n | 9: `second = big`; 10: `big = n` |
-| 14 | n > second? | 11: `elif n > second:` |
-| 15 | second = n | 12: `second = n` |
-| 16 | Print "Largest:", big, "Second largest:", second | 13: `print("Largest:", big, "Second largest:", second)` |
+| 2 | L = [] | 2: `L = []` |
+| 3 | Input ch | 4: `ch = input("Choice (1-4): ")` |
+| 4 | ch == "1"? | 5: `if ch == "1":` |
+| 5 | Input number | 6: `L.append(int(input("Item: ")))` |
+| 6 | L.append(number) | 6: `L.append(int(input("Item: ")))` |
+| 7 | ch == "2"? | 7: `elif ch == "2":` |
+| 8 | Input number | 8: `L.remove(int(input("Value: ")))` |
+| 9 | L.remove(number) | 8: `L.remove(int(input("Value: ")))` |
+| 10 | ch == "3"? | 9: `elif ch == "3":` |
+| 11 | Print L | 10: `print(L)` |
+| 12 | ch == "4"? | 11: `elif ch == "4":` |
+| – | The arrow back to box 3 (no box: there is no test) | 3: `while True:` |
 
-*The screen for "12 7 15 9 15 4":*
+*Box note:* the line `nums.append(int(input(...)))` is drawn as two boxes: the input, which the flowchart calls `number`, then `nums.append(number)`.
+
+*The screen for "1", "25", "1", "40", "2", "25", "3", "4":*
 
 ```text
-Numbers: 12 7 15 9 15 4
-Largest: 15 Second largest: 15
+Choice (1-4): 1
+Item: 25
+Choice (1-4): 1
+Item: 40
+Choice (1-4): 2
+Value: 25
+Choice (1-4): 3
+[40]
+Choice (1-4): 4
 ```
 
-**Answer.** `big` and `second` start from the first **two** numbers, the larger in `big`. For 9, 3, 5 the second largest is 5.
+**Answer.** `while True` has no test: the arrow back goes straight to the input box, and the only way out is the `break` of choice 4. A choice that is not 1 to 4 matches no branch, so nothing happens and the loop asks again.
 
-*Other inputs:* "9 3 5" → `Largest: 9 Second largest: 5`; "3 9" → `Largest: 9 Second largest: 3`.
+*Other inputs:* "3", "5", "4" → `[]`.
 
-### The second largest, the trap {#second-wrong}
+## In NCERT: The full menu-driven program
 
-*Online, the common mistake.* The second largest, **with the common mistake**: `big` and `second` both start at the first number.
+NCERT's chapter on lists ends with its Program 9-3: a menu of **ten choices**, nine operations on one list and *Exit*. Here it is in this book's way: the choice is kept as a string (`"1"`), a number is read with `int(input())`, a list of numbers typed on one line is read with `split()` (section 13.9; NCERT uses `eval()`, which this book never does), and a position is checked before it is used. The shape is the one of `menu.py`: `while True`, one `if` or `elif` for each choice, and `break` for *Exit*.
 
-![Flowchart of The second largest, the trap: the path of "9 3 5" in orange](../../assets/images/ch13/c13-web-second-wrong-path.png){ width="480" }
+### NCERT's menu program, all ten choices {#ncert-menu}
 
-*The orange path is the run with the input "9 3 5".*
+*In NCERT, Program 9-3 in this book's way.* Keep a list of numbers and offer a menu of ten choices: append a number, insert one at a position, append a list typed on one line, change the number at a position, delete by position, delete by value, sort up, sort down, show the list, and exit.
 
-```text
- 1  line = input("Numbers: ")
- 2  nums = []
- 3  for w in line.split():
- 4      nums.append(int(w))
- 5  big = nums[0]
- 6  second = nums[0]
- 7  for n in nums[1:]:
- 8      if n > big:
- 9          second = big
-10          big = n
-11      elif n > second:
-12          second = n
-13  print("Second largest:", second)
-```
+![Flowchart of NCERT's menu program, all ten choices: the path of "1", "40", "2", "5", "0", "3", "7 8", "4", "1", "25", "5", "9", "6", "30", "7", "8", "9", "10" in orange](../../assets/images/ch13/c13-web-ncert-menu-path.png){ width="800" }
 
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input line | 1: `line = input("Numbers: ")` |
-| 3 | nums = [] | 2: `nums = []` |
-| 4 | Take the items of line.split() | 3: `for w in line.split():` |
-| 5 | An item left? | 3: `for w in line.split():` |
-| 6 | w = the next item | 3: `for w in line.split():` |
-| 7 | nums.append(int(w)) | 4: `nums.append(int(w))` |
-| 8 | big = nums[0] second = nums[0] | 5: `big = nums[0]`; 6: `second = nums[0]` |
-| 9 | Take the items of nums[1:] | 7: `for n in nums[1:]:` |
-| 10 | An item left? | 7: `for n in nums[1:]:` |
-| 11 | n = the next item | 7: `for n in nums[1:]:` |
-| 12 | n > big? | 8: `if n > big:` |
-| 13 | second = big big = n | 9: `second = big`; 10: `big = n` |
-| 14 | n > second? | 11: `elif n > second:` |
-| 15 | second = n | 12: `second = n` |
-| 16 | Print "Second largest:", second | 13: `print("Second largest:", second)` |
-
-*The screen for "9 3 5":*
+*The orange path is the run with the input "1", "40", "2", "5", "0", "3", "7 8", "4", "1", "25", "5", "9", "6", "30", "7", "8", "9", "10".*
 
 ```text
-Numbers: 9 3 5
-Second largest: 9
-```
-
-**Answer.** For 9, 3, 5 it prints 9: `second` starts at 9, and no later number is greater than 9, so it never changes. A second largest equal to the largest is wrong whenever the largest comes first.
-
-*Other inputs:* "3 9 5" → `Second largest: 5`.
-
-### Remove the repeated items of a list {#repeated}
-
-*Online, ncert problem 6.* Read items typed on one line and print the list with every repeated item removed (the first copy kept).
-
-![Flowchart of Remove the repeated items of a list: the path of "M L M S M L" in orange](../../assets/images/ch13/c13-web-repeated-path.png){ width="480" }
-
-*The orange path is the run with the input "M L M S M L".*
-
-```text
- 1  items = input("Items: ").split()
- 2  seen = []
- 3  for s in items:
- 4      if s not in seen:
- 5          seen.append(s)
- 6  print(seen)
+ 1  nums = [10, 20, 30]
+ 2  while True:
+ 3      print("1 Append  2 Insert  3 Extend  4 Change  5 Delete at")
+ 4      print("6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit")
+ 5      ch = input("Choice (1-10): ")
+ 6      if ch == "1":
+ 7          nums.append(int(input("Number: ")))
+ 8      elif ch == "2":
+ 9          x = int(input("Number: "))
+10          pos = int(input("Position: "))
+11          nums.insert(pos, x)
+12      elif ch == "3":
+13          for w in input("Numbers: ").split():
+14              nums.append(int(w))
+15      elif ch == "4":
+16          pos = int(input("Position: "))
+17          if 0 <= pos < len(nums):
+18              x = int(input("New number: "))
+19              nums[pos] = x
+20          else:
+21              print("No item at position", pos)
+22      elif ch == "5":
+23          pos = int(input("Position: "))
+24          if 0 <= pos < len(nums):
+25              print("Deleted", nums.pop(pos))
+26          else:
+27              print("No item at position", pos)
+28      elif ch == "6":
+29          x = int(input("Number: "))
+30          if x in nums:
+31              nums.remove(x)
+32          else:
+33              print(x, "is not in the list")
+34      elif ch == "7":
+35          nums.sort()
+36      elif ch == "8":
+37          nums.sort(reverse=True)
+38      elif ch == "9":
+39          print(nums)
+40      elif ch == "10":
+41          break
+42      else:
+43          print("Choose 1 to 10")
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | Input items | 1: `items = input("Items: ").split()` |
-| 3 | items = items.split() seen = [] | 1: `items = input("Items: ").split()`; 2: `seen = []` |
-| 4 | Take the items of items | 3: `for s in items:` |
-| 5 | An item left? | 3: `for s in items:` |
-| 6 | s = the next item | 3: `for s in items:` |
-| 7 | s not in seen? | 4: `if s not in seen:` |
-| 8 | seen.append(s) | 5: `seen.append(s)` |
-| 9 | Print seen | 6: `print(seen)` |
+| 2 | nums = [10, 20, 30] | 1: `nums = [10, 20, 30]` |
+| 3 | Print "1 Append 2 Insert 3 Extend 4 Change 5 Delete at" | 3: `print("1 Append  2 Insert  3 Extend  4 Change  5 Delete at")` |
+| 4 | Print "6 Delete value 7 Sort up 8 Sort down 9 Show 10 Exit" | 4: `print("6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit")` |
+| 5 | Input ch | 5: `ch = input("Choice (1-10): ")` |
+| 6 | ch == "1"? | 6: `if ch == "1":` |
+| 7 | Input number | 7: `nums.append(int(input("Number: ")))` |
+| 8 | nums.append(number) | 7: `nums.append(int(input("Number: ")))` |
+| 9 | ch == "2"? | 8: `elif ch == "2":` |
+| 10 | Input x, pos | 9: `x = int(input("Number: "))`; 10: `pos = int(input("Position: "))` |
+| 11 | nums.insert(pos, x) | 11: `nums.insert(pos, x)` |
+| 12 | ch == "3"? | 12: `elif ch == "3":` |
+| 13 | Input line | 13: `for w in input("Numbers: ").split():` |
+| 14 | Take the items of line.split() | 13: `for w in input("Numbers: ").split():` |
+| 15 | An item left? | 13: `for w in input("Numbers: ").split():` |
+| 16 | w = the next item | 13: `for w in input("Numbers: ").split():` |
+| 17 | nums.append(int(w)) | 14: `nums.append(int(w))` |
+| 18 | ch == "4"? | 15: `elif ch == "4":` |
+| 19 | Input pos | 16: `pos = int(input("Position: "))` |
+| 20 | 0 ≤ pos < len(nums)? | 17: `if 0 <= pos < len(nums):` |
+| 21 | Input x | 18: `x = int(input("New number: "))` |
+| 22 | nums[pos] = x | 19: `nums[pos] = x` |
+| 23 | Print "No item at position", pos | 21: `print("No item at position", pos)` |
+| 24 | ch == "5"? | 22: `elif ch == "5":` |
+| 25 | Input pos | 23: `pos = int(input("Position: "))` |
+| 26 | 0 ≤ pos < len(nums)? | 24: `if 0 <= pos < len(nums):` |
+| 27 | Print "Deleted", nums.pop(pos) | 25: `print("Deleted", nums.pop(pos))` |
+| 28 | Print "No item at position", pos | 27: `print("No item at position", pos)` |
+| 29 | ch == "6"? | 28: `elif ch == "6":` |
+| 30 | Input x | 29: `x = int(input("Number: "))` |
+| 31 | x in nums? | 30: `if x in nums:` |
+| 32 | nums.remove(x) | 31: `nums.remove(x)` |
+| 33 | Print x, "is not in the list" | 33: `print(x, "is not in the list")` |
+| 34 | ch == "7"? | 34: `elif ch == "7":` |
+| 35 | nums.sort() | 35: `nums.sort()` |
+| 36 | ch == "8"? | 36: `elif ch == "8":` |
+| 37 | nums.sort(reverse=True) | 37: `nums.sort(reverse=True)` |
+| 38 | ch == "9"? | 38: `elif ch == "9":` |
+| 39 | Print nums | 39: `print(nums)` |
+| 40 | ch == "10"? | 40: `elif ch == "10":` |
+| 41 | Print "Choose 1 to 10" | 43: `print("Choose 1 to 10")` |
+| – | The arrow back to box 3 (no box: there is no test) | 2: `while True:` |
 
-*The screen for "M L M S M L":*
+*Box note:* the line `nums.append(int(input(...)))` is drawn as two boxes: the input, which the flowchart calls `number`, then `nums.append(number)`.
 
-```text
-Items: M L M S M L
-['M', 'L', 'S']
-```
+*Box note:* the line `for w in input(...).split():` is drawn as an input box, which the flowchart calls `line`, then the loop over `line.split()`.
 
-**Answer.** The same pattern as Program 3: start empty, loop, append only what is not yet in `seen`.
-
-*Other inputs:* "S" → `['S']`.
-
-### Remove every copy of a value {#remove-all}
-
-*Online.* Read items typed on one line and a value; print the list without any copy of that value.
-
-![Flowchart of Remove every copy of a value: the path of "M L M S M", "M" in orange](../../assets/images/ch13/c13-web-remove-all-path.png){ width="480" }
-
-*The orange path is the run with the input "M L M S M", "M".*
-
-```text
- 1  items = input("Items: ").split()
- 2  x = input("Remove: ")
- 3  kept = []
- 4  for s in items:
- 5      if s != x:
- 6          kept.append(s)
- 7  print(kept)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input items | 1: `items = input("Items: ").split()` |
-| 3 | items = items.split() | 1: `items = input("Items: ").split()` |
-| 4 | Input x | 2: `x = input("Remove: ")` |
-| 5 | kept = [] | 3: `kept = []` |
-| 6 | Take the items of items | 4: `for s in items:` |
-| 7 | An item left? | 4: `for s in items:` |
-| 8 | s = the next item | 4: `for s in items:` |
-| 9 | s ≠ x? | 5: `if s != x:` |
-| 10 | kept.append(s) | 6: `kept.append(s)` |
-| 11 | Print kept | 7: `print(kept)` |
-
-*The screen for "M L M S M", "M":*
+*The screen for "1", "40", "2", "5", "0", "3", "7 8", "4", "1", "25", "5", "9", "6", "30", "7", "8", "9", "10":*
 
 ```text
-Items: M L M S M
-Remove: M
-['L', 'S']
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 1
+Number: 40
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 2
+Number: 5
+Position: 0
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 3
+Numbers: 7 8
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 4
+Position: 1
+New number: 25
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 5
+Position: 9
+No item at position 9
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 6
+Number: 30
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 7
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 8
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 9
+[40, 25, 20, 8, 7, 5]
+1 Append  2 Insert  3 Extend  4 Change  5 Delete at
+6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit
+Choice (1-10): 10
 ```
 
-**Answer.** A new list of the items to keep: never remove items from the list you are looping over (13.6).
+**Answer.** One `if` or `elif` for each choice, and `break` for choice 10. Choices 4 and 5 check the position first (13.2), choice 6 checks the value with `in` (13.5), because `remove()` of a value that is not there is a `ValueError`. The `else` catches any other choice, and the menu comes again.
 
-*Other inputs:* "M L", "XL" → `['M', 'L']`.
+*Other inputs:* "5", "9", "6", "99", "11", "9", "10" → `1 Append  2 Insert  3 Extend  4 Change  5 Delete at` / `6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit` / `No item at position 9` / `1 Append  2 Insert  3 Extend  4 Change  5 Delete at` / `6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit` / `99 is not in the list` / `1 Append  2 Insert  3 Extend  4 Change  5 Delete at` / `6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit` / `Choose 1 to 10` / `1 Append  2 Insert  3 Extend  4 Change  5 Delete at` / `6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit` / `[10, 20, 30]` / `1 Append  2 Insert  3 Extend  4 Change  5 Delete at` / `6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit`.
+
+## Practice: More programs
+
+Each is a pattern of the chapter: "the largest so far", "start empty, loop, append", or a loop over the positions; each with its flowchart, the path of one input in orange, and other inputs.
+
+**Now in the book.** These programs are printed as questions in Chapter 13, so they are not repeated here; each link opens its flowchart on the page of the program flowcharts.
+
+| Program | In the book |
+|---|---|
+| [The items at even positions](practice-flowcharts-of-the-programs.md#q17) | Q17 |
+| [The second largest number (and the trap of starting both at the first number)](practice-flowcharts-of-the-programs.md#q18) | Q18 |
+| [The median of a list (NCERT problem 5)](practice-flowcharts-of-the-programs.md#q19) | Q19 |
+| [Remove the repeated items of a list (NCERT problem 6)](practice-flowcharts-of-the-programs.md#q20) | Q20 |
+| [NCERT problem 7: insert an item at a position](practice-flowcharts-of-the-programs.md#q21) | Q21 |
+| [NCERT problem 8: delete an item by its position and by its value](practice-flowcharts-of-the-programs.md#q22) | Q22 |
+| [NCERT problem 9: reverse a list in place](practice-flowcharts-of-the-programs.md#q23) | Q23 |
+
+*The trace of Q18 (`second_largest.py`) for `[15, 7, 12, 9]`, made by running its steps:*
+
+| Step | `n` | `big` | `second` | What happens |
+|---|:-:|:-:|:-:|---|
+| Start | – | 15 | 7 | The larger of the first two is `big`, the other `second` |
+| Turn 1 | 12 | 15 | 12 | `12 > second`: `second` becomes 12 |
+| Turn 2 | 9 | 15 | 12 | Neither: nothing changes |
 
 ### Swap neighbours {#swap}
 
@@ -448,45 +493,6 @@ Items: A B C D E F
 **Answer.** `range(0, len(items) - 1, 2)` gives 0, 2, 4 …; the `- 1` keeps `i + 1` inside the list when the count is odd. `a, b = b, a` swaps two items in one line (Chapter 8).
 
 *Other inputs:* "A B C" → `['B', 'A', 'C']`.
-
-### The items at even positions {#even}
-
-*Online.* Read items typed on one line and print the items at the even positions 0, 2, 4 …
-
-![Flowchart of The items at even positions: the path of "A B C D E" in orange](../../assets/images/ch13/c13-web-even-path.png){ width="480" }
-
-*The orange path is the run with the input "A B C D E".*
-
-```text
- 1  items = input("Items: ").split()
- 2  even = []
- 3  for i in range(len(items)):
- 4      if i % 2 == 0:
- 5          even.append(items[i])
- 6  print(even)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input items | 1: `items = input("Items: ").split()` |
-| 3 | items = items.split() even = [] | 1: `items = input("Items: ").split()`; 2: `even = []` |
-| 4 | i = 0 | 3: `for i in range(len(items)):` |
-| 5 | i < len(items)? | 3: `for i in range(len(items)):` |
-| 6 | i % 2 == 0? | 4: `if i % 2 == 0:` |
-| 7 | even.append(items[i]) | 5: `even.append(items[i])` |
-| 8 | i = i + 1 | 3: `for i in range(len(items)):` |
-| 9 | Print even | 6: `print(even)` |
-
-*The screen for "A B C D E":*
-
-```text
-Items: A B C D E
-['A', 'C', 'E']
-```
-
-**Answer.** `range(0, len(items), 2)` would give the even positions directly; the program shows the test `i % 2 == 0`.
-
-*Other inputs:* "A" → `['A']`.
 
 ### Move the zeros to the end {#zeros}
 
@@ -541,6 +547,55 @@ Numbers: 3 0 5 0 2
 
 *Other inputs:* "0 0" → `[0, 0]`; "4 5" → `[4, 5]`.
 
+### The smallest number and its position {#smallest-pos}
+
+*Online.* Read numbers typed on one line and print the smallest with its position (the first, if it appears more than once).
+
+![Flowchart of The smallest number and its position: the path of "12 7 15 4 9 4" in orange](../../assets/images/ch13/c13-web-smallest-pos-path.png){ width="480" }
+
+*The orange path is the run with the input "12 7 15 4 9 4".*
+
+```text
+ 1  line = input("Numbers: ")
+ 2  nums = []
+ 3  for w in line.split():
+ 4      nums.append(int(w))
+ 5  small = nums[0]
+ 6  pos = 0
+ 7  for i in range(1, len(nums)):
+ 8      if nums[i] < small:
+ 9          small = nums[i]
+10          pos = i
+11  print("Smallest:", small, "at position", pos)
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | Input line | 1: `line = input("Numbers: ")` |
+| 3 | nums = [] | 2: `nums = []` |
+| 4 | Take the items of line.split() | 3: `for w in line.split():` |
+| 5 | An item left? | 3: `for w in line.split():` |
+| 6 | w = the next item | 3: `for w in line.split():` |
+| 7 | nums.append(int(w)) | 4: `nums.append(int(w))` |
+| 8 | small = nums[0] pos = 0 | 5: `small = nums[0]`; 6: `pos = 0` |
+| 9 | i = 1 | 7: `for i in range(1, len(nums)):` |
+| 10 | i < len(nums)? | 7: `for i in range(1, len(nums)):` |
+| 11 | nums[i] < small? | 8: `if nums[i] < small:` |
+| 12 | small = nums[i] pos = i | 9: `small = nums[i]`; 10: `pos = i` |
+| 13 | i = i + 1 | 7: `for i in range(1, len(nums)):` |
+| 14 | Print "Smallest:", small, "at position", pos | 11: `print("Smallest:", small, "at position", pos)` |
+
+*The screen for "12 7 15 4 9 4":*
+
+```text
+Numbers: 12 7 15 4 9 4
+Smallest: 4 at position 3
+```
+
+**Answer.** The loop runs over the positions from 1, because the position must be remembered; `<` keeps the first of two equal smallest numbers.
+
+*Other inputs:* "3" → `Smallest: 3 at position 0`.
+
 ### The numbers divisible by both M and N {#divisible}
 
 *Online.* Read numbers typed on one line, then M and N; print the numbers divisible by both M and N.
@@ -593,54 +648,48 @@ N: 2
 
 *Other inputs:* "5 7", "2", "3" → `[]`.
 
-### The smallest number and its position {#smallest-pos}
+### Remove every copy of a value {#remove-all}
 
-*Online.* Read numbers typed on one line and print the smallest with its position (the first, if it appears more than once).
+*Online.* Read items typed on one line and a value; print the list without any copy of that value.
 
-![Flowchart of The smallest number and its position: the path of "12 7 15 4 9 4" in orange](../../assets/images/ch13/c13-web-smallest-pos-path.png){ width="480" }
+![Flowchart of Remove every copy of a value: the path of "M L M S M", "M" in orange](../../assets/images/ch13/c13-web-remove-all-path.png){ width="480" }
 
-*The orange path is the run with the input "12 7 15 4 9 4".*
+*The orange path is the run with the input "M L M S M", "M".*
 
 ```text
- 1  line = input("Numbers: ")
- 2  nums = []
- 3  for w in line.split():
- 4      nums.append(int(w))
- 5  small = nums[0]
- 6  pos = 0
- 7  for i in range(1, len(nums)):
- 8      if nums[i] < small:
- 9          small = nums[i]
-10          pos = i
-11  print("Smallest:", small, "at position", pos)
+ 1  items = input("Items: ").split()
+ 2  x = input("Remove: ")
+ 3  kept = []
+ 4  for s in items:
+ 5      if s != x:
+ 6          kept.append(s)
+ 7  print(kept)
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | Input line | 1: `line = input("Numbers: ")` |
-| 3 | nums = [] | 2: `nums = []` |
-| 4 | Take the items of line.split() | 3: `for w in line.split():` |
-| 5 | An item left? | 3: `for w in line.split():` |
-| 6 | w = the next item | 3: `for w in line.split():` |
-| 7 | nums.append(int(w)) | 4: `nums.append(int(w))` |
-| 8 | small = nums[0] pos = 0 | 5: `small = nums[0]`; 6: `pos = 0` |
-| 9 | i = 1 | 7: `for i in range(1, len(nums)):` |
-| 10 | i < len(nums)? | 7: `for i in range(1, len(nums)):` |
-| 11 | nums[i] < small? | 8: `if nums[i] < small:` |
-| 12 | small = nums[i] pos = i | 9: `small = nums[i]`; 10: `pos = i` |
-| 13 | i = i + 1 | 7: `for i in range(1, len(nums)):` |
-| 14 | Print "Smallest:", small, "at position", pos | 11: `print("Smallest:", small, "at position", pos)` |
+| 2 | Input items | 1: `items = input("Items: ").split()` |
+| 3 | items = items.split() | 1: `items = input("Items: ").split()` |
+| 4 | Input x | 2: `x = input("Remove: ")` |
+| 5 | kept = [] | 3: `kept = []` |
+| 6 | Take the items of items | 4: `for s in items:` |
+| 7 | An item left? | 4: `for s in items:` |
+| 8 | s = the next item | 4: `for s in items:` |
+| 9 | s ≠ x? | 5: `if s != x:` |
+| 10 | kept.append(s) | 6: `kept.append(s)` |
+| 11 | Print kept | 7: `print(kept)` |
 
-*The screen for "12 7 15 4 9 4":*
+*The screen for "M L M S M", "M":*
 
 ```text
-Numbers: 12 7 15 4 9 4
-Smallest: 4 at position 3
+Items: M L M S M
+Remove: M
+['L', 'S']
 ```
 
-**Answer.** The loop runs over the positions from 1, because the position must be remembered; `<` keeps the first of two equal smallest numbers.
+**Answer.** A new list of the items to keep: never remove items from the list you are looping over (13.6).
 
-*Other inputs:* "3" → `Smallest: 3 at position 0`.
+*Other inputs:* "M L", "XL" → `['M', 'L']`.
 
 ### The smallest and largest by sorting {#by-sorting}
 
@@ -681,58 +730,11 @@ Smallest: 7 Largest: 15
 
 *Other inputs:* "5" → `Smallest: 5 Largest: 5`.
 
-### The median of a list {#median}
+### NCERT's programming problems 1 and 3
 
-*Online, ncert problem 5.* Read numbers typed on one line and print their median: the middle number when they are sorted, or the mean of the two middle numbers when there is an even count.
+NCERT's problems ask for user-defined functions, which are in the Class XII syllabus; here each is a program, in our words. Its problem 2 is Program 5 of the book (there with a list written in the program); problems 4 to 9 are printed in the book (the table above).
 
-![Flowchart of The median of a list: the path of "12 7 15 9 15 4 11" in orange](../../assets/images/ch13/c13-web-median-path.png){ width="480" }
-
-*The orange path is the run with the input "12 7 15 9 15 4 11".*
-
-```text
- 1  line = input("Numbers: ")
- 2  nums = []
- 3  for w in line.split():
- 4      nums.append(int(w))
- 5  nums.sort()
- 6  k = len(nums)
- 7  if k % 2 == 1:
- 8      median = nums[k // 2]
- 9  else:
-10      median = (nums[k // 2 - 1] + nums[k // 2]) / 2
-11  print("Median:", median)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input line | 1: `line = input("Numbers: ")` |
-| 3 | nums = [] | 2: `nums = []` |
-| 4 | Take the items of line.split() | 3: `for w in line.split():` |
-| 5 | An item left? | 3: `for w in line.split():` |
-| 6 | w = the next item | 3: `for w in line.split():` |
-| 7 | nums.append(int(w)) | 4: `nums.append(int(w))` |
-| 8 | nums.sort() k = len(nums) | 5: `nums.sort()`; 6: `k = len(nums)` |
-| 9 | k % 2 == 1? | 7: `if k % 2 == 1:` |
-| 10 | median = nums[k // 2] | 8: `median = nums[k // 2]` |
-| 11 | median = (nums[k // 2 - 1] + nums[k // 2]) / 2 | 10: `median = (nums[k // 2 - 1] + nums[k // 2]) / 2` |
-| 12 | Print "Median:", median | 11: `print("Median:", median)` |
-
-*The screen for "12 7 15 9 15 4 11":*
-
-```text
-Numbers: 12 7 15 9 15 4 11
-Median: 11
-```
-
-**Answer.** Sort first. With an odd count k, the middle position is `k // 2`; with an even count, the two middle positions are `k // 2 - 1` and `k // 2`. The mean of two numbers is a float, such as 10.5.
-
-*Other inputs:* "12 7 15 9" → `Median: 10.5`; "5" → `Median: 5`.
-
-## NCERT's programming problems
-
-NCERT's problems ask for user-defined functions, which are in the Class XII syllabus; here each is a program, in our words. Its problem 2 is Program 5 of the book (there with a list written in the program); problems 4 (the second largest), 5 (the median) and 6 (removing repeated items) are among the programs above. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
-
-### NCERT problem 1: how many times an item occurs {#ncert-1}
+#### NCERT problem 1: how many times an item occurs {#ncert-1}
 
 *Ncert problem 1, our words.* Read items typed on one line and an item; print how many times the item occurs in the list.
 
@@ -775,7 +777,7 @@ M occurs 3 times
 
 *Other inputs:* "M L", "XL" → `XL occurs 0 times`.
 
-### NCERT problem 3: the largest item, without `max()` {#ncert-3}
+#### NCERT problem 3: the largest item, without `max()` {#ncert-3}
 
 *Ncert problem 3, our words, without a function.* Read numbers typed on one line and print the largest, without `max()`.
 
@@ -822,162 +824,11 @@ Largest: 15
 
 *Other inputs:* "-4 -9" → `Largest: -4`.
 
-### NCERT problem 7: insert an item at a position {#ncert-7}
+## Compare: How Java and C keep arrays
 
-*Ncert problem 7, our words, without a function.* Read items typed on one line, a new item and a position; insert the item at that position.
-
-![Flowchart of NCERT problem 7: insert an item at a position: the path of "T-shirt Jeans Cap", "Belt", "1" in orange](../../assets/images/ch13/c13-web-ncert-7-path.png){ width="480" }
-
-*The orange path is the run with the input "T-shirt Jeans Cap", "Belt", "1".*
-
-```text
- 1  items = input("Items: ").split()
- 2  x = input("New item: ")
- 3  pos = int(input("Position: "))
- 4  items.insert(pos, x)
- 5  print(items)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input items | 1: `items = input("Items: ").split()` |
-| 3 | items = items.split() | 1: `items = input("Items: ").split()` |
-| 4 | Input x, pos | 2: `x = input("New item: ")`; 3: `pos = int(input("Position: "))` |
-| 5 | items.insert(pos, x) | 4: `items.insert(pos, x)` |
-| 6 | Print items | 5: `print(items)` |
-
-*The screen for "T-shirt Jeans Cap", "Belt", "1":*
-
-```text
-Items: T-shirt Jeans Cap
-New item: Belt
-Position: 1
-['T-shirt', 'Belt', 'Jeans', 'Cap']
-```
-
-**Answer.** `insert()` never gives an error: a position past the end adds the item at the end.
-
-*Other inputs:* "T-shirt Jeans", "Belt", "9" → `['T-shirt', 'Jeans', 'Belt']`.
-
-### NCERT problem 8(a): delete the item at a position {#ncert-8a}
-
-*Ncert problem 8(a), our words, without a function.* Read items typed on one line and a position; delete the item at that position, if there is one.
-
-![Flowchart of NCERT problem 8(a): delete the item at a position: the path of "T-shirt Jeans Cap", "1" in orange](../../assets/images/ch13/c13-web-ncert-8a-path.png){ width="480" }
-
-*The orange path is the run with the input "T-shirt Jeans Cap", "1".*
-
-```text
- 1  items = input("Items: ").split()
- 2  pos = int(input("Position to delete: "))
- 3  if 0 <= pos < len(items):
- 4      gone = items.pop(pos)
- 5      print("Deleted", gone, "->", items)
- 6  else:
- 7      print("No item at position", pos)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input items | 1: `items = input("Items: ").split()` |
-| 3 | items = items.split() | 1: `items = input("Items: ").split()` |
-| 4 | Input pos | 2: `pos = int(input("Position to delete: "))` |
-| 5 | 0 ≤ pos < len(items)? | 3: `if 0 <= pos < len(items):` |
-| 6 | gone = items.pop(pos) | 4: `gone = items.pop(pos)` |
-| 7 | Print "Deleted", gone, "->", items | 5: `print("Deleted", gone, "->", items)` |
-| 8 | Print "No item at position", pos | 7: `print("No item at position", pos)` |
-
-*The screen for "T-shirt Jeans Cap", "1":*
-
-```text
-Items: T-shirt Jeans Cap
-Position to delete: 1
-Deleted Jeans -> ['T-shirt', 'Cap']
-```
-
-**Answer.** The position is checked first (13.2); `pop()` gives back the item it removed.
-
-*Other inputs:* "T-shirt Jeans Cap", "3" → `No item at position 3`.
-
-### NCERT problem 8(b): delete an item by its value {#ncert-8b}
-
-*Ncert problem 8(b), our words, without a function.* Read items typed on one line and a value; delete the first item equal to it, if there is one.
-
-![Flowchart of NCERT problem 8(b): delete an item by its value: the path of "T-shirt Jeans Cap", "Jeans" in orange](../../assets/images/ch13/c13-web-ncert-8b-path.png){ width="480" }
-
-*The orange path is the run with the input "T-shirt Jeans Cap", "Jeans".*
-
-```text
- 1  items = input("Items: ").split()
- 2  x = input("Value to delete: ")
- 3  if x in items:
- 4      items.remove(x)
- 5      print(items)
- 6  else:
- 7      print(x, "is not in the list")
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input items | 1: `items = input("Items: ").split()` |
-| 3 | items = items.split() | 1: `items = input("Items: ").split()` |
-| 4 | Input x | 2: `x = input("Value to delete: ")` |
-| 5 | x in items? | 3: `if x in items:` |
-| 6 | items.remove(x) | 4: `items.remove(x)` |
-| 7 | Print items | 5: `print(items)` |
-| 8 | Print x, "is not in the list" | 7: `print(x, "is not in the list")` |
-
-*The screen for "T-shirt Jeans Cap", "Jeans":*
-
-```text
-Items: T-shirt Jeans Cap
-Value to delete: Jeans
-['T-shirt', 'Cap']
-```
-
-**Answer.** `in` is checked first, because `remove()` of a value that is not there is a `ValueError`.
-
-*Other inputs:* "T-shirt Jeans Cap", "Belt" → `Belt is not in the list`.
-
-### NCERT problem 9: reverse a list in place {#ncert-9}
-
-*Ncert problem 9, our words, without a function.* Read items typed on one line and reverse the list in place, without `reverse()` or a slice.
-
-![Flowchart of NCERT problem 9: reverse a list in place: the path of "A B C D E" in orange](../../assets/images/ch13/c13-web-ncert-9-path.png){ width="480" }
-
-*The orange path is the run with the input "A B C D E".*
-
-```text
- 1  items = input("Items: ").split()
- 2  i = 0
- 3  j = len(items) - 1
- 4  while i < j:
- 5      items[i], items[j] = items[j], items[i]
- 6      i = i + 1
- 7      j = j - 1
- 8  print(items)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input items | 1: `items = input("Items: ").split()` |
-| 3 | items = items.split() i = 0 j = len(items) - 1 | 1: `items = input("Items: ").split()`; 2: `i = 0`; 3: `j = len(items) - 1` |
-| 4 | i < j? | 4: `while i < j:` |
-| 5 | items[i], items[j] = items[j], items[i] i = i + 1 j = j - 1 | 5: `items[i], items[j] = items[j], items[i]`; 6: `i = i + 1`; 7: `j = j - 1` |
-| 6 | Print items | 8: `print(items)` |
-
-*The screen for "A B C D E":*
-
-```text
-Items: A B C D E
-['E', 'D', 'C', 'B', 'A']
-```
-
-**Answer.** Two positions move towards each other, swapping as they go; the loop stops when they meet, so a list of odd length keeps its middle item.
-
-*Other inputs:* "A B C D" → `['D', 'C', 'B', 'A']`; "A" → `['A']`.
+A Java or C **array** has a fixed size and one type for every item; Java's `ArrayList` grows like a list. The [Compare page](compare-lists-and-arrays.md) runs the same tasks in Python and Java (and says how C does them), side by side.
 
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -75,7 +75,12 @@ BOXES = [
                  ('Tell', '<code>count(x)</code> <code>index(x)</code> (ValueError if absent)')]),
         ('t', 'With <code>m = [4, 9, 4, 1]</code>:'),
         ('tab', values('m = [4, 9, 4, 1]', ['m.count(4)', 'm.index(4)', 'sorted(m)', 'max(m) + min(m)', 'm.pop()'])),
-        ('t', '<code>s = s.sort()</code> makes <code>s</code> <code>None</code>: write <code>s.sort()</code> alone.'),
+        ('tab', [('<code>L.pop(i)</code>', 'by position; gives back the item'),
+                 ('<code>L.remove(x)</code>', 'by value (the first); gives back <code>None</code>'),
+                 ('<code>del L[i]</code>', 'a statement: by position or slice; gives nothing')]),
+        ('t', '<code>L.sort()</code> changes <code>L</code> and gives <code>None</code>; <code>sorted(L)</code> gives a '
+              'new list and leaves <code>L</code> as it was. So <code>s = s.sort()</code> makes <code>s</code> '
+              '<code>None</code>: write <code>s.sort()</code> alone.'),
     ]),
     ('Nested lists (13.8) and split/join (13.9)', [
         ('t', 'With <code>T = [["Riya", 78], ["Aman", 85]]</code>:'),

@@ -264,7 +264,7 @@ plugins:
         'q/1309.md': 'unit-2/013-ch13-lists/more-13-8-nested-lists.md'
         'q/1310.md': 'unit-2/013-ch13-lists/more-13-9-string-to-list.md'
         'q/1311.md': 'unit-2/013-ch13-lists/more-13-10-programs.md'
-        'q/1312.md': 'unit-2/013-ch13-lists/practice-question-flowcharts.md'
+        'q/1312.md': 'unit-2/013-ch13-lists/practice-flowcharts-of-the-programs.md'
         'q/1313.md': 'unit-2/013-ch13-lists/practise-and-revise.md'
         'q/1401.md': 'unit-2/014-ch14-tuples/index.md'
         'q/1402.md': 'unit-2/014-ch14-tuples/more-14-1-tuples.md'
@@ -353,3 +353,4 @@ plugins:
         'unit-2/011-ch11-errors-and-debugging/more-11-5-11-6-reading-errors.md': 'unit-2/011-ch11-errors-and-debugging/more-11-6-reading-errors.md'
         'unit-2/011-ch11-errors-and-debugging/practice-question-flowcharts.md': 'unit-2/011-ch11-errors-and-debugging/practice-flowcharts-of-the-programs.md'
         'unit-2/012-ch12-strings/practice-question-flowcharts.md': 'unit-2/012-ch12-strings/practice-flowcharts-of-the-programs.md'
+        'unit-2/013-ch13-lists/practice-question-flowcharts.md': 'unit-2/013-ch13-lists/practice-flowcharts-of-the-programs.md'

@@ -1,6 +1,6 @@
 # Chapter 13: Lists: Find the error (20)
 
-*Chapter 13 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 13 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Each program stops with an error. Name the error, say why, and correct the program.
 
@@ -424,13 +424,13 @@ print(sum(nums))
 15
 ```
 
-**Q19.** *(E · 13.9)*
+**Q19.** *(M · 13.9)*
 
 ```python
-print("-".join([2026, 12]))
+print("-".join("2026", "12"))
 ```
 
-**Answer.** Python stops with `TypeError: sequence item 0: expected str instance, int found`. *Why:* `join()` needs strings.
+**Answer.** Python stops with `TypeError: str.join() takes exactly one argument (2 given)`. *Why:* `join()` takes one list of strings, not two strings.
 
 *Corrected:*
 

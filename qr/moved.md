@@ -19,3 +19,4 @@ The QR tool (`tools/qr_build.py`) makes each old address forward to the new page
 | `unit-2/011-ch11-errors-and-debugging/more-11-5-11-6-reading-errors.md` | `unit-2/011-ch11-errors-and-debugging/more-11-6-reading-errors.md` |
 | `unit-2/011-ch11-errors-and-debugging/practice-question-flowcharts.md` | `unit-2/011-ch11-errors-and-debugging/practice-flowcharts-of-the-programs.md` |
 | `unit-2/012-ch12-strings/practice-question-flowcharts.md` | `unit-2/012-ch12-strings/practice-flowcharts-of-the-programs.md` |
+| `unit-2/013-ch13-lists/practice-question-flowcharts.md` | `unit-2/013-ch13-lists/practice-flowcharts-of-the-programs.md` |

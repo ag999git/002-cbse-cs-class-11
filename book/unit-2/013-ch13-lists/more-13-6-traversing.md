@@ -2,7 +2,7 @@
 
 *Chapter 13 · section 13.6. The flowcharts of the section's programs, the removing-while-looping mistake line by line, and two right ways.*
 
-## The removing mistake, iteration by iteration
+## Explained: The removing mistake, iteration by iteration
 
 A `for` loop over a list keeps a hidden position: 0, then 1, then 2, and so on, until the position reaches the length of the list, **as the list is now**. Removing an item moves the later ones left, under the loop's feet.
 
@@ -14,7 +14,7 @@ A `for` loop over a list keeps a hidden position: 0, then 1, then 2, and so on, 
 
 The loop runs only three times on a list that had four items: at position 1 the first 0 is removed, the second 0 moves to position 1, and the loop goes on to position 2, the 7. Then position 3 is past the end of the three-item list, and the loop ends.
 
-## Three right ways
+## Explained: Three right ways
 
 **Loop over a copy.** `stock[:]` is a new list; the loop walks through the copy while `remove()` changes the original.
 
@@ -65,7 +65,7 @@ The loop runs only three times on a list that had four items: at position 1 the 
 [5, 7]
 ```
 
-## The flowcharts of this section's programs
+## Flowcharts: the six programs of this section
 
 Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -285,4 +285,4 @@ Item (Enter ends):
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

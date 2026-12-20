@@ -22,8 +22,9 @@ The online pages of Chapter 13 of *Computer Science with Python, CBSE Class XI*,
 | [List lab](see-it-list-lab.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 13.7 |
 | [Online for 13.8: the flowcharts, rows of different lengths](more-13-8-nested-lists.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 13.8 |
 | [Online for 13.9: the flowcharts, `split()` and `join()`, no `eval()`](more-13-9-string-to-list.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 13.9 |
-| [Online for 13.10: the flowcharts, eleven more programs, NCERT's problems](more-13-10-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 13.10 |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | questions |
+| [Online for 13.10: the flowcharts, NCERT's menu in full, more programs, arrays](more-13-10-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 13.10 |
+| [Flowcharts of the programs: the sections' and the questions'](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the twelve exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [About 250 questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
@@ -37,7 +38,7 @@ The online pages of Chapter 13 of *Computer Science with Python, CBSE Class XI*,
 
 | Online page | Tag | In the book |
 |---|---|---|
-| [Prefixes and suffixes, the menu program, NCERT's exercises](sometimes-asked-more-on-lists.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> | 13.2, 13.7, 13.10 |
+| [Prefixes and suffixes, NCERT's exercises 2 and 3](sometimes-asked-more-on-lists.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> | 13.2, 13.7, 13.10 |
 
 ## <span class="syl-head syl-head--further"></span>Further study (not in syllabus)
 
@@ -63,5 +64,5 @@ NCERT teaches lists in its chapter 9. This book adds `split()` and `join()` (ask
 | 9.5 Nested lists | 13.8 |
 | 9.6 Copying lists | 13.4 (and the online 13.4 page) |
 | 9.7 List as argument to a function | Further study page (user-defined functions are Class XII) |
-| 9.8 List manipulation (Program 9-3, the menu) | 13.10 and the Sometimes-asked page |
+| 9.8 List manipulation (Program 9-3, the menu) | 13.10 (in print with the ten choices; in full on the online 13.10 page) |
 | `split()` and `join()` (not in NCERT's list chapter) | 13.9 |

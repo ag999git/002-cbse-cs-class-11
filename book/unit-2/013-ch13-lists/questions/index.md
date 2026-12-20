@@ -1,6 +1,6 @@
 # Chapter 13: Lists: questions
 
-*Chapter 13 · Questions (online). 250 questions with answers, by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on [their own page](../practice-question-flowcharts.md). Every value, output and error message was made by running Python 3.12.7.*
+*Chapter 13 · Questions (online). 250 questions with answers, by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on [the page of the program flowcharts](../practice-flowcharts-of-the-programs.md). Every value, output and error message was made by running Python 3.12.0.*
 
 | Page | Questions |
 |---|:-:|

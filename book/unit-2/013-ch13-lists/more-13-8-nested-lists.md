@@ -2,7 +2,7 @@
 
 *Chapter 13 · section 13.8. The flowcharts of the section's programs, rows of different lengths on more lists, and a student's record, every position worked out.*
 
-## Positions in a table
+## Practice: Positions in a table
 
 The first position picks the row, the second the item in that row. A third position goes on into the item, if it is a string or a list: `marks[2][0][0]` is the first character of the name in row 2.
 
@@ -18,7 +18,7 @@ The first position picks the row, the second the item in that row. A third posit
 | `marks[3][0]` | error: `IndexError: list index out of range` |
 | `marks[0][3]` | error: `IndexError: list index out of range` |
 
-## Rows of different lengths
+## Explained: Rows of different lengths
 
 A loop `for x in row` takes each row's own length, so it works on any table.
 
@@ -70,7 +70,7 @@ S M L XL
 M
 ```
 
-## A student's record
+## Practice: A student's record
 
 NCERT's record of a student (its exercise 7, in our words): the name, the roll number, the marks of five subjects as a list, and the percentage.
 
@@ -87,7 +87,7 @@ NCERT's record of a student (its exercise 7, in our words): the name, the roll n
 
 `stRecord[0] = "Raghav"` changes the name in place; `stRecord[2][0] = 60` changes the first mark, inside the inner list.
 
-## The flowcharts of this section's programs
+## Flowcharts: the two programs of this section
 
 A loop inside a loop is drawn as one loop inside the other: the inner loop's arrow back stays inside the outer one. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -177,4 +177,4 @@ Sara 180
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

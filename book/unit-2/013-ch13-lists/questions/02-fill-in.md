@@ -1,6 +1,6 @@
 # Chapter 13: Lists: Fill in the blanks (30)
 
-*Chapter 13 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 13 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** The items of a list are written between ______ brackets. *(E · 13.1)*
 
@@ -110,7 +110,7 @@
 
 **Answer.** `ValueError`
 
-**Q28.** `[1, 2] + 3` stops the program with a ______. *(M · 13.5)*
+**Q28.** `[1, 2] * 2.0` stops the program with a ______. *(M · 13.5)*
 
 **Answer.** `TypeError`
 

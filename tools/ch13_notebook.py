@@ -34,7 +34,7 @@ PREDICT = [
     ('', '"Cap" in ["Caps", "Belt"]', 'False'),
     ('m = [4, 9, 4, 1]', 'sorted(m)', '[1, 4, 4, 9]'),
     ('m = [4, 9, 4, 1]', 'm.index(4)', '0'),
-    ('a = [1, 2]\nb = a\nb.append(3)', 'a', '[1, 2, 3]'),
+    ('a = [1, 2]\nb = a\nb[1] = 9', 'a', '[1, 9]'),
     ('', '"S,M,L".split(",")', "['S', 'M', 'L']"),
 ]
 
@@ -192,7 +192,7 @@ def main():
     n_checks = sum(f.count('check(') for _, _, f in WRITE) + sum(f.count('check(') for _, _, f, _ in FIX)
     ok(o.count('Right!') == len(PREDICT) and o.count('Correct') == n_checks and 'CELL-ERROR' not in o, o)
     o = run_cells([helper, 'show(1)', 'show(11)'])
-    ok("cart[1] -> 'Jeans'" in o and 'a -> [1, 2, 3]' in o, o)
+    ok("cart[1] -> 'Jeans'" in o and 'a -> [1, 9]' in o, o)
     cells = [cell('markdown', '# Notebook 13: Lists\n\n*Computer Science with Python, CBSE Class XI · Chapter 13.* Run '
                               'each cell with **Shift + Enter**. Part 1: predict what an expression gives, then check. '
                               'Part 2: write a position, a slice, a method or a short loop; the check under each cell '

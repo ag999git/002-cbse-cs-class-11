@@ -46,6 +46,70 @@ def fence_input(label):
     raise KeyError(label)
 
 
+def qblock(n):
+    """Book v8 (plan v7-1, O-E): the program of question Qn, found by its "**Qn.**" line, not by its label (v8 still
+    labels Q27's and Q28's programs "Q10" and "Q11", their numbers before v6). Gives (program, typed inputs)."""
+    part = MD.split(f'\n**Q{n}.**', 1)[1]
+    part = re.split(r'\n\*\*Q\d+\.\*\*', part, 1)[0]
+    m = re.search(r'```python \{([^}]*)\}\n(.*?)\n```', part, re.S)
+    assert m, f'Q{n} has no program'
+    inp = re.search(r'input=(.*?)(?: label=|$)', m.group(1))
+    return m.group(2) + '\n', (inp.group(1).split('|') if inp else [])
+
+
+def section_of(label):
+    """The section (13.x) in which the block labelled `label` is printed."""
+    for m in re.finditer(r'```python \{([^}]*)\}\n', MD):
+        if re.search(r'label=' + re.escape(label) + r'$', m.group(1)):
+            heads = re.findall(r'(?m)^## (13\.\d+) ', MD[:m.start()])
+            return heads[-1]
+    raise KeyError(label)
+
+
+# Book v8 (plan v7-1, O-E): the short programs of the sections, one idea each; their flowcharts on the 1312 page.
+DEMOS = [('Lists and their lengths', 'd-lengths'), ('list()', 'd-list'), ('Positions', 'd-positions'),
+         ('Slices', 'd-slices'), ('A new price', 'd-new-price'), ('del', 'd-del'), ('Two lists', 'd-two-lists'),
+         ('One list, two names', 'd-two-names'), ('A real copy', 'd-real-copy'), ('+= on a list', 'd-plus-equals'),
+         ('x = x + y on a list', 'd-x-plus-y'), ('Operators on lists', 'd-operators'),
+         ('sort() and sorted()', 'd-sort-sorted'), ('Rows and items', 'd-rows-items'),
+         ('Rows of different lengths', 'd-rows-lengths'), ('split() and join()', 'd-split-join')]
+
+# Book v8: NCERT's Program 9-3 (its chapter 9), ten choices, in this book's way: no eval(), the choice kept as a string,
+# a number read with int(input()), a position checked before it is used.
+NCERT_MENU = (
+    'nums = [10, 20, 30]\nwhile True:\n'
+    '    print("1 Append  2 Insert  3 Extend  4 Change  5 Delete at")\n'
+    '    print("6 Delete value  7 Sort up  8 Sort down  9 Show  10 Exit")\n'
+    '    ch = input("Choice (1-10): ")\n'
+    '    if ch == "1":\n        nums.append(int(input("Number: ")))\n'
+    '    elif ch == "2":\n        x = int(input("Number: "))\n        pos = int(input("Position: "))\n'
+    '        nums.insert(pos, x)\n'
+    '    elif ch == "3":\n        for w in input("Numbers: ").split():\n            nums.append(int(w))\n'
+    '    elif ch == "4":\n        pos = int(input("Position: "))\n        if 0 <= pos < len(nums):\n'
+    '            x = int(input("New number: "))\n            nums[pos] = x\n        else:\n            print("No item at position", pos)\n'
+    '    elif ch == "5":\n        pos = int(input("Position: "))\n        if 0 <= pos < len(nums):\n'
+    '            print("Deleted", nums.pop(pos))\n        else:\n            print("No item at position", pos)\n'
+    '    elif ch == "6":\n        x = int(input("Number: "))\n        if x in nums:\n            nums.remove(x)\n'
+    '        else:\n            print(x, "is not in the list")\n'
+    '    elif ch == "7":\n        nums.sort()\n'
+    '    elif ch == "8":\n        nums.sort(reverse=True)\n'
+    '    elif ch == "9":\n        print(nums)\n'
+    '    elif ch == "10":\n        break\n'
+    '    else:\n        print("Choose 1 to 10")\n')
+
+# Book v8: the questions with a program, under v8's numbers (plan v7-1, O-E): key, number, title, one more input
+QUESTIONS = [(5, 'three slices of one list', None), (6, 'append, insert, pop, remove, extend', None),
+             (7, 'a second name and a copy', None), (8, 'from the last item to the first, with the error', None),
+             (9, 'the numbers in both lists', ['1 2 3', '4 5']), (11, 'NCERT exercise 1: sort() and sorted()', None),
+             (12, 'append() of a count', None), (17, 'the items at even positions', None),
+             (18, 'the second largest', None), (19, 'the median', None), (20, 'remove the repeated items', None),
+             (21, 'insert at a position', ['Belt', '7']), (22, 'delete by position and by value', ['9', '8']),
+             (23, 'reverse a list in place', None), (24, 'how many times each word appears', ['a b a']),
+             (25, 'swap each multiple of 7 with the next number', None), (26, 'the numbers ending in 3', None),
+             (27, 'every position of a product code', ['TSH JNS', 'CAP']),
+             (28, 'the mean, and how many are greater', ['3', '10', '20', '30'])]
+
+
 def _is_input(node):
     return isinstance(node, ast.Call) and getattr(node.func, 'id', '') == 'input'
 
@@ -89,10 +153,55 @@ class Builder(F12.Builder):
             out.append(st)
         return out
 
+    def build(self):
+        """Chapter 10's build(); book v8 (the menu programs of 13.10): a `break` that leaves a decision to the right and
+        must cross the arrows of the branches above it is drawn with a hop, as Chapter 10 draws a crossing arrow back."""
+        tree = ast.parse(self.src)
+        S = self.new('start', 'Start', 0.0, 0.0)
+        body = self.seq(tree.body, 0.0, -0.34 - GAP)
+        assert not body.breaks and not body.conts
+        self.connect([F10.End(S.num)], body.entry, [])
+        T = self.new('stop', 'Stop', 0.0, body.bottom - GAP)
+        self.connect(body.ends, T.num, [])
+        for n, d in self.extra.items():
+            for k, v in d.items():
+                setattr(self.node(n), k, v)
+        for ed in self.edges:
+            pts = []
+            for p in ed.via:
+                if not pts or abs(pts[-1][0] - p[0]) > F10.EPS or abs(pts[-1][1] - p[1]) > F10.EPS:
+                    pts.append(p)
+            ed.via = pts
+        al = F10.Algo(name=self.name, title=self.name, nodes=self.nodes, edges=self.edges, tests=[])
+        al.check()
+        cr = al.crossings()
+        if cr:
+            for a, b, _ in cr:
+                for k in (a, b):
+                    if self.edges[k].out == 'right':
+                        self.edges[k].hop = True
+            cr = [c for c in al.crossings() if not (self.edges[c[0]].hop or self.edges[c[1]].hop)]
+        assert not cr, (self.name, cr)
+        return al
+
     def simple(self, st):
         if isinstance(st, ast.Expr) and isinstance(st.value, ast.Call) and isinstance(st.value.func, ast.Attribute):
             text = ast.get_source_segment(self.src, st)
             return ('process', F10.pretty(text), text, [st.lineno])
+        # book v8 (the += demo of 13.4): `a += [...]` stays as written: on a list it changes the list in place, which
+        # `a = a + [...]` (Chapter 10's way of drawing it) does not
+        if isinstance(st, ast.AugAssign):
+            text = ast.get_source_segment(self.src, st)
+            return ('process', F10.pretty(text), text, [st.lineno])
+        # book v8 (the del demo of 13.3, Q22): `del L[pos]` is one process box
+        if isinstance(st, ast.Delete):
+            text = ast.get_source_segment(self.src, st)
+            return ('process', F10.pretty(text), text, [st.lineno])
+        # book v8, Q11 (NCERT exercise 1): `sorted(L)` on a line of its own: it runs, its new list is not kept
+        if (isinstance(st, ast.Expr) and isinstance(st.value, ast.Call) and isinstance(st.value.func, ast.Name)
+                and st.value.func.id not in ('print', 'input')):
+            text = ast.get_source_segment(self.src, st)
+            return ('process', F10.pretty(text + ' (result not kept)'), text, [st.lineno])
         return super().simple(st)
 
     def loop_items(self, st, x, ytop):
@@ -253,54 +362,46 @@ def items():
             ('common.py', 'common', 'The items common to two lists (13.10, `common.py`)', []),
             ('two_lists.py', 'two-lists', 'Positive and negative numbers into two lists (13.10, `two_lists.py`)', [])):
         add(key, title, block(lab), [fence_input(lab)] + more, 'section 13.10', '13.10')
-    # ---------------- more programs (BM14), the median (BM6), NCERT's problems (O14)
-    add('second', 'The second largest number', MORE['second'], [['12 7 15 9 15 4'], ['9 3 5'], ['3 9']], 'online', '13.10')
-    add('second-wrong', 'The second largest, the trap', MORE['second-wrong'], [['9 3 5'], ['3 9 5']],
-        'online, the common mistake', '13.10')
-    add('repeated', 'Remove the repeated items of a list', MORE['repeated'], [['M L M S M L'], ['S']],
-        'online, NCERT problem 6', '13.10')
+    # ---------------- 13.10 (book v8): the printed menu program, and NCERT's ten-choice menu in full
+    add('menu-print', 'A menu-driven program (13.10, `menu.py`)', block('menu.py'),
+        [fence_input('menu.py'), ['3', '5', '4']], 'section 13.10', '13.10',
+        '`while True` has no test: the arrow back goes straight to the input box, and the only way out is the `break` of '
+        'choice 4. A choice that is not 1 to 4 matches no branch, so nothing happens and the loop asks again.')
+    add('ncert-menu', 'NCERT\'s menu program, all ten choices', NCERT_MENU,
+        [['1', '40', '2', '5', '0', '3', '7 8', '4', '1', '25', '5', '9', '6', '30', '7', '8', '9', '10'],
+         ['5', '9', '6', '99', '11', '9', '10']],
+        'NCERT Program 9-3, in this book\'s way', '13.10')
+    # ---------------- more programs (BM14), NCERT's problems (O14); book v8 prints the second largest (Q18), the
+    # median (Q19), the repeated items (Q20), the even positions (Q17) and NCERT problems 7-9 (Q21-Q23): not drawn here
     add('remove-all', 'Remove every copy of a value', MORE['remove-all'], [['M L M S M', 'M'], ['M L', 'XL']], 'online', '13.10')
     add('swap', 'Swap neighbours', MORE['swap'], [['A B C D E F'], ['A B C']], 'online', '13.10')
-    add('even', 'The items at even positions', MORE['even'], [['A B C D E'], ['A']], 'online', '13.10')
     add('zeros', 'Move the zeros to the end', MORE['zeros'], [['3 0 5 0 2'], ['0 0'], ['4 5']], 'online', '13.10')
     add('divisible', 'The numbers divisible by both M and N', MORE['divisible'], [['6 8 11 6 12 7 16', '6', '2'],
         ['5 7', '2', '3']], 'online', '13.10')
     add('smallest-pos', 'The smallest number and its position', MORE['smallest-pos'], [['12 7 15 4 9 4'], ['3']], 'online',
         '13.10')
     add('by-sorting', 'The smallest and largest by sorting', MORE['by-sorting'], [['12 7 15 9'], ['5']], 'online', '13.10')
-    add('median', 'The median of a list', MORE['median'], [['12 7 15 9 15 4 11'], ['12 7 15 9'], ['5']],
-        'online, NCERT problem 5', '13.10')
     add('ncert-1', 'NCERT problem 1: how many times an item occurs', MORE['ncert-1'], [['M L M S M', 'M'], ['M L', 'XL']],
         'NCERT problem 1, our words', '13.10')
     add('ncert-3', 'NCERT problem 3: the largest item, without `max()`', MORE['ncert-3'], [['12 7 15 9'], ['-4 -9']],
         'NCERT problem 3, our words, without a function', '13.10')
-    add('ncert-7', 'NCERT problem 7: insert an item at a position', MORE['ncert-7'], [['T-shirt Jeans Cap', 'Belt', '1'],
-        ['T-shirt Jeans', 'Belt', '9']], 'NCERT problem 7, our words, without a function', '13.10')
-    add('ncert-8a', 'NCERT problem 8(a): delete the item at a position', MORE['ncert-8a'], [['T-shirt Jeans Cap', '1'],
-        ['T-shirt Jeans Cap', '3']], 'NCERT problem 8(a), our words, without a function', '13.10')
-    add('ncert-8b', 'NCERT problem 8(b): delete an item by its value', MORE['ncert-8b'], [['T-shirt Jeans Cap', 'Jeans'],
-        ['T-shirt Jeans Cap', 'Belt']], 'NCERT problem 8(b), our words, without a function', '13.10')
-    add('ncert-9', 'NCERT problem 9: reverse a list in place', MORE['ncert-9'], [['A B C D E'], ['A B C D'], ['A']],
-        'NCERT problem 9, our words, without a function', '13.10')
-    # ---------------- O16 and O18
+    # ---------------- O16 and O18 (book v8: one menu, NCERT's, on the 13.10 page; none on the Sometimes page)
     add('prefixes', 'Every prefix of a list', MORE['prefixes'], [['A B C']], 'online, Sometimes asked', 'S')
     add('suffixes', 'Every suffix of a list', MORE['suffixes'], [['A B C']], 'online, Sometimes asked', 'S')
-    add('menu', 'The menu program: every list operation', MORE['menu'],
-        [['1', 'Cap', '2', '0', 'Belt', '3', 'Jeans', '4', '5', '6'], ['3', 'Socks', '9', '5', '6']],
-        'online, Sometimes asked (NCERT Program 9-3, our words)', 'S')
     add('cubes', 'Numbers equal to the sum of the cubes of their digits', MORE['cubes'],
         [['67 153 311 96 370 4050 371 955 407'], ['10 20']], 'online, Challenge', 'C')
     add('rise', 'The longest run of rising sales', MORE['rise'], [['12 7 9 15 4 11 13 14'], ['9 8 7']],
         'online, Challenge', 'C')
-    # ---------------- the questions (O15)
-    for lab, title, more in (('Q5', 'Q5: three slices of one list', []),
-                             ('Q6', 'Q6: append, insert, pop, remove, extend', []),
-                             ('Q7', 'Q7: a second name and a copy', []),
-                             ('Q8', 'Q8: from the last item to the first, with the error', []),
-                             ('Q9', 'Q9: the numbers in both lists', [['1 2 3', '4 5']]),
-                             ('Q10', 'Q10: every position of a product code', [['TSH JNS', 'CAP']]),
-                             ('Q11', 'Q11: the mean, and how many are greater', [['3', '10', '20', '30']])):
-        add(lab.lower(), title, block(lab), [fence_input(lab)] + more, lab, 'Q')
+    # ---------------- book v8 (plan v7-1, O-E): the short programs of the sections, one straight column each
+    for lab, key in DEMOS:
+        sec = section_of(lab)
+        add(key, f'{lab} ({sec})', block(lab), [fence_input(lab)], f'section {sec}', sec)
+    # ---------------- the Check yourself question with a program (13.6 (1)), and the questions under v8's numbers
+    add('cy-double', 'Check yourself 13.6 (1): double every number in place',
+        'n = [3, 5, 8]\nfor i in range(len(n)):\n    n[i] = n[i] * 2\nprint(n)\n', [[]], 'Check yourself, 13.6', 'Q')
+    for n, title, more in QUESTIONS:
+        prog, typed = qblock(n)
+        add(f'q{n}', f'Q{n}: {title}', prog, [typed] + ([more] if more else []), f'Q{n}', 'Q')
     return ITEMS
 
 

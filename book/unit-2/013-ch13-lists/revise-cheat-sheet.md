@@ -103,7 +103,13 @@ With `m = [4, 9, 4, 1]`:
 | `max(m) + min(m)` | `10` |
 | `m.pop()` | `1` |
 
-`s = s.sort()` makes `s` `None`: write `s.sort()` alone.
+| | |
+|---|---|
+| `L.pop(i)` | by position; gives back the item |
+| `L.remove(x)` | by value (the first); gives back `None` |
+| `del L[i]` | a statement: by position or slice; gives nothing |
+
+`L.sort()` changes `L` and gives `None`; `sorted(L)` gives a new list and leaves `L` as it was. So `s = s.sort()` makes `s` `None`: write `s.sort()` alone.
 
 ## Nested lists (13.8) and split/join (13.9)
 

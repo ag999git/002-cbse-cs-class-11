@@ -38,3 +38,15 @@ sorted(L) and L.sort(),sorted() gives a new list; sort() changes L
 """S-M-L"".split(""-"")","['S', 'M', 'L']"
 """-"".join([1, 2])",TypeError: join() needs strings
 "T = [[""Riya"", 78], [""Aman"", 85]]; T[1][0]",'Aman'
+Exam Byte: L[len(L)],always IndexError: the last position is len(L) - 1; L[-len(L)] is the first item
+Exam Byte: a list of five zeros,"[0]  5; [0, 1]  2 has four items"
+Exam Byte: a while loop over L,"needs i = i + 1 inside, or it never ends; for moves by itself"
+Exam Byte: L.len(),AttributeError: len() is a function: write len(L)
+Exam Byte: find() on a list,"no such method: use index(), and test with in first"
+Exam Byte: x = del L[0],"SyntaxError: del is a statement; to keep the item, x = L.pop(0)"
+Exam Byte: len(marks) and len(marks[0]),"the rows, and the items of row 0; marks[1][2] is row 1, item 2"
+Exam Byte: a search with break,"stops at the first match, as index() does; without break it sees every item"
+"Exam Byte: max([""S"", ""M"", ""L""]), sum([""S"", ""M""])",'S' (by codes); sum() of strings is TypeError
+Exam Byte: the even positions of L,"range(0, len(L), 2), or the slice L[::2]; odd: range(1, len(L), 2), L[1::2]"
+Exam Byte: positions from last to first,"range(len(L) - 1, -1, -1): the stop -1 is never reached"
+"Exam Byte: ""a  b"".split() and .split("" "")","['a', 'b'] and ['a', '', 'b']: to read words, split()"

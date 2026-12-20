@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ch13_flow as F  # noqa: E402
-from ch13_common import checks, code, head, numbered, ok, screen, write  # noqa: E402
+from ch13_common import D, checks, code, head, numbered, ok, screen, write  # noqa: E402
 
 
 def box_table(it):
@@ -122,26 +122,84 @@ Q = [
 ]
 
 
+# Book v8 (plan v7-1, O-E): the answers written for the flowcharts (v5's Q10 and Q11 are now Q27 and Q28); the other
+# questions take the answer printed in the book
+RENUMBER = {'q10': 'q27', 'q11': 'q28'}
+CHART_ANSWERS = {RENUMBER.get(k, k): a for k, _, _, a in Q}
+
+# the programs of the sections drawn on their section pages (linked from here, not drawn twice)
+LINKED = [('position3', '13.2', 'more-13-2-positions-and-slices.md'), ('check-position', '13.2', 'more-13-2-positions-and-slices.md'),
+          ('by-item', '13.6', 'more-13-6-traversing.md'), ('by-position', '13.6', 'more-13-6-traversing.md'),
+          ('with-while', '13.6', 'more-13-6-traversing.md'), ('read-count', '13.6', 'more-13-6-traversing.md'),
+          ('read-until-empty', '13.6', 'more-13-6-traversing.md'), ('removing', '13.6', 'more-13-6-traversing.md'),
+          ('row-totals', '13.8', 'more-13-8-nested-lists.md'), ('print-table', '13.8', 'more-13-8-nested-lists.md'),
+          ('sales-line', '13.9', 'more-13-9-string-to-list.md'), ('longest', '13.9', 'more-13-9-string-to-list.md'),
+          ('stats', '13.10', 'more-13-10-programs.md'), ('search', '13.10', 'more-13-10-programs.md'),
+          ('frequency', '13.10', 'more-13-10-programs.md'), ('common', '13.10', 'more-13-10-programs.md'),
+          ('two-lists', '13.10', 'more-13-10-programs.md'), ('menu-print', '13.10', 'more-13-10-programs.md')]
+
+
+def printed_question(n):
+    """The question Qn as printed in the newest book version (rule 6.31: stated in full), its marks, and its answer."""
+    part = re.split(r'\n\*\*Q\d+\.\*\*', F.MD.split(f'\n**Q{n}.**', 1)[1], 1)[0]
+    first = part.strip().split('\n\n')[0]
+    m = re.match(r'(.*?) \[(\d)\]$', first.strip(), re.S)
+    ok(m, f'Q{n}')
+    ans = re.search(r'\*\*Answer\.\*\* (.*?)(?:\n\n|\n:::|\n\|\|\||$)', part, re.S)
+    ok(ans, f'Q{n} answer')
+    return m.group(1).strip(), m.group(2), ans.group(1).strip()
+
+
 def build():
     items = F.items()
-    t = head('Practice: the flowcharts of the questions', 'Practice, all sections',
-             'Every printed question of Chapter 13 that has a program, with its flowchart, the program matched to the '
-             'boxes, the answer and other inputs.')
+    t = head('Practice: the flowcharts of the programs', 'Practice, all sections',
+             'Every program of Chapter 13, in the sections and in the questions, with its flowchart, the program matched '
+             'to the boxes, the screen and what other inputs give.')
     t += ('**How to read each flowchart.** The boxes are numbered. The path of one input is drawn in thick orange; the pale '
           'boxes and arrows are the ones that input did not use. The table under each program says which box is which '
           'line. A `for` loop over a list is drawn as three boxes: *take the items*, *an item left?*, and *the next item*; '
           'a `for` over `range()` is drawn in its `while` form (Chapter 10). A method that changes the list, such as '
-          '`L.append(40)`, is one process box.\n\n'
-          '**Questions without a program.** The other Check yourself and Exam Corner questions of this chapter ask for a '
-          'value or an explanation (such as `cart[-1]` or "what is a nested list?"); they have no program to draw.\n\n')
-    t += '| Question | Where in the book |\n|---|---|\n' + ''.join(f'| [{items[k].title}](#{k}) | {lab} |\n'
-                                                                    for k, lab, _, _ in Q) + '\n'
-    for key, lab, question, answer in Q:
-        t += render(items[key], lab, question, answer)
+          '`L.append(40)`, is one process box, and so is `del L[i]`. Where two arrows must cross, one jumps over the other '
+          'with a small arc. When a program stops with an error, the orange path ends at the box whose line Python could '
+          'not carry out.\n\n')
+    t += ('## The programs of the sections\n\n**Sections 13.2, 13.6, 13.8, 13.9 and 13.10.** Their programs are drawn on '
+          'the page of their section; each link opens the flowchart.\n\n| Program | Where in the book |\n|---|---|\n'
+          + ''.join(f'| [{items[k].title}]({pg}#{k}) | Section {w} |\n' for k, w, pg in LINKED) + '\n')
+    t += ('**The short programs of 13.1 to 13.9.** These programs show one idea each, line after line, without a loop or a '
+          'decision, so each flowchart is one straight column; some stop with the error the section is about.\n\n'
+          '| Program | Where in the book |\n|---|---|\n'
+          + ''.join(f'| [{items[k].title}](#{k}) | Section {items[k].section} |\n' for _, k in F.DEMOS) + '\n')
+    for lab, k in F.DEMOS:
+        sec = items[k].section
+        t += render(items[k], f'Section {sec}', f'The program *{lab}*, as printed in section {sec}.', '', level='###')
+    t += ('## The programs of the questions\n\nEvery question with a program, under the numbers of the book, the Check '
+          'yourself question first. In the book their tag line says "flowchart online" where the question asks you to '
+          'write or correct a program. The other questions ask for a value or an explanation (such as `cart[-1]` or '
+          '"what is a nested list?"); they have no program to draw.\n\n')
+    keys = ['cy-double'] + [f'q{n}' for n, _, _ in F.QUESTIONS]
+    t += '| Question | Where in the book |\n|---|---|\n' + ''.join(
+        f'| [{items[k].title}](#{k}) | {"Check yourself, section 13.6" if k == "cy-double" else "Questions with answers"} |\n'
+        for k in keys) + '\n'
+    t += render(items['cy-double'], 'Check yourself 13.6 (1)',
+                'Write a loop that doubles every number in `n = [3, 5, 8]`, in the list itself.',
+                '`range(len(n))` gives the positions 0, 1 and 2, and `n[i] = n[i] * 2` gives each position a new value: '
+                '`n` becomes `[6, 10, 16]`. A loop `for x in n: x = x * 2` would change only the name `x`, not the list.',
+                level='###')
+    for n, _, _ in F.QUESTIONS:
+        q, marks, printed = printed_question(n)
+        t += render(items[f'q{n}'], f'Q{n} [{marks}]', q, CHART_ANSWERS.get(f'q{n}', printed), level='###')
     ok(F.run_py(items['q7'].program, [])[0] == '[9, 2, 3] [9, 2, 3] [1, 8, 3]\n')
-    ok(F.run_py(items['q11'].program, ['5', '60', '75', '40', '90', '85'])[0] == 'Mean: 70.0\nAbove the mean: 3\n')
+    ok(F.run_py(items['q28'].program, ['5', '60', '75', '40', '90', '85'])[0].endswith('Mean: 70.0\nAbove the mean: 3\n'))
     ok(F.run_py(items['q8'].program, [])[1] == 'IndexError: list index out of range')
-    write('practice-question-flowcharts.md', t)
+    ok(F.run_py(items['q18'].program, [])[0] == 'Second largest: 12\n')
+    ok(F.run_py(items['cy-double'].program, [])[0] == '[6, 10, 16]\n')
+    # every program of the book: 16 short programs, 18 linked from their section pages, 1 Check yourself, 19 questions
+    ok((len(F.DEMOS), len(LINKED), len(keys)) == (16, 18, 20), (len(F.DEMOS), len(LINKED), len(keys)))
+    write('practice-flowcharts-of-the-programs.md', t)
+    old = D / 'practice-question-flowcharts.md'
+    if old.exists():
+        old.unlink()
+        print('removed practice-question-flowcharts.md (it forwards: qr/moved.md)')
     print(checks[0], 'checks')
 
 

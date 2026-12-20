@@ -45,4 +45,16 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">&quot;S-M-L&quot;.split(&quot;-&quot;)</div><div class="b">[&#x27;S&#x27;, &#x27;M&#x27;, &#x27;L&#x27;]</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">&quot;-&quot;.join([1, 2])</div><div class="b">TypeError: join() needs strings</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">T = [[&quot;Riya&quot;, 78], [&quot;Aman&quot;, 85]]; T[1][0]</div><div class="b">&#x27;Aman&#x27;</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: L[len(L)]</div><div class="b">always IndexError: the last position is len(L) - 1; L[-len(L)] is the first item</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a list of five zeros</div><div class="b">[0]  5; [0, 1]  2 has four items</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a while loop over L</div><div class="b">needs i = i + 1 inside, or it never ends; for moves by itself</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: L.len()</div><div class="b">AttributeError: len() is a function: write len(L)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: find() on a list</div><div class="b">no such method: use index(), and test with in first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: x = del L[0]</div><div class="b">SyntaxError: del is a statement; to keep the item, x = L.pop(0)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: len(marks) and len(marks[0])</div><div class="b">the rows, and the items of row 0; marks[1][2] is row 1, item 2</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a search with break</div><div class="b">stops at the first match, as index() does; without break it sees every item</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: max([&quot;S&quot;, &quot;M&quot;, &quot;L&quot;]), sum([&quot;S&quot;, &quot;M&quot;])</div><div class="b">&#x27;S&#x27; (by codes); sum() of strings is TypeError</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the even positions of L</div><div class="b">range(0, len(L), 2), or the slice L[::2]; odd: range(1, len(L), 2), L[1::2]</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: positions from last to first</div><div class="b">range(len(L) - 1, -1, -1): the stop -1 is never reached</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;a  b&quot;.split() and .split(&quot; &quot;)</div><div class="b">[&#x27;a&#x27;, &#x27;b&#x27;] and [&#x27;a&#x27;, &#x27;&#x27;, &#x27;b&#x27;]: to read words, split()</div></div>
 </div>

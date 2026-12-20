@@ -2,9 +2,11 @@
 
 *Chapter 13 · section 13.7. Every function and method of the syllabus on more lists, with what each gives back; `insert()` at every kind of position; sorting strings; and two traps.*
 
-**Try any of them:** the interactive [List lab](see-it-list-lab.md) applies any method to a list of your choice and shows the list before and after, what came back, and any error.
+## See it: List lab
 
-## The functions on more lists
+The interactive [List lab](see-it-list-lab.md) applies any method to a list of your choice and shows the list before and after, what came back, and any error.
+
+## Practice: The functions on more lists
 
 None of them changes the list. `sum()` adds numbers only (and gives 0 for the empty list); `max()` and `min()` need at least one item.
 
@@ -25,9 +27,17 @@ None of them changes the list. `sum()` adds numbers only (and gives 0 for the em
 | `sum([])` | `0` |
 | `max([7])` | `7` |
 
-## Each method, step by step
+## Explained: Each method, step by step
 
-Each table starts from the list in its first line and shows the list after every line, and what the line gave back.
+Each table starts from the list in its first line and shows the list after every line, and what the line gave back. The two figures of section 13.7 come first, larger.
+
+![pop(2), remove(2) and del L[2] on the list [5, 2, 9, 2]: by position or by value, and what each gives back](../../assets/images/ch13/c13-pop-remove-del-v5-2.png){ width="720" }
+
+*By position or by value: `pop(2)` and `del L[2]` remove the item at position 2 (the 9); `remove(2)` removes the first item equal to 2. Only `pop()` gives the item back.*
+
+![r = s.sort() and t = sorted(s): one list sorted in place and None given back, against a new sorted list with s unchanged](../../assets/images/ch13/c13-sort-sorted-v5-2.png){ width="720" }
+
+*`s.sort()` sorts the one list in place and gives back `None`; `sorted(s)` leaves `s` as it was and gives back a new sorted list.*
 
 | Line | `c` after it | `r` after it |
 |---|---|---|
@@ -58,7 +68,7 @@ Each table starts from the list in its first line and shows the list after every
 
 `s.index(15, 3)` starts looking at position 3, so it finds the second 15, at position 4 (a second argument is sometimes asked). `pop(5)` on a two-item list is an `IndexError`.
 
-## `insert()` at every kind of position
+## Explained: `insert()` at every kind of position
 
 Each row starts from `L = ["a", "b", "c"]`. The new item goes **before** the item now at that position; a position past the end adds it at the end, and one before the start puts it first. `insert()` never gives an error for its position.
 
@@ -72,7 +82,7 @@ Each row starts from `L = ["a", "b", "c"]`. The new item goes **before** the ite
 | `L.insert(-3, "x")` | `['x', 'a', 'b', 'c']` |
 | `L.insert(-99, "x")` | `['x', 'a', 'b', 'c']` |
 
-## Sorting strings
+## Explained: Sorting strings
 
 Strings are sorted character by character by their codes (section 12.5): capitals before small letters, and digits before both. So the strings `"10"`, `"100"` and `"9"` sort as words, not as numbers: `"1"` comes before `"9"`. Turn them into numbers first to sort them as numbers.
 
@@ -84,6 +94,10 @@ Strings are sorted character by character by their codes (section 12.5): capital
 | `sorted(["b", "a"], reverse=True)` | `['b', 'a']` |
 | `sorted("Lists")` | `['L', 'i', 's', 's', 't']` |
 | `sorted([True, False, 1, 0])` | `[False, 0, True, 1]` |
+
+## Common mistakes: two traps of methods that give back `None`
+
+A method that changes the list in place (`append()`, `sort()`, `reverse()` and the others of section 13.7) gives back `None`. Using what it gives back as if it were the list is the trap in both programs below.
 
 !!! warning "Common mistake: thinking that `L1 == L1.reverse()` compares a list with its reverse"
 
@@ -128,4 +142,4 @@ With the right form: `[1, 3, 1] == [1, 3, 1][::-1]` is `True`.
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

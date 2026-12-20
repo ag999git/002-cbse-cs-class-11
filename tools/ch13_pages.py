@@ -27,6 +27,7 @@
 Every value, output and message is made by a fresh Python 3.12 (ch13_common.evals, screen, message_of, run).
 Run from the repository root:  python tools/ch13_pages.py"""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -131,8 +132,10 @@ PROBLEMS = {
                 'on up to the whole list.',
     'suffixes': 'Read items typed on one line and print every suffix: the whole list, then without the first item, and '
                 'so on down to the last item alone.',
-    'menu': 'Keep a cart and offer a menu of list operations (add, insert, remove, sort, show) until the user chooses to '
-            'end.',
+    'menu-print': 'Keep a list and offer a menu of four choices (add, remove, show, exit) until the user chooses to exit.',
+    'ncert-menu': 'Keep a list of numbers and offer a menu of ten choices: append a number, insert one at a position, '
+                  'append a list typed on one line, change the number at a position, delete by position, delete by '
+                  'value, sort up, sort down, show the list, and exit.',
     'cubes': 'Read numbers typed on one line and print those that are equal to the sum of the cubes of their digits.',
     'rise': 'Read a week\'s sales typed on one line and print the length of the longest run of days on which the sales '
             'went up, day after day.',
@@ -171,8 +174,9 @@ ANSWERS = {
                'of odd length keeps its middle item.',
     'prefixes': 'A prefix of length i is `items[:i]`, for i from 1 to the length.',
     'suffixes': 'A suffix from position i is `items[i:]`.',
-    'menu': 'The loop runs while the choice is not "6"; each choice is one branch. A choice that is not 1 to 6 gets a '
-            'message, and the menu comes again.',
+    'ncert-menu': 'One `if` or `elif` for each choice, and `break` for choice 10. Choices 4 and 5 check the position '
+                  'first (13.2), choice 6 checks the value with `in` (13.5), because `remove()` of a value that is not '
+                  'there is a `ValueError`. The `else` catches any other choice, and the menu comes again.',
     'cubes': 'The inner `while` takes the digits of `x` one by one: `d % 10` is the last digit, `d // 10` removes it '
              '(Chapter 10). 153 = 1 + 125 + 27.',
     'rise': '`run` counts the days of the current rise and goes back to 1 when the sales do not go up; `best` keeps the '
@@ -185,7 +189,7 @@ def page_131():
     t = head('Online for 13.1: lists', 'section 13.1',
              'Why one list beats many names, items of every type, `list()` from a string and a `range()`, what a typed '
              'string gives, and when a list counts as `False`.')
-    t += ('## One name instead of many\n\nThe book\'s cart had three items. Here are two more lists of the store, and what '
+    t += ('## Explained: One name instead of many\n\nThe book\'s cart had three items. Here are two more lists of the store, and what '
           'one name with `len()` and a loop does for each, however long the list is.\n\n')
     src = ('sizes = ["S", "M", "L", "XL"]\nprices = [499, 1299, 299, 349, 799]\nprint(len(sizes), len(prices))\n'
            'for p in prices:\n    print(p, end=" ")\nprint()\nprint("Total:", sum(prices))\n')
@@ -196,13 +200,13 @@ def page_131():
                         '["Cap", ["S", "M", "L"], 499][1]', 'len(["Cap", ["S", "M", "L"], 499])',
                         'type(["Cap", ["S", "M", "L"], 499][1])', '[1, 2, 3] == [3, 2, 1]', 'len([[]])'])
     ok(rs[4][1] == '3' and rs[6][1] == 'False' and rs[7][1] == '1')
-    t += ('## Items of any type\n\nThe items of one list may be of different types, even lists and `None`. A list inside '
+    t += ('## Explained: Items of any type\n\nThe items of one list may be of different types, even lists and `None`. A list inside '
           'a list counts as one item. **The order matters**: two lists with the same items in another order are not '
           'equal. And `[[]]` is not empty: it holds one item, the empty list.\n\n' + tb)
     tb, rs = table('', ['list("Cap")', 'list("12 5")', 'list("")', 'list(range(5))', 'list(range(2, 11, 2))',
                         'list(range(5, 0, -1))', 'list([4, 5])', 'list()', 'list(499)'])
     ok(rs[1] == ('value', "['1', '2', ' ', '5']") and rs[8][0] == 'error')
-    t += ('## `list()` from a string and from a `range()`\n\n`list()` goes through what it is given, one piece at a time, '
+    t += ('## Explained: `list()` from a string and from a `range()`\n\n`list()` goes through what it is given, one piece at a time, '
           'and makes each piece an item. A string gives its **characters**; a `range()` gives its numbers; a list gives a '
           'new list with the same items (a copy, section 13.4). A number cannot be gone through, so `list(499)` is a '
           '`TypeError`.\n\n' + tb)
@@ -216,12 +220,12 @@ def page_131():
     ok([r[1] for r in rs] == ['False', 'True', 'True', 'True', 'True', '1'])
     src = 'cart = []\nif cart:\n    print("Items:", len(cart))\nelse:\n    print("The cart is empty")\n'
     ok(run(src) == 'The cart is empty\n')
-    t += ('## An empty list counts as `False`\n\nChapter 9 showed that `0`, `""` and `None` count as `False` in a '
-          'condition. So does the **empty list**. Every other list counts as `True`, even one whose only item is 0, the '
-          'empty string or the empty list: it has an item.\n\n' + tb + prog(src) +
-          '`if cart:` asks "does the cart have any item?". `if len(cart) > 0:` asks the same, in more words, and is '
-          'easier to read for a beginner; both are right.\n\n')
-    t += ('## Lists in other languages\n\nA Java or C **array** has a fixed size, given when it is made, and one type for '
+    t += further_box('## Beyond the syllabus: An empty list counts as `False`\n\nChapter 9 showed that `0`, `""` and '
+                     '`None` count as `False` in a condition. So does the **empty list**. Every other list counts as '
+                     '`True`, even one whose only item is 0, the empty string or the empty list: it has an item.\n\n'
+                     + tb + prog(src) + '`if cart:` asks "does the cart have any item?". `if len(cart) > 0:` asks the '
+                     'same, in more words, and is easier to read for a beginner; both are right.')
+    t += ('## Compare: Lists in other languages\n\nA Java or C **array** has a fixed size, given when it is made, and one type for '
           'every item. The [Compare page](compare-lists-and-arrays.md) runs the same task in Python and Java.\n\n')
     write('more-13-1-lists.md', t)
 
@@ -239,7 +243,7 @@ def page_132():
              'Positions both ways on three more lists, the flowcharts of checking a position, slices with every kind of '
              'start, stop and step (NCERT\'s too), and why lists, strings and tuples behave alike.')
     lists = [('sizes', ['S', 'M', 'L', 'XL']), ('sales', [12, 7, 15, 9, 15, 4, 11]), ('wish', ['Cap', 'Belt', 'Jeans'])]
-    t += '## Positions both ways\n\n'
+    t += '## Practice: Positions both ways\n\n'
     for name, L in lists:
         t += f'`{name} = {L!r}`\n\n' + positions_table(L)
     tb, rs = table('sizes = ["S", "M", "L", "XL"]',
@@ -247,15 +251,15 @@ def page_132():
                     'sizes[4]', 'sizes[-5]', 'sizes[1.0]', 'sizes["1"]', '[][0]'])
     ok(rs[6] == ('error', 'IndexError: list index out of range'))
     ok(rs[8] == ('error', 'TypeError: list indices must be integers or slices, not float'))
-    t += ('## Positions that work and positions that do not\n\nA position may be any expression that gives a whole '
+    t += ('## Explained: Positions that work and positions that do not\n\nA position may be any expression that gives a whole '
           'number. The positions of a list of n items are 0 to n − 1 and −1 to −n; any other whole number is an '
           '`IndexError`, and anything that is not a whole number (a float, a string) is a `TypeError`.\n\n' + tb)
-    t += flows(['position3', 'check-position'], '')
+    t += flows(['position3', 'check-position'], '', heading='## Flowcharts: the two programs of this section')
     L = ['Red', 'Green', 'Blue', 'Cyan', 'Magenta', 'Yellow', 'Black']
     tb, rs = table(f'list1 = {L!r}', ['list1[2:6]', 'list1[2:20]', 'list1[7:2]', 'list1[:5]', 'list1[0:6:2]',
                                      'list1[-6:-2]', 'list1[::2]', 'list1[::-1]', 'list1[-1:-4:-1]', 'list1[5:2:-1]'])
     ok(rs[1][1] == "['Blue', 'Cyan', 'Magenta', 'Yellow', 'Black']" and rs[2][1] == '[]')
-    t += ('## Slices on more lists\n\nNCERT\'s list of colours (section 9.2.4 of its book), with every kind of slice. '
+    t += ('## Practice: Slices on more lists\n\nNCERT\'s list of colours (section 9.2.4 of its book), with every kind of slice. '
           'Read each as: start at `start`, take items **up to but not including** `stop`, moving by `step`.\n\n'
           f'`list1 = {L!r}`\n\n' + positions_table(L) + tb +
           '`list1[2:20]`: a stop past the end is no error; the slice ends at the end. `list1[7:2]`: with a step of +1 the '
@@ -269,7 +273,20 @@ def page_132():
     tb, rs = table('', ['"Cap"[0]', '["Cap"][0]', '"Cap"[1:]', '["C", "a", "p"][1:]', 'len("Cap")', 'len(["Cap"])',
                         '"a" in "Cap"', '"a" in ["Cap"]'])
     ok(rs[7][1] == 'False')
-    t += ('## Strings and lists: the same tools\n\nLists, strings and tuples (Chapter 14) are all **sequences**: '
+    L = list(range(10, 101, 10))
+    tn, rs = table(f'L = {L!r}', ['L[7::-2]', 'L[8:2:-2]', 'L[::-2]', 'L[::-1]', 'L[2:8:-2]', 'L[-1:-4:-1]'])
+    ok([r[1] for r in rs[:3]] == ['[80, 60, 40, 20]', '[90, 70, 50]', '[100, 80, 60, 40, 20]'] and rs[4][1] == '[]')
+    t += ('## Explained: Negative steps on a list\n\nWith a negative step a slice moves **left**: it starts at `start` '
+          'and takes every step-th item going backwards, up to but not including `stop`. Without a start it begins at '
+          'the **last** item; without a stop it goes on to the **first**. The figure of section 13.2, in colour: each '
+          'slice has its own colour, the boxes are the items it takes, and the dotted box is the stop, which is never '
+          'taken.\n\n'
+          '![The list L of ten numbers with its forward and backward positions; under it the items taken by L[7::-2], '
+          'L[8:2:-2] and L[::-2], each in its own colour, with arrows going left](../../assets/images/ch13/'
+          'c13-col-negstep.png){ width="720" }\n\n' + tn +
+          '`L[2:8:-2]` is the empty list: moving left from position 2, position 8 is never reached. With a negative step '
+          'the start must be to the right of the stop.\n\n')
+    t += ('## Explained: Strings and lists, the same tools\n\nLists, strings and tuples (Chapter 14) are all **sequences**: '
           'positions, slices, `len()`, `in`, `+`, `*` and the `for` loop work on each in the same way. The differences '
           'come from what the items are: a string\'s items are characters, a list\'s items are whole values.\n\n' + tb)
     write('more-13-2-positions-and-slices.md', t)
@@ -283,31 +300,31 @@ def page_133():
     src = 'sizes = ["S", "M", "L"]\nsizes[0] = "XS"\nsizes[-1] = "XL"\nsizes[1] = sizes[1] + "+"\nsizes[3] = "XXL"\n'
     tb, rows, err = state_table(src, ['sizes'])
     ok(err == 'IndexError: list assignment index out of range')
-    t += ('## New values, line by line\n\n`L[i] = value` changes the item at position `i`; the list keeps its length. A '
+    t += ('## Practice: New values, line by line\n\n`L[i] = value` changes the item at position `i`; the list keeps its length. A '
           'position that does not exist cannot be given a value: to add an item, use `append()` or `insert()` (section '
           '13.7).\n\n' + tb + f'Note the message: `{err}`. Reading a missing position says "list index out of range"; '
           'assigning to one says "list **assignment** index out of range".\n\n')
     src = ('stock = [5, 0, 8, 0, 7, 3]\ndel stock[0]\ndel stock[-1]\ndel stock[1:3]\ndel stock[:]\n')
     tb, rows, err = state_table(src, ['stock'])
     ok(rows[-1][1][0] == '[]' and not err)
-    t += ('## `del`, line by line\n\nAfter each delete, the later items move one place left. `del stock[:]` removes every '
+    t += ('## Practice: `del`, line by line\n\nAfter each delete, the later items move one place left. `del stock[:]` removes every '
           'item: the list is still there, empty (as `clear()` does, section 13.7).\n\n' + tb)
     my = list(range(1, 11))
     src = f'myList = {my!r}\ndel myList[::2]\n'
     tb, rows, err = state_table(src, ['myList'])
     ok(rows[-1][1][0] == '[2, 4, 6, 8, 10]')
-    t += ('## `del` with a step\n\n*NCERT exercise 4(c), in our words.* `myList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`. What '
+    t += ('## Explained: `del` with a step\n\n*NCERT exercise 4(c), in our words.* `myList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`. What '
           'is `myList` after `del myList[::2]`?\n\n' + tb +
           '**Answer.** `[2, 4, 6, 8, 10]`. The slice `myList[::2]` is the items at positions 0, 2, 4, 6, 8: the numbers 1, '
           '3, 5, 7, 9. `del` removes exactly those, and the even numbers stay.\n\n')
     src = 'cart = ["Cap"]\ndel cart\nprint(cart)\n'
     out, err = screen(src)
     ok(err == "NameError: name 'cart' is not defined")
-    t += ('## `del` of the whole name\n\n`del cart[0]` removes an item; `del cart` removes the **name** `cart`. After it, '
+    t += ('## Explained: `del` of the whole name\n\n`del cart[0]` removes an item; `del cart` removes the **name** `cart`. After it, '
           'the name does not exist, and using it is a `NameError`, as for a name never given a value (Chapter 11).\n\n'
           + prog(src) + '`del cart[:]` and `cart.clear()` leave an empty list named `cart`; `del cart` leaves no name at '
           'all.\n\n')
-    box = ('## Changing a slice\n\nA slice can stand on the left of `=`. The items of that slice are **replaced** by the '
+    box = ('## Sometimes asked: Changing a slice\n\nA slice can stand on the left of `=`. The items of that slice are **replaced** by the '
            'items on the right, which may be more or fewer: the list grows or shrinks. The right side must be something '
            'that can be gone through item by item, such as a list or a string.\n\n')
     for setup, line in [('m = [10, 20, 30, 40]', 'm[2:3] = []'), ('a = [1, 2, 3]', 'a[1:1] = [4]'),
@@ -336,12 +353,12 @@ def page_134():
     t = head('Online for 13.4: two names and copies', 'section 13.4',
              'One list with two names against a copy, on more programs; how a list is kept in memory; `a * 3` against '
              '`[a, a, a]`; and every way to copy.')
-    t += ('**See it move:** the interactive page [Two names or a copy?](see-it-two-names-or-a-copy.md) steps through '
-          'short programs and draws the names and the lists after every line.\n\n')
+    t += ('## See it: Two names or a copy?\n\nThe interactive page [Two names or a copy?](see-it-two-names-or-a-copy.md) '
+          'steps through short programs and draws the names and the lists after every line.\n\n')
     src = ('prices = [499, 1299]\nsale = prices\nsale[0] = 449\nkept = prices[:]\nkept[1] = 999\nprices.append(299)\n')
     tb, rows, err = state_table(src, ['prices', 'sale', 'kept'])
     ok(rows[-1][1] == ['[449, 1299, 299]', '[449, 1299, 299]', '[449, 999]'])
-    t += ('## Two names and a copy, line by line\n\n`sale = prices` gives the list a second name; `kept = prices[:]` '
+    t += ('## Practice: Two names and a copy, line by line\n\n`sale = prices` gives the list a second name; `kept = prices[:]` '
           'makes a new list. Watch which names show each change.\n\n' + tb +
           'Line 3 changes the one list through the name `sale`, so `prices` shows 449 too. Line 5 changes only the copy. '
           'Line 6 changes the list that `prices` and `sale` both name; the copy, made at line 4, does not get the 299.\n\n')
@@ -349,11 +366,11 @@ def page_134():
                    ['wish is cart', 'copy1 is cart', 'copy2 is cart', 'copy3 is cart', 'copy1 == cart',
                     'copy1 is copy2'])
     ok([r[1] for r in rs] == ['True', 'False', 'False', 'False', 'True', 'False'])
-    t += ('## Three ways to copy, and one that is not a copy\n\n`cart[:]`, `list(cart)` and `cart.copy()` each make a '
+    t += ('## Explained: Three ways to copy, and one that is not a copy\n\n`cart[:]`, `list(cart)` and `cart.copy()` each make a '
           '**new** list with the same items; `wish = cart` makes none.\n\n' + tb +
           'NCERT shows a fourth way, `copy.copy(cart)`, which needs the module `copy` (`import copy`); modules come in '
           'Chapter 16, and the three ways above do the same job without one.\n\n')
-    box = ('## How a list is kept in memory\n\nA list does not hold its items inside itself as boxes of values. Each '
+    box = ('## Beyond the syllabus: How a list is kept in memory\n\nA list does not hold its items inside itself as boxes of values. Each '
            'position of the list holds a **reference**: an arrow to a value kept elsewhere in memory. The list '
            '`[499, "Cap"]` is two arrows: position 0 to the number 499, position 1 to the string `"Cap"`.\n\n'
            '![A list of two positions, each an arrow to its value; two names tied to the same list; a copy with its own '
@@ -363,11 +380,11 @@ def page_134():
            'This explains two facts of the chapter. **A list can hold any type**: an arrow can point to any value. And '
            '**`L[i] = x` changes the list but not the old value**: it turns the arrow at position `i` to point to `x`. '
            'Some books ask "what does a list store?": the answer is "references to its items (objects)".\n\n')
-    t += sometimes_box(box)
+    memory = further_box(box)
     src = ('a = [1, 2, 3]\nb = a * 3\nc = [a, a, a]\nprint(len(b), len(c))\na[0] = 9\nprint(b)\nprint(c)\n')
     out = run(src)
     ok(out == '9 3\n[1, 2, 3, 1, 2, 3, 1, 2, 3]\n[[9, 2, 3], [9, 2, 3], [9, 2, 3]]\n')
-    t += ('## `a * 3` and `[a, a, a]`\n\nThey look alike and are not. `a * 3` is a **new** list of the **items** of `a`, '
+    t += ('## Explained: One list three times, or three lists?\n\n`a * 3` and `[a, a, a]` look alike and are not. `a * 3` is a **new** list of the **items** of `a`, '
           'three times over: 9 items. `[a, a, a]` is a list of 3 items, and each item is **the list `a` itself**: the '
           'same list three times. A change to `a` shows three times in `c`, and not at all in `b`.\n\n' + prog(src) +
           '*Predict first.* With `a = ["S"]`, what do `a * 2` and `[a] * 2` give, and what does each show after '
@@ -385,6 +402,7 @@ def page_134():
                      'changes "both":',
                      'build each row on its own, in a loop: `grid.append([0] * 3)` makes a new row every time.')
     t += prog(src) + prog(src2, label='The right form')
+    t += memory
     write('more-13-4-names-and-copies.md', t)
 
 
@@ -396,26 +414,26 @@ def page_135():
     tb, rs = table('cart = ["Jeans"]', ['cart + ["Cap"]', 'cart + ["Cap", "Belt"]', 'cart + []', 'cart + [["Cap"]]',
                                         'cart + "Cap"', 'cart + ("Cap",)', '[1] + [2] + [3]', 'cart + 5'])
     ok(rs[4] == ('error', 'TypeError: can only concatenate list (not "str") to list'))
-    t += ('## `+`: only a list joins a list\n\n`+` makes a **new** list: the items of the left list, then those of the '
+    t += ('## Practice: Concatenation, only a list joins a list\n\n`+` makes a **new** list: the items of the left list, then those of the '
           'right. Both sides must be lists.\n\n' + tb)
     tb, rs = table('', ['[0] * 4', '["S", "M"] * 3', '[1, 2] * 0', '[1, 2] * -1', '3 * [7]', '[1] * 2.5',
                         '[1] * [2]', 'len([[1, 2]] * 3)'])
     ok(rs[5] == ('error', "TypeError: can't multiply sequence by non-int of type 'float'"))
-    t += ('## `*`: a list and a whole number\n\nThe number may be on either side. 0 or a negative number gives the empty '
+    t += ('## Practice: Repetition, a list and a whole number\n\nThe number may be on either side. 0 or a negative number gives the empty '
           'list; a float or a list is a `TypeError`.\n\n' + tb)
     tb, rs = table('cart = ["Jeans", "Cap"]\nmarks = [["Riya", 78], ["Aman", 85]]',
                    ['"Cap" in cart', '"cap" in cart', '"Ca" in cart', '["Cap"] in cart', '"Riya" in marks',
                     '["Riya", 78] in marks', '"Riya" in marks[0]', '78 not in marks[0]', '"" in cart'])
     ok(rs[4][1] == 'False' and rs[5][1] == 'True')
-    t += ('## `in` and `not in`: whole items\n\n`in` compares the value with each **item** using `==`. Inside a nested '
+    t += ('## Practice: `in` and `not in`, whole items\n\n`in` compares the value with each **item** using `==`. Inside a nested '
           'list, the items are the rows: a name is not an item of `marks`, but it is an item of `marks[0]`.\n\n' + tb)
     src = 'cart = ["Jeans"]\ncart += ["Cap"]\ncart += "Ab"\ncart += range(2)\ncart += 5\n'
     tb, rows, err = state_table(src, ['cart'])
     ok(err == "TypeError: 'int' object is not iterable")
-    t += ('## `+=` on a list\n\n`L += x` is the same as `L.extend(x)`: it goes through `x` item by item and adds each '
+    t += ('## Explained: `+=` on a list\n\n`L += x` is the same as `L.extend(x)`: it goes through `x` item by item and adds each '
           'item, in place. So it takes a list, a string (each character) or a range (each number), but not a single '
           'number. (`L = L + x` is stricter: `x` must be a list.)\n\n' + tb)
-    box = ('## Comparing two lists: `==`, `<`, `>`\n\nTwo lists are **equal** when they have the same items in the same '
+    box = ('## Sometimes asked: Comparing two lists\n\nWith `==`, `<` and `>`. Two lists are **equal** when they have the same items in the same '
            'order. For `<` and `>`, Python compares them **item by item from the start**, as it compares two strings '
            'character by character (section 12.5): the **first** pair of items that differ decides. If one list runs '
            'out first, with all its items equal so far, the shorter list is the smaller.\n\n')
@@ -444,7 +462,7 @@ def page_136():
         i, x, rest = ln.split(' ', 2)
         rows += f'| {i} | {x} | `{rest}` |\n'
     ok(len(out) == 3 and out[-1].endswith('[5, 0, 7]'))
-    t += ('## The removing mistake, iteration by iteration\n\nA `for` loop over a list keeps a hidden position: 0, then 1, '
+    t += ('## Explained: The removing mistake, iteration by iteration\n\nA `for` loop over a list keeps a hidden position: 0, then 1, '
           'then 2, and so on, until the position reaches the length of the list, **as the list is now**. Removing an '
           'item moves the later ones left, under the loop\'s feet.\n\n' + rows + '\n'
           'The loop runs only three times on a list that had four items: at position 1 the first 0 is removed, the second '
@@ -455,12 +473,13 @@ def page_136():
     r3 = 'stock = [5, 0, 0, 7]\nwhile 0 in stock:\n    stock.remove(0)\nprint(stock)\n'
     for r in (r1, r2, r3):
         ok(run(r) == '[5, 7]\n')
-    t += ('## Three right ways\n\n**Loop over a copy.** `stock[:]` is a new list; the loop walks through the copy while '
+    t += ('## Explained: Three right ways\n\n**Loop over a copy.** `stock[:]` is a new list; the loop walks through the copy while '
           '`remove()` changes the original.\n\n' + prog(r1) +
           '**Build a new list of the items to keep** (start empty, loop, append; section 13.10). This never changes the '
           'list being walked through.\n\n' + prog(r2) +
           '**Remove while there is something to remove.** `0 in stock` is asked again before each removal.\n\n' + prog(r3))
-    t += flows(['by-item', 'by-position', 'with-while', 'read-count', 'read-until-empty', 'removing'], '')
+    t += flows(['by-item', 'by-position', 'with-while', 'read-count', 'read-until-empty', 'removing'], '',
+               heading='## Flowcharts: the six programs of this section')
     write('more-13-6-traversing.md', t)
 
 
@@ -469,15 +488,24 @@ def page_137():
     t = head('Online for 13.7: functions and methods for lists', 'section 13.7',
              'Every function and method of the syllabus on more lists, with what each gives back; `insert()` at every '
              'kind of position; sorting strings; and two traps.')
-    t += ('**Try any of them:** the interactive [List lab](see-it-list-lab.md) applies any method to a list of your choice '
-          'and shows the list before and after, what came back, and any error.\n\n')
+    t += ('## See it: List lab\n\nThe interactive [List lab](see-it-list-lab.md) applies any method to a list of your '
+          'choice and shows the list before and after, what came back, and any error.\n\n')
     tb, rs = table('wish = ["Cap", "Belt", "Jeans"]\nnums = [3, -2, 8.5, 0]',
                    ['len(wish)', 'max(wish)', 'min(wish)', 'sorted(wish)', 'sorted(wish, reverse=True)', 'len(nums)',
                     'max(nums)', 'min(nums)', 'sum(nums)', 'sorted(nums)', 'sum(wish)', 'max([])', 'sum([])', 'max([7])'])
     ok(rs[10][0] == 'error' and rs[11] == ('error', 'ValueError: max() iterable argument is empty') and rs[12][1] == '0')
-    t += ('## The functions on more lists\n\nNone of them changes the list. `sum()` adds numbers only (and gives 0 for '
+    t += ('## Practice: The functions on more lists\n\nNone of them changes the list. `sum()` adds numbers only (and gives 0 for '
           'the empty list); `max()` and `min()` need at least one item.\n\n' + tb)
-    t += '## Each method, step by step\n\nEach table starts from the list in its first line and shows the list after every line, and what the line gave back.\n\n'
+    t += ('## Explained: Each method, step by step\n\nEach table starts from the list in its first line and shows the list '
+          'after every line, and what the line gave back. The two figures of section 13.7 come first, larger.\n\n'
+          '![pop(2), remove(2) and del L[2] on the list [5, 2, 9, 2]: by position or by value, and what each gives '
+          'back](../../assets/images/ch13/c13-pop-remove-del-v5-2.png){ width="720" }\n\n'
+          '*By position or by value: `pop(2)` and `del L[2]` remove the item at position 2 (the 9); `remove(2)` removes '
+          'the first item equal to 2. Only `pop()` gives the item back.*\n\n'
+          '![r = s.sort() and t = sorted(s): one list sorted in place and None given back, against a new sorted list '
+          'with s unchanged](../../assets/images/ch13/c13-sort-sorted-v5-2.png){ width="720" }\n\n'
+          '*`s.sort()` sorts the one list in place and gives back `None`; `sorted(s)` leaves `s` as it was and gives '
+          'back a new sorted list.*\n\n')
     for src in ['c = ["T-shirt", "Jeans"]\nr = c.append("Cap")\nr = c.append(["Belt", "Socks"])\nr = c.extend(["Belt"])\nr = c.extend("ab")',
                 'c = ["T-shirt", "Jeans", "Cap", "Jeans"]\nr = c.remove("Jeans")\nr = c.pop(0)\nr = c.pop()\nr = c.pop(5)',
                 's = [12, 7, 15, 9, 15]\nr = s.count(15)\nr = s.index(15)\nr = s.index(15, 3)\nr = s.reverse()\nr = s.sort()\nr = s.sort(reverse=True)\nr = s.clear()']:
@@ -492,15 +520,18 @@ def page_137():
         r = run(f'L = ["a", "b", "c"]\n{call}\nprint(L)\n').strip()
         rows += f'| {c(call)} | {c(r)} |\n'
     ok(run('L = ["a", "b", "c"]\nL.insert(-1, "x")\nprint(L)\n') == "['a', 'b', 'x', 'c']\n")
-    t += ('## `insert()` at every kind of position\n\nEach row starts from `L = ["a", "b", "c"]`. The new item goes **before** '
+    t += ('## Explained: `insert()` at every kind of position\n\nEach row starts from `L = ["a", "b", "c"]`. The new item goes **before** '
           'the item now at that position; a position past the end adds it at the end, and one before the start puts it '
           'first. `insert()` never gives an error for its position.\n\n' + rows + '\n')
     tb, rs = table('', ['sorted(["cap", "Belt", "jeans", "Apron"])', 'sorted(["10", "9", "100"])', 'sorted([10, 9, 100])',
                         'sorted(["b", "a"], reverse=True)', 'sorted("Lists")', 'sorted([True, False, 1, 0])'])
     ok(rs[1][1] == "['10', '100', '9']")
-    t += ('## Sorting strings\n\nStrings are sorted character by character by their codes (section 12.5): capitals '
+    t += ('## Explained: Sorting strings\n\nStrings are sorted character by character by their codes (section 12.5): capitals '
           'before small letters, and digits before both. So the strings `"10"`, `"100"` and `"9"` sort as words, not as '
           'numbers: `"1"` comes before `"9"`. Turn them into numbers first to sort them as numbers.\n\n' + tb)
+    t += ('## Common mistakes: two traps of methods that give back `None`\n\nA method that changes the list in place '
+          '(`append()`, `sort()`, `reverse()` and the others of section 13.7) gives back `None`. Using what it gives back '
+          'as if it were the list is the trap in both programs below.\n\n')
     src = 'L1 = [1, 3, 5]\nprint(L1 == L1.reverse())\nprint(L1)\n'
     out = run(src)
     ok(out == 'False\n[5, 3, 1]\n')
@@ -533,13 +564,13 @@ def page_138():
                                          'len(marks[1])', 'marks[1][0] + "!"',
                                          'marks[3][0]', 'marks[0][3]'])
     ok(rs[4][1] == "'S'" and rs[7][0] == 'error')
-    t += ('## Positions in a table\n\nThe first position picks the row, the second the item in that row. A third position '
+    t += ('## Practice: Positions in a table\n\nThe first position picks the row, the second the item in that row. A third position '
           'goes on into the item, if it is a string or a list: `marks[2][0][0]` is the first character of the name in '
           'row 2.\n\n' + tb)
     sizes = [['S', 'M'], ['S', 'M', 'L', 'XL'], ['M']]
     src = f'sizes = {sizes!r}\nfor row in sizes:\n    print(len(row), row)\n'
     ok(run(src) == "2 ['S', 'M']\n4 ['S', 'M', 'L', 'XL']\n1 ['M']\n")
-    t += ('## Rows of different lengths\n\nA loop `for x in row` takes each row\'s own length, so it works on any '
+    t += ('## Explained: Rows of different lengths\n\nA loop `for x in row` takes each row\'s own length, so it works on any '
           'table.\n\n' + prog(src))
     bad = f'sizes = {sizes!r}\nfor row in sizes:\n    for j in range(4):\n        print(row[j], end=" ")\n    print()\n'
     out, err = screen(bad)
@@ -552,12 +583,12 @@ def page_138():
                                           'max(stRecord[2])', 'sum(stRecord[2]) / len(stRecord[2])', 'len(stRecord)',
                                           'stRecord[1][2:]'])
     ok(rs[2][1] == '69' and rs[4][1] == '99' and rs[6][1] == '4')
-    t += ('## A student\'s record\n\nNCERT\'s record of a student (its exercise 7, in our words): the name, the roll '
+    t += ('## Practice: A student\'s record\n\nNCERT\'s record of a student (its exercise 7, in our words): the name, the roll '
           'number, the marks of five subjects as a list, and the percentage.\n\n' + tb +
           '`stRecord[0] = "Raghav"` changes the name in place; `stRecord[2][0] = 60` changes the first mark, inside the '
           'inner list.\n\n')
     t += flows(['row-totals', 'print-table'], 'A loop inside a loop is drawn as one loop inside the other: the inner '
-               'loop\'s arrow back stays inside the outer one. ')
+               'loop\'s arrow back stays inside the outer one. ', heading='## Flowcharts: the two programs of this section')
     write('more-13-8-nested-lists.md', t)
 
 
@@ -570,7 +601,7 @@ def page_139():
                         '"-a-".split("-")', '"".split()', '"".split("-")', '"12,7,15".split(",")', '"12, 7, 15".split(",")',
                         '"one".split()'])
     ok(rs[5][1] == '[]' and rs[6][1] == "['']" and rs[8][1] == "['12', ' 7', ' 15']")
-    t += ('## `split()` on more strings\n\nWith nothing in the brackets, `split()` cuts at any white space (spaces, tabs, '
+    t += ('## Practice: `split()` on more strings\n\nWith nothing in the brackets, `split()` cuts at any white space (spaces, tabs, '
           'new lines) and never gives empty pieces. With a separator, it cuts at **each** separator, so two separators '
           'in a row, or one at an end, give an empty piece `\'\'`. The spaces after the commas of `"12, 7, 15"` stay in '
           'the pieces; `int(" 7")` still works, because `int()` ignores spaces at the ends.\n\n' + tb)
@@ -578,75 +609,114 @@ def page_139():
                                                   '"-".join(["TSH"])', '"-".join([])', '"-".join("ABC")',
                                                   '"-".join([1, 2])', '"-".join(["1", "2"])'])
     ok(rs[3][1] == "'TSH'" and rs[4][1] == "''" and rs[6][0] == 'error')
-    t += ('## `join()` on more lists\n\nThe glue goes **between** the pieces: one piece gives no glue at all, and the empty '
+    t += ('## Practice: `join()` on more lists\n\nThe glue goes **between** the pieces: one piece gives no glue at all, and the empty '
           'list gives the empty string. A string can be joined too, character by character. Every piece must be a '
           'string.\n\n' + tb)
     src = 'nums = [2026, 12, 4]\nparts = []\nfor n in nums:\n    parts.append(str(n))\nprint("-".join(parts))\n'
     ok(run(src) == '2026-12-4\n')
     t += '### Joining numbers\n\nTurn each number into a string first, with `str()` in a loop:\n\n' + prog(src)
-    t += ('## Why this book never uses `eval(input())`\n\nSome books read a whole list in one line with '
+    t += ('## Explained: Why this book never uses `eval(input())`\n\nSome books read a whole list in one line with '
           '`eval(input())`: the user types `[12, 7, 15]` and gets a list. But `eval()` **runs whatever is typed** as '
           'Python, so a user could type a command instead of a list, and the program would carry it out. This book reads '
           'a list the safe way of section 13.9: `split()` the line, then `int()` of each word.\n\n')
-    t += flows(['sales-line', 'longest'], '')
+    t += flows(['sales-line', 'longest'], '', heading='## Flowcharts: the two programs of this section')
     write('more-13-9-string-to-list.md', t)
 
 
-# ================================================================ O14: 13.10
+# ================================================================ O14: 13.10 (book v8, plan v7-1 O-A, O-D)
+NOW_PRINTED = [  # online programs of v5 that book v8 prints as questions: a pointer, not a second copy (rule 6.37)
+    ('The second largest number (and the trap of starting both at the first number)', 18),
+    ('The median of a list (NCERT problem 5)', 19), ('Remove the repeated items of a list (NCERT problem 6)', 20),
+    ('The items at even positions', 17), ('NCERT problem 7: insert an item at a position', 21),
+    ('NCERT problem 8: delete an item by its position and by its value', 22),
+    ('NCERT problem 9: reverse a list in place', 23)]
+
+
+def second_largest_trace(nums):
+    """W4 of the book: the trace of second_largest.py, made by running its steps."""
+    big, second = (nums[0], nums[1]) if nums[0] > nums[1] else (nums[1], nums[0])
+    rows = [('Start', '–', big, second, 'The larger of the first two is `big`, the other `second`')]
+    for k, n in enumerate(nums[2:], 1):
+        if n > big:
+            second, big, what = big, n, f'`{n} > big`: the old `big` becomes `second`, {n} becomes `big`'
+        elif n > second:
+            second, what = n, f'`{n} > second`: `second` becomes {n}'
+        else:
+            what = 'Neither: nothing changes'
+        rows.append((f'Turn {k}', n, big, second, what))
+    return rows
+
+
 def page_1310():
     t = head('Online for 13.10: programs with lists', 'section 13.10',
-             'The flowcharts of the five programs of the section; more programs, each with its flowchart and runs; and '
-             'NCERT\'s programming problems answered without user-defined functions.')
+             'The flowcharts of the five programs of the section and of the menu program; NCERT\'s menu-driven program '
+             'in full; more programs, each with its flowchart and runs; and how Java and C keep arrays.')
     t += ('**How the programs read a list.** The programs below that read numbers start with the four lines of '
           '`sales_line.py` (section 13.9): read the line, start an empty list, and for each word of the line append its '
           '`int()`. Programs that read words use `input(...).split()` alone.\n\n')
-    t += flows(['stats', 'search', 'frequency', 'common', 'two-lists'], '', heading='## The five programs of section 13.10')
-    t += flows(['second', 'second-wrong', 'repeated', 'remove-all', 'swap', 'even', 'zeros', 'divisible', 'smallest-pos',
-                'by-sorting', 'median'],
-               'Each is a pattern of the chapter: "the largest so far", "start empty, loop, append", or a loop over the '
-               'positions. ', heading='## More programs')
+    t += flows(['stats', 'search', 'frequency', 'common', 'two-lists', 'menu-print'], '',
+               heading='## Flowcharts: the five programs of this section and the menu program')
     items = F.items()
-    ok(F.run_py(items['second-wrong'].program, ['9 3 5'])[0] == 'Second largest: 9\n')
-    ok(F.run_py(items['second'].program, ['9 3 5'])[0] == 'Largest: 9 Second largest: 5\n')
-    ok(F.run_py(items['median'].program, ['12 7 15 9'])[0] == 'Median: 10.5\n')
-    t += flows(['ncert-1', 'ncert-3', 'ncert-7', 'ncert-8a', 'ncert-8b', 'ncert-9'],
-               'NCERT\'s problems ask for user-defined functions, which are in the Class XII syllabus; here each is a '
-               'program, in our words. Its problem 2 is Program 5 of the book (there with a list written in the program); problems 4 (the second largest), 5 (the '
-               'median) and 6 (removing repeated items) are among the programs above. ', heading='## NCERT\'s programming problems')
+    t += ('## In NCERT: The full menu-driven program\n\nNCERT\'s chapter on lists ends with its Program 9-3: a menu of '
+          '**ten choices**, nine operations on one list and *Exit*. Here it is in this book\'s way: the choice is kept as '
+          'a string (`"1"`), a number is read with `int(input())`, a list of numbers typed on one line is read with '
+          '`split()` (section 13.9; NCERT uses `eval()`, which this book never does), and a position is checked before it '
+          'is used. The shape is the one of `menu.py`: `while True`, one `if` or `elif` for each choice, and `break` for '
+          '*Exit*.\n\n')
+    wide = render(items['ncert-menu'], 'In NCERT, Program 9-3 in this book\'s way', PROBLEMS['ncert-menu'],
+                  ANSWERS['ncert-menu'], level='###')
+    ok(wide.count('c13-web-ncert-menu-path.png){ width="480" }') == 1)
+    t += wide.replace('c13-web-ncert-menu-path.png){ width="480" }', 'c13-web-ncert-menu-path.png){ width="800" }')  # twice as wide as the others
+    ok(F.run_py(items['ncert-menu'].program, ['9', '10'])[0].endswith('[10, 20, 30]\n' + F.run_py(
+        items['ncert-menu'].program, ['10'])[0]))
+    t += ('## Practice: More programs\n\nEach is a pattern of the chapter: "the largest so far", "start empty, loop, '
+          'append", or a loop over the positions; each with its flowchart, the path of one input in orange, and other '
+          'inputs.\n\n**Now in the book.** These programs are printed as questions in Chapter 13, so they are not repeated '
+          'here; each link opens its flowchart on the page of the program flowcharts.\n\n'
+          '| Program | In the book |\n|---|---|\n'
+          + ''.join(f'| [{n}](practice-flowcharts-of-the-programs.md#q{q}) | Q{q} |\n' for n, q in sorted(NOW_PRINTED, key=lambda r: r[1])) + '\n')
+    rows = second_largest_trace([15, 7, 12, 9])
+    ok([r[2:4] for r in rows] == [(15, 7), (15, 12), (15, 12)])
+    ok(F.run_py(items['q18'].program, [])[0] == f'Second largest: {rows[-1][3]}\n')
+    t += ('*The trace of Q18 (`second_largest.py`) for `[15, 7, 12, 9]`, made by running its steps:*\n\n'
+          '| Step | `n` | `big` | `second` | What happens |\n|---|:-:|:-:|:-:|---|\n'
+          + ''.join(f'| {a} | {b} | {c_} | {d} | {e} |\n' for a, b, c_, d, e in rows) + '\n')
+    for k in ('swap', 'zeros', 'smallest-pos', 'divisible', 'remove-all', 'by-sorting'):
+        t += render(items[k], 'Online', PROBLEMS[k], ANSWERS.get(k, ''), level='###')
+    t += ('### NCERT\'s programming problems 1 and 3\n\nNCERT\'s problems ask for user-defined functions, which are in the '
+          'Class XII syllabus; here each is a program, in our words. Its problem 2 is Program 5 of the book (there with a '
+          'list written in the program); problems 4 to 9 are printed in the book (the table above).\n\n')
+    for k in ('ncert-1', 'ncert-3'):
+        t += render(items[k], items[k].where.capitalize(), PROBLEMS[k], ANSWERS.get(k, ''), level='####')
+    t += ('## Compare: How Java and C keep arrays\n\nA Java or C **array** has a fixed size and one type for every item; '
+          'Java\'s `ArrayList` grows like a list. The [Compare page](compare-lists-and-arrays.md) runs the same tasks in '
+          'Python and Java (and says how C does them), side by side.\n\n')
     write('more-13-10-programs.md', t)
 
 
-# ================================================================ O16: sometimes asked
+# ================================================================ O16: sometimes asked (book v8)
 def page_sometimes():
     t = head('More on lists: sometimes asked', 'sections 13.2, 13.7 and 13.10',
-             'Every prefix and suffix of a list, the menu program of all list operations, and NCERT\'s exercises '
-             'answered.')
+             'Every prefix and suffix of a list, and NCERT\'s exercises 2 and 3 answered.')
     t += flows(['prefixes', 'suffixes'], 'A **prefix** is a slice from the start, a **suffix** a slice to the end. ',
                heading='## Prefixes and suffixes')
-    t += flows(['menu'], 'A program that offers a **menu** shows the choices, reads one, and carries it out, until the '
-               'user chooses to end. It is a common practical-file program (Chapter 21). ', heading='## The menu program')
-    t += ("## NCERT's exercises answered\n\nThe output questions of NCERT's chapter 9, exercises 1 to 4, each run in "
-          'Python 3.12. NCERT writes 1 (iii) and 1 (iv) as shell lines; here they are inside `print()`. Exercise 5 '
+    t += ('## The menu program\n\nThe menu-driven program is in the book (section 13.10, `menu.py`); NCERT\'s own, with all '
+          'ten choices, is on the [13.10 page](more-13-10-programs.md#ncert-menu), with its flowchart.\n\n')
+    t += ("## NCERT's exercises answered\n\nThe output questions of NCERT's chapter 9, each run in Python 3.12. Its "
+          'exercise 1 is Q11 of the book and its exercise 4 is Q14 (both with their answers there); exercise 5 '
           '(`append()` against `extend()`) is answered in section 13.7, exercise 6 in the Exam Corner of section 13.4, '
           'exercise 7 on the [13.8 page](more-13-8-nested-lists.md), and the programming problems on the '
-          '[13.10 page](more-13-10-programs.md).\n\n')
-    parts = [('list1 = [12, 32, 65, 26, 80, 10]\nlist1.sort()\nprint(list1)', '1 (i)'),
-             ('list1 = [12, 32, 65, 26, 80, 10]\nsorted(list1)\nprint(list1)', '1 (ii)'),
-             ('list1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(list1[::-2])\nprint(list1[:3] + list1[3:])', '1 (iii)'),
-             ('list1 = [1, 2, 3, 4, 5]\nprint(list1[len(list1) - 1])', '1 (iv)'),
-             ('myList = [10, 20, 30, 40]\nmyList.append([50, 60])\nprint(myList)\nmyList.extend([80, 90])\nprint(myList)', '2'),
-             ('myList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nfor i in range(0, len(myList)):\n    if i % 2 == 0:\n        print(myList[i])', '3'),
-             ('myList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ndel myList[3:]\nprint(myList)', '4 (a)'),
-             ('myList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ndel myList[:5]\nprint(myList)', '4 (b)'),
-             ('myList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ndel myList[::2]\nprint(myList)', '4 (c)')]
+          '[13.10 page](more-13-10-programs.md) and in the book.\n\n')
+    parts = [('myList = [10, 20, 30, 40]\nmyList.append([50, 60])\nprint(myList)\nmyList.extend([80, 90])\nprint(myList)', '2'),
+             ('myList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nfor i in range(0, len(myList)):\n    if i % 2 == 0:\n        print(myList[i])', '3')]
     for src, no in parts:
         t += f'### Exercise {no}\n\n' + prog(src + '\n')
     ok(run('myList = [10, 20, 30, 40]\nmyList.append([50, 60])\nmyList.extend([80, 90])\nprint(myList)\n')
        == '[10, 20, 30, 40, [50, 60], 80, 90]\n')
-    ok(run('list1 = [12, 32, 65, 26, 80, 10]\nsorted(list1)\nprint(list1)\n') == '[12, 32, 65, 26, 80, 10]\n')
-    t += ('Exercise 1 (ii): `sorted(list1)` makes a new sorted list, which is thrown away; `list1` is unchanged. '
-          'Exercise 2: `append()` adds `[50, 60]` as **one** item (a list inside the list); `extend()` adds 80 and 90 as '
-          'two items. Exercise 3 prints the items at the even positions.\n\n')
+    t += ('Exercise 2: `append()` adds `[50, 60]` as **one** item (a list inside the list); `extend()` adds 80 and 90 as '
+          'two items. Exercise 3 goes through every position and prints the item only when the position is even: the '
+          'items at positions 0, 2, 4, 6 and 8. (Q17 of the book gets the even positions another way, with a step of 2 '
+          'in `range()`.)\n\n')
     write('sometimes-asked-more-on-lists.md', t)
 
 
@@ -714,6 +784,92 @@ def page_challenge():
     write('challenge-lists.md', t)
 
 
+# ================================================================ O-I of plan v7-1: Exam Bytes
+def exam_bytes():
+    """The twelve Exam Bytes of book v8, in the order of the book, each fact checked by Python (Chapter 12's page is the
+    model). Each byte is found by its first words, not by its position."""
+    t = ('# Revise: Exam Bytes of Chapter 13\n\n*Chapter 13 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all twelve of them, with their sections.*\n\n')
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', F.MD, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            blocks.append((sec, m.group(2)))
+    ok(len(blocks) == 12, len(blocks))
+    for sec, b in blocks:
+        mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
+        ok(mt, b[:40])
+        where = (f'Section {sec.split()[0]}' if re.match(r'13\.\d+ ', sec) else 'Questions')
+        title, body = mt.group(1).rstrip('.:,?'), mt.group(2).strip()
+        if mt.group(1).endswith('?'):
+            title += '?'
+        if body[:1].islower() or body[:1] in ',;':
+            body = f'**{mt.group(1)}**' + ('' if body[:1] in ',;' else ' ') + body
+        t += f'## {where}: {title}\n\n{body}\n\n'
+    B = [b for _, b in blocks]
+
+    def by(start):
+        hit = [b for b in B if b.startswith('**' + start)]
+        ok(len(hit) == 1, start)
+        return hit[0] if hit else ''
+
+    cart = 'cart = ["T-shirt", "Jeans", "Cap"]\n'
+    ok(run(cart + 'print(cart[2] == cart[-3 + 2], cart[-3])\n') == 'True T-shirt\n'
+       and message_of(cart + 'cart[len(cart)]') == 'IndexError: list index out of range' and 'IndexError' in by('`L[len(L)]`'))
+    ok(val('[0] * 5') == '[0, 0, 0, 0, 0]' and val('len([0, 1] * 2)') == '4' and 'four' in by('A list of zeros'))
+    ok('i = i + 1' in by('A `while` loop'))
+    ok(message_of('L = [1]\nL.len()') == "AttributeError: 'list' object has no attribute 'len'"
+       and message_of('L = [1]\nL.len()') in by('`len()` is a function'))
+    ok(message_of('[1, 2].index(5)') == 'ValueError: 5 is not in list' and 'ValueError: 5 is not in list' in by('A list has no'))
+    ok(message_of('L = [1]\nx = del L[0]').startswith('SyntaxError: invalid syntax') and 'invalid syntax' in by('`del` is a statement'))
+    ok(val('[[1, 2, 3], [4, 5, 6]][1][2]') == '6' and 'never column 1' in by('Rows first'))
+    s7 = [12, 7, 15, 9, 15, 4, 11]
+    ok(s7.index(15) == 2 and [i for i, x in enumerate(s7) if x == 15] == [2, 4] and '(2 and 4)' in by('A search that stops'))
+    ok(val('max(["S", "M", "L"])') == "'S'" and message_of('max([3, "a"])').startswith('TypeError')
+       and message_of('sum(["S", "M"])').startswith('TypeError') and "`'S'`" in by('`max()`, `min()` and `sum()`'))
+    ok(val('list(range(0, 7, 2))') == '[0, 2, 4, 6]' and val('[5, 6, 7, 8][::2]') == '[5, 7]' and 'L[1::2]' in by('Even and odd'))
+    ok(val('list(range(4 - 1, -1, -1))') == '[3, 2, 1, 0]' and val('list(range(3, 0, -1))') == '[3, 2, 1]'
+       and 'stops at 1' in by('Positions backwards'))
+    ok(val('"a  b".split()') == "['a', 'b']" and val('"a  b".split(" ")') == "['a', '', 'b']"
+       and "`['a', '', 'b']`" in by('`split()` or'))
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-J of plan v7-1): every "Online for 13.x" paragraph of book v8 names labelled items; each is a
+    labelled heading of its page, in the printed order, and the page has no other labelled heading. A count in words that
+    differs from the items named is reported, not stopped on (13.1 of v8 says "Six" and names five: a print slip)."""
+    pages = {'13.1': 'more-13-1-lists.md', '13.2': 'more-13-2-positions-and-slices.md',
+             '13.3': 'more-13-3-changing-a-list.md', '13.4': 'more-13-4-names-and-copies.md',
+             '13.5': 'more-13-5-operations.md', '13.6': 'more-13-6-traversing.md',
+             '13.7': 'more-13-7-functions-and-methods.md', '13.8': 'more-13-8-nested-lists.md',
+             '13.9': 'more-13-9-string-to-list.md', '13.10': 'more-13-10-programs.md'}
+    words = {'Three': 3, 'Four': 4, 'Five': 5, 'Six': 6}
+    lab = (r'(Explained|Practice|See it|Flowcharts|Beyond the syllabus|Sometimes asked|Compare|Common mistakes|'
+           r'In NCERT)')
+    slips = []
+    for sec, f in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(sec) + r'\.\*\* (\w+) items?[,.] (.*)', F.MD)
+        ok(m, sec)
+        heads = [h.replace('`', '') for h in re.findall(r'(?m)^## (.*?)(?: \{#[^}]*\})?$', (D / f).read_text(encoding='utf-8'))]
+        labelled = [h for h in heads if re.match(lab + ':', h)]
+        named = [seg.replace('`', '').rstrip(':., ') for seg in re.findall(r'\*([^*]+)\*', m.group(2)) if re.match(lab + ':', seg)]
+        if len(named) != words.get(m.group(1), 0):
+            slips.append(f'{sec}: the book says "{m.group(1)} items" and names {len(named)}')
+        want = []
+        for item in named:
+            if item in ('Flowcharts', 'Compare', 'Common mistakes'):
+                hit = [h for h in labelled if h.startswith(item + ':')]
+            else:
+                k = ' '.join(item.split()[:4]).lower().rstrip(',:')
+                hit = [h for h in labelled if h.lower().startswith(k)]
+            ok(hit, f'{sec}: "{item}" is not a heading of {f}')
+            want += hit[:1]
+        ok(want == labelled, (sec, want, labelled))
+    print(f'promises: {len(pages)} paragraphs match their pages' + ''.join(f'\n  print slip: {x}' for x in slips))
+
+
 # ================================================================ O1 index and O25
 PAGES = [  # file, title, group, section
     ('revise-chapter-map.md', 'The whole chapter map', 'syllabus', 'the whole chapter'),
@@ -728,8 +884,9 @@ PAGES = [  # file, title, group, section
     ('see-it-list-lab.md', 'List lab', 'syllabus', '13.7'),
     ('more-13-8-nested-lists.md', 'Online for 13.8: the flowcharts, rows of different lengths', 'syllabus', '13.8'),
     ('more-13-9-string-to-list.md', 'Online for 13.9: the flowcharts, `split()` and `join()`, no `eval()`', 'syllabus', '13.9'),
-    ('more-13-10-programs.md', 'Online for 13.10: the flowcharts, eleven more programs, NCERT\'s problems', 'syllabus', '13.10'),
-    ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'syllabus', 'questions'),
+    ('more-13-10-programs.md', 'Online for 13.10: the flowcharts, NCERT\'s menu in full, more programs, arrays', 'syllabus', '13.10'),
+    ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs: the sections\' and the questions\'', 'syllabus', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the twelve exam tips of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'About 250 questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -738,7 +895,7 @@ PAGES = [  # file, title, group, section
     ('flashcards.md', 'Flashcards', 'syllabus', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'syllabus', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'syllabus', 'end of the chapter'),
-    ('sometimes-asked-more-on-lists.md', 'Prefixes and suffixes, the menu program, NCERT\'s exercises', 'sometimes', '13.2, 13.7, 13.10'),
+    ('sometimes-asked-more-on-lists.md', 'Prefixes and suffixes, NCERT\'s exercises 2 and 3', 'sometimes', '13.2, 13.7, 13.10'),
     ('beyond-more-about-lists.md', '`enumerate()`, `reversed()`, list comprehensions, a list given to a function', 'further', '13.4, 13.6, 13.7'),
     ('challenge-lists.md', 'Challenge: the cubes of the digits, the longest rise', 'further', '13.10'),
     ('compare-lists-and-arrays.md', 'Lists in Python, arrays in Java and C', 'further', '13.1'),
@@ -751,7 +908,7 @@ NCERT = [('9.1 Introduction to lists', '13.1'), ('9.1.1 Accessing elements in a 
          ('9.4 List methods and built-in functions', '13.7'), ('9.5 Nested lists', '13.8'),
          ('9.6 Copying lists', '13.4 (and the online 13.4 page)'),
          ('9.7 List as argument to a function', 'Further study page (user-defined functions are Class XII)'),
-         ('9.8 List manipulation (Program 9-3, the menu)', '13.10 and the Sometimes-asked page'),
+         ('9.8 List manipulation (Program 9-3, the menu)', '13.10 (in print with the ten choices; in full on the online 13.10 page)'),
          ('`split()` and `join()` (not in NCERT\'s list chapter)', '13.9')]
 
 
@@ -780,8 +937,9 @@ def index():
     p += links([('questions/index.md', 'About 250 questions with answers', 'By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, case studies, predict the output, find the error, write the program'),
                 ('see-it-list-lab.md', 'List lab', 'Choose a list and an operation: see the list before and after, and what came back'),
                 ('see-it-two-names-or-a-copy.md', 'Two names or a copy?', 'Step through short programs and see the names and the lists after every line'),
-                ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'Every printed question with a program: flowchart, program matched to the boxes, answer'),
-                ('more-13-10-programs.md', 'Eleven more programs', 'With their flowcharts, and NCERT\'s programming problems'),
+                ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Every program of the sections and of the questions: flowchart, program matched to the boxes, screen, answer'),
+                ('more-13-10-programs.md', 'More programs and NCERT\'s menu', 'With their flowcharts, and NCERT\'s programming problems'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The twelve short exam tips of the chapter, each checked by Python'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
                 ('practice-colab-notebook.md', 'Lists notebook', 'Positions, slices, methods, copies; fix-it cells with self-checks'),
@@ -806,5 +964,7 @@ if __name__ == '__main__':
     page_sometimes()
     page_beyond()
     page_challenge()
+    exam_bytes()
     index()
+    promises()
     print(f'{checks[0]} checks (Python {PYV})')

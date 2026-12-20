@@ -2,7 +2,7 @@
 
 *Chapter 13 · section 13.2. Positions both ways on three more lists, the flowcharts of checking a position, slices with every kind of start, stop and step (NCERT's too), and why lists, strings and tuples behave alike.*
 
-## Positions both ways
+## Practice: Positions both ways
 
 `sizes = ['S', 'M', 'L', 'XL']`
 
@@ -25,7 +25,7 @@
 | Forward position | 0 | 1 | 2 |
 | Backward position | -3 | -2 | -1 |
 
-## Positions that work and positions that do not
+## Explained: Positions that work and positions that do not
 
 A position may be any expression that gives a whole number. The positions of a list of n items are 0 to n − 1 and −1 to −n; any other whole number is an `IndexError`, and anything that is not a whole number (a float, a string) is a `TypeError`.
 
@@ -43,7 +43,7 @@ A position may be any expression that gives a whole number. The positions of a l
 | `sizes["1"]` | error: `TypeError: list indices must be integers or slices, not str` |
 | `[][0]` | error: `IndexError: list index out of range` |
 
-## The flowcharts of this section's programs
+## Flowcharts: the two programs of this section
 
 Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -109,7 +109,7 @@ No item at position 5
 
 *Other inputs:* "1" → `Item: Jeans`; "-1" → `No item at position -1`; "-4" → `No item at position -4`.
 
-## Slices on more lists
+## Practice: Slices on more lists
 
 NCERT's list of colours (section 9.2.4 of its book), with every kind of slice. Read each as: start at `start`, take items **up to but not including** `stop`, moving by `step`.
 
@@ -148,7 +148,24 @@ Even a slice of one item is a list, and a slice that takes nothing is the empty 
 | `sales[100:]` | `[]` |
 | `sales[2:2]` | `[]` |
 
-## Strings and lists: the same tools
+## Explained: Negative steps on a list
+
+With a negative step a slice moves **left**: it starts at `start` and takes every step-th item going backwards, up to but not including `stop`. Without a start it begins at the **last** item; without a stop it goes on to the **first**. The figure of section 13.2, in colour: each slice has its own colour, the boxes are the items it takes, and the dotted box is the stop, which is never taken.
+
+![The list L of ten numbers with its forward and backward positions; under it the items taken by L[7::-2], L[8:2:-2] and L[::-2], each in its own colour, with arrows going left](../../assets/images/ch13/c13-col-negstep.png){ width="720" }
+
+| Expression | Python gives |
+|---|---|
+| `L[7::-2]` | `[80, 60, 40, 20]` |
+| `L[8:2:-2]` | `[90, 70, 50]` |
+| `L[::-2]` | `[100, 80, 60, 40, 20]` |
+| `L[::-1]` | `[100, 90, 80, 70, 60, 50, 40, 30, 20, 10]` |
+| `L[2:8:-2]` | `[]` |
+| `L[-1:-4:-1]` | `[100, 90, 80]` |
+
+`L[2:8:-2]` is the empty list: moving left from position 2, position 8 is never reached. With a negative step the start must be to the right of the stop.
+
+## Explained: Strings and lists, the same tools
 
 Lists, strings and tuples (Chapter 14) are all **sequences**: positions, slices, `len()`, `in`, `+`, `*` and the `for` loop work on each in the same way. The differences come from what the items are: a string's items are characters, a list's items are whole values.
 
@@ -166,4 +183,4 @@ Lists, strings and tuples (Chapter 14) are all **sequences**: positions, slices,
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

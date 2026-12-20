@@ -2,7 +2,7 @@
 
 *Chapter 13 · section 13.5. `+`, `*`, `in` and `not in` with every kind of value, and the message of each error; `+=` with a string, a range and a number; and, sometimes asked, comparing two lists.*
 
-## `+`: only a list joins a list
+## Practice: Concatenation, only a list joins a list
 
 `+` makes a **new** list: the items of the left list, then those of the right. Both sides must be lists.
 
@@ -17,7 +17,7 @@
 | `[1] + [2] + [3]` | `[1, 2, 3]` |
 | `cart + 5` | error: `TypeError: can only concatenate list (not "int") to list` |
 
-## `*`: a list and a whole number
+## Practice: Repetition, a list and a whole number
 
 The number may be on either side. 0 or a negative number gives the empty list; a float or a list is a `TypeError`.
 
@@ -32,7 +32,7 @@ The number may be on either side. 0 or a negative number gives the empty list; a
 | `[1] * [2]` | error: `TypeError: can't multiply sequence by non-int of type 'list'` |
 | `len([[1, 2]] * 3)` | `3` |
 
-## `in` and `not in`: whole items
+## Practice: `in` and `not in`, whole items
 
 `in` compares the value with each **item** using `==`. Inside a nested list, the items are the rows: a name is not an item of `marks`, but it is an item of `marks[0]`.
 
@@ -48,7 +48,7 @@ The number may be on either side. 0 or a negative number gives the empty list; a
 | `78 not in marks[0]` | `False` |
 | `"" in cart` | `False` |
 
-## `+=` on a list
+## Explained: `+=` on a list
 
 `L += x` is the same as `L.extend(x)`: it goes through `x` item by item and adds each item, in place. So it takes a list, a string (each character) or a range (each number), but not a single number. (`L = L + x` is stricter: `x` must be a list.)
 
@@ -63,9 +63,9 @@ The number may be on either side. 0 or a negative number gives the empty list; a
 <div class="syl-box syl-box--sometimes" markdown="1">
 <p class="syl-box__label">Sometimes asked</p>
 
-## Comparing two lists: `==`, `<`, `>`
+## Sometimes asked: Comparing two lists
 
-Two lists are **equal** when they have the same items in the same order. For `<` and `>`, Python compares them **item by item from the start**, as it compares two strings character by character (section 12.5): the **first** pair of items that differ decides. If one list runs out first, with all its items equal so far, the shorter list is the smaller.
+With `==`, `<` and `>`. Two lists are **equal** when they have the same items in the same order. For `<` and `>`, Python compares them **item by item from the start**, as it compares two strings character by character (section 12.5): the **first** pair of items that differ decides. If one list runs out first, with all its items equal so far, the shorter list is the smaller.
 
 | Expression | Python gives |
 |---|---|
@@ -87,4 +87,4 @@ Two lists are **equal** when they have the same items in the same order. For `<`
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -2,7 +2,7 @@
 
 *Chapter 13 · section 13.9. The flowcharts of the section's programs, `split()` and `join()` on more strings, and why this book does not read lists with `eval()`.*
 
-## `split()` on more strings
+## Practice: `split()` on more strings
 
 With nothing in the brackets, `split()` cuts at any white space (spaces, tabs, new lines) and never gives empty pieces. With a separator, it cuts at **each** separator, so two separators in a row, or one at an end, give an empty piece `''`. The spaces after the commas of `"12, 7, 15"` stay in the pieces; `int(" 7")` still works, because `int()` ignores spaces at the ends.
 
@@ -19,7 +19,7 @@ With nothing in the brackets, `split()` cuts at any white space (spaces, tabs, n
 | `"12, 7, 15".split(",")` | `['12', ' 7', ' 15']` |
 | `"one".split()` | `['one']` |
 
-## `join()` on more lists
+## Practice: `join()` on more lists
 
 The glue goes **between** the pieces: one piece gives no glue at all, and the empty list gives the empty string. A string can be joined too, character by character. Every piece must be a string.
 
@@ -52,11 +52,11 @@ Turn each number into a string first, with `str()` in a loop:
 2026-12-4
 ```
 
-## Why this book never uses `eval(input())`
+## Explained: Why this book never uses `eval(input())`
 
 Some books read a whole list in one line with `eval(input())`: the user types `[12, 7, 15]` and gets a list. But `eval()` **runs whatever is typed** as Python, so a user could type a command instead of a list, and the program would carry it out. This book reads a list the safe way of section 13.9: `split()` the line, then `int()` of each word.
 
-## The flowcharts of this section's programs
+## Flowcharts: the two programs of this section
 
 Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -143,4 +143,4 @@ Longest: arrives 7
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

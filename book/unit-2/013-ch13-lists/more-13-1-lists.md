@@ -2,7 +2,7 @@
 
 *Chapter 13 · section 13.1. Why one list beats many names, items of every type, `list()` from a string and a `range()`, what a typed string gives, and when a list counts as `False`.*
 
-## One name instead of many
+## Explained: One name instead of many
 
 The book's cart had three items. Here are two more lists of the store, and what one name with `len()` and a loop does for each, however long the list is.
 
@@ -26,7 +26,7 @@ Total: 3245
 
 With separate names, `price1` to `price5`, the total would need all five names in one long line, and a sixth price would need a new name and a changed program. The list needs no change.
 
-## Items of any type
+## Explained: Items of any type
 
 The items of one list may be of different types, even lists and `None`. A list inside a list counts as one item. **The order matters**: two lists with the same items in another order are not equal. And `[[]]` is not empty: it holds one item, the empty list.
 
@@ -41,7 +41,7 @@ The items of one list may be of different types, even lists and `None`. A list i
 | `[1, 2, 3] == [3, 2, 1]` | `False` |
 | `len([[]])` | `1` |
 
-## `list()` from a string and from a `range()`
+## Explained: `list()` from a string and from a `range()`
 
 `list()` goes through what it is given, one piece at a time, and makes each piece an item. A string gives its **characters**; a `range()` gives its numbers; a list gives a new list with the same items (a copy, section 13.4). A number cannot be gone through, so `list(499)` is a `TypeError`.
 
@@ -75,7 +75,10 @@ Sizes: S M L
 ['S', 'M', 'L']
 ```
 
-## An empty list counts as `False`
+<div class="syl-box" markdown="1">
+<p class="syl-box__label">Not in syllabus: further study</p>
+
+## Beyond the syllabus: An empty list counts as `False`
 
 Chapter 9 showed that `0`, `""` and `None` count as `False` in a condition. So does the **empty list**. Every other list counts as `True`, even one whose only item is 0, the empty string or the empty list: it has an item.
 
@@ -104,11 +107,13 @@ The cart is empty
 
 `if cart:` asks "does the cart have any item?". `if len(cart) > 0:` asks the same, in more words, and is easier to read for a beginner; both are right.
 
-## Lists in other languages
+</div>
+
+## Compare: Lists in other languages
 
 A Java or C **array** has a fixed size, given when it is made, and one type for every item. The [Compare page](compare-lists-and-arrays.md) runs the same task in Python and Java.
 
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

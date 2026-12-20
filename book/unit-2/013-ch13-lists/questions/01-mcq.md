@@ -1,6 +1,6 @@
 # Chapter 13: Lists: Multiple-choice questions (40)
 
-*Chapter 13 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 13 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** `len(["Pune", "Goa", ""])` is: (a) `2` (b) `3` (c) `4` (d) `Error` *(E · 13.1)*
 
@@ -114,9 +114,9 @@
 
 **Answer.** (b) `sorted(L)`. *Why:* `sorted()` is a function: it gives a new list.
 
-**Q29.** After `a = [1, 2]`, `b = a` and `b.append(3)`, `a` is: (a) `[1, 2]` (b) `[1, 2, 3]` (c) `[3]` (d) `Error` *(M · 13.4)*
+**Q29.** After `a = [5, 6]`, `b = a` and `b.insert(0, 4)`, `a` is: (a) `[5, 6]` (b) `[4, 5, 6]` (c) `[4]` (d) `Error` *(M · 13.4)*
 
-**Answer.** (b) `[1, 2, 3]`. *Why:* `b` is a second name for the same list.
+**Answer.** (b) `[4, 5, 6]`. *Why:* `b` is a second name for the same list.
 
 **Q30.** After `a = [1, 2]`, `b = a[:]` and `b.append(3)`, `a` is: (a) `[1, 2]` (b) `[1, 2, 3]` (c) `[3]` (d) `Error` *(M · 13.4)*
 

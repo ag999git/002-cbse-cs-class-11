@@ -112,8 +112,8 @@ MCQ = [
      'A method is written after the list with a dot: `L.append(x)`.', 'E', '13.7'),
     ('Which of these does **not** change the list `L`?', None, '', ['`L.sort()`', '`sorted(L)`', '`L.reverse()`', '`L.clear()`'], 1,
      '`sorted()` is a function: it gives a new list.', 'E', '13.7'),
-    ('After `a = [1, 2]`, `b = a` and `b.append(3)`, `a` is:', 'a', 'a = [1, 2]\nb = a\nb.append(3)',
-     ['`[1, 2]`', '`[1, 2, 3]`', '`[3]`', '`Error`'], None, '`b` is a second name for the same list.', 'M', '13.4'),
+    ('After `a = [5, 6]`, `b = a` and `b.insert(0, 4)`, `a` is:', 'a', 'a = [5, 6]\nb = a\nb.insert(0, 4)',
+     ['`[5, 6]`', '`[4, 5, 6]`', '`[4]`', '`Error`'], None, '`b` is a second name for the same list.', 'M', '13.4'),
     ('After `a = [1, 2]`, `b = a[:]` and `b.append(3)`, `a` is:', 'a', 'a = [1, 2]\nb = a[:]\nb.append(3)',
      ['`[1, 2]`', '`[1, 2, 3]`', '`[3]`', '`Error`'], None, '`a[:]` is a copy: only the copy changes.', 'M', '13.4'),
     ('After `a = [1, 2]` and `b = list(a)`, `a is b` is:', 'a is b', 'a = [1, 2]\nb = list(a)',
@@ -185,7 +185,7 @@ FILL = [
     ('`list(range(4))` is ______.', '[0, 1, 2, 3]', 'list(range(4))', '', 'E', '13.1'),
     ('`[9, 8, 7][::2]` is ______.', '[9, 7]', '[9, 8, 7][::2]', '', 'E', '13.2'),
     ('`[1, 2].remove(5)` stops the program with a ______.', '`ValueError`', '[1, 2].remove(5)', '', 'M', '13.7'),
-    ('`[1, 2] + 3` stops the program with a ______.', '`TypeError`', '[1, 2] + 3', '', 'M', '13.5'),
+    ('`[1, 2] * 2.0` stops the program with a ______.', '`TypeError`', '[1, 2] * 2.0', '', 'M', '13.5'),
     ('`[].pop()` stops the program with an ______.', '`IndexError`', '[].pop()', '', 'M', '13.7'),
     ('`[10, 20, 30].pop(0)` gives ______.', '10', '[10, 20, 30].pop(0)', '', 'E', '13.7'),
 ]
@@ -265,14 +265,14 @@ def true_false():
 AR_KEY = ('*(a) Both A and R are true, and R is the correct explanation of A. (b) Both are true, but R is not the '
           'correct explanation. (c) A is true, R is false. (d) A is false, R is true.*\n\n')
 AR = [
-    ('`["Cap", 499, True]` is a list.', 'The items of a list may be of different types.', 'a', '', 'E', '13.1'),
-    ('`L[len(L)]` is an `IndexError` for any list `L`.', 'The last position of a list is `len(L) - 1`.', 'a', '', 'E', '13.2'),
+    ('`[499, "Cap", [1, 2]]` is a list of three items.', 'A list may hold items of different types, a list among them.', 'a', '', 'E', '13.1'),
+    ('`L[-len(L) - 1]` is an `IndexError` for any list `L`.', 'Counted from the end, the first item is at `-len(L)`.', 'a', '', 'M', '13.2'),
     ('`[7, 8, 9][-4]` is 7.', 'For a list of n items, −n is the position of the first item.', 'd',
      'For three items −3 is the first; −4 is an `IndexError`. R is true.', 'M', '13.2'),
     ('`L.sort()` and `sorted(L)` both give back a sorted list.', '`sort()` changes the list in place.', 'd',
      '`L.sort()` gives back `None`. R is true.', 'M', '13.7'),
     ('After `b = a`, `b.append(1)` changes `a` too.', 'An assignment ties a second name to the same list.', 'a', '', 'M', '13.4'),
-    ('`[1, 2] + [3]` gives `[1, 2, 3]`.', '`+` joins two lists into a new list.', 'a', '', 'E', '13.5'),
+    ('`[1, 2] + [[3]]` gives `[1, 2, [3]]`.', '`+` joins the items of two lists into a new list.', 'a', '', 'M', '13.5'),
     ('`len([1, [2, 3]])` is 3.', 'A list inside a list counts as one item.', 'd', 'The length is 2. R is true.', 'M', '13.1'),
     ('`[].pop()` gives `None`.', '`pop()` gives back the item it removed.', 'd', '`[].pop()` is an `IndexError`. R is true.', 'M', '13.7'),
     ('`"1 2 3".split()` gives `[\'1\', \'2\', \'3\']`.', '`split()` gives a list of strings.', 'a', '', 'E', '13.9'),
@@ -287,9 +287,10 @@ AR = [
 
 
 def ar_check():
-    for e, want in [('len(["Cap", 499, True])', '3'), ('[2, 4, 6].index(4)', '1'), ('max(["Belt", "cap"])', "'cap'"),
-                    ('len([1, [2, 3]])', '2'), ('"1 2 3".split()', "['1', '2', '3']"), ('[1, 2] + [3]', '[1, 2, 3]')]:
+    for e, want in [('len([499, "Cap", [1, 2]])', '3'), ('[2, 4, 6].index(4)', '1'), ('max(["Belt", "cap"])', "'cap'"),
+                    ('len([1, [2, 3]])', '2'), ('"1 2 3".split()', "['1', '2', '3']"), ('[1, 2] + [[3]]', '[1, 2, [3]]')]:
         ok(value(e) == ('value', want), e)
+    ok(value('L[-len(L) - 1]', 'L = [4, 5]')[1].startswith('IndexError'))
     for e, name in [('[7, 8, 9][-4]', 'IndexError'), ('[].pop()', 'IndexError'), ('sum("1 2".split())', 'TypeError')]:
         ok(value(e)[1].startswith(name), e)
     ok(value('L', 'L = [1, 2, 3, 4, 5]\ndel L[1:3]') == ('value', '[1, 4, 5]'))
@@ -562,7 +563,7 @@ ERRORS = [
     ('T = [[1, 2], [3, 4]]\nprint(T[2][0])', 'T = [[1, 2], [3, 4]]\nprint(T[1][0])', 'Two rows: positions 0 and 1.', 'E', '13.8'),
     ('nums = "4 5 6".split()\nprint(sum(nums))', 'nums = []\nfor w in "4 5 6".split():\n    nums.append(int(w))\nprint(sum(nums))',
      'The pieces of `split()` are strings: turn each into an `int`.', 'M', '13.9'),
-    ('print("-".join([2026, 12]))', 'print("-".join(["2026", "12"]))', '`join()` needs strings.', 'E', '13.9'),
+    ('print("-".join("2026", "12"))', 'print("-".join(["2026", "12"]))', '`join()` takes one list of strings, not two strings.', 'M', '13.9'),
     ('L = [1, 2]\ndel L\nprint(L)', 'L = [1, 2]\nL.clear()\nprint(L)', '`del L` removes the name; `clear()` empties the list and keeps it.', 'M', '13.3'),
 ]
 
@@ -640,7 +641,7 @@ def index_page(counts):
             ('09-find-the-error.md', 'Find the error'), ('10-write-the-program.md', 'Write the program')]
     t = (f'# Chapter 13: Lists: questions\n\n*Chapter 13 · Questions (online). {sum(counts)} questions with answers, '
          'by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on '
-         '[their own page](../practice-question-flowcharts.md). Every value, output and error message was made by '
+         '[the page of the program flowcharts](../practice-flowcharts-of-the-programs.md). Every value, output and error message was made by '
          f'running Python {PYV}.*\n\n| Page | Questions |\n|---|:-:|\n'
          + ''.join(f'| [{title}]({f}) | {c} |\n' for (f, title), c in zip(rows, counts))
          + f'| **All** | **{sum(counts)}** |\n')

@@ -1,14 +1,14 @@
 # Chapter 13: Lists: Assertion and reason (15)
 
-*Chapter 13 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 13 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 *(a) Both A and R are true, and R is the correct explanation of A. (b) Both are true, but R is not the correct explanation. (c) A is true, R is false. (d) A is false, R is true.*
 
-**Q1.** **A:** `["Cap", 499, True]` is a list. **R:** The items of a list may be of different types. *(E · 13.1)*
+**Q1.** **A:** `[499, "Cap", [1, 2]]` is a list of three items. **R:** A list may hold items of different types, a list among them. *(E · 13.1)*
 
 **Answer.** (a).
 
-**Q2.** **A:** `L[len(L)]` is an `IndexError` for any list `L`. **R:** The last position of a list is `len(L) - 1`. *(E · 13.2)*
+**Q2.** **A:** `L[-len(L) - 1]` is an `IndexError` for any list `L`. **R:** Counted from the end, the first item is at `-len(L)`. *(M · 13.2)*
 
 **Answer.** (a).
 
@@ -24,7 +24,7 @@
 
 **Answer.** (a).
 
-**Q6.** **A:** `[1, 2] + [3]` gives `[1, 2, 3]`. **R:** `+` joins two lists into a new list. *(E · 13.5)*
+**Q6.** **A:** `[1, 2] + [[3]]` gives `[1, 2, [3]]`. **R:** `+` joins the items of two lists into a new list. *(M · 13.5)*
 
 **Answer.** (a).
 
