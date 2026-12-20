@@ -1,6 +1,6 @@
 # Online for 12.9: programs with strings
 
-*Chapter 12 · section 12.9. The flowcharts of the eight programs of the section, nine more programs, and NCERT's five programming problems answered.*
+*Chapter 12 · section 12.9. The flowchart of every program of the section, nine more programs, and NCERT's five programming problems answered.*
 
 | Program | Where |
 |---|---|
@@ -9,22 +9,21 @@
 | [Vowels and consonants (12.9, `vowels.py`)](#vowels) | book |
 | [Count the words (12.9, `words.py`)](#words) | book |
 | [Reverse a string with a loop (12.9, `reverse.py`)](#reverse) | book |
+| [Reverse by negative positions, Way 2 (12.9, `reverse2.py`)](#reverse2) | book |
 | [Palindrome by a slice (12.9, `palindrome1.py`)](#palindrome1) | book |
 | [Palindrome by two positions (12.9, `palindrome2.py`)](#palindrome2) | book |
 | [The order form (12.9, `order.py`)](#order) | book |
-| [The sum of the digits in a string](#digit-sum) | online |
+| [Count the vowels in each word](#word-vowels) | online |
 | [Every position where a character occurs](#positions-of) | online |
 | [Double each character](#double) | online |
 | [Capitals at every other position](#alternate) | online |
 | [Does the number contain a 0?](#has-zero) | online |
-| [Capitalise each word with a loop](#capitalise) | online |
+| [Hide a phone number but its last four digits](#mask) | online |
 | [Pick out a 6-digit PIN code](#pin) | online |
 | [Count a substring with a `find()` loop](#find-count) | online |
 | [NCERT problem 1: count the characters of lines of text](#ncert-1) | NCERT problem 1 |
-| [NCERT problem 3: delete every copy of a character](#ncert-3) | NCERT problem 3 |
-| [NCERT problem 5: a hyphen for every space](#ncert-5) | NCERT problem 5 |
 
-## The flowcharts of this section's programs
+## Flowcharts: every program of this section
 
 The first input of each is the one printed in the book. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -256,6 +255,41 @@ EULB
 
 *Other inputs:* "Riya" → `ayiR`.
 
+### Reverse by negative positions, Way 2 (12.9, `reverse2.py`) {#reverse2}
+
+*In the book: section 12.9.* Read a string and print it backwards with a loop over its negative positions, without making a new string.
+
+![Flowchart of Reverse by negative positions, Way 2 (12.9, reverse2.py): the path of "BLUE" in orange](../../assets/images/ch12/c12-web-reverse2-path.png){ width="480" }
+
+*The orange path is the run with the input "BLUE".*
+
+```text
+ 1  s = input("Text: ")
+ 2  for i in range(-1, -len(s) - 1, -1):
+ 3      print(s[i], end="")
+ 4  print()
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | Input s | 1: `s = input("Text: ")` |
+| 3 | i = -1 | 2: `for i in range(-1, -len(s) - 1, -1):` |
+| 4 | i > -len(s) - 1? | 2: `for i in range(-1, -len(s) - 1, -1):` |
+| 5 | Print s[i], no new line | 3: `print(s[i], end="")` |
+| 6 | i = i − 1 | 2: `for i in range(-1, -len(s) - 1, -1):` |
+| 7 | Print: end the line | 4: `print()` |
+
+*The screen for "BLUE":*
+
+```text
+Text: BLUE
+EULB
+```
+
+**Answer.** NCERT's way: `i` runs −1, −2, … down to `-len(s)`, and each character is printed as it is reached, with `end=""`; the last `print()` ends the line. Nothing new is built.
+
+*Other inputs:* "Riya" → `ayiR`.
+
 ### Palindrome by a slice (12.9, `palindrome1.py`) {#palindrome1}
 
 *In the book: section 12.9.* Read a word and say whether it is a palindrome (the same backwards), using a slice.
@@ -408,48 +442,82 @@ Size: M Price: 499
 
 *Other inputs:* "Aman", "12345 67890", "FLAT20", "JNS-BLK-L-1299" → `Name: Aman` / `Phone: 1234567890` / `Coupon not valid` / `Item: JNS Colour: BLK` / `Size: L Price: 1299`.
 
-## Nine more programs
+#### The trace of `palindrome2.py`: `"madam"` and `"model"`
+
+The tables of section 12.9: each row is one test of the loop, made by running it.
+
+For `"madam"`:
+
+| `i` | `j` | `w[i]` | `w[j]` | Equal? | What happens |
+|:-:|:-:|:-:|:-:|:-:|---|
+| 0 | 4 | `"m"` | `"m"` | Yes | Move: `i` to 1, `j` to 3 |
+| 1 | 3 | `"a"` | `"a"` | Yes | Move: `i` to 2, `j` to 2 |
+| 2 | 2 |  |  |  | `2 < 2` is `False`: the loop ends |
+
+For `"model"`:
+
+| `i` | `j` | `w[i]` | `w[j]` | Equal? | What happens |
+|:-:|:-:|:-:|:-:|:-:|---|
+| 0 | 4 | `"m"` | `"l"` | No | `same = False`; `break` |
+
+For `"madam"` the loop ends when `i` and `j` meet at 2, the middle letter, with `same` still `True`; for `"model"` the first pair already differs, and `break` ends the loop at once.
+
+## Practice: Nine more programs
 
 Eight are here; the ninth, the longest run of consonants, is on the [Challenge page](challenge-strings.md). Each uses only what Chapters 6 to 12 teach.
 
-### The sum of the digits in a string {#digit-sum}
+### Count the vowels in each word {#word-vowels}
 
-*Online.* Read a string and print the sum of the digits in it (the other characters are skipped).
+*Online.* Read a sentence and print each word with the number of vowels in it, without `split()`.
 
-![Flowchart of The sum of the digits in a string: the path of "Order 4 shirts at 499" in orange](../../assets/images/ch12/c12-web-digit-sum-path.png){ width="480" }
+![Flowchart of Count the vowels in each word: the path of "Two blue shirts" in orange](../../assets/images/ch12/c12-web-word-vowels-path.png){ width="480" }
 
-*The orange path is the run with the input "Order 4 shirts at 499".*
+*The orange path is the run with the input "Two blue shirts".*
 
 ```text
- 1  s = input("Text: ")
- 2  total = 0
- 3  for ch in s:
- 4      if ch.isdigit():
- 5          total = total + int(ch)
- 6  print("Sum of the digits:", total)
+ 1  s = input("Sentence: ")
+ 2  s = s + " "
+ 3  word = ""
+ 4  n = 0
+ 5  for ch in s:
+ 6      if ch == " ":
+ 7          if word != "":
+ 8              print(word, n)
+ 9          word = ""
+10          n = 0
+11      else:
+12          word = word + ch
+13          if ch.lower() in "aeiou":
+14              n = n + 1
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | Input s | 1: `s = input("Text: ")` |
-| 3 | total = 0 | 2: `total = 0` |
-| 4 | Take the items of s | 3: `for ch in s:` |
-| 5 | An item left? | 3: `for ch in s:` |
-| 6 | ch = the next item | 3: `for ch in s:` |
-| 7 | ch.isdigit()? | 4: `if ch.isdigit():` |
-| 8 | total = total + int(ch) | 5: `total = total + int(ch)` |
-| 9 | Print "Sum of the digits:", total | 6: `print("Sum of the digits:", total)` |
+| 2 | Input s | 1: `s = input("Sentence: ")` |
+| 3 | s = s + " " word = "" n = 0 | 2: `s = s + " "`; 3: `word = ""`; 4: `n = 0` |
+| 4 | Take the items of s | 5: `for ch in s:` |
+| 5 | An item left? | 5: `for ch in s:` |
+| 6 | ch = the next item | 5: `for ch in s:` |
+| 7 | ch == " "? | 6: `if ch == " ":` |
+| 8 | word ≠ ""? | 7: `if word != "":` |
+| 9 | Print word, n | 8: `print(word, n)` |
+| 10 | word = "" n = 0 | 9: `word = ""`; 10: `n = 0` |
+| 11 | word = word + ch | 12: `word = word + ch` |
+| 12 | ch.lower() in "aeiou"? | 13: `if ch.lower() in "aeiou":` |
+| 13 | n = n + 1 | 14: `n = n + 1` |
 
-*The screen for "Order 4 shirts at 499":*
+*The screen for "Two blue shirts":*
 
 ```text
-Text: Order 4 shirts at 499
-Sum of the digits: 26
+Sentence: Two blue shirts
+Two 1
+blue 2
+shirts 1
 ```
 
-**Answer.** `int(ch)` turns the digit character into its number before it is added; the letters and spaces take the No arrow.
+**Answer.** A space is added at the end, so the last word also meets a space. `word` collects the letters of the word and `n` counts its vowels; at each space the word is printed (if it is not empty, as after two spaces in a row) and both start again.
 
-*Other inputs:* "no digits" → `Sum of the digits: 0`.
+*Other inputs:* "Sky  is  blue" → `Sky 0` / `is 1` / `blue 2`.
 
 ### Every position where a character occurs {#positions-of}
 
@@ -611,50 +679,39 @@ Number: 2026
 
 *Other inputs:* "1999" → `1999 has no 0`.
 
-### Capitalise each word with a loop {#capitalise}
+### Hide a phone number but its last four digits {#mask}
 
-*Online.* Read a sentence and print it with the first letter of each word made a capital, with a loop (not `title()`).
+*Online.* Read a phone number; if it has exactly 10 digits, print it with all but the last four digits hidden as `*`.
 
-![Flowchart of Capitalise each word with a loop: the path of "riya buys two shirts" in orange](../../assets/images/ch12/c12-web-capitalise-path.png){ width="480" }
+![Flowchart of Hide a phone number but its last four digits: the path of "9876543210" in orange](../../assets/images/ch12/c12-web-mask-path.png){ width="480" }
 
-*The orange path is the run with the input "riya buys two shirts".*
+*The orange path is the run with the input "9876543210".*
 
 ```text
- 1  s = input("Sentence: ")
- 2  r = ""
- 3  prev = " "
- 4  for ch in s:
- 5      if prev == " ":
- 6          r = r + ch.upper()
- 7      else:
- 8          r = r + ch
- 9      prev = ch
-10  print(r)
+ 1  p = input("Phone: ")
+ 2  if len(p) == 10 and p.isdigit():
+ 3      print("*" * 6 + p[-4:])
+ 4  else:
+ 5      print("Not a 10-digit number")
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | Input s | 1: `s = input("Sentence: ")` |
-| 3 | r = "" prev = " " | 2: `r = ""`; 3: `prev = " "` |
-| 4 | Take the items of s | 4: `for ch in s:` |
-| 5 | An item left? | 4: `for ch in s:` |
-| 6 | ch = the next item | 4: `for ch in s:` |
-| 7 | prev == " "? | 5: `if prev == " ":` |
-| 8 | r = r + ch.upper() | 6: `r = r + ch.upper()` |
-| 9 | r = r + ch | 8: `r = r + ch` |
-| 10 | prev = ch | 9: `prev = ch` |
-| 11 | Print r | 10: `print(r)` |
+| 2 | Input p | 1: `p = input("Phone: ")` |
+| 3 | len(p) == 10 and p.isdigit()? | 2: `if len(p) == 10 and p.isdigit():` |
+| 4 | Print "*" × 6 + p[-4:] | 3: `print("*" * 6 + p[-4:])` |
+| 5 | Print "Not a 10-digit number" | 5: `print("Not a 10-digit number")` |
 
-*The screen for "riya buys two shirts":*
+*The screen for "9876543210":*
 
 ```text
-Sentence: riya buys two shirts
-Riya Buys Two Shirts
+Phone: 9876543210
+******3210
 ```
 
-**Answer.** `prev` holds the character before `ch`; it starts as a space, so the first letter counts as the start of a word. Unlike `title()`, this loop makes capitals only after spaces: `"riya's cap".title()` gives `"Riya'S Cap"`, the loop gives `"Riya's Cap"`.
+**Answer.** No loop: `p[-4:]` is the last four digits and `"*" * 6` the six stars before them. A number with a space or of the wrong length takes the No arrow.
 
-*Other inputs:* "riya's cap" → `Riya's Cap`.
+*Other inputs:* "98765" → `Not a 10-digit number`; "98765 43210" → `Not a 10-digit number`.
 
 ### Pick out a 6-digit PIN code {#pin}
 
@@ -742,15 +799,15 @@ an appears 2 times
 
 *Other inputs:* "banana", "ana" → `ana appears 1 times`; "banana", "x" → `x appears 0 times`.
 
-## NCERT's five programming problems
+## Practice: NCERT's five programming problems
 
-NCERT asks for problems 2 to 5 to be written as **functions** of your own (`def`), which the CBSE syllabus leaves to Class XII. Here each is answered as a program that reads its input; the working is the same.
+NCERT asks for problems 2 to 5 to be written as **functions** of your own (`def`), which the CBSE syllabus leaves to Class XII. This book answers each as a program that reads its input; the working is the same. Four of them are printed in the book as questions, with their answers; their flowcharts are on the page of the flowcharts of the programs.
 
 - **Problem 1** (count the characters of lines of text): below.
-- **Problem 2** (title case: the first letter of each word a capital): the program [Capitalise each word with a loop](#capitalise) above; `s.title()` does it in one step.
-- **Problem 3** (delete every copy of a character): below.
-- **Problem 4** (the sum of the digits in a string): the program [The sum of the digits in a string](#digit-sum) above.
-- **Problem 5** (a hyphen for every space): below; `s.replace(" ", "-")` does it in one step.
+- **Problem 2** (title case: the first letter of each word a capital): the book's **Q16** ([flowchart](practice-flowcharts-of-the-programs.md#q16)); `s.title()` does it in one step.
+- **Problem 3** (delete every copy of a character): the book's **Q17** ([flowchart](practice-flowcharts-of-the-programs.md#q17)); `s.replace(c, "")` does it in one step.
+- **Problem 4** (the sum of the digits in a string): the book's **Q18** ([flowchart](practice-flowcharts-of-the-programs.md#q18)).
+- **Problem 5** (a hyphen for every blank): the book's **Q19**, in two ways ([flowchart](practice-flowcharts-of-the-programs.md#q19)); `s.replace(" ", "-")` does it in one step.
 
 ### NCERT problem 1: count the characters of lines of text {#ncert-1}
 
@@ -815,90 +872,7 @@ Special symbols: 3
 
 *Other inputs:* "" → `Characters: 0 Words: 0` / `Letters: 0 Digits: 0` / `Special symbols: 0`.
 
-### NCERT problem 3: delete every copy of a character {#ncert-3}
-
-*Ncert problem 3, our words.* Read a string and a character; make a new string with every copy of that character deleted.
-
-![Flowchart of NCERT problem 3: delete every copy of a character: the path of "banana", "a" in orange](../../assets/images/ch12/c12-web-ncert-3-path.png){ width="480" }
-
-*The orange path is the run with the input "banana", "a".*
-
-```text
- 1  s = input("Text: ")
- 2  c = input("Character to delete: ")
- 3  r = ""
- 4  for ch in s:
- 5      if ch != c:
- 6          r = r + ch
- 7  print(r)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input s, c | 1: `s = input("Text: ")`; 2: `c = input("Character to delete: ")` |
-| 3 | r = "" | 3: `r = ""` |
-| 4 | Take the items of s | 4: `for ch in s:` |
-| 5 | An item left? | 4: `for ch in s:` |
-| 6 | ch = the next item | 4: `for ch in s:` |
-| 7 | ch ≠ c? | 5: `if ch != c:` |
-| 8 | r = r + ch | 6: `r = r + ch` |
-| 9 | Print r | 7: `print(r)` |
-
-*The screen for "banana", "a":*
-
-```text
-Text: banana
-Character to delete: a
-bnn
-```
-
-**Answer.** Every character except `c` is copied into the new string; the old string is not changed.
-
-*Other inputs:* "banana", "z" → `banana`.
-
-### NCERT problem 5: a hyphen for every space {#ncert-5}
-
-*Ncert problem 5, our words.* Read a sentence and replace each space by a hyphen.
-
-![Flowchart of NCERT problem 5: a hyphen for every space: the path of "two blue shirts" in orange](../../assets/images/ch12/c12-web-ncert-5-path.png){ width="480" }
-
-*The orange path is the run with the input "two blue shirts".*
-
-```text
- 1  s = input("Sentence: ")
- 2  r = ""
- 3  for ch in s:
- 4      if ch == " ":
- 5          r = r + "-"
- 6      else:
- 7          r = r + ch
- 8  print(r)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input s | 1: `s = input("Sentence: ")` |
-| 3 | r = "" | 2: `r = ""` |
-| 4 | Take the items of s | 3: `for ch in s:` |
-| 5 | An item left? | 3: `for ch in s:` |
-| 6 | ch = the next item | 3: `for ch in s:` |
-| 7 | ch == " "? | 4: `if ch == " ":` |
-| 8 | r = r + "-" | 5: `r = r + "-"` |
-| 9 | r = r + ch | 7: `r = r + ch` |
-| 10 | Print r | 8: `print(r)` |
-
-*The screen for "two blue shirts":*
-
-```text
-Sentence: two blue shirts
-two-blue-shirts
-```
-
-**Answer.** A space is copied as `-`, every other character as it is.
-
-*Other inputs:* "one" → `one`.
-
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

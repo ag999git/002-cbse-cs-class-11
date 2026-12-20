@@ -2,7 +2,7 @@
 
 *Chapter 12 · section 12.3. The proof on more strings, the name that moves to a new string, every "change" that is really a new string, and the link to lists, which can change.*
 
-## The proof on more strings
+## Practice: The proof on more strings
 
 No character of a string can be replaced, and none can be removed. Each program below stops at its second line:
 
@@ -15,7 +15,7 @@ No character of a string can be replaced, and none can be removed. Each program 
 
 `⏎` marks a new line. `del` (delete) is a Python keyword that removes something; it works on a list, not on a string.
 
-## The name moves; the string stays
+## Explained: The name moves; the string stays
 
 When you write `code = "PSH-BLU-M-0499"` after `code = "TSH-BLU-M-0499"`, no string is changed. Python makes the new string and ties the name `code` to it; the old string is still there, unchanged, as long as another name is tied to it:
 
@@ -38,7 +38,7 @@ PSH-BLU-M-0499
 
 Line 3 builds a **new** string from `"P"` and a slice of the old one, and moves the name `code` to it. `old` still shows the old string: nothing in it changed.
 
-## Every "change" is a new string
+## Explained: Every "change" is a new string
 
 Each expression below gives a **new** string. After all of them, `s` is still `"tsh"`:
 
@@ -54,7 +54,7 @@ Each expression below gives a **new** string. After all of them, `s` is still `"
 
 To keep a new string, tie a name to it: `s = s.upper()`. The name `s` then refers to `"TSH"`; the string `"tsh"` itself was never changed.
 
-## Lists can change (Chapter 13)
+## Explained: Lists can change (Chapter 13)
 
 A list, met in Chapter 7, can be changed in place: an item can be replaced.
 
@@ -75,4 +75,4 @@ Chapter 13 shows lists in full, and why the difference matters.
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -1,10 +1,10 @@
 # Chapter 12: Strings: Assertion and reason (15)
 
-*Chapter 12 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 *(a) Both A and R are true, and R is the correct explanation of A. (b) Both are true, but R is not the correct explanation. (c) A is true, R is false. (d) A is false, R is true.*
 
-**Q1.** **A:** `s[len(s)]` gives an `IndexError` for any string `s`. **R:** The last position of a string is `len(s) - 1`. *(E · 12.2)*
+**Q1.** **A:** `s[-len(s) - 1]` gives an `IndexError` for any string `s`. **R:** Counted backward, the first position of a string is `-len(s)`. *(M · 12.2)*
 
 **Answer.** (a).
 
@@ -28,7 +28,7 @@
 
 **Answer.** (a).
 
-**Q7.** **A:** `len("A\tB")` is 3. **R:** An escape sequence is two characters in the program but one in the string. *(M · 12.4)*
+**Q7.** **A:** `len("a\nb\n")` is 4. **R:** An escape sequence is two characters in the program but one in the string. *(M · 12.4)*
 
 **Answer.** (a).
 

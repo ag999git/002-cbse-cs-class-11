@@ -2,7 +2,7 @@
 
 *Chapter 12 · section 12.1. Every way to write a string, strings over several lines, the empty string and the space, `str()`, the mistake of naming a variable `str`, and the codes of common characters.*
 
-## Four ways to write a string
+## Explained: Four ways to write a string
 
 A string can be written between single quotes, double quotes, three single quotes or three double quotes. All four make **the same** string: the quotes only mark where it starts and ends, and are not part of it. The shell always shows a string between single quotes, however it was written.
 
@@ -15,7 +15,7 @@ A string can be written between single quotes, double quotes, three single quote
 | `len('Riya')` | `4` |
 | `'Riya' == "Riya" == '''Riya''' == """Riya"""` | `True` |
 
-## A quote inside a string
+## Explained: A quote inside a string
 
 Use the **other** kind of quote around the string: double quotes round a string that has an apostrophe, single quotes round one that has double quotes. Three quotes allow both kinds inside. (Section 12.4 shows the fourth way: a backslash before the quote.)
 
@@ -26,7 +26,7 @@ Use the **other** kind of quote around the string: double quotes round a string 
 | `"""She said "Riya's" """` | `'She said "Riya\'s" '` |
 | `len("Riya's")` | `6` |
 
-## Strings over several lines
+## Explained: Strings over several lines
 
 Only a string in **three** quotes may run over several lines. The line break you type inside it becomes part of the string: it is one character, the **newline**, written `\n` (section 12.4). So the string below has 6 + 1 + 11 = 18 characters:
 
@@ -58,7 +58,7 @@ A string in single or double quotes must end on the line where it starts:
 
 Chapter 6 used three quotes for notes in a program: a string on a line of its own, used for nothing, is ignored when the program runs, so it serves as a note of several lines.
 
-## The empty string and the space
+## Explained: The empty string and the space
 
 `""` is the **empty string**: no character at all, length 0. `" "` is a string of one character, the space, length 1. They are different strings, and adding the empty string to another string changes nothing.
 
@@ -71,7 +71,7 @@ Chapter 6 used three quotes for notes in a program: a string on a line of its ow
 | `" " + "Riya"` | `' Riya'` |
 | `"Riya" * 0` | `''` |
 
-## Turning a value into a string: `str()`
+## Explained: Turning a value into a string: `str()`
 
 `str()` makes a string of the way a value is written. It is needed whenever a number must be joined to a string with `+` (section 12.5).
 
@@ -103,7 +103,7 @@ Chapter 6 used three quotes for notes in a program: a string on a line of its ow
 
 Four recent school papers name a variable `str` (or `Str`) in their questions. That is legal, and their programs work as long as they never call `str()` after it. Read such a question as it is written; in your own programs, choose another name.
 
-## The codes of common characters
+## Explained: The codes of common characters
 
 `ord()` gives the code of one character; `chr()` gives the character of a code. The code is the character's number in **Unicode**, the code of every character of every language (Chapter 4). For the first 128 characters it is the same as the ASCII code.
 
@@ -133,4 +133,4 @@ The last line: `ord()` takes **one** character only. `ord()` and `chr()` are bor
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -116,14 +116,15 @@ With `s = "TSH-BLU-M-0499"`:
 
 Count while you go (counter = 0 **before** the loop); stop at the first found (`break`). Build a string: `r = r + ch`; reverse: `r = ch + r`.
 
-## Methods (12.8): give back a new value
+## Methods (12.8): what each gives back
 
 | | |
 |---|---|
-| Case | `capitalize()` `title()` `lower()` `upper()` |
-| Search | `count()` `find()` (−1) `index()` (ValueError) `startswith()` `endswith()` |
-| Test | `isdigit()` `isalpha()` `isalnum()` `islower()` `isupper()` `isspace()` |
-| Trim | `strip()` `lstrip()` `rstrip()` `replace(a, b)` |
+| A new string | `capitalize()` `title()` `lower()` `upper()` `swapcase()`† `strip()` `lstrip()` `rstrip()` `replace(a, b)` |
+| A number | `count()` `find()` (−1) `rfind()` `index()` (ValueError) |
+| True or False | `startswith()` `endswith()` `isdigit()` `isalpha()` `isalnum()` `islower()` `isupper()` `isspace()` `istitle()`† |
+
+† In NCERT, not named in the syllabus. Also named: `len()` (a function); `split()`, `join()` (Chapter 13), `partition()` (Chapter 14).
 
 With `n = "riya SHARMA"` and `c = "TSH-BLU"`:
 

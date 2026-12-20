@@ -71,13 +71,17 @@ BOXES = [
         ('t', 'Count while you go (counter = 0 <b>before</b> the loop); stop at the first found (<code>break</code>). '
               'Build a string: <code>r = r + ch</code>; reverse: <code>r = ch + r</code>.'),
     ]),
-    ('Methods (12.8): give back a new value', [
-        ('tab', [('Case', '<code>capitalize()</code> <code>title()</code> <code>lower()</code> <code>upper()</code>'),
-                 ('Search', '<code>count()</code> <code>find()</code> (−1) <code>index()</code> (ValueError) '
-                            '<code>startswith()</code> <code>endswith()</code>'),
-                 ('Test', '<code>isdigit()</code> <code>isalpha()</code> <code>isalnum()</code> <code>islower()</code> '
-                          '<code>isupper()</code> <code>isspace()</code>'),
-                 ('Trim', '<code>strip()</code> <code>lstrip()</code> <code>rstrip()</code> <code>replace(a, b)</code>')]),
+    ('Methods (12.8): what each gives back', [
+        ('tab', [('A new string', '<code>capitalize()</code> <code>title()</code> <code>lower()</code> <code>upper()</code> '
+                                  '<code>swapcase()</code>† <code>strip()</code> <code>lstrip()</code> <code>rstrip()</code> '
+                                  '<code>replace(a, b)</code>'),
+                 ('A number', '<code>count()</code> <code>find()</code> (−1) <code>rfind()</code> '
+                              '<code>index()</code> (ValueError)'),
+                 ('True or False', '<code>startswith()</code> <code>endswith()</code> <code>isdigit()</code> '
+                                   '<code>isalpha()</code> <code>isalnum()</code> <code>islower()</code> '
+                                   '<code>isupper()</code> <code>isspace()</code> <code>istitle()</code>†')]),
+        ('t', '† In NCERT, not named in the syllabus. Also named: <code>len()</code> (a function); <code>split()</code>, '
+              '<code>join()</code> (Chapter 13), <code>partition()</code> (Chapter 14).'),
         ('t', 'With <code>n = "riya SHARMA"</code> and <code>c = "TSH-BLU"</code>:'),
         ('tab', values('n = "riya SHARMA"\nc = "TSH-BLU"', ['n.capitalize()', 'n.title()', 'c.find("BLU")',
                                                          'c.find("RED")', 'c.isalpha()', '"-5".isdigit()',

@@ -1,19 +1,20 @@
 # More string methods: sometimes asked
 
-*Chapter 12 · sections 12.8 and 12.9. `swapcase()`, `istitle()`, `rfind()` and `rindex()`, a price with two decimal places, and NCERT's two exercises answered.*
+*Chapter 12 · sections 12.8 and 12.9. More examples of `swapcase()` and `istitle()`, `rfind()` and `rindex()`, a price with two decimal places, and the parts of NCERT's exercise 2 that use methods of Chapters 13 and 14.*
 
 ## `swapcase()` and `istitle()`
 
-`swapcase()` gives a new string in which every capital is small and every small letter a capital. `istitle()` gives `True` when every word starts with a capital and has only small letters after it, as `title()` would write it.
+Section 12.8 prints both, marked *In NCERT*: NCERT teaches them though the syllabus does not name them. More examples, all new: `swapcase()` swaps capitals and small letters, so doing it twice gives the string back; `istitle()` is `True` only when every word starts with a capital and has only small letters after it. In `"2XL Kurta"` the `L` comes after the capital `X`, so the string is not in title form.
 
 | Expression | Python gives |
 |---|---|
-| `"Riya Sharma".swapcase()` | `'rIYA sHARMA'` |
-| `"SAVE10 now".swapcase()` | `'save10 NOW'` |
-| `"Riya Sharma".istitle()` | `True` |
-| `"Riya sharma".istitle()` | `False` |
-| `"TSH Blue".istitle()` | `False` |
-| `"2026".istitle()` | `False` |
+| `"Kurta 2XL".swapcase()` | `'kURTA 2xl'` |
+| `"kURTA".swapcase().swapcase()` | `'kURTA'` |
+| `"Blue Kurta".istitle()` | `True` |
+| `"Blue kurta".istitle()` | `False` |
+| `"2XL Kurta".istitle()` | `False` |
+| `"KURTA".istitle()` | `False` |
+| `"Blue Kurta".swapcase().istitle()` | `False` |
 
 ## `rfind()` and `rindex()`
 
@@ -45,45 +46,19 @@ A bill shows `499.00`, not `499`. `format(value, ".2f")` gives a **string** with
 
 `round(499.0, 2)` does not help: it gives the number `499.0`, and a number shows no zeros it does not need. Only `format()` or an f-string gives the string `"499.00"`.
 
-## NCERT's exercise 1
+## NCERT's exercises 1 and 2
 
-`mySubject = "Computer Science"`. What does each line print?
-
-| Part | `print(…)` of | Prints |
-|---|---|---|
-| (i) | `mySubject[0:len(mySubject)]` | `Computer Science` |
-| (ii) | `mySubject[-7:-1]` | `Scienc` |
-| (iii) | `mySubject[::2]` | `Cmue cec` |
-| (iv) | `mySubject[len(mySubject)-1]` | `e` |
-| (v) | `2*mySubject` | `Computer ScienceComputer Science` |
-| (vi) | `mySubject[::-2]` | `eniSrtpo` |
-| (vii) | `mySubject[:3] + mySubject[3:]` | `Computer Science` |
-| (viii) | `mySubject.swapcase()` | `cOMPUTER sCIENCE` |
-| (ix) | `mySubject.startswith('Comp')` | `True` |
-| (x) | `mySubject.isalpha()` | `False` |
-
-(x) is `False` because of the space: `isalpha()` needs every character to be a letter.
-
-## NCERT's exercise 2
-
-`myAddress = "WZ-1,New Ganga Nagar,New Delhi"`. NCERT prints its parts in two columns that are easy to misread; here they are in order. `split()` is taught in Chapter 13 and `partition()` in Chapter 14.
+The book prints both, rewritten: exercise 1 as **Q22** (the lines of `s = "Online Order"`) and the string-method parts of exercise 2 as **Q15** (an address in Pune), each with its answer. Three parts of exercise 2 use methods taught later: `split()` in Chapter 13 and `partition()` in Chapter 14. Here they are, on NCERT's own string `myAddress = "WZ-1,New Ganga Nagar,New Delhi"`, so that you can see now what they give.
 
 | Part | `print(…)` of | Prints |
 |---|---|---|
-| (i) | `myAddress.lower()` | `wz-1,new ganga nagar,new delhi` |
-| (ii) | `myAddress.upper()` | `WZ-1,NEW GANGA NAGAR,NEW DELHI` |
-| (iii) | `myAddress.count('New')` | `2` |
-| (iv) | `myAddress.find('New')` | `5` |
-| (v) | `myAddress.rfind('New')` | `21` |
 | (vi) | `myAddress.split(',')` | `['WZ-1', 'New Ganga Nagar', 'New Delhi']` |
 | (vii) | `myAddress.split(' ')` | `['WZ-1,New', 'Ganga', 'Nagar,New', 'Delhi']` |
-| (viii) | `myAddress.replace('New','Old')` | `WZ-1,Old Ganga Nagar,Old Delhi` |
 | (ix) | `myAddress.partition(',')` | `('WZ-1', ',', 'New Ganga Nagar,New Delhi')` |
-| (x) | `myAddress.index('Agra')` | error: `ValueError: substring not found` |
 
-(x) stops the program: `"Agra"` is not in the address, and `index()` gives a `ValueError` where `find()` would give −1.
+`split()` gives a **list** of the parts between the commas (or the spaces); `partition()` gives a **tuple** of three parts: before the first comma, the comma, and the rest.
 
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -1,6 +1,6 @@
 # Chapter 12: Strings: Find the error (20)
 
-*Chapter 12 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Each program stops with an error. Name the error, say why, and correct the program.
 
@@ -100,7 +100,7 @@ Price: 450
 print("ab" * "3")
 ```
 
-**Answer.** Python stops with `TypeError: can't multiply sequence by non-int of type 'str'`. *Why:* `*` needs a string and a whole number, not two strings (BM4).
+**Answer.** Python stops with `TypeError: can't multiply sequence by non-int of type 'str'`. *Why:* `*` needs a string and a whole number, not two strings.
 
 *Corrected:*
 
@@ -120,7 +120,7 @@ ababab
 print(4 in "1947")
 ```
 
-**Answer.** Python stops with `TypeError: 'in <string>' requires string as left operand, not int`. *Why:* The left side of `in` must be a string when the right side is (BM14).
+**Answer.** Python stops with `TypeError: 'in <string>' requires string as left operand, not int`. *Why:* The left side of `in` must be a string when the right side is.
 
 *Corrected:*
 
@@ -141,7 +141,7 @@ str = "Nashik"
 print(str(2026))
 ```
 
-**Answer.** Python stops with `TypeError: 'str' object is not callable`. *Why:* Line 1 ties the name `str` to a string, so `str()` is no longer the function (BM8). Never use `str` as a name.
+**Answer.** Python stops with `TypeError: 'str' object is not callable`. *Why:* Line 1 ties the name `str` to a string, so `str()` is no longer the function. Never use `str` as a name.
 
 *Corrected:*
 

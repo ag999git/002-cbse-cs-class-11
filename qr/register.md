@@ -187,16 +187,16 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1112 | Online | More on 11.1 | 11.1 | **Online for 11.1.** | unit-2/011-ch11-errors-and-debugging/more-11-1-errors-and-debugging.md |
 | 1113 | Online | More on 11.5 | 11.5 | **Online for 11.5.** | unit-2/011-ch11-errors-and-debugging/more-11-5-three-kinds.md |
 | 1201 | Index | All online pages | Start | **Almost everything a person types | unit-2/012-ch12-strings/index.md |
-| 1202 | Online | More on 12.1 | 12.1 | A **string** is a row of characters | unit-2/012-ch12-strings/more-12-1-strings.md |
-| 1203 | Online | More on 12.2 | 12.2 | Each character of a string has a **position** | unit-2/012-ch12-strings/more-12-2-indexing.md |
-| 1204 | Online | More on 12.3 | 12.3 | Line 2 ties a second name | unit-2/012-ch12-strings/more-12-3-immutable.md |
-| 1205 | Online | More on 12.4 | 12.4 | **Two cures.** | unit-2/012-ch12-strings/more-12-4-escape-sequences.md |
-| 1206 | Online | More on 12.5 | 12.5 | **Comparing strings.** | unit-2/012-ch12-strings/more-12-5-operations.md |
-| 1207 | Online | More on 12.6 | 12.6 | **Why is the stop left out?** | unit-2/012-ch12-strings/more-12-6-slicing.md |
-| 1208 | Online | More on 12.7 | 12.7 | **When the position is needed too.** | unit-2/012-ch12-strings/more-12-7-traversing.md |
-| 1209 | Online | More on 12.8 | 12.8 | **What is a method?** | unit-2/012-ch12-strings/more-12-8-methods.md |
-| 1210 | Online | More on 12.9 | 12.9 | **What each part does.** | unit-2/012-ch12-strings/more-12-9-programs.md |
-| 1211 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/012-ch12-strings/practice-question-flowcharts.md |
+| 1202 | Online | More on 12.1 | 12.1 | **Online for 12.1.** | unit-2/012-ch12-strings/more-12-1-strings.md |
+| 1203 | Online | More on 12.2 | 12.2 | **Online for 12.2.** | unit-2/012-ch12-strings/more-12-2-indexing.md |
+| 1204 | Online | More on 12.3 | 12.3 | **Online for 12.3.** | unit-2/012-ch12-strings/more-12-3-immutable.md |
+| 1205 | Online | More on 12.4 | 12.4 | **Online for 12.4.** | unit-2/012-ch12-strings/more-12-4-escape-sequences.md |
+| 1206 | Online | More on 12.5 | 12.5 | **Online for 12.5.** | unit-2/012-ch12-strings/more-12-5-operations.md |
+| 1207 | Online | More on 12.6 | 12.6 | **Online for 12.6.** | unit-2/012-ch12-strings/more-12-6-slicing.md |
+| 1208 | Online | More on 12.7 | 12.7 | **Online for 12.7.** | unit-2/012-ch12-strings/more-12-7-traversing.md |
+| 1209 | Online | More on 12.8 | 12.8 | **Online for 12.8.** | unit-2/012-ch12-strings/more-12-8-methods.md |
+| 1210 | Online | More on 12.9 | 12.9 | **Online for 12.9.** | unit-2/012-ch12-strings/more-12-9-programs.md |
+| 1211 | Practice | Program flowcharts | Questions | **Flowcharts of the programs, online.** | unit-2/012-ch12-strings/practice-flowcharts-of-the-programs.md |
 | 1212 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/012-ch12-strings/practise-and-revise.md |
 | 1301 | Index | All online pages | Start | **A program often has to keep many values together.** | unit-2/013-ch13-lists/index.md |
 | 1302 | Online | More on 13.1 | 13.1 | A clothing brand sells through its shopping app | unit-2/013-ch13-lists/more-13-1-lists.md |

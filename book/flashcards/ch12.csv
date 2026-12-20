@@ -38,3 +38,11 @@ index() when not found,ValueError
 """-5"".isdigit()",False
 """123"".islower()",False: no letters
 "After s.upper(), s is",unchanged: write s = s.upper()
+Exam Byte: how many characters in s[a:b]?,"b - a (step 1): ""COMPUTER""[2:6] is MPUT, 4 characters"
+"Exam Byte: ""Computer""[::-1] and [::-2]",'retupmoC' and 'rtpo'
+"Exam Byte: ""5"".upper() == ""5"" and ""5"".isupper()",True and False: test a capital with isupper()
+"Exam Byte: print(""Hi"") or the shell?",print() shows Hi; the shell shows 'Hi'; write what print() shows
+"Exam Byte: ord(""AB"")",TypeError: ord() takes one character; chr() one whole number
+Exam Byte: a variable named str,"allowed, but then str(5) gives TypeError: 'str' object is not callable"
+Exam Byte: not there: find() and index(),find() gives -1; index() gives ValueError: substring not found
+Exam Byte: the last character,s[-1] or s[len(s) - 1]; s[len(s)] is IndexError

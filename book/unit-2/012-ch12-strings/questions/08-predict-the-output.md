@@ -1,6 +1,6 @@
 # Chapter 12: Strings: Predict the output or the error (46)
 
-*Chapter 12 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Write exactly what the screen shows. If the program stops with an error, write the lines printed before it and the last line of the message. Where something is typed, it is given.
 
@@ -151,21 +151,21 @@ AIDNI
 **Q10.** *(E · 12.7)*
 
 ```python
-s = "banana"
+s = "cocoa"
 n = 0
 for ch in s:
-    if ch == "a":
+    if ch == "o":
         n = n + 1
-print(n, s.count("a"))
+print(n, s.count("o"))
 ```
 
 **Answer.**
 
 ```text
-3 3
+2 2
 ```
 
-*Why:* Both count the same `a`s.
+*Why:* Both count the same `o`s.
 
 **Q11.** *(E · 12.7)*
 

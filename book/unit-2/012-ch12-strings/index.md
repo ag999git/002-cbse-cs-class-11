@@ -10,7 +10,6 @@ The online pages of Chapter 12 of *Computer Science with Python, CBSE Class XI*,
 
 | Online page | Tag | In the book |
 |---|---|---|
-| [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Online for 12.1: four ways to write a string, strings over lines, `str` as a name](more-12-1-strings.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.1 |
 | [Online for 12.2: positions both ways, how a string is stored](more-12-2-indexing.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.2 |
 | [Online for 12.3: the name moves, the string stays](more-12-3-immutable.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.3 |
@@ -19,10 +18,11 @@ The online pages of Chapter 12 of *Computer Science with Python, CBSE Class XI*,
 | [Online for 12.6: slices on more strings, negative steps](more-12-6-slicing.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.6 |
 | [Slice explorer](see-it-slice-explorer.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.6 |
 | [Online for 12.7: the flowcharts, NCERT's reverse, the counter mistake](more-12-7-traversing.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.7 |
-| [Online for 12.8: the nineteen methods on more strings, `rfind()`, two traps](more-12-8-methods.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.8 |
+| [Online for 12.8: the nineteen methods on more strings, `rfind()`, what each gives back](more-12-8-methods.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.8 |
 | [Method lab](see-it-method-lab.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.8 |
 | [Online for 12.9: the flowcharts, nine more programs, NCERT's problems](more-12-9-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.9 |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | questions |
+| [Flowcharts of the programs: the sections' and the questions'](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the eight short facts of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [About 250 questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
@@ -31,12 +31,13 @@ The online pages of Chapter 12 of *Computer Science with Python, CBSE Class XI*,
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Practise and revise](practise-and-revise.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | end of the chapter |
+| [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 
 ## <span class="syl-head syl-head--sometimes"></span>Sometimes asked
 
 | Online page | Tag | In the book |
 |---|---|---|
-| [`swapcase()`, `istitle()`, `rfind()`, two decimal places, NCERT's exercises](sometimes-asked-more-methods.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> | 12.8, 12.9 |
+| [`swapcase()` and `istitle()` again, `rfind()`, two decimal places, NCERT's `split()` and `partition()` parts](sometimes-asked-more-methods.md) | <span class="syl-tag syl-tag--sometimes">Sometimes asked</span> | 12.8, 12.9 |
 
 ## <span class="syl-head syl-head--further"></span>Further study (not in syllabus)
 

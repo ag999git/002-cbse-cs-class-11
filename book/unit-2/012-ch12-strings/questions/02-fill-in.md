@@ -1,6 +1,6 @@
 # Chapter 12: Strings: Fill in the blanks (30)
 
-*Chapter 12 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** A string is a row of ______ written between quotes. *(E · 12.1)*
 
@@ -42,7 +42,7 @@
 
 **Answer.** immutable
 
-**Q11.** `s[0] = "X"` for a string `s` gives a ______. *(E · 12.3)*
+**Q11.** `del s[0]` for a string `s` gives a ______. *(E · 12.3)*
 
 **Answer.** `TypeError`
 

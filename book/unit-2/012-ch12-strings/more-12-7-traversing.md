@@ -2,7 +2,7 @@
 
 *Chapter 12 · section 12.7. The flowchart of every program of the section, NCERT's way of printing a string backwards, and the counter mistake run.*
 
-## The flowcharts of this section's programs
+## Flowcharts: every program of this section
 
 Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -170,7 +170,7 @@ First digit at: 10
 
 **Answer.** The `break` leaves the loop at the first digit: the boxes after it are never reached again.
 
-## The counter mistake, run
+## Explained: The counter mistake, run
 
 Section 12.7 warns: the counter must get its first value **before** the loop. Here the mistake is made on purpose. The line `digits = 0` is inside the loop, so it runs on every iteration and wipes out the count. At the end the count is 1 if the **last** character is a digit, otherwise 0, whatever the code holds.
 
@@ -213,9 +213,9 @@ Digits: 1
 
 *Other inputs:* "0499-TSH" → `Digits: 0`.
 
-## NCERT's way: backwards by negative positions
+## Explained: NCERT's way: backwards by negative positions
 
-NCERT prints a string backwards with a loop over the positions −1, −2, …, `-len(s)`: `range(-1, -len(s) - 1, -1)` starts at −1, steps by −1, and stops **before** `-len(s) - 1`. Nothing new is built: each character is printed as it is reached, with `end=""` so that they stay on one line (`end` is taught in Chapter 10). The last `print()` ends the line.
+NCERT prints a string backwards with a loop over the positions −1, −2, …, `-len(s)`: `range(-1, -len(s) - 1, -1)` starts at −1, steps by −1, and stops **before** `-len(s) - 1`. Nothing new is built: each character is printed as it is reached, with `end=""` so that they stay on one line (`end` is taught in Chapter 10). The last `print()` ends the line. The book prints the same program as Way 2 of Program 5 in section 12.9 ([its flowchart](more-12-9-programs.md#reverse2)).
 
 ### NCERT's reverse by negative positions (12.7) {#ncert-reverse}
 
@@ -255,4 +255,4 @@ EULB
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

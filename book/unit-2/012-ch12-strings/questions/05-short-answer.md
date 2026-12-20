@@ -1,6 +1,6 @@
 # Chapter 12: Strings: Short-answer questions (25)
 
-*Chapter 12 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** What is a string? Give two ways to write the same string. [2] *(E · 12.1)*
 
@@ -28,7 +28,7 @@
 
 **Q7.** What does "immutable" mean? Is a string immutable? [2] *(E · 12.3)*
 
-**Answer.** Immutable means it cannot be changed after it is made. A string is immutable: `s[0] = "X"` gives a `TypeError`.
+**Answer.** Immutable means it cannot be changed after it is made. A string is immutable: `name[0] = "R"` gives a `TypeError`.
 
 **Q8.** `name = "ravi"`. Write one statement so that `name` gives `"Ravi"`, without using a method. [2] *(M · 12.3)*
 
@@ -90,7 +90,7 @@
 
 **Answer.** All remove white space: `strip()` at both ends, `lstrip()` at the left (start) only, `rstrip()` at the right (end) only. None touches a space in the middle.
 
-**Q23.** Why is `"12.5".isdigit()` `False`? How else could you test it? [2] *(M · 12.8)*
+**Q23.** Why is `"4.99".isdigit()` `False`? How else could you test it? [2] *(M · 12.8)*
 
 **Answer.** The point is not a digit. For a number with a point, `float()` can try it (Chapter 11: it gives a `ValueError` if the text is not a number).
 

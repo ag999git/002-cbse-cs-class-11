@@ -1,10 +1,10 @@
 # Online for 12.5: operations on strings
 
-*Chapter 12 · section 12.5. `+` and `*` with every kind of operand, `in` and `not in`, ten more comparisons, the codes behind them, and dictionary order with `lower()`.*
+*Chapter 12 · section 12.5. Joining (`+`) and repeating (`*`) with every kind of operand, `in` and `not in`, ten more comparisons, the codes behind them, and dictionary order with `lower()`.*
 
-## `+` and `*` with every pair
+## Practice: Joining and repeating
 
-Only two arithmetic signs work on strings: `+` joins two strings, and `*` repeats a string a whole number of times (the number may come first or second). Every other sign, and `*` with two strings or with a float, stops the program with a `TypeError`. A zero or negative count gives the empty string.
+`+` and `*` with every pair of values. Only two arithmetic signs work on strings: `+` joins two strings, and `*` repeats a string a whole number of times (the number may come first or second). Every other sign, and `*` with two strings or with a float, stops the program with a `TypeError`. A zero or negative count gives the empty string.
 
 | Expression | Python gives |
 |---|---|
@@ -25,7 +25,7 @@ Only two arithmetic signs work on strings: `+` joins two strings, and `*` repeat
 
 **Reading the messages.** *non-int* means "a number that is not a whole number" (or not a number at all); *operand* is a value on either side of the sign.
 
-## `in` and `not in`
+## Practice: `in` and `not in`
 
 `in` asks whether one string appears inside another, and gives `True` or `False`. Both sides must be strings: a number on the left stops the program.
 
@@ -41,7 +41,7 @@ Only two arithmetic signs work on strings: `+` joins two strings, and `*` repeat
 
 The empty string is inside every string. To look for a number, make it a string first: `str(5) in "12345"`.
 
-## Ten more comparisons
+## Practice: Ten more comparisons
 
 Strings are compared character by character, from the left, by their codes; the first pair that differs decides. If one string runs out first, the shorter one is smaller.
 
@@ -58,7 +58,7 @@ Strings are compared character by character, from the left, by their codes; the 
 | `" a" < "a"` | `True` |
 | `"a" < "B"` | `False` |
 
-## The codes behind the comparisons
+## Explained: The codes behind the comparisons
 
 | Characters | Codes |
 |---|---|
@@ -69,7 +69,7 @@ Strings are compared character by character, from the left, by their codes; the 
 
 So a space comes before every digit, every digit before every capital, and every capital before every small letter.
 
-## Dictionary order with `lower()`
+## Explained: Dictionary order with `lower()`
 
 In a dictionary "aman" comes before "Riya", but Python says the opposite, because the small `a` (97) has a larger code than the capital `R` (82). Compare the small-letter forms instead:
 
@@ -81,4 +81,4 @@ In a dictionary "aman" comes before "Riya", but Python says the opposite, becaus
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

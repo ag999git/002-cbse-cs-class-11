@@ -1,6 +1,6 @@
 # Chapter 12: Strings: True or false (30)
 
-*Chapter 12 · Questions (online). One mark each. Give the reason too. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). One mark each. Give the reason too. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** `"Python"` and `'Python'` are the same string. *(E · 12.1)*
 
@@ -18,9 +18,9 @@
 
 **Answer.** False. *Why:* The positions are 0, 1, 2: `s[3]` is an `IndexError`.
 
-**Q5.** For any non-empty string `s`, `s[-1]` and `s[len(s) - 1]` are the same character. *(M · 12.2)*
+**Q5.** For any non-empty string `s`, `s[0]` and `s[-len(s)]` are the same character. *(M · 12.2)*
 
-**Answer.** True. *Why:* Both name the last position.
+**Answer.** True. *Why:* Both name the first position: counted backward, the first character is at `-len(s)`.
 
 **Q6.** `s[2.0]` gives the character at position 2. *(M · 12.2)*
 
@@ -98,13 +98,13 @@
 
 **Answer.** True. *Why:* They differ only when it is not there.
 
-**Q25.** `"12".isdigit()` is `True` and `"-12".isdigit()` is `False`. *(E · 12.8)*
+**Q25.** `"2026".isdigit()` is `True` and `"20 26".isdigit()` is `False`. *(E · 12.8)*
 
-**Answer.** True. *Why:* The minus sign is not a digit.
+**Answer.** True. *Why:* The space is not a digit.
 
-**Q26.** `"hello world".capitalize()` and `"hello world".title()` give the same string. *(E · 12.8)*
+**Q26.** `"NEW DELHI".capitalize()` gives `"New delhi"`. *(E · 12.8)*
 
-**Answer.** False. *Why:* `"Hello world"` and `"Hello World"`.
+**Answer.** True. *Why:* `capitalize()` makes the first character a capital and every other letter small, in every word.
 
 **Q27.** `"".isalpha()` is `True`. *(M · 12.8)*
 

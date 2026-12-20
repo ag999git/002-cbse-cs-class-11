@@ -2,7 +2,7 @@
 
 *Chapter 12 · section 12.2. Positions in both directions on more strings, a position written as an expression, the positions that do not exist, how a string is kept in memory, and what other books mean by "position".*
 
-## Positions in both directions
+## Practice: Positions in both directions
 
 Each character has two positions: counted from the start (0, 1, 2 …) and from the end (−1 is the last). For any character, the position from the end is the position from the start minus the length. Every cell below was checked by Python.
 
@@ -29,7 +29,7 @@ Each character has two positions: counted from the start (0, 1, 2 …) and from 
 
 A space is a character with its own position, and so is `₹`.
 
-## A position can be an expression
+## Explained: A position can be an expression
 
 Between the square brackets any expression that gives a whole number may stand: Python works it out first, then takes the character. For `s = "SHIRTS"`:
 
@@ -42,7 +42,7 @@ Between the square brackets any expression that gives a whole number may stand: 
 | `s[0] + s[-1]` | `'SS'` |
 | `s[1] * 3` | `'HHH'` |
 
-## Positions that do not exist
+## Explained: Positions that do not exist
 
 `s = "SHIRTS"` has the positions 0 to 5, and −1 to −6. Any other whole number gives an `IndexError`; a position that is not a whole number gives a `TypeError`, even a float such as 1.5 or a digit in quotes.
 
@@ -56,7 +56,7 @@ Between the square brackets any expression that gives a whole number may stand: 
 | `s[5 // 2]` | `'I'` |
 | `s[int("1")]` | `'H'` |
 
-## One character is a string too
+## Explained: One character is a string too
 
 Python has no separate type for one character: `s[0]` is a string of length 1, so the position of its own first character is again itself.
 
@@ -81,7 +81,7 @@ This is why the first index is 0 (the first character is 0 steps from the start)
 
 </div>
 
-## "Position" in other books
+## Explained: "Position" in other books
 
 This book uses **position** and **index** for the same number, counted from 0, as section 12.2 says. Some books count positions the way people do, from 1 ("the first character is in position 1"), and use the word index for the number from 0. In those books the character in position 1 has index 0. If a question says **index**, it always means the number from 0.
 
@@ -90,4 +90,4 @@ This book uses **position** and **index** for the same number, counted from 0, a
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

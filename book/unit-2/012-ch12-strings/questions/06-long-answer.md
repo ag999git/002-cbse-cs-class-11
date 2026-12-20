@@ -1,6 +1,6 @@
 # Chapter 12: Strings: Long-answer questions (10)
 
-*Chapter 12 · Questions (online). Three or four marks each. Each program was run. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). Three or four marks each. Each program was run. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Explain indexing and slicing of strings, with examples for `s = "SUNFLOWER"`. [4] *(M · 12.2, 12.6)*
 
@@ -140,43 +140,45 @@ Text: Ooty hills
 
 *How it works:* The position is needed, so the loop runs over `range(len(s))`.
 
-**Q8.** Write a program that reads a password and checks it: at least 8 characters, at least one digit and at least one capital letter. Print what is missing. [4] *(H · 12.7, 12.8)*
+**Q8.** Write a program that reads a product code and checks it: 14 characters, the first three capital letters, a hyphen at position 3, and the last four digits. Print each rule that is broken, or "Valid". [4] *(H · 12.6, 12.8)*
 
 **Answer.**
 
 ```python
-p = input("Password: ")
-has_digit = has_cap = False
-for ch in p:
-    if ch.isdigit():
-        has_digit = True
-    if ch.isupper():
-        has_cap = True
-if len(p) < 8:
-    print("Too short")
-if not has_digit:
-    print("Add a digit")
-if not has_cap:
-    print("Add a capital letter")
-if len(p) >= 8 and has_digit and has_cap:
-    print("Strong enough")
+c = input("Code: ").strip()
+ok = True
+if len(c) != 14:
+    print("Not 14 characters")
+    ok = False
+if not (c[:3].isalpha() and c[:3].isupper()):
+    print("The first three are not capitals")
+    ok = False
+if c[3:4] != "-":
+    print("No hyphen at position 3")
+    ok = False
+if not c[-4:].isdigit():
+    print("The last four are not digits")
+    ok = False
+if ok:
+    print("Valid")
 ```
 
 *A run:*
 
 ```text
-Password: sunrise7
-Add a capital letter
+Code: KUR-GRN-L-0899
+Valid
 ```
 
 *A run:*
 
 ```text
-Password: Sunrise2026
-Strong enough
+Code: kur-grn-0899
+Not 14 characters
+The first three are not capitals
 ```
 
-*How it works:* Two flags start `False` and become `True` when a digit or a capital is met (the pattern "stop at the first one found", without `break`, as both must be checked).
+*How it works:* Every rule is checked, so a code that breaks two rules shows both; `ok` remembers whether any rule was broken. `c[3:4]`, a slice, is used instead of `c[3]`, so a code shorter than four characters gives no `IndexError`.
 
 **Q9.** Write a program that reads a string and prints a new string in which every character appears twice: `"ab"` gives `"aabb"`. [2] *(E · 12.7)*
 

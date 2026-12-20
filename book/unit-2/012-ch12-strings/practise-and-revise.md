@@ -7,7 +7,8 @@
 | [About 250 questions with answers](questions/index.md) | By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, case studies, predict the output, find the error, write the program |
 | [Slice explorer](see-it-slice-explorer.md) | Choose a string, a start, a stop and a step: see the characters taken |
 | [Method lab](see-it-method-lab.md) | Choose a string and a method: see what Python gives, and why |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | Every printed question with a program: flowchart, program matched to the boxes, answer |
+| [Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter, the sections' and the questions': flowchart, program matched to the boxes, answer |
+| [Exam Bytes](revise-exam-bytes.md) | The eight short facts of the chapter, section by section |
 | [Nine more programs](more-12-9-programs.md) | With their flowcharts, and NCERT's five problems |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |

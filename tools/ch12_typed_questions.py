@@ -3,7 +3,8 @@ BM11, BM14, BM16). About 250 questions on 10 pages in book/unit-2/012-ch12-strin
 Every value, every output and every error message is made here by running Python (a fresh interpreter, ch12_common):
 an option, a blank or a true/false answer that names a value is checked against what Python gives. None repeats a
 printed question of Chapter 12 v3 (rule 6.37): the strings are new ones (the store's other products, Indian cities,
-festivals), not the book's.
+festivals), not the book's. 20 Dec 2026 (online plan ch12-online-plan-v6-1.md, O-F): the questions that book v6
+now prints were replaced by new ones of the same type (tools/ch12_repeats.py finds them).
 Run from the repository root:  py -3.12 tools/ch12_typed_questions.py"""
 import sys
 from pathlib import Path
@@ -187,7 +188,7 @@ FILL = [
     ('For `s = "RAJASTHAN"`, `s[-9]` is ______.', "'R'", 's[-9]', 's = "RAJASTHAN"', 'M', '12.2'),
     ('Asking for a position that does not exist gives an ______.', '`IndexError`', None, '', 'E', '12.2'),
     ('A string cannot be changed after it is made: it is ______.', 'immutable', None, '', 'E', '12.3'),
-    ('`s[0] = "X"` for a string `s` gives a ______.', '`TypeError`', 'exec("s[0] = \'X\'")', 's = "abc"', 'E', '12.3'),
+    ('`del s[0]` for a string `s` gives a ______.', '`TypeError`', 'exec("del s[0]")', 's = "abc"', 'E', '12.3'),
     ('The escape sequence for a tab is ______.', '`\\t`', None, '', 'E', '12.4'),
     ('`len("\\\\")` is ______.', '1', 'len("\\\\")', '', 'M', '12.4'),
     ('Repeating a string with `*` is called ______.', 'repetition', None, '', 'E', '12.5'),
@@ -232,7 +233,7 @@ TF = [
     ('`len("")` is 1.', False, 'len("") == 1', '', 'The empty string has no characters: its length is 0.', 'E', '12.1'),
     ('The quotes are part of the string.', False, None, '', 'They only show where the string starts and ends: `len("ab")` is 2.', 'E', '12.1'),
     ('For `s = "GOA"`, `s[3]` is `"A"`.', False, 's[3] == "A"' if False else None, '', 'The positions are 0, 1, 2: `s[3]` is an `IndexError`.', 'E', '12.2'),
-    ('For any non-empty string `s`, `s[-1]` and `s[len(s) - 1]` are the same character.', True, None, '', 'Both name the last position.', 'M', '12.2'),
+    ('For any non-empty string `s`, `s[0]` and `s[-len(s)]` are the same character.', True, 'all(s[0] == s[-len(s)] for s in ["a", "Kochi", "RAJASTHAN"])', '', 'Both name the first position: counted backward, the first character is at `-len(s)`.', 'M', '12.2'),
     ('`s[2.0]` gives the character at position 2.', False, None, '', 'A position must be a whole number (`int`): `TypeError`.', 'M', '12.2'),
     ('Every character of a string has a forward and a backward position.', True, None, '', 'They differ by the length.', 'E', '12.2'),
     ('`s = s + "!"` changes the string `s` was tied to.', False, None, '', 'It makes a new string and ties `s` to it; the old string is unchanged.', 'M', '12.3'),
@@ -252,8 +253,8 @@ TF = [
     ('A `while` loop can traverse a string.', True, None, '', 'With a counter from 0 while it is less than `len(s)`.', 'E', '12.7'),
     ('`"ab".upper()` changes the string `"ab"`.', False, None, '', 'It gives a new string, `"AB"`.', 'E', '12.8'),
     ('`find()` and `index()` give the same result when the text is found.', True, '"abc".find("c") == "abc".index("c")', '', 'They differ only when it is not there.', 'E', '12.8'),
-    ('`"12".isdigit()` is `True` and `"-12".isdigit()` is `False`.', True, '"12".isdigit() and not "-12".isdigit()', '', 'The minus sign is not a digit.', 'E', '12.8'),
-    ('`"hello world".capitalize()` and `"hello world".title()` give the same string.', False, None, '', '`"Hello world"` and `"Hello World"`.', 'E', '12.8'),
+    ('`"2026".isdigit()` is `True` and `"20 26".isdigit()` is `False`.', True, '"2026".isdigit() and not "20 26".isdigit()', '', 'The space is not a digit.', 'E', '12.8'),
+    ('`"NEW DELHI".capitalize()` gives `"New delhi"`.', True, '"NEW DELHI".capitalize() == "New delhi"', '', '`capitalize()` makes the first character a capital and every other letter small, in every word.', 'E', '12.8'),
     ('`"".isalpha()` is `True`.', False, '"".isalpha()', '', 'Every test is `False` for the empty string.', 'M', '12.8'),
     ('`strip()` removes all the spaces of a string.', False, '" a b ".strip() == "ab"', '', 'Only at the two ends; `" a b ".strip()` is `"a b"`.', 'E', '12.8'),
     ('`"Jaipur".count("j")` is 1.', False, '"Jaipur".count("j") == 1', '', 'Capital `J` is not small `j`: the count is 0.', 'M', '12.8'),
@@ -276,13 +277,13 @@ def true_false():
 AR_KEY = ('*(a) Both A and R are true, and R is the correct explanation of A. (b) Both are true, but R is not the '
           'correct explanation. (c) A is true, R is false. (d) A is false, R is true.*\n\n')
 AR = [
-    ('`s[len(s)]` gives an `IndexError` for any string `s`.', 'The last position of a string is `len(s) - 1`.', 'a', '', 'E', '12.2'),
+    ('`s[-len(s) - 1]` gives an `IndexError` for any string `s`.', 'Counted backward, the first position of a string is `-len(s)`.', 'a', '', 'M', '12.2'),
     ('`"Kochi"[-1]` is `"i"`.', 'Negative positions count from the end, −1 being the last.', 'a', '', 'E', '12.2'),
     ('`"Kochi"[1:3]` is `"och"`.', 'A slice leaves out the character at the stop.', 'd', 'The slice is `"oc"`; R is true.', 'E', '12.6'),
     ('A string\'s methods never change the string.', 'A string is immutable.', 'a', '', 'E', '12.8'),
     ('`"Rs " + 100` gives an error.', '`+` cannot join a string and a number.', 'a', '', 'E', '12.5'),
     ('`"B" < "a"` is `True`.', 'Every capital letter has a smaller code than every small letter.', 'a', '', 'M', '12.5'),
-    ('`len("A\\tB")` is 3.', 'An escape sequence is two characters in the program but one in the string.', 'a', '', 'M', '12.4'),
+    ('`len("a\\nb\\n")` is 4.', 'An escape sequence is two characters in the program but one in the string.', 'a', '', 'M', '12.4'),
     ('`"save".find("x")` stops the program.', '`find()` gives −1 when the text is not there.', 'd', '`find()` gives −1; it is `index()` that stops.', 'E', '12.8'),
     ('`"abc"[1:100]` is `"bc"`.', 'A slice whose stop is beyond the end ends at the end of the string.', 'a', '', 'M', '12.6'),
     ('`for i in range(len(s)):` never gives an `IndexError` for `s[i]`.', '`range(len(s))` gives 0 to `len(s) - 1`.', 'a', '', 'M', '12.7'),
@@ -296,7 +297,7 @@ AR = [
 
 def ar_check():
     """The assertions that name a value are checked with Python."""
-    t = [('"Kochi"[-1] == "i"', True), ('"Kochi"[1:3] == "och"', False), ('"B" < "a"', True), ('len("A\\tB") == 3', True),
+    t = [('"Kochi"[-1] == "i"', True), ('"Kochi"[1:3] == "och"', False), ('"B" < "a"', True), ('len("a\\nb\\n") == 4', True),
          ('"abc"[1:100] == "bc"', True), ('"ab" * 3 == "ababab"', True), ('"Level" == "Level"[::-1]', False),
          ('"mumbai".capitalize() == "mumbai".title()', True), ('"save".find("x") == -1', True)]
     for e, want in t:
@@ -321,7 +322,7 @@ SHORT = [
     ('Explain forward and backward positions with `s = "AGRA"`.', 'Forward positions count from 0: A 0, G 1, R 2, A 3. Backward positions count from −1 at the end: A −1, R −2, G −3, A −4. Each character\'s two positions differ by the length, 4.', 'E', '12.2'),
     ('Why do positions start at 0?', 'A position says how far a character is from the start of the string; the first character is at distance 0.', 'M', '12.2'),
     ('What does "string index out of range" mean? Give an example.', 'It is the message of an `IndexError`: the program asked for a position that does not exist. `"AGRA"[4]` gives it: the positions are 0 to 3.', 'E', '12.2'),
-    ('What does "immutable" mean? Is a string immutable?', 'Immutable means it cannot be changed after it is made. A string is immutable: `s[0] = "X"` gives a `TypeError`.', 'E', '12.3'),
+    ('What does "immutable" mean? Is a string immutable?', 'Immutable means it cannot be changed after it is made. A string is immutable: `name[0] = "R"` gives a `TypeError`.', 'E', '12.3'),
     ('`name = "ravi"`. Write one statement so that `name` gives `"Ravi"`, without using a method.', '`name = "R" + name[1:]`: a new string is built from `"R"` and the rest of the old one, and `name` is tied to it.', 'M', '12.3'),
     ('Name the escape sequences for a new line, a tab and a backslash.', '`\\n`, `\\t` and `\\\\`.', 'E', '12.4'),
     ('Write the string *Don\'t stop* in two ways.', '`"Don\'t stop"` (double quotes outside) or `\'Don\\\'t stop\'` (a backslash before the inner quote).', 'E', '12.4'),
@@ -337,7 +338,7 @@ SHORT = [
     ('What is the difference between a function and a method? Give one example of each.', 'A function takes the value in its brackets: `len(s)`. A method belongs to a type and is written after the value with a dot: `s.upper()`.', 'E', '12.8'),
     ('Differentiate between `capitalize()` and `title()` with an example.', '`capitalize()` makes only the first character of the whole string a capital and the rest small; `title()` makes the first letter of each word a capital. For `"new delhi"`: `"New delhi"` and `"New Delhi"`.', 'E', '12.8'),
     ('Differentiate between `strip()`, `lstrip()` and `rstrip()`.', 'All remove white space: `strip()` at both ends, `lstrip()` at the left (start) only, `rstrip()` at the right (end) only. None touches a space in the middle.', 'E', '12.8'),
-    ('Why is `"12.5".isdigit()` `False`? How else could you test it?', 'The point is not a digit. For a number with a point, `float()` can try it (Chapter 11: it gives a `ValueError` if the text is not a number).', 'M', '12.8'),
+    ('Why is `"4.99".isdigit()` `False`? How else could you test it?', 'The point is not a digit. For a number with a point, `float()` can try it (Chapter 11: it gives a `ValueError` if the text is not a number).', 'M', '12.8'),
     ('Why does `coupon.upper()` alone not change `coupon`?', 'A string is immutable; `upper()` gives back a new string. To keep it: `coupon = coupon.upper()`.', 'E', '12.8'),
     ('Name the four groups of string methods of section 12.8, with one method of each.', 'Changing case (`upper()`), searching (`find()`), testing (`isdigit()`), trimming and replacing (`strip()`).', 'E', '12.8'),
 ]
@@ -347,7 +348,7 @@ def short_answer():
     # the values named in the answers, checked
     for e, want in [('"BHOPAL CITY"[2:6]', "'OPAL'"), ('"new delhi".capitalize()', "'New delhi'"),
                     ('"new delhi".title()', "'New Delhi'"), ('"=" * 5', "'====='"), ('ord("B")', '66'),
-                    ('"12.5".isdigit()', 'False'), ('" a b ".strip()', "'a b'")]:
+                    ('"4.99".isdigit()', 'False'), ('" a b ".strip()', "'a b'")]:
         ok(value(e) == ('value', want), e)
     ok(value('"AGRA"[4]')[1].startswith('IndexError'))
     body, n = '', 0
@@ -404,15 +405,15 @@ LONG_PROGRAMS = [
      'E', '12.7', 's = input("Text: ")\nfor i in range(len(s)):\n    if s[i].lower() in "aeiou":\n        print(i, s[i])\n',
      [('Ooty hills',)],
      'The position is needed, so the loop runs over `range(len(s))`.'),
-    ('Write a program that reads a password and checks it: at least 8 characters, at least one digit and at least one '
-     'capital letter. Print what is missing. [4]', 'H', '12.7, 12.8',
-     'p = input("Password: ")\nhas_digit = has_cap = False\nfor ch in p:\n    if ch.isdigit():\n        has_digit = True\n'
-     '    if ch.isupper():\n        has_cap = True\nif len(p) < 8:\n    print("Too short")\nif not has_digit:\n'
-     '    print("Add a digit")\nif not has_cap:\n    print("Add a capital letter")\n'
-     'if len(p) >= 8 and has_digit and has_cap:\n    print("Strong enough")\n',
-     [('sunrise7',), ('Sunrise2026',)],
-     'Two flags start `False` and become `True` when a digit or a capital is met (the pattern "stop at the first one '
-     'found", without `break`, as both must be checked).'),
+    ('Write a program that reads a product code and checks it: 14 characters, the first three capital letters, a '
+     'hyphen at position 3, and the last four digits. Print each rule that is broken, or "Valid". [4]', 'H', '12.6, 12.8',
+     'c = input("Code: ").strip()\nok = True\nif len(c) != 14:\n    print("Not 14 characters")\n    ok = False\n'
+     'if not (c[:3].isalpha() and c[:3].isupper()):\n    print("The first three are not capitals")\n    ok = False\n'
+     'if c[3:4] != "-":\n    print("No hyphen at position 3")\n    ok = False\nif not c[-4:].isdigit():\n'
+     '    print("The last four are not digits")\n    ok = False\nif ok:\n    print("Valid")\n',
+     [('KUR-GRN-L-0899',), ('kur-grn-0899',)],
+     'Every rule is checked, so a code that breaks two rules shows both; `ok` remembers whether any rule was broken. '
+     '`c[3:4]`, a slice, is used instead of `c[3]`, so a code shorter than four characters gives no `IndexError`.'),
     ('Write a program that reads a string and prints a new string in which every character appears twice: `"ab"` '
      'gives `"aabb"`. [2]', 'E', '12.7',
      's = input("Text: ")\nr = ""\nfor ch in s:\n    r = r + ch * 2\nprint(r)\n', [('Goa',)],
@@ -506,7 +507,7 @@ PREDICT = [
     ('s = "Agra"\nfor i in range(len(s)):\n    print(s[i:])', (), 'M', '12.7', 'Each line starts one position later.'),
     ('s = "INDIA"\nfor i in range(len(s) - 1, -1, -1):\n    print(s[i], end="")\nprint()', (), 'M', '12.7',
      'Positions 4 down to 0. (`end=""` keeps the characters on one line: Chapter 10.)'),
-    ('s = "banana"\nn = 0\nfor ch in s:\n    if ch == "a":\n        n = n + 1\nprint(n, s.count("a"))', (), 'E', '12.7', 'Both count the same `a`s.'),
+    ('s = "cocoa"\nn = 0\nfor ch in s:\n    if ch == "o":\n        n = n + 1\nprint(n, s.count("o"))', (), 'E', '12.7', 'Both count the same `o`s.'),
     ('s = "Hello World"\nr = ""\nfor ch in s:\n    if ch.isupper():\n        r = r + ch\nprint(r)', (), 'E', '12.7', 'Only the capitals are kept.'),
     ('s = "a1b2c3"\nt = 0\nfor ch in s:\n    if ch.isdigit():\n        t = t + int(ch)\nprint(t)', (), 'M', '12.7', '1 + 2 + 3.'),
     ('s = "Python"\nr = ""\nfor i in range(0, len(s), 2):\n    r = r + s[i]\nprint(r)', (), 'M', '12.7', 'Positions 0, 2, 4.'),
@@ -571,9 +572,9 @@ ERRORS = [
     ('s = "Indore"\nprint(s[6])', 's = "Indore"\nprint(s[5])', 'Six characters: the last position is 5 (or −1).', 'E', '12.2'),
     ('s = "Indore"\nprint(s[1.0])', 's = "Indore"\nprint(s[1])', 'A position must be a whole number.', 'E', '12.2'),
     ('price = 450\nprint("Price: " + price)', 'price = 450\nprint("Price: " + str(price))', '`+` cannot join a string and a number: make the number a string.', 'E', '12.5'),
-    ('print("ab" * "3")', 'print("ab" * 3)', '`*` needs a string and a whole number, not two strings (BM4).', 'E', '12.5'),
-    ('print(4 in "1947")', 'print("4" in "1947")', 'The left side of `in` must be a string when the right side is (BM14).', 'M', '12.5'),
-    ('str = "Nashik"\nprint(str(2026))', 'city = "Nashik"\nprint(str(2026))', 'Line 1 ties the name `str` to a string, so `str()` is no longer the function (BM8). Never use `str` as a name.', 'M', '12.1'),
+    ('print("ab" * "3")', 'print("ab" * 3)', '`*` needs a string and a whole number, not two strings.', 'E', '12.5'),
+    ('print(4 in "1947")', 'print("4" in "1947")', 'The left side of `in` must be a string when the right side is.', 'M', '12.5'),
+    ('str = "Nashik"\nprint(str(2026))', 'city = "Nashik"\nprint(str(2026))', 'Line 1 ties the name `str` to a string, so `str()` is no longer the function. Never use `str` as a name.', 'M', '12.1'),
     ('s = "Ranchi"\nprint(s.Upper())', 's = "Ranchi"\nprint(s.upper())', 'Method names are in small letters: there is no `Upper`.', 'E', '12.8'),
     ('s = "Ranchi"\nprint(s.find("x"), s.index("x"))', 's = "Ranchi"\nprint(s.find("x"), "x" in s)', '`index()` stops the program when there is no match; use `find()` or `in`.', 'M', '12.8'),
     ('s = "Ranchi"\nprint(len.s)', 's = "Ranchi"\nprint(len(s))', '`len()` is a function: the string goes inside its brackets.', 'E', '12.8'),
@@ -630,9 +631,9 @@ WRITE = [
      'print "Not an email".', 'M', '12.8',
      'e = input("Email: ").strip()\nat = e.find("@")\nif at == -1:\n    print("Not an email")\nelse:\n'
      '    print("User:", e[:at])\n    print("Domain:", e[at + 1:])\n', ('meera.k@school.in',)),
-    ('Read a string and print it with every space replaced by a hyphen, without `replace()`.', 'E', '12.7',
-     's = input("Text: ")\nr = ""\nfor ch in s:\n    if ch == " ":\n        r = r + "-"\n    else:\n        r = r + ch\nprint(r)\n',
-     ('blue denim jacket',)),
+    ('Read a string and print it with every digit hidden as `#`, the other characters as they are.', 'E', '12.7',
+     's = input("Text: ")\nr = ""\nfor ch in s:\n    if ch.isdigit():\n        r = r + "#"\n    else:\n        r = r + ch\nprint(r)\n',
+     ('Card 4321 8765',)),
     ('Read two words and say whether the second is the first written backwards.', 'E', '12.6',
      'a = input("First: ")\nb = input("Second: ")\nif b == a[::-1]:\n    print("Yes")\nelse:\n    print("No")\n',
      ('stressed', 'desserts')),
@@ -640,10 +641,9 @@ WRITE = [
      'H', '12.7',
      's = input("Text: ")\nfound = "None"\nfor i in range(len(s)):\n    if s[i] in s[:i]:\n        found = s[i]\n        break\nprint(found)\n',
      ('kolkata',)),
-    ('Read a string of digits and print the sum of its digits; print "Digits only" if it has any other character.',
-     'M', '12.8',
-     's = input("Digits: ")\nif not s.isdigit():\n    print("Digits only")\nelse:\n    t = 0\n    for ch in s:\n'
-     '        t = t + int(ch)\n    print("Sum:", t)\n', ('110025',)),
+    ('Read a string and print the largest digit in it, or "No digits" if it has none.', 'M', '12.8',
+     's = input("Text: ")\nbig = ""\nfor ch in s:\n    if ch.isdigit() and ch > big:\n        big = ch\n'
+     'if big == "":\n    print("No digits")\nelse:\n    print("Largest digit:", big)\n', ('Flat 27, Pin 560034',)),
     ('Read a product code such as `KUR-GRN-L-0899` (item, colour, size, price) and print each part, with the price as '
      'a number plus 18% GST.', 'M', '12.6',
      'c = input("Code: ").strip()\nprice = int(c[-4:])\nprint("Item:", c[:3])\nprint("Colour:", c[4:7])\n'
@@ -669,7 +669,7 @@ def index_page(counts):
             ('09-find-the-error.md', 'Find the error'), ('10-write-the-program.md', 'Write the program')]
     t = (f'# Chapter 12: Strings: questions\n\n*Chapter 12 · Questions (online). {sum(counts)} questions with answers, '
          'by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on '
-         '[their own page](../practice-question-flowcharts.md). Every value, output and error message was made by '
+         '[their own page](../practice-flowcharts-of-the-programs.md). Every value, output and error message was made by '
          f'running Python {PYV}.*\n\n| Page | Questions |\n|---|:-:|\n'
          + ''.join(f'| [{title}]({f}) | {c} |\n' for (f, title), c in zip(rows, counts))
          + f'| **All** | **{sum(counts)}** |\n')

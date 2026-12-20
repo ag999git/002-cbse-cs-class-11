@@ -1,10 +1,12 @@
 # Online for 12.8: string methods
 
-*Chapter 12 · section 12.8. The nineteen methods of the syllabus on more strings, `start` and `end` together, `rfind()`, and two traps.*
+*Chapter 12 · section 12.8. The nineteen methods of the syllabus on more strings, `start` and `end` together, `rfind()`, two traps, and what each method gives back.*
+
+## See it: Method lab
 
 Choose any string and any method on the [Method lab](see-it-method-lab.md) and see what Python gives.
 
-## The fourteen methods that need nothing in the brackets
+## Practice: The fourteen methods that need nothing in the brackets
 
 `len()` is a function, written in front; the others are methods, written after a dot. Each cell was made by Python.
 
@@ -27,7 +29,7 @@ Choose any string and any method on the [Method lab](see-it-method-lab.md) and s
 
 The last column: every test (`is…()`) gives `False` for the empty string. `"2026".islower()` is `False` too: a string with no letters has no small letters.
 
-## The five methods that need something in the brackets
+## Practice: The five methods that need something in the brackets
 
 | For `s = "banana"` | Python gives |
 |---|---|
@@ -42,7 +44,7 @@ The last column: every test (`is…()`) gives `False` for the empty string. `"20
 | `s.index("x")` | error: `ValueError: substring not found` |
 | `s.startswith("")` | `True` |
 
-## `start` and `end` together
+## Explained: `start` and `end` together
 
 `count()`, `find()` and `index()` may take a `start` and an `end` after the part to look for. They then look only at `s[start:end]`: from `start` up to, **but not including**, `end`, as in a slice. The position that `find()` gives is still counted from the start of the whole string.
 
@@ -59,7 +61,7 @@ For `s = "Hello World! Hello Hello"`:
 
 `s.count("Hello", 12, 20)` is 1: `s[12:20]` holds only one whole `"Hello"`; the second one is cut by the end.
 
-## `rfind()`: the last match
+## Explained: `rfind()`, the last match
 
 `rfind()` is `find()` from the right: it gives the position of the **last** match, and −1 when there is none. It takes `start` and `end` the same way. (Not in the syllabus, but one recent paper gave six lines of `find()` and `rfind()` with `start` and `end`.)
 
@@ -98,7 +100,36 @@ For `s = "this is it, is it?"`:
 
 </div>
 
+## What each method gives back
+
+The table of section 12.8, larger, with every method run on `" riya "` (a space at each end). The first column gives a **new string**: keep it with a name. The second gives a **number**, a position or a count. The third gives `True` or `False`, so it can stand straight after `if`. † In NCERT, not named in the syllabus.
+
+| Gives | Method | `s = " riya "` | Python gives |
+|---|---|---|---|
+| A new string | `capitalize()` | `s.capitalize()` | `' riya '` |
+| A new string | `title()` | `s.title()` | `' Riya '` |
+| A new string | `lower()` | `s.lower()` | `' riya '` |
+| A new string | `upper()` | `s.upper()` | `' RIYA '` |
+| A new string | `swapcase()` † | `s.swapcase()` | `' RIYA '` |
+| A new string | `strip()` | `s.strip()` | `'riya'` |
+| A new string | `lstrip()` | `s.lstrip()` | `'riya '` |
+| A new string | `rstrip()` | `s.rstrip()` | `' riya'` |
+| A new string | `replace()` | `s.replace("a", "A")` | `' riyA '` |
+| A number | `count()` | `s.count("a")` | `1` |
+| A number | `find()` | `s.find("y")` | `3` |
+| A number | `rfind()` | `s.rfind("a")` | `4` |
+| A number | `index()` | `s.index("a")` | `4` |
+| `True` or `False` | `startswith()` | `s.startswith("ri")` | `False` |
+| `True` or `False` | `endswith()` | `s.endswith("a")` | `False` |
+| `True` or `False` | `isdigit()` | `s.isdigit()` | `False` |
+| `True` or `False` | `isalpha()` | `s.isalpha()` | `False` |
+| `True` or `False` | `isalnum()` | `s.isalnum()` | `False` |
+| `True` or `False` | `islower()` | `s.islower()` | `True` |
+| `True` or `False` | `isupper()` | `s.isupper()` | `False` |
+| `True` or `False` | `isspace()` | `s.isspace()` | `False` |
+| `True` or `False` | `istitle()` † | `s.istitle()` | `False` |
+
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

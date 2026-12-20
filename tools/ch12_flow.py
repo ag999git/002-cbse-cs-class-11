@@ -9,6 +9,10 @@ Such a line is drawn as TWO boxes, both tied to that line: the input box "Input 
 "name = name.strip().title()". That is exactly what Python does: input() gives the typed text, then the methods make a
 new string from it, and the name is tied to the new string.
 Programs of the book are taken from the printed chapter (the newest ch12-strings-vN.md) by their label.
+20 Dec 2026 (book v6; online plan ch12-online-plan-v6-1.md, O-C, O-E): the questions under v6's numbers (Q5-Q10,
+Q12, Q13, Q16-Q21, Q23), Way 2 of Program 5 (reverse2.py); the two "more programs" that v6 prints (the sum of the
+digits = Q18, capitalise each word = Q16) and NCERT problems 3 and 5 (= Q17, Q19) are no longer drawn here: their
+printed versions are drawn under their question numbers; two new programs take their places (word-vowels, mask).
 Run:  python tools/ch12_flow.py"""
 import ast
 import copy
@@ -71,6 +75,10 @@ class Builder(F10.Builder):
         t = getattr(st, '_ch12', None)
         if t:
             return ('process', F10.pretty(t), t, [st.lineno])
+        if (isinstance(st, ast.Expr) and isinstance(st.value, ast.Call) and isinstance(st.value.func, ast.Attribute)):
+            # a method called on a line of its own (12.8, "Keep the result"): it runs, its new string is not kept
+            text = ast.get_source_segment(self.src, st)
+            return ('process', F10.pretty(text + ' (result not kept)'), text, [st.lineno])
         return super().simple(st)
 
     def seq(self, stmts, x, ytop, tail=None):
@@ -147,6 +155,11 @@ MORE = {
     'positions-of': ('s = input("Text: ")\nc = input("Character: ")\nfound = False\nfor i in range(len(s)):\n'
                      '    if s[i] == c:\n        print(c, "at position", i)\n        found = True\nif not found:\n'
                      '    print(c, "is not in the text")\n'),
+    'word-vowels': ('s = input("Sentence: ")\ns = s + " "\nword = ""\nn = 0\nfor ch in s:\n    if ch == " ":\n'
+                    '        if word != "":\n            print(word, n)\n        word = ""\n        n = 0\n    else:\n'
+                    '        word = word + ch\n        if ch.lower() in "aeiou":\n            n = n + 1\n'),
+    'mask': ('p = input("Phone: ")\nif len(p) == 10 and p.isdigit():\n    print("*" * 6 + p[-4:])\nelse:\n'
+             '    print("Not a 10-digit number")\n'),
     'double': 's = input("Text: ")\nr = ""\nfor ch in s:\n    r = r + ch * 2\nprint(r)\n',
     'alternate': ('s = input("Word: ")\nr = ""\nfor i in range(len(s)):\n    if i % 2 == 1:\n        r = r + s[i].upper()\n'
                   '    else:\n        r = r + s[i]\nprint(r)\n'),
@@ -179,6 +192,16 @@ MORE = {
 }
 
 
+DEMOS = [('Lengths', 'd-lengths', '12.1'), ('Positions', 'd-positions', '12.2'), ('Position 14', 'd-position-14', '12.2'),
+         ('Change one character', 'd-change-one', '12.3'), ('A new string, not a changed one', 'd-new-string', '12.3'),
+         ('Escape sequences', 'd-escapes', '12.4'), ('Join and repeat', 'd-join-repeat', '12.5'),
+         ('Membership', 'd-membership', '12.5'), ('Codes and comparing', 'd-codes', '12.5'), ('Slices', 'd-slices', '12.6'),
+         ('Steps', 'd-steps', '12.6'), ('Slices make changed copies', 'd-changed-copies', '12.6'),
+         ('Keep the result', 'd-keep-result', '12.8'), ('index() of text not there', 'd-index-missing', '12.8'),
+         ('The order form tidied', 'd-order-tidied', '12.8')]
+NO_CHART = [('A quote inside', '12.4')]      # a syntax error: Python runs no line of it, so there is no path to draw
+
+
 def items():
     if ITEMS:
         return ITEMS
@@ -204,35 +227,35 @@ def items():
             ('vowels.py', 'vowels', 'Vowels and consonants (12.9, `vowels.py`)', [['AEIOU 123']]),
             ('words.py', 'words', 'Count the words (12.9, `words.py`)', [['   '], ['Cap']]),
             ('reverse.py', 'reverse', 'Reverse a string with a loop (12.9, `reverse.py`)', [['Riya']]),
+            ('reverse2.py', 'reverse2', 'Reverse by negative positions, Way 2 (12.9, `reverse2.py`)', [['Riya']]),
             ('palindrome1.py', 'palindrome1', 'Palindrome by a slice (12.9, `palindrome1.py`)', [['Shirt']]),
             ('palindrome2.py', 'palindrome2', 'Palindrome by two positions (12.9, `palindrome2.py`)', [['shirt'], ['noon']]),
             ('order.py', 'order', 'The order form (12.9, `order.py`)', [['Aman', '12345 67890', 'FLAT20', 'JNS-BLK-L-1299']])):
         add(key, title, block(lab), [fence_input(lab)] + more, 'section 12.9', '12.9')
     # ---------------- nine more programs (BM10) and NCERT's problems (O13)
-    add('digit-sum', 'The sum of the digits in a string', MORE['digit-sum'], [['Order 4 shirts at 499'], ['no digits']],
-        'online, NCERT problem 4', '12.9')
+    add('word-vowels', 'Count the vowels in each word', MORE['word-vowels'], [['Two blue shirts'], ['Sky  is  blue']],
+        'online', '12.9')
     add('positions-of', 'Every position where a character occurs', MORE['positions-of'], [['banana', 'a'], ['banana', 'z']],
         'online', '12.9')
     add('double', 'Double each character', MORE['double'], [['Hi5!'], ['']], 'online', '12.9')
     add('alternate', 'Capitals at every other position', MORE['alternate'], [['fashion'], ['ab']], 'online', '12.9')
     add('has-zero', 'Does the number contain a 0?', MORE['has-zero'], [['2026'], ['1999']], 'online', '12.9')
-    add('capitalise', 'Capitalise each word with a loop', MORE['capitalise'], [['riya buys two shirts'], ["riya's cap"]],
-        'online, NCERT problem 2', '12.9')
+    add('mask', 'Hide a phone number but its last four digits', MORE['mask'], [['9876543210'], ['98765'], ['98765 43210']],
+        'online', '12.9')
     add('pin', 'Pick out a 6-digit PIN code', MORE['pin'], [['Flat 12, Sector 62, Noida 201301'], ['Flat 12, Noida']],
         'online', '12.9')
     add('find-count', 'Count a substring with a `find()` loop', MORE['find-count'], [['banana', 'an'], ['banana', 'ana'],
         ['banana', 'x']], 'online', '12.9')
     add('ncert-1', "NCERT problem 1: count the characters of lines of text", MORE['ncert-1'],
         [['Riya ordered 2 shirts.', 'Size M, price 499!', ''], ['']], 'NCERT problem 1, our words', '12.9')
-    add('ncert-3', 'NCERT problem 3: delete every copy of a character', MORE['ncert-3'], [['banana', 'a'], ['banana', 'z']],
-        'NCERT problem 3, our words', '12.9')
-    add('ncert-5', 'NCERT problem 5: a hyphen for every space', MORE['ncert-5'], [['two blue shirts'], ['one']],
-        'NCERT problem 5, our words', '12.9')
     # ---------------- the challenge (O17)
     add('secret', 'The secret code: shift every letter', MORE['secret'], [['Meet at 5', '3'], ['Phhw dw 5', '-3'],
         ['xyz XYZ', '2']], 'online, Challenge', 'C')
     add('consonants', 'The longest run of consonants', MORE['consonants'], [['Strengths'], ['aeiou'], ['rhythm']],
         'online, Challenge', 'C')
+    # ---------------- the short programs of 12.1-12.6 and 12.8 (book v6, O-E of plan v6-1): one straight column each
+    for lab, key, sec in DEMOS:
+        add(key, f'{lab} ({sec})', block(lab), [fence_input(lab)], f'section {sec}', sec)
     # ---------------- the questions (O14)
     add('cy-even', 'Check yourself 12.7 (1): the characters at even positions', block('Even positions'), [[]],
         'Check yourself, 12.7', 'Q')
@@ -240,7 +263,17 @@ def items():
                              ('Q6', 'Q6: a new string built in three ways', []),
                              ('Q7', 'Q7: every vowel replaced by *', [['AEIOU xyz']]),
                              ('Q8', 'Q8: how many times a character appears', [['shirts', 'z']]),
-                             ('Q9', 'Q9: capitals, small letters, digits and words', [['ABC def 12']])):
+                             ('Q9', 'Q9: each letter moved to the next one', []),
+                             ('Q10', 'Q10: two characters of every second position', []),
+                             ('Q12', 'Q12: even positions, then odd positions', [['Riya'], ['']]),
+                             ('Q13', 'Q13: forward and backward positions', [['Hi!']]),
+                             ('Q16', 'Q16: the first letter of every word a capital', [["riya's blue cap"]]),
+                             ('Q17', 'Q17: delete every copy of a character', [['banana', 'z']]),
+                             ('Q18', 'Q18: the sum of the digits', [['no digits']]),
+                             ('Q19', 'Q19: every blank a hyphen, two ways', [['one']]),
+                             ('Q20', 'Q20: words that start with a capital', [['riya ordered a Cap']]),
+                             ('Q21', 'Q21: strong or weak password', [['save2026x'], ['Save1']]),
+                             ('Q23', 'Q23: capitals, small letters, digits and words', [['ABC def 12']])):
         typed = fence_input(lab)
         add(lab.lower(), title, block(lab), [typed] + more, lab, 'Q')
     return ITEMS

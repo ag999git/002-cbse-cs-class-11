@@ -1,6 +1,6 @@
 # Chapter 12: Strings: Write the program (12)
 
-*Chapter 12 · Questions (online). Three marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 12 · Questions (online). Three marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Each answer is one possible program; each was run, and the run is shown.
 
@@ -149,7 +149,7 @@ User: meera.k
 Domain: school.in
 ```
 
-**Q8.** Read a string and print it with every space replaced by a hyphen, without `replace()`. [3] *(E · 12.7)*
+**Q8.** Read a string and print it with every digit hidden as `#`, the other characters as they are. [3] *(E · 12.7)*
 
 **Answer.**
 
@@ -157,8 +157,8 @@ Domain: school.in
 s = input("Text: ")
 r = ""
 for ch in s:
-    if ch == " ":
-        r = r + "-"
+    if ch.isdigit():
+        r = r + "#"
     else:
         r = r + ch
 print(r)
@@ -167,8 +167,8 @@ print(r)
 *A run:*
 
 ```text
-Text: blue denim jacket
-blue-denim-jacket
+Text: Card 4321 8765
+Card #### ####
 ```
 
 **Q9.** Read two words and say whether the second is the first written backwards. [3] *(E · 12.6)*
@@ -213,26 +213,27 @@ Text: kolkata
 k
 ```
 
-**Q11.** Read a string of digits and print the sum of its digits; print "Digits only" if it has any other character. [3] *(M · 12.8)*
+**Q11.** Read a string and print the largest digit in it, or "No digits" if it has none. [3] *(M · 12.8)*
 
 **Answer.**
 
 ```python
-s = input("Digits: ")
-if not s.isdigit():
-    print("Digits only")
+s = input("Text: ")
+big = ""
+for ch in s:
+    if ch.isdigit() and ch > big:
+        big = ch
+if big == "":
+    print("No digits")
 else:
-    t = 0
-    for ch in s:
-        t = t + int(ch)
-    print("Sum:", t)
+    print("Largest digit:", big)
 ```
 
 *A run:*
 
 ```text
-Digits: 110025
-Sum: 9
+Text: Flat 27, Pin 560034
+Largest digit: 7
 ```
 
 **Q12.** Read a product code such as `KUR-GRN-L-0899` (item, colour, size, price) and print each part, with the price as a number plus 18% GST. [3] *(M · 12.6)*
