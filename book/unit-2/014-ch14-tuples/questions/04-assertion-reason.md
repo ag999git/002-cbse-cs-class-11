@@ -1,6 +1,6 @@
 # Chapter 14: Tuples: Assertion and reason (15)
 
-*Chapter 14 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 14 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 *(a) Both A and R are true, and R is the correct explanation of A. (b) Both are true, but R is not the correct explanation. (c) A is true, R is false. (d) A is false, R is true.*
 
@@ -16,7 +16,7 @@
 
 **Answer.** (d). *Why:* A is false: the old tuple is unchanged. R is true.
 
-**Q4.** **A:** `(1, 2) + (3,)` gives `(1, 2, 3)`. **R:** `+` joins two tuples into a new tuple. *(E · 14.3)*
+**Q4.** **A:** `(7, 8) + (9,)` gives a new tuple. **R:** `+` joins two tuples and changes neither of them. *(E · 14.3)*
 
 **Answer.** (a).
 
@@ -60,7 +60,7 @@
 
 **Answer.** (a).
 
-**Q15.** **A:** `(1, 2) == [1, 2]` is `True`. **R:** A list and a tuple with the same items are different types. *(M · 14.10)*
+**Q15.** **A:** `(1, 2) < (1, 3)` is `True`. **R:** Two tuples are compared item by item from the start. *(M · 14.3)*
 
-**Answer.** (d). *Why:* It is `False`. R is true.
+**Answer.** (a).
 

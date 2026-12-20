@@ -212,17 +212,17 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1312 | Practice | Program flowcharts | Questions | **Flowcharts of the programs, online.** | unit-2/013-ch13-lists/practice-flowcharts-of-the-programs.md |
 | 1313 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/013-ch13-lists/practise-and-revise.md |
 | 1401 | Index | All online pages | Start | **Some values belong together and must not change.** | unit-2/014-ch14-tuples/index.md |
-| 1402 | Online | More on 14.1 | 14.1 | **Why a tuple, when there are lists?** | unit-2/014-ch14-tuples/more-14-1-tuples.md |
-| 1403 | Online | More on 14.2 | 14.2 | **The commas make a tuple, not the brackets.** | unit-2/014-ch14-tuples/more-14-2-creating.md |
-| 1404 | Online | More on 14.3 | 14.3 | **One pattern for every sequence.** | unit-2/014-ch14-tuples/more-14-3-positions-and-operations.md |
-| 1405 | Online | More on 14.4 | 14.4 | **A new tuple is not a change.** | unit-2/014-ch14-tuples/more-14-4-a-tuple-cannot-change.md |
-| 1406 | Online | More on 14.5 | 14.5 | A tuple has **only two methods** | unit-2/014-ch14-tuples/more-14-5-functions-and-methods.md |
-| 1407 | Online | More on 14.6 | 14.6 | Writing several names with commas | unit-2/014-ch14-tuples/more-14-6-tuple-assignment.md |
-| 1408 | Online | More on 14.7 | 14.7 | The first index chooses a **record** | unit-2/014-ch14-tuples/more-14-7-nested-tuples.md |
-| 1409 | Online | More on 14.8 | 14.8 | **Reading the figure.** The shaded | unit-2/014-ch14-tuples/more-14-8-partition.md |
-| 1410 | Online | More on 14.9 | 14.9 | Line 2 starts "the largest so far" | unit-2/014-ch14-tuples/more-14-9-programs.md |
-| 1411 | Online | More on 14.10 | 14.10 | **Memory and speed.** | unit-2/014-ch14-tuples/more-14-10-list-or-tuple.md |
-| 1412 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/014-ch14-tuples/practice-question-flowcharts.md |
+| 1402 | Online | More on 14.1 | 14.1 | **Online for 14.1.** | unit-2/014-ch14-tuples/more-14-1-tuples.md |
+| 1403 | Online | More on 14.2 | 14.2 | **Online for 14.2.** | unit-2/014-ch14-tuples/more-14-2-creating.md |
+| 1404 | Online | More on 14.3 | 14.3 | **Online for 14.3.** | unit-2/014-ch14-tuples/more-14-3-positions-and-operations.md |
+| 1405 | Online | More on 14.4 | 14.4 | **Online for 14.4.** | unit-2/014-ch14-tuples/more-14-4-a-tuple-cannot-change.md |
+| 1406 | Online | More on 14.5 | 14.5 | **Online for 14.5.** | unit-2/014-ch14-tuples/more-14-5-functions-and-methods.md |
+| 1407 | Online | More on 14.6 | 14.6 | **Online for 14.6.** | unit-2/014-ch14-tuples/more-14-6-tuple-assignment.md |
+| 1408 | Online | More on 14.7 | 14.7 | **Online for 14.7.** | unit-2/014-ch14-tuples/more-14-7-nested-tuples.md |
+| 1409 | Online | More on 14.8 | 14.8 | **Online for 14.8.** | unit-2/014-ch14-tuples/more-14-8-partition.md |
+| 1410 | Online | More on 14.9 | 14.9 | **Online for 14.9.** | unit-2/014-ch14-tuples/more-14-9-programs.md |
+| 1411 | Online | More on 14.10 | 14.10 | **Online for 14.10.** | unit-2/014-ch14-tuples/more-14-10-list-or-tuple.md |
+| 1412 | Practice | Program flowcharts | Questions | **Flowcharts of the programs, online.** | unit-2/014-ch14-tuples/practice-flowcharts-of-the-programs.md |
 | 1413 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/014-ch14-tuples/practise-and-revise.md |
 | 1501 | Index | All online pages | Start | **Some values are found by a name, not by a position.** | unit-2/015-ch15-dictionaries/index.md |
 | 1502 | Online | More on 15.1 | 15.1 | **A dictionary is a mapping.** | unit-2/015-ch15-dictionaries/more-15-1-why-a-dictionary.md |

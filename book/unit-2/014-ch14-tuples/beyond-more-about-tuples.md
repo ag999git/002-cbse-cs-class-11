@@ -127,31 +127,9 @@ No. A slice of the **whole** tuple, and `tuple()` of a tuple, give back the **sa
 
 ## A function giving back a tuple
 
-User-defined functions, written with `def`, are in the Class XII syllabus; this is NCERT's example, rewritten. `return area, circumference` **packs** the two values into one tuple; the caller **unpacks** it into two names.
-
-```text
- 1  def circle(r):
- 2      area = 3.14 * r * r
- 3      circumference = 2 * 3.14 * r
- 4      return area, circumference
- 5  
- 6  a, c = circle(5)
- 7  print("Area:", a)
- 8  print("Circumference:", c)
- 9  print(circle(5))
-```
-
-*The screen:*
-
-```text
-Area: 78.5
-Circumference: 31.400000000000002
-(78.5, 31.400000000000002)
-```
-
-`31.400000000000002`: 3.14 cannot be kept exactly in binary, so the product is a little off (Chapter 7); `round(c, 2)` prints 31.4.
+User-defined functions, written with `def`, are in the Class XII syllabus. NCERT's example, a function that gives back the area and the circumference of a circle as one tuple, is on the [14.6 page](more-14-6-tuple-assignment.md#in-ncert-a-function-that-gives-back-a-tuple), where the book's "Online for 14.6" promises it, explained line by line with its flowchart.
 
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

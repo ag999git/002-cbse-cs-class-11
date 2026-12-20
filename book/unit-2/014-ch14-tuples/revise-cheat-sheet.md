@@ -69,6 +69,8 @@ After `p = 28.6, 77.2`, `lat, lon = p`, `a, b = 3, 8`, `a, b = b, a` and `q, r =
 
 **Packing**, **unpacking**, the **swap**. Names ≠ items: `ValueError` (too many / not enough values to unpack).
 
+Brackets on the left change nothing; the right side is worked out **first**: after `a = 5`, `(x, y) = (a + 1, a * 2)` gives `x, y` = `(6, 10)`.
+
 ## Nested tuples (14.7) and partition() (14.8)
 
 With `T = (("Riya", 78), ("Aman", 85))`:
@@ -80,6 +82,7 @@ With `T = (("Riya", 78), ("Aman", 85))`:
 | `len(T)` | `2` |
 | `"u@v".partition("@")` | `('u', '@', 'v')` |
 | `"uv".partition("@")[0]` | `'uv'` |
+| `"Noida, UP".partition(",")` | `('Noida', ',', ' UP')` |
 
 `for name, m in T:` unpacks each record. `partition()`: always **3 strings**, cut at the first separator.
 

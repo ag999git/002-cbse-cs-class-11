@@ -8,8 +8,9 @@
 | [Changed or new?](see-it-changed-or-new.md) | Step through short programs on a tuple and a list and see the names and the values after every line |
 | [Pack and unpack](see-it-pack-and-unpack.md) | Choose a left side and a right side: see what each name gets, or Python's error |
 | [Choose a row and a column](see-it-row-and-column.md) | A nested tuple drawn as a grid: choose a row and a column |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | Every printed question with a program: flowchart, program matched to the boxes, answer |
-| [More programs on tuples](more-14-9-programs.md) | The four programs and ten more, with their flowcharts, and NCERT's problem 2 |
+| [Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter, of the sections and of the questions: flowchart, program matched to the boxes, screen, other inputs |
+| [Exam Bytes](revise-exam-bytes.md) | The nine Exam Bytes of the book, each checked by Python |
+| [More programs on tuples](more-14-9-programs.md) | The four programs and nine more, with their flowcharts, and NCERT's problem 2 |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |
 | [Tuples notebook](practice-colab-notebook.md) | One-item tuples, positions, a new tuple, unpacking, `divmod()`, `partition()`; fix-it cells with self-checks |

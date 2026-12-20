@@ -2,7 +2,8 @@
 (b) of 2 Dec; online plan ch14-online-plan-v4-1.md, O-D approved). Each question is stated in full (rule 6.31) and shown
 with its flowchart (made from the program by tools/ch14_flow.py, boxes numbered, the path of one input in orange), the
 program with a table of which box is which line, the screen, the answer and what other inputs give.
-render() is shared with tools/ch14_pages.py. Run from the repository root:  python tools/ch13_qflow.py"""
+render() is shared with tools/ch14_pages.py. Run from the repository root:  python tools/ch14_qflow.py
+Book v8 (plan v6-1, O-E): the page becomes practice-flowcharts-of-the-programs.md, every program of the chapter."""
 import re
 import sys
 from pathlib import Path
@@ -126,28 +127,84 @@ Q = [
 ]
 
 
+# Book v8 (plan v6-1, O-E): the answers written for the flowcharts (v5's Q12 and Q13 are now Q21 and Q22); the other
+# questions take the answer printed in the book
+RENUMBER = {'q12': 'q21', 'q13': 'q22'}
+CHART_ANSWERS = {RENUMBER.get(k, k): a for k, _, _, a in Q}
+
+# the programs of the sections drawn on their section pages (linked from here, not drawn twice)
+LINKED = [('circle', '14.6', 'more-14-6-tuple-assignment.md'), ('report', '14.7', 'more-14-7-nested-tuples.md'),
+          ('row-means', '14.7', 'more-14-7-nested-tuples.md'), ('email', '14.8', 'more-14-8-partition.md'),
+          ('stats', '14.9', 'more-14-9-programs.md'), ('search', '14.9', 'more-14-9-programs.md'),
+          ('frequency', '14.9', 'more-14-9-programs.md'), ('read-prices', '14.9', 'more-14-9-programs.md')]
+
+
+def printed_question(n):
+    """The question Qn as printed in the newest book version (rule 6.31: stated in full), its marks, and its answer."""
+    part = re.split(r'\n\*\*Q\d+\.\*\*', F.MD.split(f'\n**Q{n}.**', 1)[1], 1)[0]
+    first = part.strip().split('\n\n')[0]
+    m = re.match(r'(.*?) \[(\d)\]$', first.strip(), re.S)
+    ok(m, f'Q{n}')
+    ans = re.search(r'\*\*Answer\.\*\* (.*?)(?:\n\n|\n:::|\n\|\|\||$)', part, re.S)
+    ok(ans, f'Q{n} answer')
+    return m.group(1).strip(), m.group(2), ans.group(1).strip()
+
+
 def build():
     items = F.items()
-    t = head('Practice: the flowcharts of the questions', 'Practice, all sections',
-             'Every printed question of Chapter 14 that has a program, with its flowchart, the program matched to the '
-             'boxes, the answer and other inputs.')
+    t = head('Practice: the flowcharts of the programs', 'Practice, all sections',
+             'Every program of Chapter 14, in the sections and in the questions, with its flowchart, the program matched '
+             'to the boxes, the screen and what other inputs give.')
     t += ('**How to read each flowchart.** The boxes are numbered. The path of one input is drawn in thick orange; the pale '
           'boxes and arrows are the ones that input did not use. The table under each program says which box is which '
           'line. A `for` loop over a tuple is drawn as three boxes: *take the items*, *an item left?*, and *the next item*; '
-          'a `for` over `range()` is drawn in its `while` form (Chapter 10). Several lines that run one after another '
-          'without a decision may share one process box.\n\n'
-          '**Questions without a program.** The other Check yourself and Exam Corner questions of this chapter ask for a '
-          'value or an explanation (such as `order[2]` or "what is a nested tuple?"); they have no program to draw.\n\n')
-    t += '| Question | Where in the book |\n|---|---|\n' + ''.join(f'| [{items[k].title}](#{k}) | {lab} |\n'
-                                                                    for k, lab, _, _ in Q) + '\n'
-    for key, lab, question, answer in Q:
-        t += render(items[key], lab, question, answer)
+          'a `for` that unpacks each record (`for roll, name, mark in students:`) gives the names their items in the third '
+          'box; a `for` over `range()` is drawn in its `while` form (Chapter 10). When a program stops with an error, the '
+          'orange path ends at the box whose line Python could not carry out.\n\n')
+    t += ('## The programs of the sections\n\n**Sections 14.6 to 14.9.** Their programs are drawn on the page of their '
+          'section; each link opens the flowchart.\n\n| Program | Where in the book |\n|---|---|\n'
+          + ''.join(f'| [{items[k].title}]({pg}#{k}) | Section {w} |\n' for k, w, pg in LINKED) + '\n')
+    t += ('**The short programs of 14.1 to 14.8.** These programs show one idea each, line after line, mostly without a '
+          'loop or a decision, so most flowcharts are one straight column; some stop with the error the section is '
+          'about.\n\n| Program | Where in the book |\n|---|---|\n'
+          + ''.join(f'| [{items[k].title}](#{k}) | Section {items[k].section} |\n' for _, k in F.DEMOS) + '\n')
+    for lab, k in F.DEMOS:
+        sec = items[k].section
+        t += render(items[k], f'Section {sec}', f'The program *{lab}*, as printed in section {sec}.', '', level='###')
+    t += ('## The programs of the questions\n\nEvery question with a program, under the numbers of the book. In the book '
+          'their tag line says "flowchart online" where the question asks you to write a program. The other questions ask '
+          'for a value or an explanation (such as `t.index(4) + t.count(4)` or "what advantages does a tuple have?"); '
+          'they have no program to draw. **Q17** has three lines, each run **on its own** after line 1, so it is not one '
+          'program with one path; its three messages are in its printed answer.\n\n')
+    keys = [f'q{n}' for n, _, _ in F.QUESTIONS]
+    t += '| Question | Where in the book |\n|---|---|\n' + ''.join(
+        f'| [{items[k].title}](#{k}) | Questions with answers |\n' for k in keys) + '\n'
+    for n, _, _ in F.QUESTIONS:
+        q, marks, printed = printed_question(n)
+        t += render(items[f'q{n}'], f'Q{n} [{marks}]', q, CHART_ANSWERS.get(f'q{n}', printed), level='###')
+        if n == 23:
+            t += ('*Box note:* the line `ids = ids + (input("E-mail ID: "),)` is drawn as two boxes: the input, which the '
+                  'flowchart calls `e_id`, then `ids = ids + (e_id,)`. The same program is drawn on the '
+                  '[14.8 page](more-14-8-partition.md#email), as NCERT\'s programming problem 1.\n\n')
     ok(F.run_py(items['q7'].program, [])[0] == "6 n\nph\nTrue 1\n")
     ok(F.run_py(items['q11'].program, [])[0] == 'Total: 386\nPercent: 77.2\nHighest: 90\n')
     ok(F.run_py(items['q8'].program, [])[1] == "TypeError: 'tuple' object does not support item assignment")
-    ok(F.run_py(items['q12'].program, ['45 12 67 30'])[0] == '(67, 45, 30, 12)\n(45, 12, 67, 78)\nItems: 4\n')
-    ok(F.run_py(items['q13'].program, [])[0] == 'Positive: 4\nNegative: 4\n')
-    write('practice-question-flowcharts.md', t)
+    ok(F.run_py(items['q21'].program, ['45 12 67 30'])[0] == '(67, 45, 30, 12)\n(45, 12, 67, 78)\nItems: 4\n')
+    ok(F.run_py(items['q22'].program, [])[0] == 'Positive: 4\nNegative: 4\n')
+    ok(F.run_py(items['q20'].program, [])[0] == 'Mean: 77.2 Grade: B\n')
+    ok(F.run_py(items['q16'].program, [])[1] == "TypeError: object of type 'int' has no len()")
+    # every program of the book: 22 short programs, 8 linked from their section pages, 17 questions (Q17 named)
+    ok((len(F.DEMOS), len(LINKED), len(keys)) == (22, 8, 17), (len(F.DEMOS), len(LINKED), len(keys)))
+    labels = re.findall(r'```python \{[^}]*label=([^}]*)\}', F.MD)
+    drawn = {lab for lab, _ in F.DEMOS} | {'report.py', 'row_means.py', 'stats.py', 'search.py', 'frequency.py',
+                                           'read_prices.py'} | {f'Q{n}' for n, _, _ in F.QUESTIONS} | {'Q17'}
+    ok(set(labels) == drawn, set(labels) ^ drawn)
+    write('practice-flowcharts-of-the-programs.md', t)
+    from ch14_common import D
+    old = D / 'practice-question-flowcharts.md'
+    if old.exists():
+        old.unlink()
+        print('removed practice-question-flowcharts.md (it forwards: qr/moved.md)')
     print(checks[0], 'checks')
 
 

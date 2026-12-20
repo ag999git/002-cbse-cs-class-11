@@ -70,11 +70,15 @@ BOXES = [
         ('tab', values('p = 28.6, 77.2\nlat, lon = p\na, b = 3, 8\na, b = b, a\nq, r = divmod(29, 6)', ['p', 'lon', 'a, b', 'q, r'])),
         ('t', '<b>Packing</b>, <b>unpacking</b>, the <b>swap</b>. Names ≠ items: <code>ValueError</code> (too many / '
               'not enough values to unpack).'),
+        ('t', 'Brackets on the left change nothing; the right side is worked out <b>first</b>: after <code>a = 5</code>, '
+              '<code>(x, y) = (a + 1, a * 2)</code> gives <code>x, y</code> = <code>'
+              + html.escape(values('a = 5\n(x, y) = (a + 1, a * 2)', ['(x, y)'])[0][1][6:-7]) + '</code>.'),
     ]),
     ('Nested tuples (14.7) and partition() (14.8)', [
         ('t', 'With <code>T = (("Riya", 78), ("Aman", 85))</code>:'),
         ('tab', values('T = (("Riya", 78), ("Aman", 85))', ['T[1]', 'T[1][0]', 'len(T)', '"u@v".partition("@")',
-                                                              '"uv".partition("@")[0]'])),
+                                                              '"uv".partition("@")[0]',
+                                                              '"Noida, UP".partition(",")'])),
         ('t', '<code>for name, m in T:</code> unpacks each record. <code>partition()</code>: always <b>3 strings</b>, '
               'cut at the first separator.'),
     ]),

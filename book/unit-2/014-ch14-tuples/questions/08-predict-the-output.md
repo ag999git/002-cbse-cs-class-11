@@ -1,6 +1,6 @@
 # Chapter 14: Tuples: Predict the output or the error (46)
 
-*Chapter 14 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 14 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Write exactly what the screen shows. If the program stops with an error, write the lines printed before it and the last line of the message.
 
@@ -78,7 +78,7 @@ print(a[2:100], a[1:1], a[3:1])
 (30, 40) () ()
 ```
 
-*Why:* Slices never give an error (BM2).
+*Why:* Slices never give an error.
 
 **Q6.** *(H · 14.3, 14.7)*
 
@@ -97,7 +97,7 @@ print(a + a + a == a * 3)
 True
 ```
 
-*Why:* `a * 3` repeats the items; `(a, a, a)` holds the tuple three times (BM4).
+*Why:* `a * 3` repeats the items; `(a, a, a)` holds the tuple three times.
 
 **Q7.** *(H · 14.2)*
 
@@ -139,18 +139,18 @@ print(tuple(s))
 ('4', ' ', '5')
 ```
 
-*Why:* `tuple()` of a string gives its characters, the space too (BM6).
+*Why:* `tuple()` of a string gives its characters, the space too.
 
 **Q10.** *(E · 14.2)*
 
 ```python
-print(tuple("ab") + tuple([1]))
+print(tuple("xy") + tuple([1]))
 ```
 
 **Answer.**
 
 ```text
-('a', 'b', 1)
+('x', 'y', 1)
 ```
 
 
@@ -172,16 +172,16 @@ print(t, type(t))
 **Q12.** *(M · 14.3)*
 
 ```python
-print((1, 2) + (3,), (1, 2) + ((3,),))
+print((7, 8) + (9,), (7, 8) + ((9,),))
 ```
 
 **Answer.**
 
 ```text
-(1, 2, 3) (1, 2, (3,))
+(7, 8, 9) (7, 8, (9,))
 ```
 
-*Why:* The second joins one item, the tuple `(3,)`.
+*Why:* The second joins one item, the tuple `(9,)`.
 
 **Q13.** *(M · 14.3)*
 
@@ -281,18 +281,18 @@ print(u)
 **Q19.** *(M · 14.4)*
 
 ```python
-t = (10, 20)
-u = t
-t += (30,)
-print(t is u, u)
+t = (10, 20, 30)
+t = t[1:] + t[:1]
+print(t)
 ```
 
 **Answer.**
 
 ```text
-False (10, 20)
+(20, 30, 10)
 ```
 
+*Why:* A new tuple: the items from position 1, then the first.
 
 **Q20.** *(M · 14.4)*
 
@@ -685,16 +685,17 @@ Empty
 
 *Why:* The empty tuple counts as `False`.
 
-**Q46.** *(M · 14.10)*
+**Q46.** *(M · 14.3)*
 
 ```python
-print((1, 2) == (1, 2), (1, 2) == [1, 2])
+print((1, 2) == (2, 1), (1, 2) < (2, 1))
 ```
 
 **Answer.**
 
 ```text
-True False
+False True
 ```
 
+*Why:* The order matters; the first items, 1 and 2, decide `<`.
 

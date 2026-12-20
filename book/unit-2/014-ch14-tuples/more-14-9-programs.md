@@ -4,7 +4,7 @@
 
 **How the programs read a tuple.** The programs below that read numbers start with the three lines of section 14.2's online page: start with the empty tuple, and for each word of the typed line join its `int()` to the tuple.
 
-## The four programs of section 14.9
+## Flowcharts: the four programs of this section
 
 Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -187,9 +187,9 @@ Total: 2097
 
 *Other inputs:* "0" → `()` / `Total: 0`; "1", "349" → `(349,)` / `Total: 349`.
 
-## More programs
+## Practice: More programs
 
-Each uses a pattern of the chapter: "the largest so far", a tuple's `count()` and `index()`, or a loop over the positions. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
+Each uses a pattern of the chapter: "the largest so far", a tuple's `count()` and `index()`, or a loop over the positions. (A grade from five marks, once on this page, is now printed in the book as **Q20**; its flowchart is on the [flowcharts page](practice-flowcharts-of-the-programs.md#q20).) Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
 ### The second largest number {#second}
 
@@ -527,61 +527,6 @@ All the items are the same
 
 *Other inputs:* "23 23 32" → `The items are not all the same`.
 
-### A grade from five marks {#grade}
-
-*Online.* Read five marks typed on one line into a tuple and print the average and a grade: A for 75 or more, B for 60 or more, C for 33 or more, F otherwise.
-
-![Flowchart of A grade from five marks: the path of "78 85 62 90 71" in orange](../../assets/images/ch14/c14-web-grade-path.png){ width="480" }
-
-*The orange path is the run with the input "78 85 62 90 71".*
-
-```text
- 1  m = ()
- 2  for w in input("Five marks: ").split():
- 3      m = m + (int(w),)
- 4  avg = sum(m) / len(m)
- 5  if avg >= 75:
- 6      grade = "A"
- 7  elif avg >= 60:
- 8      grade = "B"
- 9  elif avg >= 33:
-10      grade = "C"
-11  else:
-12      grade = "F"
-13  print("Average:", avg, "Grade:", grade)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | m = () | 1: `m = ()` |
-| 3 | Input line | 2: `for w in input("Five marks: ").split():` |
-| 4 | Take the items of line.split() | 2: `for w in input("Five marks: ").split():` |
-| 5 | An item left? | 2: `for w in input("Five marks: ").split():` |
-| 6 | w = the next item | 2: `for w in input("Five marks: ").split():` |
-| 7 | m = m + (int(w),) | 3: `m = m + (int(w),)` |
-| 8 | avg = sum(m) / len(m) | 4: `avg = sum(m) / len(m)` |
-| 9 | avg ≥ 75? | 5: `if avg >= 75:` |
-| 10 | grade = "A" | 6: `grade = "A"` |
-| 11 | avg ≥ 60? | 7: `elif avg >= 60:` |
-| 12 | grade = "B" | 8: `grade = "B"` |
-| 13 | avg ≥ 33? | 9: `elif avg >= 33:` |
-| 14 | grade = "C" | 10: `grade = "C"` |
-| 15 | grade = "F" | 12: `grade = "F"` |
-| 16 | Print "Average:", avg, "Grade:", grade | 13: `print("Average:", avg, "Grade:", grade)` |
-
-*Box note:* the line `for w in input(...).split():` is drawn as an input box, which the flowchart calls `line`, then the loop over `line.split()`.
-
-*The screen for "78 85 62 90 71":*
-
-```text
-Five marks: 78 85 62 90 71
-Average: 77.2 Grade: A
-```
-
-**Answer.** The `elif` chain (Chapter 9) tests from the highest grade down, so the first true test decides.
-
-*Other inputs:* "40 35 52 30 28" → `Average: 37.0 Grade: C`; "20 30 25 31 10" → `Average: 23.2 Grade: F`.
-
 ### How many items lie in a range? {#in-range}
 
 *Online.* Read numbers typed on one line into a tuple, then two numbers *from* and *to*; count the items that lie from *from* to *to*, both included.
@@ -680,7 +625,7 @@ Second: M XL XXL M
 
 *Other inputs:* "S", "M" → `()`.
 
-## NCERT's programming problem 2
+## In NCERT: Programming problem 2
 
 NCERT's problems ask for a program in its words; here it is in ours. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -737,4 +682,4 @@ Aman is in the tuple
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

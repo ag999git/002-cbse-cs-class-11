@@ -1,6 +1,6 @@
 # Chapter 14: Tuples: True or false (30)
 
-*Chapter 14 · Questions (online). One mark each. Give the reason too. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 14 · Questions (online). One mark each. Give the reason too. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** `(1, 2)` and `(2, 1)` are equal tuples. *(E · 14.1)*
 
@@ -34,9 +34,9 @@
 
 **Answer.** False. *Why:* A slice past the end is the empty tuple.
 
-**Q9.** `(1, 2) * 2` gives `(2, 4)`. *(E · 14.3)*
+**Q9.** `("a",) * 3` gives `("aaa",)`. *(E · 14.3)*
 
-**Answer.** False. *Why:* It repeats the items: `(1, 2, 1, 2)`.
+**Answer.** False. *Why:* It repeats the item: `('a', 'a', 'a')`.
 
 **Q10.** A `for` loop can go through the items of a tuple. *(E · 14.3)*
 
@@ -46,9 +46,9 @@
 
 **Answer.** False. *Why:* It is a `TypeError`: a tuple is immutable.
 
-**Q12.** `del t[0]` removes the first item of a tuple `t`. *(M · 14.4)*
+**Q12.** `del t` removes the name `t`, not the tuple it named. *(M · 14.4)*
 
-**Answer.** False. *Why:* It is a `TypeError`; `del t` removes the name.
+**Answer.** True. *Why:* A second name tied to the same tuple still shows it.
 
 **Q13.** `t = t + (5,)` changes the tuple that `t` named. *(M · 14.4)*
 
@@ -118,7 +118,7 @@
 
 **Answer.** True. *Why:* Like the empty list and string.
 
-**Q30.** `tuple1 = (5)` followed by `len(tuple1)` prints 1. *(M · 14.2)*
+**Q30.** `type(("x"))` is `str`. *(M · 14.2)*
 
-**Answer.** False. *Why:* `tuple1` is the int 5: `TypeError`.
+**Answer.** True. *Why:* Without a comma the brackets only group: it is the string.
 

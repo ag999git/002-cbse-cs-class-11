@@ -1,5 +1,5 @@
-"""Chapter 14 questions by type, online (4 Dec 2026; online plan ch14-online-plan-v4-1.md, O20; benchmark BM2, BM4,
-BM6). About 250 questions on 10 pages in book/unit-2/014-ch14-tuples/questions/.
+"""Chapter 14 questions by type, online (4 Dec 2026; online plan ch14-online-plan-v4-1.md, O20; book v8, plan
+v6-1, O-F: the repeats of the printed questions and Exam Bytes replaced, the internal codes out). About 250 questions on 10 pages in book/unit-2/014-ch14-tuples/questions/.
 Every value, every output and every error message is made here by running Python (a fresh interpreter, ch14_common):
 an option, a blank or a true/false answer that names a value is checked against what Python gives. None repeats a
 printed question of Chapter 14 v4 (rule 6.37): the tuples are new ones (colours, months, a point on a map, a score card,
@@ -99,10 +99,10 @@ MCQ = [
      'A tuple\'s items cannot be replaced.', 'E', '14.4'),
     ('`(5, 6).append(7)` stops with:', '(5, 6).append(7)', '', ['`TypeError`', '`AttributeError`', '`IndexError`', '`ValueError`'],
      None, 'A tuple has no method `append()`.', 'M', '14.4'),
-    ('After `a = (1, 2)`, `b = a` and `a = a + (3,)`, `b` is:', 'b', 'a = (1, 2)\nb = a\na = a + (3,)',
-     ['`(1, 2)`', '`(1, 2, 3)`', '`(3,)`', '`Error`'], None, '`+` made a new tuple; `b` still names the first.', 'M', '14.4'),
-    ('After `a = (1, 2)`, `b = a` and `a += (3,)`, `a is b` is:', 'a is b', 'a = (1, 2)\nb = a\na += (3,)',
-     ['`True`', '`False`', '`None`', '`Error`'], None, 'For a tuple, `+=` makes a new tuple.', 'M', '14.4'),
+    ('After `p = (4, 5)`, `q = p` and `p = p * 2`, `q` is:', 'q', 'p = (4, 5)\nq = p\np = p * 2',
+     ['`(8, 10)`', '`(4, 5, 4, 5)`', '`(4, 5)`', '`Error`'], None, '`*` made a new tuple; `q` still names the first.', 'M', '14.4'),
+    ('After `t = ("a", "b")` and `t = t + ("c",)`, `len(t)` is:', 'len(t)', 't = ("a", "b")\nt = t + ("c",)',
+     ['`2`', '`1`', '`Error`', '`3`'], None, '`+` made a new tuple of three items, and `t` now names it.', 'E', '14.4'),
     ('After `t = (1, [2])` and `t[1].append(3)`, `t` is:', 't', 't = (1, [2])\nt[1].append(3)',
      ['`(1, [2])`', '`(1, [2, 3])`', '`(1, [2], 3)`', '`Error`'], None, 'The list inside the tuple can change.', 'H', '14.4'),
     (f'For `{N4}`, `n.count(4)` is:', 'n.count(4)', N4, ['`1`', '`2`', '`4`', '`0`'], None, 'Two items equal 4.', 'E', '14.5'),
@@ -141,8 +141,8 @@ MCQ = [
     ('Which suits a tuple better than a list?', None, '',
      ['The songs of a playlist being edited', 'The latitude and longitude of a city', 'The items in a cart', 'Orders waiting to be packed'],
      1, 'A fixed pair that must not change; the others grow and shrink.', 'E', '14.10'),
-    ('`(1, 2) == [1, 2]` is:', '(1, 2) == [1, 2]', '', ['`True`', '`False`', '`Error`', '`None`'], None,
-     'A tuple is never equal to a list.', 'M', '14.10'),
+    ('Which of these can be a dictionary key?', None, '', ['`[1, 2]`', '`[(1, 2)]`', '`(1, 2)`', '`{1: 2}`'], 2,
+     'A key must never change: a tuple of numbers cannot; lists and dictionaries can (Chapter 15).', 'M', '14.10'),
 ]
 
 
@@ -187,7 +187,7 @@ FILL = [
     ('`(2, 5, 2, 2).count(2)` is ______.', '3', '(2, 5, 2, 2).count(2)', '', 'E', '14.5'),
     ('`(2, 5, 2).index(5)` is ______.', '1', '(2, 5, 2).index(5)', '', 'E', '14.5'),
     ('`sum((10, 20, 5))` is ______.', '35', 'sum((10, 20, 5))', '', 'E', '14.5'),
-    ('`tuple(sorted((3, 1, 2)))` is ______.', '(1, 2, 3)', 'tuple(sorted((3, 1, 2)))', '', 'M', '14.5'),
+    ('`tuple(sorted((9, 4, 7)))` is ______.', '(4, 7, 9)', 'tuple(sorted((9, 4, 7)))', '', 'M', '14.5'),
     ('Putting several values into one tuple, as in `t = 1, 2`, is called ______.', 'packing', None, '', 'E', '14.6'),
     ('Giving the items of a tuple to as many names, as in `a, b = t`, is called ______.', 'unpacking', None, '', 'E', '14.6'),
     ('After `a, b = 5, 9` and `a, b = b, a`, `a` is ______.', '9', 'a', 'a, b = 5, 9\na, b = b, a', 'E', '14.6'),
@@ -230,10 +230,10 @@ TF = [
     ('The brackets make a tuple, not the commas.', False, None, '', 'The commas make it: `t = 1, 2` is a tuple.', 'E', '14.2'),
     ('A slice of a tuple is a tuple.', True, 'type((1, 2, 3)[0:1]) is tuple', '', 'Even a slice of one item.', 'E', '14.3'),
     ('`(1, 2, 3)[5:]` gives an `IndexError`.', False, '(1, 2, 3)[5:] != ()', '', 'A slice past the end is the empty tuple.', 'M', '14.3'),
-    ('`(1, 2) * 2` gives `(2, 4)`.', False, '(1, 2) * 2 == (2, 4)', '', 'It repeats the items: `(1, 2, 1, 2)`.', 'E', '14.3'),
+    ('`("a",) * 3` gives `("aaa",)`.', False, '("a",) * 3 == ("aaa",)', '', "It repeats the item: `('a', 'a', 'a')`.", 'E', '14.3'),
     ('A `for` loop can go through the items of a tuple.', True, None, '', 'A tuple is a sequence, traversed like a list.', 'E', '14.3'),
     ('`t[0] = 5` changes the first item of a tuple `t`.', False, None, '', 'It is a `TypeError`: a tuple is immutable.', 'E', '14.4'),
-    ('`del t[0]` removes the first item of a tuple `t`.', False, None, '', 'It is a `TypeError`; `del t` removes the name.', 'M', '14.4'),
+    ('`del t` removes the name `t`, not the tuple it named.', True, None, '', 'A second name tied to the same tuple still shows it.', 'M', '14.4'),
     ('`t = t + (5,)` changes the tuple that `t` named.', False, 'old != (1,)', 't = (1,)\nold = t\nt = t + (5,)',
      'It makes a new tuple and moves `t`; a second name still shows the old one.', 'M', '14.4'),
     ('A list inside a tuple can be changed.', True, 't == (1, [2, 3])', 't = (1, [2])\nt[1].append(3)',
@@ -254,7 +254,7 @@ TF = [
     ('`"a,b".partition(",")` gives a list.', False, 'type("a,b".partition(",")) is list', '', 'A tuple of three strings.', 'E', '14.8'),
     ('A tuple can be a dictionary key and a list cannot.', True, None, '', 'A key must never change (Chapter 15).', 'M', '14.10'),
     ('The empty tuple counts as `False` in an `if`.', True, 'not ()', '', 'Like the empty list and string.', 'M', '14.1'),
-    ('`tuple1 = (5)` followed by `len(tuple1)` prints 1.', False, None, '', '`tuple1` is the int 5: `TypeError`.', 'M', '14.2'),
+    ('`type(("x"))` is `str`.', True, 'type(("x")) is str', '', 'Without a comma the brackets only group: it is the string.', 'M', '14.2'),
 ]
 
 
@@ -268,7 +268,7 @@ def true_false():
         n += 1
     for e, name in [('max((3, "a"))', 'TypeError'), ('(5, 6).index(7)', 'ValueError'), ('len(5)', 'TypeError')]:
         ok(value(e)[1].startswith(name), e)
-    for s, name in [('t = (1,)\nt[0] = 5', 'TypeError'), ('t = (1,)\ndel t[0]', 'TypeError'),
+    for s, name in [('t = (1,)\nt[0] = 5', 'TypeError'), ('t = (1,)\ndel t\nt', 'NameError'),
                     ('a, b = (1, 2, 3)', 'ValueError'), ('tuple1 = (5)\nlen(tuple1)', 'TypeError')]:
         ok(screen(s)[1].startswith(name), s)
     return page('03-true-false.md', 'True or false', 'One mark each. Give the reason too.', body, n)
@@ -282,7 +282,7 @@ AR = [
     ('`t = (1, 2)` followed by `t[0] = 9` gives an error.', 'A tuple is immutable.', 'a', '', 'E', '14.4'),
     ('`t += (3,)` changes the tuple `t` named before.', 'For a tuple, `+=` makes a new tuple and moves the name.', 'd',
      'A is false: the old tuple is unchanged. R is true.', 'M', '14.4'),
-    ('`(1, 2) + (3,)` gives `(1, 2, 3)`.', '`+` joins two tuples into a new tuple.', 'a', '', 'E', '14.3'),
+    ('`(7, 8) + (9,)` gives a new tuple.', '`+` joins two tuples and changes neither of them.', 'a', '', 'E', '14.3'),
     ('`sorted((3, 1))` gives `(1, 3)`.', '`sorted()` gives a new list.', 'd', 'It gives `[1, 3]`. R is true.', 'M', '14.5'),
     ('A tuple has no `append()` method.', 'Every method of a tuple only reads it.', 'a', '', 'E', '14.5'),
     ('`a, b = 1, 2, 3` gives an error.', 'The number of names must equal the number of items.', 'a', '', 'M', '14.6'),
@@ -296,14 +296,13 @@ AR = [
     ('`tuple(5)` gives `(5,)`.', '`tuple()` needs something it can go through item by item.', 'd',
      '`tuple(5)` is a `TypeError`. R is true.', 'M', '14.2'),
     ('A tuple is a good type for the days of the week.', 'A tuple protects a group that must not change.', 'a', '', 'E', '14.10'),
-    ('`(1, 2) == [1, 2]` is `True`.', 'A list and a tuple with the same items are different types.', 'd',
-     'It is `False`. R is true.', 'M', '14.10'),
+    ('`(1, 2) < (1, 3)` is `True`.', 'Two tuples are compared item by item from the start.', 'a', '', 'M', '14.3'),
 ]
 
 
 def ar_check():
-    for e, want in [('(1, 2) + (3,)', '(1, 2, 3)'), ('sorted((3, 1))', '[1, 3]'), ('len((1, 2, (3, 4)))', '3'),
-                    ('len("p:q:r".partition(":"))', '3'), ('(1, 2) == [1, 2]', 'False'), ('type((4))', "<class 'int'>")]:
+    for e, want in [('(7, 8) + (9,)', '(7, 8, 9)'), ('sorted((3, 1))', '[1, 3]'), ('len((1, 2, (3, 4)))', '3'),
+                    ('len("p:q:r".partition(":"))', '3'), ('(1, 2) < (1, 3)', 'True'), ('type((4))', "<class 'int'>")]:
         ok(value(e) == ('value', want), e)
     for e, name in [('(1, 2)[5]', 'IndexError'), ('tuple(5)', 'TypeError'), ('(1,).append(2)', 'AttributeError')]:
         ok(value(e)[1].startswith(name), e)
@@ -325,11 +324,11 @@ SHORT = [
     ('What is a tuple? How is it written?', 'A sequence of items under one name that cannot be changed once made. It is written in round brackets with commas between the items: `("Red", "Blue")`.', 'E', '14.1'),
     ('Give two differences between a list and a tuple.', 'A list is written in square brackets and can be changed (mutable); a tuple is written in round brackets and cannot be changed (immutable). A list has 11 methods; a tuple has only `count()` and `index()`.', 'E', '14.10'),
     ('What is the difference between `(6)` and `(6,)`?', '`(6)` is the number 6 in grouping brackets, an `int`; `(6,)` is a tuple of one item, made by the comma.', 'E', '14.2'),
-    ('Why does `t = (5)` followed by `len(t)` give a `TypeError`? Correct it.', '`t` is the int 5, and a number has no length. Write `t = (5,)`.', 'E', '14.2'),
+    ('What is the type of `t` after `t = 7,`, and after `t = (7)`? Explain.', '`t = 7,` makes a tuple of one item, `(7,)`: the comma makes it. `t = (7)` makes the int 7: brackets alone only group.', 'E', '14.2'),
     ('What does `tuple("12 3")` give, and why is it not `(12, 3)`?', "`('1', '2', ' ', '3')`: `tuple()` of a string gives every character, the space too. Use `split()` and `int()` for numbers.", 'M', '14.2'),
     ('For `w = ("Mon", "Tue", "Wed")`, what is the difference between `w[1]` and `w[1:2]`?', "`w[1]` is the item, the string `'Tue'`; `w[1:2]` is a slice, the tuple `('Tue',)`.", 'M', '14.3'),
     ('What does "immutable" mean for a tuple? Give an example.', 'Its items cannot be replaced, deleted or added after it is made: after `t = (1, 2)`, `t[0] = 5` is a `TypeError`.', 'E', '14.4'),
-    ('If a tuple cannot change, how does `t = t + (4,)` work?', '`+` makes a new tuple; `=` ties the name `t` to it. The old tuple is unchanged.', 'M', '14.4'),
+    ('Why is `t * 2` allowed for a tuple `t`, while `t[0] = 2` is not?', '`t * 2` makes a **new** tuple and changes nothing; `t[0] = 2` would change the tuple itself, which a tuple does not allow.', 'M', '14.4'),
     ('Write two ways to "change" the last item of `t = (2, 4, 6)` to 8.', '`L = list(t)`, `L[-1] = 8`, `t = tuple(L)`; or `t = t[:-1] + (8,)`. Both make a new tuple `(2, 4, 8)`.', 'M', '14.4'),
     ('Why does `t = (1, [2]); t[1].append(3)` work although `t` is a tuple?', 'Item 1 is a list, which can change; the tuple still holds the same list, so the tuple itself is not changed.', 'H', '14.4'),
     ('Why does a tuple have only two methods?', '`count()` and `index()` only read; every other list method would change the tuple, which is not allowed.', 'E', '14.5'),
@@ -481,28 +480,28 @@ def case_study():
     return page('07-case-study.md', 'Case studies', 'One mark each part. Read the story, then answer each part.', body, n)
 
 
-# ------------------------------------------------------------------ 8. predict the output (BM2, BM4, BM6)
+# ------------------------------------------------------------------ 8. predict the output
 PREDICT = [
     ('t = (8, 3, 5, 1)\nprint(t[1], t[-2], len(t))', (), 'E', '14.3', ''),
     ('t = (8, 3, 5, 1)\nprint(t[1:3], t[:2], t[2:])', (), 'E', '14.3', 'Each slice leaves out its stop.'),
     ('t = (8, 3, 5, 1)\nprint(t[::-1])\nprint(t)', (), 'E', '14.3', 'A slice is a new tuple.'),
     ('t = (8, 3, 5, 1)\nprint(t[4])', (), 'E', '14.3', 'Four items: positions 0 to 3.'),
-    ('a = (10, 20, 30, 40)\nprint(a[2:100], a[1:1], a[3:1])', (), 'M', '14.3', 'Slices never give an error (BM2).'),
+    ('a = (10, 20, 30, 40)\nprint(a[2:100], a[1:1], a[3:1])', (), 'M', '14.3', 'Slices never give an error.'),
     ('a = (1, 2)\nprint(a * 3)\nprint((a, a, a))\nprint(a + a + a == a * 3)', (), 'H', '14.3, 14.7',
-     '`a * 3` repeats the items; `(a, a, a)` holds the tuple three times (BM4).'),
+     '`a * 3` repeats the items; `(a, a, a)` holds the tuple three times.'),
     ('print(type((5)), type((5,)), type(5,))', (), 'H', '14.2', 'Inside a call, the comma after 5 separates arguments.'),
     ('print(("x") * 3, ("x",) * 3)', (), 'M', '14.2', ''),
-    ('s = "4 5"\nprint(tuple(s))', (), 'M', '14.2', '`tuple()` of a string gives its characters, the space too (BM6).'),
-    ('print(tuple("ab") + tuple([1]))', (), 'E', '14.2', ''),
+    ('s = "4 5"\nprint(tuple(s))', (), 'M', '14.2', '`tuple()` of a string gives its characters, the space too.'),
+    ('print(tuple("xy") + tuple([1]))', (), 'E', '14.2', ''),
     ('t = 1, 2, 3\nprint(t, type(t))', (), 'E', '14.2', 'The commas make the tuple.'),
-    ('print((1, 2) + (3,), (1, 2) + ((3,),))', (), 'M', '14.3', 'The second joins one item, the tuple `(3,)`.'),
+    ('print((7, 8) + (9,), (7, 8) + ((9,),))', (), 'M', '14.3', 'The second joins one item, the tuple `(9,)`.'),
     ('print(3 in (1, (2, 3)), (2, 3) in (1, (2, 3)))', (), 'M', '14.3', '`in` looks at whole items.'),
     ('t = (1, 2)\nprint(t + [3])', (), 'E', '14.3', 'A tuple joins only a tuple.'),
     ('for x in ("a", "b", "c"):\n    print(x * 2, end=" ")', (), 'E', '14.3', ''),
     ('t = (4, 7, 1)\ntotal = 0\nfor i in range(len(t)):\n    total = total + t[i] * i\nprint(total)', (), 'M', '14.3', '4×0 + 7×1 + 1×2.'),
     ('t = (10, 20, 30)\nt[1] = 25\nprint(t)', (), 'E', '14.4', ''),
     ('t = (10, 20, 30)\nu = t\nt = t + (40,)\nprint(t)\nprint(u)', (), 'M', '14.4', '`u` keeps the first tuple.'),
-    ('t = (10, 20)\nu = t\nt += (30,)\nprint(t is u, u)', (), 'M', '14.4', ''),
+    ('t = (10, 20, 30)\nt = t[1:] + t[:1]\nprint(t)', (), 'M', '14.4', 'A new tuple: the items from position 1, then the first.'),
     ('c = [10, 20]\nd = c\nc += [30]\nprint(c is d, d)', (), 'M', '14.4', 'For a list, `+=` changes the same list.'),
     ('t = ("a", [1, 2])\nt[1].append(3)\nprint(t)', (), 'H', '14.4', 'The list inside changed.'),
     ('t = (5, 6, 7)\nL = list(t)\nL.insert(1, 9)\nt = tuple(L)\nprint(t)', (), 'M', '14.4', ''),
@@ -529,7 +528,7 @@ PREDICT = [
     ('print("a/b/c".partition("/"), "a/b/c".split("/"))', (), 'E', '14.8', ''),
     ('print("abc".partition("c"), "abc".partition("a"))', (), 'M', '14.8', ''),
     ('t = ()\nif t:\n    print("Has items")\nelse:\n    print("Empty")', (), 'M', '14.1', 'The empty tuple counts as `False`.'),
-    ('print((1, 2) == (1, 2), (1, 2) == [1, 2])', (), 'M', '14.10', ''),
+    ('print((1, 2) == (2, 1), (1, 2) < (2, 1))', (), 'M', '14.3', 'The order matters; the first items, 1 and 2, decide `<`.'),
 ]
 
 
@@ -564,7 +563,7 @@ ERRORS = [
     ('t = (1, 2)\nt = t + 3\nprint(t)', 't = (1, 2)\nt = t + (3,)\nprint(t)', 'A tuple joins only a tuple.', 'E', '14.3'),
     ('t = (1, 2)\nt = t + (3)\nprint(t)', 't = (1, 2)\nt = t + (3,)\nprint(t)', '`(3)` is the number 3: the comma is missing.', 'M', '14.2'),
     ('t = (1, 2)\nprint(t * (2,))', 't = (1, 2)\nprint(t * 2)', '`*` repeats a tuple a whole number of times.', 'E', '14.3'),
-    ('t = (5)\nprint(len(t))', 't = (5,)\nprint(len(t))', 'Without the comma, `t` is an int.', 'E', '14.2'),
+    ('t = (7)\nt = t + (8,)\nprint(t)', 't = (7,)\nt = t + (8,)\nprint(t)', 'Without the comma, `t` is the int 7, which cannot be joined to a tuple.', 'E', '14.2'),
     ('t = tuple(5)\nprint(t)', 't = (5,)\nprint(t)', '`tuple()` needs something it can go through.', 'M', '14.2'),
     ('t = (5, 8)\nprint(t.index(3))', 't = (5, 8)\nif 3 in t:\n    print(t.index(3))\nelse:\n    print("Not found")',
      '`index()` of a value that is not there is a `ValueError`.', 'M', '14.5'),
@@ -650,7 +649,7 @@ def index_page(counts):
             ('09-find-the-error.md', 'Find the error'), ('10-write-the-program.md', 'Write the program')]
     t = (f'# Chapter 14: Tuples: questions\n\n*Chapter 14 · Questions (online). {sum(counts)} questions with answers, '
          'by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on '
-         '[their own page](../practice-question-flowcharts.md). Every value, output and error message was made by '
+         '[their own page](../practice-flowcharts-of-the-programs.md). Every value, output and error message was made by '
          f'running Python {PYV}.*\n\n| Page | Questions |\n|---|:-:|\n'
          + ''.join(f'| [{title}]({f}) | {c} |\n' for (f, title), c in zip(rows, counts))
          + f'| **All** | **{sum(counts)}** |\n')

@@ -36,10 +36,10 @@ With `w = (6, 2, 9, 4, 7, 1)`:
 13. What does this program print?
 
    ```python
-   t = (4, 5)
-   u = t
-   t = t + (6,)
-   print(t, u, t is u)
+   t = (4, 5, 6)
+   x, y, z = t
+   t = z, y, x
+   print(t)
    ```
 
 14. What does this program print?

@@ -24,6 +24,7 @@
 Every value, output and message is made by a fresh Python 3.12 (ch14_common.evals, screen, message_of, run).
 Run from the repository root:  python tools/ch14_pages.py"""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -105,8 +106,8 @@ PROBLEMS = {
               '"Distinction" for marks of 80 or more, and "Pass" otherwise.',
     'row-means': 'The marks of three students in three tests are the nested tuple `marks = ((78, 85, 62), (90, 71, 88), '
                  '(55, 67, 73))`, one row per student. Print the mean of each student\'s marks.',
-    'email': 'Read the e-mail IDs of some students, typed on one line, into a tuple. Make two more tuples: one of the user '
-             'names (the part before `@`) and one of the domains (the part after it). Print all three tuples.',
+    'email': 'Read how many e-mail IDs there are, then the IDs one by one, into a tuple. Make two more tuples: one of '
+             'the user names (the part before `@`) and one of the domains (the part after it). Print all three tuples.',
     'stats': 'The items sold on each day of last week are `sales = (12, 7, 15, 9, 15, 4, 11)`. Find the largest and the '
              'smallest numbers and the mean with one loop, and check them with `max()`, `min()` and `sum()`.',
     'search': 'The order numbers placed today are `("ORD-1021", "ORD-1027", "ORD-1033", "ORD-1040")`. Read an order '
@@ -133,8 +134,8 @@ PROBLEMS = {
     'ncert-2': 'Read the names of n students into a tuple, then read a name and say whether that student is in the tuple.',
 }
 ANSWERS = {
-    'email': '`partition("@")` always gives three strings, so it can be unpacked into `user, at, domain` safely; an ID '
-             'without `@` gives the whole ID as the user and an empty domain. NCERT\'s hint is `split()`, which works too '
+    'email': '`partition("@")` always gives three strings, so it can be unpacked into `user, at, dom` safely; an ID '
+             'without `@` gives the whole ID as the user and an empty domain (the second run). NCERT\'s hint is `split()`, which works too '
              'for IDs with exactly one `@`.',
     'stats': '`big` and `small` start at the **first item** with one tuple assignment, never at 0.',
     'search': '`break` stops the loop at the first match; `pos = -1` before the loop means "not found yet".',
@@ -163,7 +164,7 @@ def page_141():
     t = head('Online for 14.1: tuples', 'section 14.1',
              'Records on three more examples, why each is a tuple, items of every type, and how a tuple differs from a '
              'list that holds the same items.')
-    t += ('## Records on more examples\n\nThe book\'s record was a placed order. Here are three more records of the '
+    t += ('## Practice: Records on more examples\n\nThe book\'s record was a placed order. Here are three more records of the '
           'store\'s app. Each is a group of values about **one** thing, each field at a fixed position, and none of them '
           'should change once it is made.\n\n')
     recs = [('A delivery address', 'address = ("Flat 12B", "Sector 62", "Noida", 201309)',
@@ -182,13 +183,13 @@ def page_141():
                         '("Cap", ["S", "M"], 499)[1]', 'type(("Cap", ["S", "M"], 499)[1])', '(1, 2, 3) == (3, 2, 1)',
                         'len(((),))', '() == tuple()'])
     ok(rs[5][1] == 'False' and rs[6][1] == '1' and rs[7][1] == 'True')
-    t += ('## Items of any type\n\nThe items of one tuple may be of different types, even lists, tuples and `None`. An '
+    t += ('## Explained: Items of any type\n\nThe items of one tuple may be of different types, even lists, tuples and `None`. An '
           'item that is itself a tuple or a list counts as **one** item. **The order matters**: two tuples with the same '
           'items in another order are not equal. And `((),)` is not empty: it holds one item, the empty tuple.\n\n' + tb)
     tb, rs = table('L = [499, 1299]\nt = (499, 1299)', ['type(L)', 'type(t)', 'L == t', 'list(t) == L', 'tuple(L) == t',
                                                        'L[0] == t[0]'])
     ok(rs[2][1] == 'False' and rs[3][1] == 'True')
-    t += ('## A tuple is not a list with the same items\n\nA list and a tuple with the same items are **not equal**: '
+    t += ('## Explained: A tuple is not a list with the same items\n\nA list and a tuple with the same items are **not equal**: '
           '`==` compares the type as well. Turn one into the other with `list()` or `tuple()` to compare the items.\n\n'
           + tb)
     write('more-14-1-tuples.md', t)
@@ -202,12 +203,12 @@ def page_142():
     tb, rs = table('', ['()', 'tuple()', '(5,)', '5,', '"M",', '(1, 2, 3)', '1, 2, 3', 'tuple([1, 2])', 'tuple((4, 5))',
                         'tuple(range(3))'])
     ok(rs[3][1] == '(5,)' and rs[4][1] == "('M',)" and rs[6][1] == '(1, 2, 3)')
-    t += ('## Every way to make a tuple\n\nRound brackets with commas, commas alone, or `tuple()` of something that can be '
+    t += ('## Practice: Every way to make a tuple\n\nRound brackets with commas, commas alone, or `tuple()` of something that can be '
           'gone through item by item.\n\n' + tb)
     tb, rs = table('', ['type((5))', 'type((5,))', 'type(5,)', '("M") * 3', '("M",) * 3', '(5) + 1', '(5,) + (1,)',
                         'len(("Cap",))', 'len(("Cap"))', '(5) == 5'])
     ok(rs[2][1] == "<class 'int'>" and rs[3][1] == "'MMM'" and rs[8][1] == '3')
-    t += ('## The one-item traps\n\nOnly the comma makes a one-item tuple. Two traps are not in the book:\n\n'
+    t += ('## Common mistakes: The one-item traps\n\nOnly the comma makes a one-item tuple. Two traps are not in the book:\n\n'
           '- `type(5,)` is `int`: inside the brackets of a call, a comma separates the values given to the function, so '
           'the comma after 5 is not a tuple\'s comma. `type((5,))` is `tuple`.\n'
           '- `len(("Cap"))` is 3: `("Cap")` is the string, and `len()` counts its characters; `len(("Cap",))` is 1.\n\n'
@@ -216,7 +217,7 @@ def page_142():
                         'tuple(5)', 'tuple(5.0)', 'tuple(None)', 'tuple(1, 2)'])
     ok(rs[0][1] == "('1', '2', ' ', '5')" and rs[5] == ('error', "TypeError: 'int' object is not iterable"))
     ok(rs[8][0] == 'error')
-    t += ('## `tuple()` of everything\n\n`tuple()` takes **one** thing that can be gone through item by item (a string, a '
+    t += ('## Explained: `tuple()` of everything\n\n`tuple()` takes **one** thing that can be gone through item by item (a string, a '
           'list, a tuple, a `range()`) and makes each piece one item. A number or `None` cannot be gone through; two '
           'values are one too many.\n\n' + tb +
           f'To make a tuple of the number 5, write `(5,)`; to make one of 1 and 2, write `(1, 2)`: `tuple(1, 2)` is '
@@ -227,11 +228,11 @@ def page_142():
     src2 = 'T = ()\nfor w in input("Numbers: ").split():\n    T = T + (int(w),)\nprint(T)\nprint(sum(T))\n'
     out2, _ = screen(src2, ['12 5 7'])
     ok('(12, 5, 7)' in out2 and '24' in out2)
-    t += ('## A typed string gives characters, not numbers\n\n`input()` always gives a string. `tuple()` of it gives '
+    t += ('## Explained: A typed string gives characters, not numbers\n\n`input()` always gives a string. `tuple()` of it gives '
           '**every character**, spaces included; `split()` gives the words, still strings.\n\n' + prog(src, ['12 5 7']) +
           'To get numbers, turn each word into an `int` as it is read, and join it to the tuple (as Program 4 of section '
           '14.9 does with one price at a time):\n\n' + prog(src2, ['12 5 7']))
-    t += ('## Why this book never uses `eval(input())`\n\nSome books read a whole tuple in one line with `eval(input())`: '
+    t += ('## Explained: Why this book never uses `eval(input())`\n\nSome books read a whole tuple in one line with `eval(input())`: '
           'the user types `(12, 5, 7)` and gets a tuple. But `eval()` **runs whatever is typed** as Python, so a user '
           'could type a command instead of a tuple, and the program would carry it out. This book reads values the safe '
           'way above: `split()` the line, then `int()` of each word.\n\n')
@@ -246,21 +247,21 @@ def page_143():
              'two tuples.')
     days = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
     sales = (12, 7, 15, 9, 15, 4, 11)
-    t += '## Positions both ways\n\n'
+    t += '## Practice: Positions both ways\n\n'
     for name, T in (('days', days), ('sales', sales)):
         t += f'`{name} = {T!r}`\n\n' + positions_table(T)
     tb, rs = table(f'days = {days!r}', ['days[0]', 'days[6]', 'days[-1]', 'days[-7]', 'days[len(days) - 1]', 'days[7]',
                                         'days[-8]', 'days[2.0]', 'days["1"]', '()[0]'])
     ok(rs[5] == ('error', 'IndexError: tuple index out of range'))
     ok(rs[7] == ('error', 'TypeError: tuple indices must be integers or slices, not float'))
-    t += ('## Positions that work and positions that do not\n\nThe positions of a tuple of n items are 0 to n − 1 and −1 '
+    t += ('## Explained: Positions that work and positions that do not\n\nThe positions of a tuple of n items are 0 to n − 1 and −1 '
           'to −n; any other whole number is an `IndexError`, and anything that is not a whole number is a '
           '`TypeError`.\n\n' + tb)
     a = (10, 20, 30, 40, 50)
     tb, rs = table(f'a = {a!r}', ['a[1:3]', 'a[3:100]', 'a[100:]', 'a[-100:2]', 'a[1:1]', 'a[3:1]', 'a[::2]', 'a[4:1:-1]',
                                   'a[2]', 'a[2:3]', 'type(a[2:3])'])
     ok(rs[1][1] == '(40, 50)' and rs[2][1] == '()' and rs[4][1] == '()' and rs[5][1] == '()' and rs[9][1] == '(30,)')
-    t += ('## Slices that run past the end\n\nA slice never gives an `IndexError`. A start or stop past either end is '
+    t += ('## Explained: Slices that run past the end\n\nA slice never gives an `IndexError`. A start or stop past either end is '
           'moved to that end; a slice that takes nothing is the **empty tuple** `()`. `a[1:1]` starts and stops at the '
           'same place, so it takes nothing. With a step of +1 the slice moves right, so `a[3:1]` takes nothing either; '
           'with a negative step it moves left, and the start must be to the right of the stop.\n\n'
@@ -269,7 +270,7 @@ def page_143():
     tb, rs = table('a = (1, 2, 3)', ['a * 3', 'len(a * 3)', '(a, a, a)', 'len((a, a, a))', 'a + a + a',
                                      'a * 3 == a + a + a', '(a, a, a)[1]', '(a * 3)[1]', '(a,) * 3 == (a, a, a)'])
     ok(rs[1][1] == '9' and rs[3][1] == '3' and rs[5][1] == 'True' and rs[8][1] == 'True')
-    t += ('## `a * 3`, `(a, a, a)` and `a + a + a`\n\nThey look alike and are not all the same. `a * 3` repeats the '
+    t += ('## Explained: `a * 3`, `(a, a, a)` and `a + a + a`\n\nThey look alike and are not all the same. `a * 3` repeats the '
           '**items** of `a`: one tuple of 9 numbers; `a + a + a` joins three copies of the items, which is the same '
           'tuple. `(a, a, a)` is a tuple of 3 items, each the **whole** tuple `a`: a nested tuple (section 14.7).\n\n' + tb +
           '`(a, a, a)[1]` is the whole tuple `(1, 2, 3)`; `(a * 3)[1]` is the number 2. To repeat `a` as one item, '
@@ -279,7 +280,7 @@ def page_143():
                                           '"S" in sizes', '"s" in sizes', '("S",) in sizes', '"S" in (("S", "M"),)'])
     ok(rs[4] == ('error', 'TypeError: can only concatenate tuple (not "str") to tuple') and rs[5][1] == '()')
     ok(rs[11][1] == 'False' and rs[12][1] == 'False')
-    t += ('## `+`, `*` and `in` with every kind of operand\n\n`+` joins a tuple only to another tuple: `sizes + ()` is the '
+    t += ('## Practice: `+`, `*` and `in` with every kind of operand\n\n`+` joins a tuple only to another tuple: `sizes + ()` is the '
           'same items, and `sizes + (("L",),)` adds **one** item, the tuple `("L",)`. `*` takes a whole number on either '
           'side; 0 or a negative number gives `()`. `in` compares the value with each **item** with `==`: `"s"` is not '
           '`"S"`, and in `(("S", "M"),)` the only item is a tuple, so `"S"` is not an item of it.\n\n' + tb)
@@ -287,25 +288,25 @@ def page_143():
     tb, rows, err = state_table(src, ['sizes', 'old'])
     ok(err == 'TypeError: can only concatenate tuple (not "list") to tuple')
     ok(rows[-1][1] == ["('S', 'M', 'L', 'XL')", "('S', 'M')"])
-    t += ('## `+=` on a tuple, line by line\n\nFor a tuple, `t += x` is `t = t + x`: a new tuple, and the name moves to it, '
+    t += ('## Explained: `+=` on a tuple, line by line\n\nFor a tuple, `t += x` is `t = t + x`: a new tuple, and the name moves to it, '
           'so `old` keeps the first tuple. `x` must be a tuple (line 4 makes one with a comma). For a **list**, `+=` '
           'accepts any sequence and adds to the same list (section 13.5): here the two differ.\n\n' + tb)
     src = ('c = [499, 1299, 299]\nt = (499, 1299, 299)\nprint(c[0], t[0])\nprint(c[1:], t[1:])\nprint(len(c), len(t))\n'
            'print(299 in c, 299 in t)\nc[0] = 449\nprint(c)\nt[0] = 449\nprint(t)\n')
     out, err = screen(src)
     ok(err == "TypeError: 'tuple' object does not support item assignment" and '[449, 1299, 299]' in out)
-    t += ('## One program, a list and a tuple\n\nThe same steps on a list `c` and a tuple `t` with the same prices. '
+    t += ('## Explained: One program, a list and a tuple\n\nThe same steps on a list `c` and a tuple `t` with the same prices. '
           'Reading works the same on both, and each answer comes back in the brackets of its own type. The program '
           'stops at line 9, the first change to the tuple; line 7 changed the list without complaint.\n\n' + prog(src))
-    box = ('## Comparing two tuples: `==`, `<`, `>`\n\nTwo tuples are **equal** when they have the same items in the same '
+    box = ('## Sometimes asked: Comparing two tuples: `==`, `<`, `>`\n\nTwo tuples are **equal** when they have the same items in the same '
            'order. For `<` and `>`, Python compares them **item by item from the start**, as it compares two strings '
            'character by character (section 12.5): the **first** pair of items that differ decides, and the rest are '
            'never looked at. If one tuple runs out first, with all its items equal so far, the shorter tuple is the '
            'smaller.\n\n')
     tb, rs = table('', ['(1, 2) == (1, 2)', '(1, 2) == (2, 1)', '(2, 3) == (2.0, 3.0)', '(1, 2, 9) < (1, 3)',
                         '(1, 2) < (1, 2, 0)', '() < (0,)', '("Cap", 5) > ("Belt", 99)', '(2,) > (1, 100, 100)',
-                        '(4, 12, 2026) < (5, 1, 2026)', '(1, "a") < (1, 2)', '(1, "a") == (1, 2)', '(1, 2) == [1, 2]',
-                        '(1, 2) < [1, 2]'])
+                        '(4, 12, 2026) < (5, 1, 2026)', '(1, "a") < (1, 2)', '(1, "a") == (1, 2)', '("S", "M") == ["S", "M"]',
+                        '("S",) < ["S"]'])
     ok(rs[2][1] == 'True' and rs[3][1] == 'True' and rs[4][1] == 'True' and rs[9][0] == 'error' and rs[10][1] == 'False')
     ok(rs[11][1] == 'False' and rs[12][0] == 'error')
     box += tb + ('`(1, 2, 9) < (1, 3)`: the first items are equal; the second, 2 and 3, differ, and 2 < 3 decides. '
@@ -334,8 +335,8 @@ def page_144():
     t = head('Online for 14.4: a tuple cannot change', 'section 14.4',
              'Every change a tuple refuses, with its message; `del` of the name; a third way to "change" a tuple; '
              'NCERT\'s exercise 7 answered with `is`; and a list kept inside a tuple.')
-    t += ('**See it move:** the interactive page [Changed or new?](see-it-changed-or-new.md) steps through short programs '
-          'on a tuple and on a list and draws the names and the values after every line.\n\n')
+    t += ('## See it: Changed or new?\n\nThe interactive page [Changed or new?](see-it-changed-or-new.md) steps through '
+          'short programs on a tuple and on a list and draws the names and the values after every line.\n\n')
     tb, ms = messages('t = (10, 20, 30)', ['t[0] = 5', 't[-1] += 1', 't[0:2] = (1, 2)', 'del t[0]', 'del t[1:]',
                                            't.append(40)', 't.insert(0, 5)', 't.extend((40,))', 't.remove(10)', 't.pop()',
                                            't.sort()', 't.reverse()', 't.clear()'])
@@ -343,7 +344,7 @@ def page_144():
     ok(ms[3] == "TypeError: 'tuple' object doesn't support item deletion")
     ok(ms[4] == "TypeError: 'tuple' object does not support item deletion")
     ok(ms[9] == "AttributeError: 'tuple' object has no attribute 'pop'")
-    t += ('## Every change refused\n\nEach line is run on its own after `t = (10, 20, 30)`. A line that replaces or deletes '
+    t += ('## Explained: Every change refused\n\nEach line is run on its own after `t = (10, 20, 30)`. A line that replaces or deletes '
           'an item, or a slice, is a `TypeError`; a list method that would change the tuple does not exist for a tuple, '
           'so it is an `AttributeError`. `t[-1] += 1` is refused too: it means `t[-1] = t[-1] + 1`, a new value for an '
           'item. (Python 3.12 words the two deletions a little differently, "doesn\'t" for an item and "does not" for a '
@@ -362,43 +363,44 @@ def page_144():
     src = 'week = (12, 7, 15)\nkept = week\ndel week\nprint(kept)\nprint(week)\n'
     out, err = screen(src)
     ok(out == '(12, 7, 15)\n' and err == "NameError: name 'week' is not defined")
-    t += ('## `del` removes a name, not the tuple\n\n`del week` unties the name `week`. The tuple itself is not touched: '
+    t += ('## Explained: `del` removes a name, not the tuple\n\n`del week` unties the name `week`. The tuple itself is not touched: '
           'the name `kept`, tied to the same tuple at line 2, still shows it at line 4. Line 5 asks for a name that no '
           'longer exists.\n\n' + prog(src))
     src = ('order = ("ORD-1027", "T-shirt", "M", 2, 499)\ncode, item, size, qty, price = order\nqty = 3\n'
            'order = code, item, size, qty, price\nprint(order)\n')
     ok(run(src) == "('ORD-1027', 'T-shirt', 'M', 3, 499)\n")
-    t += ('## A third way to "change" a tuple: unpack, change, pack\n\nThe book showed two ways: through a list, and by '
-          'slicing. For a record with few fields there is a third: **unpack** it into names (section 14.6), give one '
-          'name a new value, and **pack** the names into a new tuple. The customer changes the quantity to 3:\n\n'
-          + prog(src) + 'Line 3 changes only the name `qty`; line 4 makes a new tuple and ties `order` to it. The three '
-          'ways side by side are on the [Sometimes-asked page](sometimes-asked-more-on-tuples.md).\n\n')
-    src = ('t = (1, 2)\nsame = t\nprint(t is same)\nt = t + (3,)\nprint(t is same)\nprint(t, same)\n')
-    ok(run(src) == 'True\nFalse\n(1, 2, 3) (1, 2)\n')
-    src2 = ('L = [1, 2]\nsame = L\nprint(L is same)\nL += [3]\nprint(L is same)\nprint(L, same)\n')
-    ok(run(src2) == 'True\nTrue\n[1, 2, 3] [1, 2, 3]\n')
-    t += ("## NCERT's exercise 7: the name is tied to a new value\n\n*NCERT exercise 7, in our words.* Show with an "
-          'example that, for a type that cannot change, a name given a "changed" value is tied to a **new** value.\n\n'
-          '**Answer.** `is` tells whether two names are tied to the very same value (Chapter 8). Before line 4, `t` and '
-          '`same` are tied to one tuple; after `t = t + (3,)`, they are not: `+` made a new tuple, and `t` was moved to '
-          'it.\n\n' + prog(src) + 'For a list, which can change, `+=` changes the same list, and both names still name '
-          'it:\n\n' + prog(src2) + 'NCERT checks this with `id()`, which prints a long number that differs from computer '
-          'to computer; `is` gives the same answer as a plain `True` or `False`.\n\n')
-    src = 'kit = ("Cap", ["S"], 299)\nkit[1].append("M")\nkit[1].extend(["L", "XL"])\nkit[1][0] = "XS"\nkit[1] = ["M"]\n'
-    tb, rows, err = state_table(src, ['kit'])
-    ok(err == "TypeError: 'tuple' object does not support item assignment")
-    ok(rows[-1][1][0] == "('Cap', ['XS', 'M', 'L', 'XL'], 299)")
-    t += ('## A list inside a tuple, line by line\n\nItem 1 of `kit` is a list. The list can change in every way a list '
-          'can (lines 2 to 4), and the tuple shows each change, because it still holds the **same** list. Line 5 tries '
-          'to put a **different** list at position 1 of the tuple: that is a change of the tuple, and it is '
-          'refused.\n\n' + tb)
+    t += sometimes_box('## Sometimes asked: A third way to "change" a tuple: unpack, change, pack\n\nThe book showed '
+                       'two ways: through a list, and by slicing. For a record with few fields there is a third: '
+                       '**unpack** it into names (section 14.6), give one name a new value, and **pack** the names into a '
+                       'new tuple. The customer changes the quantity to 3:\n\n' + prog(src) + 'Line 3 changes only the '
+                       'name `qty`; line 4 makes a new tuple and ties `order` to it. The three ways side by side are on the '
+                       '[Sometimes-asked page](sometimes-asked-more-on-tuples.md).')
+    t += ("## In NCERT: The name is tied to a new value\n\n*NCERT exercise 7, in our words.* Show with an example "
+          'that, for a type that cannot change, a name given a "changed" value is tied to a **new** value. The book '
+          'answers it with a program and `is` in **Q15**; here the same idea is traced line by line, on a tuple and on '
+          'a list. `is` tells whether two names are tied to the very same value (Chapter 8).\n\n')
     for kind, src in (('tuple', 'marks = (65, 70)\nold = marks\nmarks += (80,)\nsame = marks is old\n'),
                       ('list', 'marks = [65, 70]\nold = marks\nmarks += [80]\nsame = marks is old\n')):
         tb, rows, err = state_table(src, ['marks', 'old', 'same'])
         t += (f'### `+=` on a {kind}\n\n' + tb)
     ok(states('marks = (65, 70)\nold = marks\nmarks += (80,)\nsame = marks is old\n', ['same'])[0][-1][1] == ['False'])
-    t += ('Two tables, one difference: after `+=`, the tuple\'s `old` still shows `(65, 70)` and `same` is `False`; the '
-          'list\'s `old` shows the 80 and `same` is `True`.\n\n')
+    ok(states('marks = [65, 70]\nold = marks\nmarks += [80]\nsame = marks is old\n', ['same'])[0][-1][1] == ['True'])
+    t += ('Two tables, one difference: after `+=`, the tuple\'s `old` still shows `(65, 70)` and `same` is `False`: `+=` '
+          'made a new tuple and moved `marks` to it. The list\'s `old` shows the 80 and `same` is `True`: the one list '
+          'changed. NCERT checks this with `id()`, which prints a long number that differs from computer to computer; '
+          '`is` gives the same answer as a plain `True` or `False`.\n\n')
+    src = 'kit = ("Cap", ["S"], 299)\nkit[1].append("M")\nkit[1].extend(["L", "XL"])\nkit[1][0] = "XS"\nkit[1] = ["M"]\n'
+    tb, rows, err = state_table(src, ['kit'])
+    ok(err == "TypeError: 'tuple' object does not support item assignment")
+    ok(rows[-1][1][0] == "('Cap', ['XS', 'M', 'L', 'XL'], 299)")
+    t += ('## Explained: A list inside a tuple, line by line\n\nThe figure of section 14.4, in colour: the three slots of '
+          '`t = (10, [20, 30], 40)` never change, but the list in slot 1 can grow; giving slot 1 another list is '
+          'refused.\n\n![A list inside a tuple, in colour: (a) t[1].append(50) is allowed: the tuple\'s blue boxes stay '
+          'and the green list in slot 1 grows by a yellow 50; (b) t[1] = [1] is refused with a TypeError](../../assets/'
+          'images/ch14/c14-col-list-inside.png){ width="720" }\n\nItem 1 of `kit` is a list. The list can change in every way a list '
+          'can (lines 2 to 4), and the tuple shows each change, because it still holds the **same** list. Line 5 tries '
+          'to put a **different** list at position 1 of the tuple: that is a change of the tuple, and it is '
+          'refused.\n\n' + tb)
     write('more-14-4-a-tuple-cannot-change.md', t)
 
 
@@ -412,13 +414,17 @@ def page_145():
                     'sorted(prices, reverse=True)', 'tuple(sorted(prices))', 'sum(nums)', 'max(nums)', 'sum(())',
                     'max((7,))', 'sum(days)'])
     ok(rs[1][1] == "'Wed'" and rs[2][1] == "'Fri'" and rs[6][1] == '2446' and rs[11][1] == '0' and rs[13][0] == 'error')
-    t += ('## The functions on more tuples\n\nNone of them changes the tuple. `sorted()` always gives a **list**. `sum()` '
-          'adds numbers only, and gives 0 for the empty tuple; `max()` and `min()` need at least one item.\n\n' + tb)
+    t += ('## Practice: The functions on more tuples\n\nNone of them changes the tuple. `sorted()` always gives a **list**. `sum()` '
+          'adds numbers only, and gives 0 for the empty tuple; `max()` and `min()` need at least one item.\n\n' + tb +
+          'The figure of section 14.5, larger: a tuple in descending order in three steps. `sorted(T, reverse=True)` '
+          'gives a **list**; `tuple()` of it gives a tuple; `T` itself is never changed.\n\n![A tuple in descending '
+          'order in three steps: T, then sorted(T, reverse=True), a list, then tuple(sorted(T, reverse=True)), a tuple; '
+          'T unchanged](../../assets/images/ch14/c14-descending-v5-2.png){ width="720" }\n\n')
     tb, rs = table('names = ("riya", "Aman", "geet", "Zoya")',
                    ['max(names)', 'min(names)', 'sorted(names)', 'max(("Cap", "cap"))', 'min(("10", "9", "100"))',
                     'max(("10", "9", "100"))', 'max((10, 9, 100))'])
     ok(rs[0][1] == "'riya'" and rs[1][1] == "'Aman'" and rs[5][1] == "'9'")
-    t += ('## `max()` and `min()` of names\n\nStrings are compared character by character by their codes (section 12.5): '
+    t += ('## Explained: `max()` and `min()` of names\n\nStrings are compared character by character by their codes (section 12.5): '
           'every capital letter comes before every small letter, and digits before both. So among `"riya"`, `"Aman"`, '
           '`"geet"` and `"Zoya"`, the largest is `"riya"` (small r is after every capital) and the smallest is `"Aman"`; '
           '`"Zoya"` is not the largest, though Z is the last letter. The strings `"10"`, `"9"` and `"100"` are compared '
@@ -427,7 +433,7 @@ def page_145():
                    ['sold.count("M")', 'sold.count("XL")', 'sold.index("L")', 'sold.index("M", 1)', 'sold.index("XL")',
                     '"XL" in sold'])
     ok(rs[1][1] == '0' and rs[3][1] == '2' and rs[4] == ('error', 'ValueError: tuple.index(x): x not in tuple'))
-    t += ('## `count()` and `index()`: ask with `in` first\n\n`count()` of a value that is not there is simply 0, but '
+    t += ('## Explained: `count()` and `index()`: ask with `in` first\n\n`count()` of a value that is not there is simply 0, but '
           '`index()` of it stops the program. A second argument tells `index()` where to start looking: '
           '`sold.index("M", 1)` skips position 0 and finds the next `"M"`, at 2.\n\n' + tb)
     src = ('sold = ("M", "L", "M", "S", "M", "L")\nk = input("Size: ")\nif k in sold:\n'
@@ -441,7 +447,7 @@ def page_145():
                         'len(1, 2)', 'sum((1, 2))', 'sum(1, 2)', 'min(())'])
     ok(rs[1] == ('error', 'TypeError: divmod expected 2 arguments, got 1'))
     ok(rs[2][1] == '101' and rs[3][0] == 'error' and rs[5][0] == 'error' and rs[7][0] == 'error')
-    t += ('## The shape errors: what the brackets give a function\n\nSome functions take **two values**, others **one '
+    t += ('## Common mistakes: The shape errors: what the brackets give a function\n\nSome functions take **two values**, others **one '
           'sequence**. The brackets decide which one is given. `divmod(29, 6)` gives two numbers; `divmod((29, 6))` gives '
           'one tuple, and `divmod()` needs two. `max()` accepts both shapes: several values, or one sequence. `len()` and '
           '`sum()` need one sequence. And `max()` of a record that mixes a name and numbers has to compare a string with '
@@ -454,18 +460,18 @@ def page_146():
     t = head('Online for 14.6: tuple assignment', 'section 14.6',
              'Packing and unpacking on more records, why the right side is worked out first, the swap traced line by '
              'line, unpacking other sequences, and `divmod()` on more numbers.')
-    t += ('**Try it:** the interactive page [Pack and unpack](see-it-pack-and-unpack.md) lets you choose a left side and '
-          'a right side and shows what each name gets, or Python\'s error.\n\n')
+    t += ('## Try it: Pack and unpack\n\nThe interactive page [Pack and unpack](see-it-pack-and-unpack.md) lets you '
+          'choose a left side and a right side and shows what each name gets, or Python\'s error.\n\n')
     src = ('student = "Meera", 41, "CS"\nname, roll, subject = student\nday, month, year = (4, 12, 2026)\n'
            'w, h = (1080, 2400)\n')
     tb, rows, err = state_table(src, ['student', 'name', 'roll', 'subject', 'day', 'w'])
     ok(not err and rows[1][1][1] == "'Meera'")
-    t += ('## Packing and unpacking on more records\n\nLine 1 **packs** three values into one tuple; lines 2 to 4 '
+    t += ('## Practice: Packing and unpacking on more records\n\nLine 1 **packs** three values into one tuple; lines 2 to 4 '
           '**unpack** a tuple into as many names. The table shows six of the names after each line.\n\n' + tb)
     src = 'num3, num4 = 10 + 5, 20 + 5\n'
     tb, rows, err = state_table(src, ['num3', 'num4'])
     ok(rows[0][1] == ['15', '25'])
-    t += ('## The right side is worked out first\n\nPython first works out **every** expression on the right of `=` and '
+    t += ('## Explained: The right side is worked out first\n\nPython first works out **every** expression on the right of `=` and '
           'packs the results into a tuple; only then does it give the items to the names. NCERT\'s example:\n\n' + tb)
     src1 = 'x = 1\nx, y = x + 10, x + 20\n'
     src2 = 'x = 1\nx = x + 10\ny = x + 20\n'
@@ -474,7 +480,12 @@ def page_146():
     ok(r1[-1][1] == ['11', '21'] and r2[-1][1] == ['11', '31'])
     t += ('This decides the answer when a name appears on both sides. In one line, `x + 20` uses the **old** `x`, 1:\n\n'
           + tb1 + 'In two lines, the second line already sees the new `x`, 11:\n\n' + tb2)
-    t += '## The swap, line by line\n\n'
+    t += ('## Explained: The swap, line by line\n\nThe figure of section 14.6, in colour: in step 1 the right side is '
+          'packed into a tuple from the **old** values; in step 2 the tuple is unpacked into `a` and `b`, so neither '
+          'old value is lost.\n\n![The swap a, b = b, a in two steps, in colour: step 1 packs (1299, 499) from the old '
+          'values of b and a, with orange arrows; step 2 unpacks it into a and b, with blue arrows, the new values in '
+          'yellow](../../assets/images/ch14/c14-col-swap.png){ width="720" }\n\n'
+          'Then the three ways of swapping, each traced line by line by Python.\n\n')
     tb, rows, _ = state_table('a = 499\nb = 1299\na, b = b, a\n', ['a', 'b'])
     ok(rows[-1][1] == ['1299', '499'])
     t += 'With a tuple assignment:\n\n' + tb
@@ -499,13 +510,16 @@ def page_146():
         rows += f'| {c(ln)} | {r} |\n'
     ok("cannot unpack non-iterable int object" in res[4] and 'too many values to unpack' in res[5])
     ok(res[3] == '`a` is `(1, 2)`, `b` is `3`', res[3])
-    t += ('## Unpacking other sequences\n\nThe right side may be any sequence, or a `range()`. It may even hold a tuple as '
+    t += ('## Explained: Unpacking other sequences\n\nThe right side may be any sequence, or a `range()`. It may even hold a tuple as '
           'one of its items. A single number is not a sequence. The brackets on the left, round or square, change '
-          'nothing (NCERT writes `(num1, num2) = (10, 20)`).\n\n' + rows + '\n')
+          'nothing (NCERT writes `(num1, num2) = (10, 20)`). The names on the left and the items on the right must be '
+          'as many, as the figure of section 14.6 shows:\n\n![Names and items counted: X, Y, Z = (10, 20, 30, 40) '
+          'leaves the 40 without a name; a, b, c = (1, 2) leaves c without an item](../../assets/images/ch14/'
+          'c14-unpack-count-v5-2.png){ width="720" }\n\n' + rows + '\n')
     tb, rs = table('', ['divmod(135, 60)', 'divmod(4599, 100)', 'divmod(29, 6)', 'divmod(6, 29)', 'divmod(30, 6)',
                         'divmod(7.5, 2)', 'divmod(5, 0)'])
     ok(rs[0][1] == '(2, 15)' and rs[1][1] == '(45, 99)' and rs[3][1] == '(0, 6)' and rs[6][0] == 'error')
-    t += ('## `divmod()` on more numbers\n\n`divmod(a, b)` is `(a // b, a % b)`: the whole number of times `b` goes into '
+    t += ('## Practice: `divmod()` on more numbers\n\n`divmod(a, b)` is `(a // b, a % b)`: the whole number of times `b` goes into '
           '`a`, and what is left over. With a float it gives floats; dividing by 0 is an error, as for `//` and `%`.\n\n'
           + tb)
     src = 'total = int(input("Minutes: "))\nh, m = divmod(total, 60)\nprint(h, "hours", m, "minutes")\n'
@@ -514,6 +528,26 @@ def page_146():
     ok(screen(src2, ['4599'])[0].endswith('Rs 45 and 99 paise\n'))
     t += ('**Minutes into hours and minutes:** 135 minutes are 2 whole hours (120 minutes) and 15 minutes.\n\n'
           + prog(src, ['135']) + '**Paise into rupees and paise:** 100 paise make a rupee.\n\n' + prog(src2, ['4599']))
+    it = F.items()['circle']
+    ok(F.run_py(it.program, ['5'])[0] == 'Area: 78.5\nCircumference: 31.4\n', F.run_py(it.program, ['5']))
+    t += ("## In NCERT: A function that gives back a tuple\n\nNCERT's Program 10-3, in our words. Functions of your own, "
+          'written with `def`, are taught in Class XII; this program shows only what a tuple has to do with them. '
+          '`return area, circumference` **packs** the two values into one tuple and gives it back; the line that calls '
+          'the function **unpacks** it into two names, exactly as `q, r = divmod(29, 6)` does with a built-in '
+          'function.\n\n'
+          '- Lines 1 to 4 **define** the function `circle()`: they say what it will do with a radius `r`, but they do '
+          'not run yet.\n'
+          '- Line 6 reads the radius as a `float`.\n'
+          '- Line 7 **calls** the function: lines 2 to 4 now run with that radius, and line 4 gives back the tuple '
+          '`(area, circumference)`; `a, c = …` unpacks it.\n'
+          '- Lines 8 and 9 print the two values, rounded to 2 places (3.14 is not kept exactly in binary, so the '
+          'products are a little off: Chapter 7).\n\n'
+          'In the flowchart the whole definition is one box, "Define the function", because defining a function does '
+          'nothing but remember it; its lines run at box 4, the call.\n\n')
+    t += render(it, "NCERT's Program 10-3, our words", 'Read the radius of a circle; a function gives back its area and '
+                'its circumference together, as a tuple; print both.',
+                '`circle(5)` gives back `(78.5, 31.400000000000002)`; rounded, the screen shows 78.5 and 31.4.',
+                level='###')
     write('more-14-6-tuple-assignment.md', t)
 
 
@@ -522,20 +556,21 @@ def page_147():
     t = head('Online for 14.7: nested tuples', 'section 14.7',
              'The flowcharts of the section\'s programs, positions in another table of records, rows of different '
              'lengths, and what happens when a record has the wrong number of fields.')
-    t += ('**Try it:** the interactive page [Choose a row and a column](see-it-row-and-column.md) draws a nested tuple as '
-          'a grid: choose a row and a column, and see the item, the row, or Python\'s error.\n\n')
+    t += ('## See it: Choose a row and a column\n\nThe interactive page [Choose a row and a column]'
+          '(see-it-row-and-column.md) draws a nested tuple as a grid: choose a row and a column, and see the item, the '
+          'row, or Python\'s error.\n\n')
     week = (('Mon', 12, 4), ('Tue', 7, 2), ('Wed', 15, 6))
     tb, rs = table(f'week = {week!r}', ['week[0]', 'week[0][0]', 'week[-1][-1]', 'week[1][1:]', 'week[2][0][0]',
                                         'len(week)', 'len(week[1])', 'week[1][1] - week[1][2]', 'week[3][0]',
                                         'week[0][3]'])
     ok(rs[4][1] == "'W'" and rs[7][1] == '5' and rs[8][0] == 'error' and rs[9][0] == 'error')
-    t += ('## Positions in another table\n\nEach record of `week` is a day, the items sold and the items returned. The '
+    t += ('## Practice: Positions in another table\n\nEach record of `week` is a day, the items sold and the items returned. The '
           'first position picks the record, the second the field. A third position goes on into the field, if it is a '
           'string or a tuple: `week[2][0][0]` is the first letter of the day in record 2.\n\n'
           f'`week = {week!r}`\n\n' + tb)
     src = f'week = {week!r}\nfor day, sold, back in week:\n    print(day, sold - back)\n'
     ok(run(src) == 'Mon 8\nTue 5\nWed 9\n')
-    t += ('## A loop that unpacks each record\n\n`for day, sold, back in week:` gives each field its name, and the body '
+    t += ('## Practice: A loop that unpacks each record\n\n`for day, sold, back in week:` gives each field its name, and the body '
           'works out the items kept.\n\n' + prog(src))
     bad = "week = (('Mon', 12, 4), ('Tue', 7), ('Wed', 15, 6))\nfor day, sold, back in week:\n    print(day, sold - back)\n"
     out, err = screen(bad)
@@ -549,15 +584,16 @@ def page_147():
     ok(err == 'IndexError: tuple index out of range')
     good = f'sizes = {sizes!r}\nfor row in sizes:\n    for j in range(len(row)):\n        print(row[j], end=" ")\n    print()\n'
     ok(run(good) == 'S M \nS M L XL \nM \n')
-    t += ('## Rows of different lengths\n\nThe rows of a nested tuple need not have the same length: here, the sizes in '
+    t += ('## Explained: Rows of different lengths\n\nThe rows of a nested tuple need not have the same length: here, the sizes in '
           'which three items come. A loop over the items of each row takes each row\'s own length:\n\n' + prog(src) +
           'A loop over a fixed `range(4)` assumes every row has 4 items, and stops at the first shorter row:\n\n'
           + prog(bad) + 'With `range(len(row))`, each row uses its own length:\n\n' + prog(good))
     tb, ms = messages('grid = ((1, 2), (3, 4))', ['grid[0][0] = 9', 'grid[0] = (9, 2)'])
     ok(all(m == "TypeError: 'tuple' object does not support item assignment" for m in ms))
-    t += ('## No level of a tuple of tuples can change\n\nThe inner tuples are tuples too, so neither a row nor an item '
+    t += ('## Explained: No level of a tuple of tuples can change\n\nThe inner tuples are tuples too, so neither a row nor an item '
           'of a row can be replaced.\n\n' + tb)
-    t += flows(['report', 'row-means'], 'A loop that unpacks a record is drawn with the unpacking as its own box. ')
+    t += flows(['report', 'row-means'], 'A loop that unpacks a record is drawn with the unpacking as its own box. ',
+               heading='## Flowcharts: the two programs of this section')
     write('more-14-7-nested-tuples.md', t)
 
 
@@ -576,7 +612,7 @@ def page_148():
         rows += f'| `{s}` with `{sep}` | {p} | {q} |\n'
     ok(parts[1][0] == "`('TSH', '', '')`" and parts[2][0] == "`('', '-', 'TSH')`" and parts[4][1] == "`['a', '', 'b']`")
     ok(parts[9][0] == 'error: `ValueError: empty separator`')
-    t += ('## `partition()` and `split()` on more strings\n\n`partition()` always gives **three** strings and cuts only at '
+    t += ('## Practice: `partition()` and `split()` on more strings\n\n`partition()` always gives **three** strings and cuts only at '
           'the first separator; `split()` gives a list with one more piece than there are separators. A separator at the '
           'start or end of the string gives an empty string `\'\'` in its place; the empty separator `""` is refused by '
           'both.\n\n' + rows + '\n')
@@ -588,15 +624,16 @@ def page_148():
            'else:\n    print("No - in", code)\n')
     ok(screen(src, ['TSH-BLU-M'])[0].endswith('Kind: TSH Rest: BLU-M\n'))
     ok(screen(src, ['TSH'])[0].endswith('No - in TSH\n'))
-    t += ('## Unpacking the three parts safely\n\nThe middle part is the separator, or the empty string when there is '
+    t += ('## Explained: Unpacking the three parts safely\n\nThe middle part is the separator, or the empty string when there is '
           'none; the empty string counts as `False` (Chapter 9), so `if sep:` asks "was the separator found?".\n\n'
           + prog(src, ['TSH-BLU-M']) + prog(src, ['TSH']))
     src = 'kind, rest = "TSH".split("-")\n'
     out, err = screen(src)
     ok(err == 'ValueError: not enough values to unpack (expected 2, got 1)')
     t += ('With `split()` the number of pieces depends on the string, so unpacking it can fail:\n\n' + prog(src))
-    t += flows(['email'], "NCERT's hint is `split()`; `partition(\"@\")` does the job in one line for each ID and never "
-               'fails. ', heading="## NCERT's programming problem 1: user names and domains")
+    t += flows(['email'], 'The book prints this problem as **Q23**: the program reads the count, then each ID. NCERT\'s '
+               'hint is `split()`; `partition("@")` does the job in one line for each ID and never fails. ',
+               heading="## Flowcharts: NCERT's programming problem 1, user names and domains (Q23)")
     write('more-14-8-partition.md', t)
 
 
@@ -613,16 +650,19 @@ def page_149():
     t += ('**How the programs read a tuple.** The programs below that read numbers start with the three lines of '
           'section 14.2\'s online page: start with the empty tuple, and for each word of the typed line join its `int()` '
           'to the tuple.\n\n')
-    t += flows(['stats', 'search', 'frequency', 'read-prices'], '', heading='## The four programs of section 14.9')
+    t += flows(['stats', 'search', 'frequency', 'read-prices'], '',
+               heading='## Flowcharts: the four programs of this section')
     items = F.items()
     ok(F.run_py(items['second-sorted'].program, ['40 25 40 10'])[0] == 'Second largest: 40\n')
     ok(F.run_py(items['second'].program, ['40 25 40 10'])[0] == 'Largest: 40 Second largest: 25\n')
-    t += flows(['second', 'second-sorted', 'repeated', 'many-largest', 'first-half', 'descending', 'all-same', 'grade',
+    t += flows(['second', 'second-sorted', 'repeated', 'many-largest', 'first-half', 'descending', 'all-same',
                 'in-range', 'common'],
                'Each uses a pattern of the chapter: "the largest so far", a tuple\'s `count()` and `index()`, or a loop '
-               'over the positions. ', heading='## More programs')
+               'over the positions. (A grade from five marks, once on this page, is now printed in the book as **Q20**; '
+               'its flowchart is on the [flowcharts page](practice-flowcharts-of-the-programs.md#q20).) ',
+               heading='## Practice: More programs')
     t += flows(['ncert-2'], "NCERT's problems ask for a program in its words; here it is in ours. ",
-               heading="## NCERT's programming problem 2")
+               heading='## In NCERT: Programming problem 2')
     write('more-14-9-programs.md', t)
 
 
@@ -654,7 +694,7 @@ def page_1410():
     nl = val('len([m for m in dir([]) if not m.startswith("_")])')
     nt = val('len([m for m in dir(()) if not m.startswith("_")])')
     ok(nl == '11' and nt == '2')
-    t += ('## The table, run\n\nEach line is run on its own after `c = [499, 1299]` and `t = (499, 1299)`; for a line that '
+    t += ('## Practice: The table, run\n\nEach line is run on its own after `c = [499, 1299]` and `t = (499, 1299)`; for a line that '
           'changes something, the table shows the list or the tuple after it. Python counts the methods too: a list has '
           f'{nl}, a tuple {nt}.\n\n' + rows + '\n'
           '"Unhashable" means that a list cannot be a dictionary key, because it can change (Chapter 15).\n\n')
@@ -672,7 +712,7 @@ def page_1410():
     grow = run('import sys\nL = []\nout = [sys.getsizeof(L)]\nfor i in range(9):\n    L.append(i)\n'
                '    out.append(sys.getsizeof(L))\nprint(out)\n').strip()
     ok(grow.startswith('[56, 88'))
-    t += ('## Memory, measured\n\n`sys.getsizeof()` gives the bytes Python uses for the tuple or list itself (not for the '
+    t += ('## Explained: Memory, measured\n\n`sys.getsizeof()` gives the bytes Python uses for the tuple or list itself (not for the '
           f'items it points to). Measured with Python {PYV} on a 64-bit computer:\n\n' + sz + '\n'
           'A list keeps a little more, because it must be ready to grow. When items are appended one by one, it takes '
           'room for several at a time, so its size jumps: the sizes of a list after 0, 1, 2, … 9 appends are '
@@ -689,7 +729,7 @@ def page_1410():
             break
     ok(4 < make < 15, make)
     ok(0.7 < loop < 1.4, loop)
-    t += ('## Speed, measured\n\nTwo jobs, each timed many times with Python\'s `timeit` on the computer that made this '
+    t += ('## Explained: Speed, measured\n\nTwo jobs, each timed many times with Python\'s `timeit` on the computer that made this '
           f'page (Python {PYV}); the times differ from computer to computer, but the comparison does not change much.\n\n'
           '| Job | Result |\n|---|---|\n'
           f'| Make `(1, 2, 3, 4, 5)` against `[1, 2, 3, 4, 5]` | The tuple is made **several times** faster: between about 5 and 12 times in repeated runs |\n'
@@ -699,7 +739,7 @@ def page_1410():
           'items is the same work for both. Some books say that "a tuple is faster to go through": the measurement does '
           'not bear this out. None of this matters for the programs of this book: choose by "will this group '
           'change?".\n\n')
-    t += ('## Ten situations\n\n| Situation | Choose | Why |\n|---|---|---|\n'
+    t += ('## Practice: Ten situations\n\n| Situation | Choose | Why |\n|---|---|---|\n'
           '| The colours a T-shirt comes in this season | Tuple | Fixed for the season |\n'
           '| The messages of a chat, new ones arriving | List | It grows |\n'
           '| A point on a map: latitude and longitude | Tuple | A fixed pair, a record |\n'
@@ -710,6 +750,9 @@ def page_1410():
           '| A playlist the user edits | List | Songs are added, removed and moved |\n'
           '| The quotient and remainder of a division | Tuple | `divmod()` gives a tuple |\n'
           '| The runs of an innings, ball by ball, while the match is on | List | A new ball adds an item |\n\n')
+    t += ("## Compare: Tuples, Java's records and C's structs\n\nThe page [Tuples in Python, records in Java, structs in C]"
+          '(compare-tuples-records-and-structs.md) writes the same placed order in the three languages, in code, and '
+          'shows what each lets you change.\n\n')
     write('more-14-10-list-or-tuple.md', t)
 
 
@@ -717,7 +760,7 @@ def page_1410():
 def page_sometimes():
     t = head('More on tuples: sometimes asked', 'sections 14.2, 14.4 and 14.9',
              'Reading values typed on one line into a tuple, on more inputs; the three ways to "change" a tuple side by '
-             'side; and NCERT\'s exercises answered.')
+             'side; and NCERT\'s exercises: where the book answers them, and the two it does not print.')
     src = 'T = ()\nfor w in input("Numbers: ").split():\n    T = T + (int(w),)\nprint(T, len(T))\n'
     rows = '| Typed | The screen shows |\n|---|---|\n'
     got = []
@@ -746,55 +789,25 @@ def page_sometimes():
           + '</div>\n\n')
     t += ('Through a list suits any change (several items, inserting, sorting); slicing suits a change at one end or one '
           'place; unpacking suits a short record whose fields have names.\n\n')
-    t += ("## NCERT's exercises answered\n\nThe tuple questions of NCERT's chapter 10 exercise, in our words, each answer "
-          'run in Python 3.12. Question 2 is on dictionaries (Chapter 15).\n\n')
-    setup = 'tuple1 = (23, 1, 45, 67, 45, 9, 55, 45)\ntuple2 = (100, 200)\n'
-    lines = ['print(tuple1.index(45))', 'print(tuple1.count(45))', 'print(tuple1 + tuple2)', 'print(len(tuple2))',
-             'print(max(tuple1))', 'print(min(tuple1))', 'print(sum(tuple2))', 'print(sorted(tuple1))\nprint(tuple1)']
-    rows = '| Part | Statement | Output |\n|:-:|---|---|\n'
-    outs = []
-    for no, ln in zip(['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'], lines):
-        out = run(setup + ln + '\n').strip()
-        outs.append(out)
-        rows += f'| ({no}) | {c(ln.replace(chr(10), "; "))} | {c(out.replace(chr(10), " / "))} |\n'
-    ok(outs[0] == '2' and outs[1] == '3' and outs[6] == '300')
-    ok(outs[7] == '[1, 9, 23, 45, 45, 45, 55, 67]\n(23, 1, 45, 67, 45, 9, 55, 45)')
-    t += ('### Question 1: predict the output\n\n`tuple1 = (23, 1, 45, 67, 45, 9, 55, 45)` and `tuple2 = (100, 200)`.\n\n'
-          + rows + '\n(i) `index()` gives the **first** position of 45. (viii) `sorted()` gives a list and leaves `tuple1` '
-          'as it was (the two outputs are separated by /).\n\n')
-    ok(val('(1, 2) == (2, 1)') == 'False' and val('(1, 2)[0]') == '1')
-    t += ('### Question 3: "Lists and tuples are ordered." Explain.\n\n**Answer.** The items of a list or a tuple keep the '
-          'order in which they were written, and each has a fixed position, counted from 0: `(10, 20)[0]` is always 10. '
-          'So two tuples with the same items in another order are different: `(1, 2) == (2, 1)` is `False`. (A '
-          'dictionary\'s items are found by key, not by position: Chapter 15.)\n\n')
+    t += ("## NCERT's exercises\n\nThe tuple questions of NCERT's chapter 10 exercise. Question 2 is on dictionaries "
+          '(Chapter 15).\n\n')
+    t += ('### Questions 1, 3, 5, 7 and 8: printed in the book\n\nThe book prints them, in its own words and values, '
+          'each with its full answer: question 1 (predict the output) as **Q12**, question 3 (lists and tuples are '
+          'ordered) as **Q13**, question 5 (the advantages of a tuple) as **Q14**, question 7 (a new tuple, shown with '
+          '`is`) as **Q15**, traced line by line on the [14.4 page](more-14-4-a-tuple-cannot-change.md#in-ncert-the-name-'
+          'is-tied-to-a-new-value), and question 8 (`tuple1 = (5)`) as **Q16**.\n\n')
     t += ('### Question 4: how can a function give back more than one value?\n\n**Answer.** By giving back a tuple: '
           '`return area, circumference` packs the two values, and the caller unpacks them. Functions written with `def` '
-          'are in the Class XII syllabus; the example is on the [Further-study page]'
-          '(beyond-more-about-tuples.md#a-function-giving-back-a-tuple). A built-in function does it already: '
+          'are in the Class XII syllabus; NCERT\'s example, the circle program, is on the [14.6 page]'
+          '(more-14-6-tuple-assignment.md#in-ncert-a-function-that-gives-back-a-tuple), with its flowchart. A built-in function does it already: '
           '`q, r = divmod(29, 6)` gets two values from one call.\n\n')
-    t += ('### Question 5: what advantages do tuples have over lists?\n\n**Answer.** (1) A tuple cannot be changed by '
-          'mistake: Python refuses every change, so a record stays as it was made. (2) A tuple can be a dictionary key; a '
-          'list cannot (Chapter 15). (3) A tuple takes a little less memory and is made faster '
-          '([measured on the 14.10 page](more-14-10-list-or-tuple.md)). Going through the items takes the same time for '
-          'both.\n\n')
     t += ('### Question 6: when would you use a tuple, and when a dictionary?\n\n**Answer.** A **tuple** for a fixed record '
           'read by position: a date `(4, 12, 2026)`, a location `(28.61, 77.21)`, the two answers of `divmod()`. A '
           '**dictionary** (Chapter 15) when each value is looked up by a name or a code: the price of each item by its '
           'code, the phone number of each friend by name.\n\n')
-    t += ('### Question 7: show that the name is tied to a new value for an immutable type\n\n**Answer.** On the '
-          '[14.4 page](more-14-4-a-tuple-cannot-change.md#ncerts-exercise-7-the-name-is-tied-to-a-new-value), with '
-          '`is`.\n\n')
-    src = 'tuple1 = (5)\nprint(len(tuple1))\n'
-    out, err = screen(src)
-    ok(err == "TypeError: object of type 'int' has no len()")
-    ok(run('tuple1 = (5,)\nprint(len(tuple1))\n') == '1\n')
-    t += ('### Question 8: why is there a `TypeError` in statement 2, and how is it corrected?\n\n' + prog(src) +
-          '**Answer.** `(5)` is the number 5 in brackets, not a tuple, so `tuple1` is an `int`, and `len()` of a number is '
-          'a `TypeError`. Correct statement 1 to `tuple1 = (5,)`: the comma makes a one-item tuple, and `len(tuple1)` is '
-          '1.\n\n')
     t += ('The programming problems are answered with flowcharts: problem 1 on the [14.8 page]'
-          '(more-14-8-partition.md#ncerts-programming-problem-1-user-names-and-domains), problem 2 on the '
-          '[14.9 page](more-14-9-programs.md#ncerts-programming-problem-2).\n\n')
+          '(more-14-8-partition.md#flowcharts-ncerts-programming-problem-1-user-names-and-domains-q23), problem 2 on the '
+          '[14.9 page](more-14-9-programs.md#in-ncert-programming-problem-2).\n\n')
     write('sometimes-asked-more-on-tuples.md', t)
 
 
@@ -852,16 +865,93 @@ def page_beyond():
     t += ('## Does a slice always make a new tuple?\n\nNo. A slice of the **whole** tuple, and `tuple()` of a tuple, give '
           'back the **same** tuple: a copy of something that cannot change would only waste memory. A slice of a list is '
           'always a new list, because the two may later change apart (section 13.4).\n\n' + tb)
-    src = ('def circle(r):\n    area = 3.14 * r * r\n    circumference = 2 * 3.14 * r\n    return area, circumference\n\n'
-           'a, c = circle(5)\nprint("Area:", a)\nprint("Circumference:", c)\nprint(circle(5))\n')
-    out = run(src)
-    ok(out == 'Area: 78.5\nCircumference: 31.400000000000002\n(78.5, 31.400000000000002)\n')
-    t += ('## A function giving back a tuple\n\nUser-defined functions, written with `def`, are in the Class XII syllabus; '
-          'this is NCERT\'s example, rewritten. `return area, circumference` **packs** the two values into one tuple; the '
-          'caller **unpacks** it into two names.\n\n' + prog(src) +
-          '`31.400000000000002`: 3.14 cannot be kept exactly in binary, so the product is a little off (Chapter 7); '
-          '`round(c, 2)` prints 31.4.\n\n')
+    t += ('## A function giving back a tuple\n\nUser-defined functions, written with `def`, are in the Class XII '
+          'syllabus. NCERT\'s example, a function that gives back the area and the circumference of a circle as one '
+          'tuple, is on the [14.6 page](more-14-6-tuple-assignment.md#in-ncert-a-function-that-gives-back-a-tuple), '
+          'where the book\'s "Online for 14.6" promises it, explained line by line with its flowchart.\n\n')
     write('beyond-more-about-tuples.md', t)
+
+
+def exam_bytes():
+    """O-I of plan v6-1: the nine Exam Bytes of book v8, in the order of the book, each fact checked by Python (Chapter
+    13's page is the model). Each byte is found by its first words, not by its position."""
+    t = ('# Revise: Exam Bytes of Chapter 14\n\n*Chapter 14 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all nine of them, with their sections.*\n\n')
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', F.MD, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            blocks.append((sec, m.group(2)))
+    ok(len(blocks) == 9, len(blocks))
+    for sec, b in blocks:
+        mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
+        ok(mt, b[:40])
+        where = (f'Section {sec.split()[0]}' if re.match(r'14\.\d+ ', sec) else
+                 'Questions' if sec.startswith('Questions') else 'End of the chapter')
+        title, body = mt.group(1).rstrip('.:,?'), mt.group(2).strip()
+        if body[:1].islower() or body[:1] in ',;':
+            body = f'**{mt.group(1)}**' + ('' if body[:1] in ',;' else ' ') + body
+        t += f'## {where}: {title}\n\n{body}\n\n'
+    B = [b for _, b in blocks]
+
+    def by(start):
+        hit = [b for b in B if b.startswith('**' + start)]
+        ok(len(hit) == 1, start)
+        return hit[0] if hit else ''
+
+    ok(val('(1, 2) == [1, 2]') == 'False' and val('(1, 2) == tuple([1, 2])') == 'True'
+       and '`(1, 2) == tuple([1, 2])` is `True`' in by('A tuple is never equal'))
+    ok(run('t = (1, 2, 3, [8, 9])\nt[3][1] = 10\nprint(t)\n') == '(1, 2, 3, [8, 10])\n'
+       and '`(1, 2, 3, [8, 10])`' in by("NCERT's own form"))
+    ok(run('x, y = 4, 2\nx, y = y, x + 2\nprint(x, y)\n') == '2 6\n' and 'the value 6' in by('The old values'))
+    ok(message_of('orders = ("ORD-1021", "ORD-1027")\norders.index("ORD-1099")') == 'ValueError: tuple.index(x): x not in tuple'
+       and 'ValueError: tuple.index(x): x not in tuple' in by('`index()` searches'))
+    ok(run('a, b, c = 1, 2, 3\nc, b, a = a, b, c\nprint(a, c)\n') == '3 1\n' and '`a` 3 and `c` 1' in by('Three names'))
+    ok(val('(10, 20, 30)[5:9]') == '()' and message_of('(10, 20, 30)[5]') == 'IndexError: tuple index out of range'
+       and 'IndexError: tuple index out of range' in by('A slice never'))
+    ok(val('"Delhi is a big city".partition("is")') == "('Delhi ', 'is', ' a big city')"
+       and "`('Delhi ', 'is', ' a big city')`" in by('The separator may be'))
+    q25 = 'marks = ((78, 85, 62), (90, 71, 88))\n'
+    ok(run(q25 + 'print(len(marks), sum(marks[0]))\n') == '2 225\n' and message_of(q25 + 'sum(marks)').startswith('TypeError')
+       and 'is 225' in by('An inner tuple'))
+    ok(val('sorted(("Riya", "Dev", "Alice"))') == "['Alice', 'Dev', 'Riya']" and "['Alice', 'Dev', 'Riya']" in by('`sorted()` of names'))
+    t += ('Each Exam Byte is also a card on the [flashcards page](flashcards.md). Every value on this page was checked by '
+          'running Python.\n\n')
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-A and O-J of plan v6-1): every "Online for 14.x" paragraph of the newest book version names labelled
+    items; each is a labelled heading of its page, in the printed order, and the page has no other labelled heading. The
+    count in words must equal the items named. Code spans are taken out before the *...* labels are read (`a * 3`)."""
+    pages = {'14.1': 'more-14-1-tuples.md', '14.2': 'more-14-2-creating.md',
+             '14.3': 'more-14-3-positions-and-operations.md', '14.4': 'more-14-4-a-tuple-cannot-change.md',
+             '14.5': 'more-14-5-functions-and-methods.md', '14.6': 'more-14-6-tuple-assignment.md',
+             '14.7': 'more-14-7-nested-tuples.md', '14.8': 'more-14-8-partition.md', '14.9': 'more-14-9-programs.md',
+             '14.10': 'more-14-10-list-or-tuple.md'}
+    words = {'Three': 3, 'Four': 4, 'Five': 5, 'Six': 6, 'Seven': 7, 'Eight': 8}
+    lab = r'(Explained|Practice|See it|Try it|Flowcharts|Sometimes asked|Compare|Common mistakes|In NCERT)'
+    for sec, f in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(sec) + r'\.\*\* (\w+) items?[,.] (.*)', F.MD)
+        ok(m, sec)
+        body = re.sub(r'`[^`]*`', lambda x: x.group(0).replace('*', '\x01'), m.group(2))
+        named = [seg.replace('\x01', '*').replace('`', '').rstrip(':., ') for seg in re.findall(r'\*([^*]+)\*', body)
+                 if re.match(lab + ':', seg)]
+        ok(len(named) == words.get(m.group(1), 0), f'{sec}: the book says "{m.group(1)} items" and names {len(named)}')
+        heads = [h.replace('`', '') for h in re.findall(r'(?m)^## (.*?)(?: \{#[^}]*\})?$', (D / f).read_text(encoding='utf-8'))]
+        labelled = [h for h in heads if re.match(lab + ':', h)]
+        want = []
+        for item in named:
+            if item in ('Flowcharts', 'Compare', 'Common mistakes') or item.startswith(('Compare:', 'Common mistakes:')):
+                hit = [h for h in labelled if h.startswith(item.split(':')[0] + ':')]
+            else:
+                k = ' '.join(item.split()[:4]).lower().rstrip(',:')
+                hit = [h for h in labelled if h.lower().startswith(k)]
+            ok(hit, f'{sec}: "{item}" is not a heading of {f}')
+            want += hit[:1]
+        ok(want == labelled, (sec, want, labelled))
+    print(f'promises: {len(pages)} paragraphs match their pages')
 
 
 # ================================================================ O1 index and O25
@@ -870,17 +960,18 @@ PAGES = [  # file, title, group, section
     ('more-14-1-tuples.md', 'Online for 14.1: records on more examples, items of any type', 'syllabus', '14.1'),
     ('more-14-2-creating.md', 'Online for 14.2: every way to make a tuple, the one-item traps, `tuple()`', 'syllabus', '14.2'),
     ('more-14-3-positions-and-operations.md', 'Online for 14.3: slices past the end, `a * 3` and `(a, a, a)`, `+=`', 'syllabus', '14.3'),
-    ('more-14-4-a-tuple-cannot-change.md', 'Online for 14.4: every refused change, a third way, NCERT\'s exercise 7', 'syllabus', '14.4'),
+    ('more-14-4-a-tuple-cannot-change.md', 'Online for 14.4: every refused change, a third way, a list inside a tuple in colour', 'syllabus', '14.4'),
     ('see-it-changed-or-new.md', 'Changed or new?', 'syllabus', '14.4'),
     ('more-14-5-functions-and-methods.md', 'Online for 14.5: `max()` of names, `index()` with `in`, the shape errors', 'syllabus', '14.5'),
-    ('more-14-6-tuple-assignment.md', 'Online for 14.6: the right side first, the swap traced, `divmod()`', 'syllabus', '14.6'),
+    ('more-14-6-tuple-assignment.md', 'Online for 14.6: the right side first, the swap in colour, NCERT\'s circle program', 'syllabus', '14.6'),
     ('see-it-pack-and-unpack.md', 'Pack and unpack', 'syllabus', '14.6'),
     ('more-14-7-nested-tuples.md', 'Online for 14.7: the flowcharts, rows of different lengths', 'syllabus', '14.7'),
     ('see-it-row-and-column.md', 'Choose a row and a column', 'syllabus', '14.7'),
     ('more-14-8-partition.md', 'Online for 14.8: `partition()` and `split()`, NCERT\'s problem 1', 'syllabus', '14.8'),
-    ('more-14-9-programs.md', 'Online for 14.9: the flowcharts, ten more programs, NCERT\'s problem 2', 'syllabus', '14.9'),
+    ('more-14-9-programs.md', 'Online for 14.9: the flowcharts, nine more programs, NCERT\'s problem 2', 'syllabus', '14.9'),
     ('more-14-10-list-or-tuple.md', 'Online for 14.10: the table run, memory and speed measured', 'syllabus', '14.10'),
-    ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'syllabus', 'questions'),
+    ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs: the sections and the questions', 'syllabus', 'every section, the questions'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the nine short facts of the book', 'syllabus', 'the whole chapter'),
     ('questions/index.md', '254 questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -934,8 +1025,9 @@ def index():
                 ('see-it-changed-or-new.md', 'Changed or new?', 'Step through short programs on a tuple and a list and see the names and the values after every line'),
                 ('see-it-pack-and-unpack.md', 'Pack and unpack', 'Choose a left side and a right side: see what each name gets, or Python\'s error'),
                 ('see-it-row-and-column.md', 'Choose a row and a column', 'A nested tuple drawn as a grid: choose a row and a column'),
-                ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'Every printed question with a program: flowchart, program matched to the boxes, answer'),
-                ('more-14-9-programs.md', 'More programs on tuples', 'The four programs and ten more, with their flowcharts, and NCERT\'s problem 2'),
+                ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Every program of the chapter, of the sections and of the questions: flowchart, program matched to the boxes, screen, other inputs'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The nine Exam Bytes of the book, each checked by Python'),
+                ('more-14-9-programs.md', 'More programs on tuples', 'The four programs and nine more, with their flowcharts, and NCERT\'s problem 2'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
                 ('practice-colab-notebook.md', 'Tuples notebook', 'One-item tuples, positions, a new tuple, unpacking, `divmod()`, `partition()`; fix-it cells with self-checks'),
@@ -959,5 +1051,7 @@ if __name__ == '__main__':
     page_1410()
     page_sometimes()
     page_beyond()
+    exam_bytes()
     index()
+    promises()
     print(f'{checks[0]} checks (Python {PYV})')

@@ -1,6 +1,6 @@
 # Chapter 14: Tuples: Find the error (20)
 
-*Chapter 14 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 14 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Each program stops with an error. Name the error, say why, and correct the program.
 
@@ -242,23 +242,25 @@ print(t * 2)
 **Q11.** *(E · 14.2)*
 
 ```python
-t = (5)
-print(len(t))
+t = (7)
+t = t + (8,)
+print(t)
 ```
 
-**Answer.** Python stops with `TypeError: object of type 'int' has no len()`. *Why:* Without the comma, `t` is an int.
+**Answer.** Python stops with `TypeError: unsupported operand type(s) for +: 'int' and 'tuple'`. *Why:* Without the comma, `t` is the int 7, which cannot be joined to a tuple.
 
 *Corrected:*
 
 ```python
-t = (5,)
-print(len(t))
+t = (7,)
+t = t + (8,)
+print(t)
 ```
 
 *It prints:*
 
 ```text
-1
+(7, 8)
 ```
 
 **Q12.** *(M · 14.2)*

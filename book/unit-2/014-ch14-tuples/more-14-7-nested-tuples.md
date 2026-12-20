@@ -2,9 +2,11 @@
 
 *Chapter 14 · section 14.7. The flowcharts of the section's programs, positions in another table of records, rows of different lengths, and what happens when a record has the wrong number of fields.*
 
-**Try it:** the interactive page [Choose a row and a column](see-it-row-and-column.md) draws a nested tuple as a grid: choose a row and a column, and see the item, the row, or Python's error.
+## See it: Choose a row and a column
 
-## Positions in another table
+The interactive page [Choose a row and a column](see-it-row-and-column.md) draws a nested tuple as a grid: choose a row and a column, and see the item, the row, or Python's error.
+
+## Practice: Positions in another table
 
 Each record of `week` is a day, the items sold and the items returned. The first position picks the record, the second the field. A third position goes on into the field, if it is a string or a tuple: `week[2][0][0]` is the first letter of the day in record 2.
 
@@ -23,7 +25,7 @@ Each record of `week` is a day, the items sold and the items returned. The first
 | `week[3][0]` | error: `IndexError: tuple index out of range` |
 | `week[0][3]` | error: `IndexError: tuple index out of range` |
 
-## A loop that unpacks each record
+## Practice: A loop that unpacks each record
 
 `for day, sold, back in week:` gives each field its name, and the body works out the items kept.
 
@@ -56,7 +58,7 @@ Mon 8
 ValueError: not enough values to unpack (expected 3, got 2)
 ```
 
-## Rows of different lengths
+## Explained: Rows of different lengths
 
 The rows of a nested tuple need not have the same length: here, the sizes in which three items come. A loop over the items of each row takes each row's own length:
 
@@ -108,7 +110,7 @@ S M L XL
 M
 ```
 
-## No level of a tuple of tuples can change
+## Explained: No level of a tuple of tuples can change
 
 The inner tuples are tuples too, so neither a row nor an item of a row can be replaced.
 
@@ -117,7 +119,7 @@ The inner tuples are tuples too, so neither a row nor an item of a row can be re
 | `grid[0][0] = 9` | `TypeError: 'tuple' object does not support item assignment` |
 | `grid[0] = (9, 2)` | `TypeError: 'tuple' object does not support item assignment` |
 
-## The flowcharts of this section's programs
+## Flowcharts: the two programs of this section
 
 A loop that unpacks a record is drawn with the unpacking as its own box. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -196,4 +198,4 @@ A loop that unpacks a record is drawn with the unpacking as its own box. Each pr
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

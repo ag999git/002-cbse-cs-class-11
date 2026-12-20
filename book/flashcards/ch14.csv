@@ -34,3 +34,12 @@ The swap in one line,"a, b = b, a"
 """a@b.in"".partition(""@"")","('a', '@', 'b.in')"
 """ab"".partition(""@"")","('ab', '', ''): always three strings"
 "a = (1, 2); b = a; a += (3,); b is","(1, 2): += made a new tuple"
+"Exam Byte: (1, 2) == [1, 2]","False: == compares the type too; (1, 2) == tuple([1, 2]) is True"
+"Exam Byte: t = (1, 2, 3, [8, 9]); t[3][1] = 10","works: the list changes, not the tuple; t is (1, 2, 3, [8, 10])"
+"Exam Byte: x, y = 4, 2, then x, y = y, x + 2",x is 2 and y is 6: the right side uses the old x
+Exam Byte: orders.index(k) for a k not there,ValueError: tuple.index(x): x not in tuple; test k in orders first
+"Exam Byte: a, b, c = 1, 2, 3, then c, b, a = a, b, c",a is 3 and c is 1
+"Exam Byte: (10, 20, 30)[5:9] and (10, 20, 30)[5]",() and IndexError: a slice never gives an error
+"Exam Byte: ""Delhi is a big city"".partition(""is"")","('Delhi ', 'is', ' a big city'): the spaces stay"
+"Exam Byte: marks = ((78, 85, 62), (90, 71, 88))",len(marks) is 2; sum(marks[0]) is 225; sum(marks) is TypeError
+"Exam Byte: sorted(('Riya', 'Dev', 'Alice'))","['Alice', 'Dev', 'Riya']: a list, in alphabetical order"

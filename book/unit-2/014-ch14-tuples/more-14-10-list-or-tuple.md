@@ -2,7 +2,7 @@
 
 *Chapter 14 · section 14.10. The book's table with every cell run by Python, memory and speed measured, and ten situations to choose for.*
 
-## The table, run
+## Practice: The table, run
 
 Each line is run on its own after `c = [499, 1299]` and `t = (499, 1299)`; for a line that changes something, the table shows the list or the tuple after it. Python counts the methods too: a list has 11, a tuple 2.
 
@@ -21,9 +21,9 @@ Each line is run on its own after `c = [499, 1299]` and `t = (499, 1299)`; for a
 
 "Unhashable" means that a list cannot be a dictionary key, because it can change (Chapter 15).
 
-## Memory, measured
+## Explained: Memory, measured
 
-`sys.getsizeof()` gives the bytes Python uses for the tuple or list itself (not for the items it points to). Measured with Python 3.12.7 on a 64-bit computer:
+`sys.getsizeof()` gives the bytes Python uses for the tuple or list itself (not for the items it points to). Measured with Python 3.12.0 on a 64-bit computer:
 
 | Items | Tuple (bytes) | List (bytes) |
 |:-:|:-:|:-:|
@@ -35,9 +35,9 @@ Each line is run on its own after `c = [499, 1299]` and `t = (499, 1299)`; for a
 
 A list keeps a little more, because it must be ready to grow. When items are appended one by one, it takes room for several at a time, so its size jumps: the sizes of a list after 0, 1, 2, … 9 appends are `[56, 88, 88, 88, 88, 120, 120, 120, 120, 184]`. A tuple never grows, so it takes exactly the room its items need.
 
-## Speed, measured
+## Explained: Speed, measured
 
-Two jobs, each timed many times with Python's `timeit` on the computer that made this page (Python 3.12.7); the times differ from computer to computer, but the comparison does not change much.
+Two jobs, each timed many times with Python's `timeit` on the computer that made this page (Python 3.12.0); the times differ from computer to computer, but the comparison does not change much.
 
 | Job | Result |
 |---|---|
@@ -46,7 +46,7 @@ Two jobs, each timed many times with Python's `timeit` on the computer that made
 
 The tuple is made faster because Python builds a tuple of fixed values once, when it reads the program, and only hands it over at each run; a list must be built new every time, as it may be changed. Going through the items is the same work for both. Some books say that "a tuple is faster to go through": the measurement does not bear this out. None of this matters for the programs of this book: choose by "will this group change?".
 
-## Ten situations
+## Practice: Ten situations
 
 | Situation | Choose | Why |
 |---|---|---|
@@ -61,7 +61,11 @@ The tuple is made faster because Python builds a tuple of fixed values once, whe
 | The quotient and remainder of a division | Tuple | `divmod()` gives a tuple |
 | The runs of an innings, ball by ball, while the match is on | List | A new ball adds an item |
 
+## Compare: Tuples, Java's records and C's structs
+
+The page [Tuples in Python, records in Java, structs in C](compare-tuples-records-and-structs.md) writes the same placed order in the three languages, in code, and shows what each lets you change.
+
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

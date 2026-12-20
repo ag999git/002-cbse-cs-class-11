@@ -1,6 +1,6 @@
 # Chapter 14: Tuples: Fill in the blanks (30)
 
-*Chapter 14 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 14 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** The items of a tuple are written between ______ brackets. *(E · 14.1)*
 
@@ -66,9 +66,9 @@
 
 **Answer.** `35`
 
-**Q17.** `tuple(sorted((3, 1, 2)))` is ______. *(M · 14.5)*
+**Q17.** `tuple(sorted((9, 4, 7)))` is ______. *(M · 14.5)*
 
-**Answer.** `(1, 2, 3)`
+**Answer.** `(4, 7, 9)`
 
 **Q18.** Putting several values into one tuple, as in `t = 1, 2`, is called ______. *(E · 14.6)*
 

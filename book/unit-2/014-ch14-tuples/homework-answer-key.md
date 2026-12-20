@@ -1,6 +1,6 @@
 # Answer key to the homework sheets: Chapter 14
 
-*Chapter 14 · Practice. Every value and every screen was made by running Python 3.12.7; every model program was run.*
+*Chapter 14 · Practice. Every value and every screen was made by running Python 3.12.0; every model program was run.*
 
 ## Sheet A
 
@@ -31,7 +31,7 @@
 13. The screen:
 
    ```text
-   (4, 5, 6) (4, 5) False
+   (6, 5, 4)
    ```
 
 14. The screen:

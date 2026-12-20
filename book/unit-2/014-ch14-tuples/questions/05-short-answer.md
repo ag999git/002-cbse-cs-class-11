@@ -1,6 +1,6 @@
 # Chapter 14: Tuples: Short-answer questions (25)
 
-*Chapter 14 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 14 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** What is a tuple? How is it written? [2] *(E · 14.1)*
 
@@ -14,9 +14,9 @@
 
 **Answer.** `(6)` is the number 6 in grouping brackets, an `int`; `(6,)` is a tuple of one item, made by the comma.
 
-**Q4.** Why does `t = (5)` followed by `len(t)` give a `TypeError`? Correct it. [2] *(E · 14.2)*
+**Q4.** What is the type of `t` after `t = 7,`, and after `t = (7)`? Explain. [2] *(E · 14.2)*
 
-**Answer.** `t` is the int 5, and a number has no length. Write `t = (5,)`.
+**Answer.** `t = 7,` makes a tuple of one item, `(7,)`: the comma makes it. `t = (7)` makes the int 7: brackets alone only group.
 
 **Q5.** What does `tuple("12 3")` give, and why is it not `(12, 3)`? [2] *(M · 14.2)*
 
@@ -30,9 +30,9 @@
 
 **Answer.** Its items cannot be replaced, deleted or added after it is made: after `t = (1, 2)`, `t[0] = 5` is a `TypeError`.
 
-**Q8.** If a tuple cannot change, how does `t = t + (4,)` work? [2] *(M · 14.4)*
+**Q8.** Why is `t * 2` allowed for a tuple `t`, while `t[0] = 2` is not? [2] *(M · 14.4)*
 
-**Answer.** `+` makes a new tuple; `=` ties the name `t` to it. The old tuple is unchanged.
+**Answer.** `t * 2` makes a **new** tuple and changes nothing; `t[0] = 2` would change the tuple itself, which a tuple does not allow.
 
 **Q9.** Write two ways to "change" the last item of `t = (2, 4, 6)` to 8. [2] *(M · 14.4)*
 

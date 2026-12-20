@@ -14,17 +14,18 @@ The online pages of Chapter 14 of *Computer Science with Python, CBSE Class XI*,
 | [Online for 14.1: records on more examples, items of any type](more-14-1-tuples.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.1 |
 | [Online for 14.2: every way to make a tuple, the one-item traps, `tuple()`](more-14-2-creating.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.2 |
 | [Online for 14.3: slices past the end, `a * 3` and `(a, a, a)`, `+=`](more-14-3-positions-and-operations.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.3 |
-| [Online for 14.4: every refused change, a third way, NCERT's exercise 7](more-14-4-a-tuple-cannot-change.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.4 |
+| [Online for 14.4: every refused change, a third way, a list inside a tuple in colour](more-14-4-a-tuple-cannot-change.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.4 |
 | [Changed or new?](see-it-changed-or-new.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.4 |
 | [Online for 14.5: `max()` of names, `index()` with `in`, the shape errors](more-14-5-functions-and-methods.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.5 |
-| [Online for 14.6: the right side first, the swap traced, `divmod()`](more-14-6-tuple-assignment.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.6 |
+| [Online for 14.6: the right side first, the swap in colour, NCERT's circle program](more-14-6-tuple-assignment.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.6 |
 | [Pack and unpack](see-it-pack-and-unpack.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.6 |
 | [Online for 14.7: the flowcharts, rows of different lengths](more-14-7-nested-tuples.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.7 |
 | [Choose a row and a column](see-it-row-and-column.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.7 |
 | [Online for 14.8: `partition()` and `split()`, NCERT's problem 1](more-14-8-partition.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.8 |
-| [Online for 14.9: the flowcharts, ten more programs, NCERT's problem 2](more-14-9-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.9 |
+| [Online for 14.9: the flowcharts, nine more programs, NCERT's problem 2](more-14-9-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.9 |
 | [Online for 14.10: the table run, memory and speed measured](more-14-10-list-or-tuple.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.10 |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | questions |
+| [Flowcharts of the programs: the sections and the questions](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | every section, the questions |
+| [Exam Bytes: the nine short facts of the book](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [254 questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |

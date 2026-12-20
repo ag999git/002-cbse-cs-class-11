@@ -41,4 +41,13 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">&quot;a@b.in&quot;.partition(&quot;@&quot;)</div><div class="b">(&#x27;a&#x27;, &#x27;@&#x27;, &#x27;b.in&#x27;)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">&quot;ab&quot;.partition(&quot;@&quot;)</div><div class="b">(&#x27;ab&#x27;, &#x27;&#x27;, &#x27;&#x27;): always three strings</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">a = (1, 2); b = a; a += (3,); b is</div><div class="b">(1, 2): += made a new tuple</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: (1, 2) == [1, 2]</div><div class="b">False: == compares the type too; (1, 2) == tuple([1, 2]) is True</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: t = (1, 2, 3, [8, 9]); t[3][1] = 10</div><div class="b">works: the list changes, not the tuple; t is (1, 2, 3, [8, 10])</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: x, y = 4, 2, then x, y = y, x + 2</div><div class="b">x is 2 and y is 6: the right side uses the old x</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: orders.index(k) for a k not there</div><div class="b">ValueError: tuple.index(x): x not in tuple; test k in orders first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a, b, c = 1, 2, 3, then c, b, a = a, b, c</div><div class="b">a is 3 and c is 1</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: (10, 20, 30)[5:9] and (10, 20, 30)[5]</div><div class="b">() and IndexError: a slice never gives an error</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;Delhi is a big city&quot;.partition(&quot;is&quot;)</div><div class="b">(&#x27;Delhi &#x27;, &#x27;is&#x27;, &#x27; a big city&#x27;): the spaces stay</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: marks = ((78, 85, 62), (90, 71, 88))</div><div class="b">len(marks) is 2; sum(marks[0]) is 225; sum(marks) is TypeError</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: sorted((&#x27;Riya&#x27;, &#x27;Dev&#x27;, &#x27;Alice&#x27;))</div><div class="b">[&#x27;Alice&#x27;, &#x27;Dev&#x27;, &#x27;Riya&#x27;]: a list, in alphabetical order</div></div>
 </div>

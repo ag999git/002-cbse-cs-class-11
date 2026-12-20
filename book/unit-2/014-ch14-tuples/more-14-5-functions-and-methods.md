@@ -2,7 +2,7 @@
 
 *Chapter 14 · section 14.5. Every function and method on more tuples, `max()` and `min()` of names, `count()` and `index()` with `in` first, and the errors that come from giving a function the wrong shape of values.*
 
-## The functions on more tuples
+## Practice: The functions on more tuples
 
 None of them changes the tuple. `sorted()` always gives a **list**. `sum()` adds numbers only, and gives 0 for the empty tuple; `max()` and `min()` need at least one item.
 
@@ -23,7 +23,11 @@ None of them changes the tuple. `sorted()` always gives a **list**. `sum()` adds
 | `max((7,))` | `7` |
 | `sum(days)` | error: `TypeError: unsupported operand type(s) for +: 'int' and 'str'` |
 
-## `max()` and `min()` of names
+The figure of section 14.5, larger: a tuple in descending order in three steps. `sorted(T, reverse=True)` gives a **list**; `tuple()` of it gives a tuple; `T` itself is never changed.
+
+![A tuple in descending order in three steps: T, then sorted(T, reverse=True), a list, then tuple(sorted(T, reverse=True)), a tuple; T unchanged](../../assets/images/ch14/c14-descending-v5-2.png){ width="720" }
+
+## Explained: `max()` and `min()` of names
 
 Strings are compared character by character by their codes (section 12.5): every capital letter comes before every small letter, and digits before both. So among `"riya"`, `"Aman"`, `"geet"` and `"Zoya"`, the largest is `"riya"` (small r is after every capital) and the smallest is `"Aman"`; `"Zoya"` is not the largest, though Z is the last letter. The strings `"10"`, `"9"` and `"100"` are compared as words: `"9"` is the largest, because 9 comes after 1.
 
@@ -37,7 +41,7 @@ Strings are compared character by character by their codes (section 12.5): every
 | `max(("10", "9", "100"))` | `'9'` |
 | `max((10, 9, 100))` | `100` |
 
-## `count()` and `index()`: ask with `in` first
+## Explained: `count()` and `index()`: ask with `in` first
 
 `count()` of a value that is not there is simply 0, but `index()` of it stops the program. A second argument tells `index()` where to start looking: `sold.index("M", 1)` skips position 0 and finds the next `"M"`, at 2.
 
@@ -84,7 +88,7 @@ Size: XL
 XL was not sold
 ```
 
-## The shape errors: what the brackets give a function
+## Common mistakes: The shape errors: what the brackets give a function
 
 Some functions take **two values**, others **one sequence**. The brackets decide which one is given. `divmod(29, 6)` gives two numbers; `divmod((29, 6))` gives one tuple, and `divmod()` needs two. `max()` accepts both shapes: several values, or one sequence. `len()` and `sum()` need one sequence. And `max()` of a record that mixes a name and numbers has to compare a string with a number, which Python cannot do.
 
@@ -103,4 +107,4 @@ Some functions take **two values**, others **one sequence**. The brackets decide
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -1,6 +1,6 @@
 # Chapter 14: Tuples: Multiple-choice questions (45)
 
-*Chapter 14 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 14 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Which of these makes an empty tuple? (a) `{}` (b) `[]` (c) `()` (d) `(,)` *(E · 14.2)*
 
@@ -94,13 +94,13 @@
 
 **Answer.** (a) `AttributeError`. *Why:* A tuple has no method `append()`.
 
-**Q24.** After `a = (1, 2)`, `b = a` and `a = a + (3,)`, `b` is: (a) `(1, 2)` (b) `(1, 2, 3)` (c) `(3,)` (d) `Error` *(M · 14.4)*
+**Q24.** After `p = (4, 5)`, `q = p` and `p = p * 2`, `q` is: (a) `(8, 10)` (b) `(4, 5, 4, 5)` (c) `(4, 5)` (d) `Error` *(M · 14.4)*
 
-**Answer.** (a) `(1, 2)`. *Why:* `+` made a new tuple; `b` still names the first.
+**Answer.** (c) `(4, 5)`. *Why:* `*` made a new tuple; `q` still names the first.
 
-**Q25.** After `a = (1, 2)`, `b = a` and `a += (3,)`, `a is b` is: (a) `Error` (b) `True` (c) `False` (d) `None` *(M · 14.4)*
+**Q25.** After `t = ("a", "b")` and `t = t + ("c",)`, `len(t)` is: (a) `3` (b) `2` (c) `1` (d) `Error` *(E · 14.4)*
 
-**Answer.** (c) `False`. *Why:* For a tuple, `+=` makes a new tuple.
+**Answer.** (a) `3`. *Why:* `+` made a new tuple of three items, and `t` now names it.
 
 **Q26.** After `t = (1, [2])` and `t[1].append(3)`, `t` is: (a) `(1, [2], 3)` (b) `Error` (c) `(1, [2])` (d) `(1, [2, 3])` *(H · 14.4)*
 
@@ -178,7 +178,7 @@
 
 **Answer.** (b) The latitude and longitude of a city. *Why:* A fixed pair that must not change; the others grow and shrink.
 
-**Q45.** `(1, 2) == [1, 2]` is: (a) `None` (b) `True` (c) `False` (d) `Error` *(M · 14.10)*
+**Q45.** Which of these can be a dictionary key? (a) `{1: 2}` (b) `[1, 2]` (c) `[(1, 2)]` (d) `(1, 2)` *(M · 14.10)*
 
-**Answer.** (c) `False`. *Why:* A tuple is never equal to a list.
+**Answer.** (d) `(1, 2)`. *Why:* A key must never change: a tuple of numbers cannot; lists and dictionaries can (Chapter 15).
 

@@ -2,7 +2,7 @@
 
 *Chapter 14 · section 14.3. Positions both ways on more tuples, slices that run past the end, `a * 3` against `(a, a, a)`, `+`, `*`, `in` and `+=` with every kind of operand, one program on a list and a tuple, and, sometimes asked, comparing two tuples.*
 
-## Positions both ways
+## Practice: Positions both ways
 
 `days = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')`
 
@@ -18,7 +18,7 @@
 | Forward position | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 | Backward position | -7 | -6 | -5 | -4 | -3 | -2 | -1 |
 
-## Positions that work and positions that do not
+## Explained: Positions that work and positions that do not
 
 The positions of a tuple of n items are 0 to n − 1 and −1 to −n; any other whole number is an `IndexError`, and anything that is not a whole number is a `TypeError`.
 
@@ -35,7 +35,7 @@ The positions of a tuple of n items are 0 to n − 1 and −1 to −n; any other
 | `days["1"]` | error: `TypeError: tuple indices must be integers or slices, not str` |
 | `()[0]` | error: `IndexError: tuple index out of range` |
 
-## Slices that run past the end
+## Explained: Slices that run past the end
 
 A slice never gives an `IndexError`. A start or stop past either end is moved to that end; a slice that takes nothing is the **empty tuple** `()`. `a[1:1]` starts and stops at the same place, so it takes nothing. With a step of +1 the slice moves right, so `a[3:1]` takes nothing either; with a negative step it moves left, and the start must be to the right of the stop.
 
@@ -62,7 +62,7 @@ A slice never gives an `IndexError`. A start or stop past either end is moved to
 
 `a[2]` is an **item**, the number 30; `a[2:3]` is a **tuple** of one item, `(30,)`.
 
-## `a * 3`, `(a, a, a)` and `a + a + a`
+## Explained: `a * 3`, `(a, a, a)` and `a + a + a`
 
 They look alike and are not all the same. `a * 3` repeats the **items** of `a`: one tuple of 9 numbers; `a + a + a` joins three copies of the items, which is the same tuple. `(a, a, a)` is a tuple of 3 items, each the **whole** tuple `a`: a nested tuple (section 14.7).
 
@@ -80,7 +80,7 @@ They look alike and are not all the same. `a * 3` repeats the **items** of `a`: 
 
 `(a, a, a)[1]` is the whole tuple `(1, 2, 3)`; `(a * 3)[1]` is the number 2. To repeat `a` as one item, repeat a one-item tuple that holds it: `(a,) * 3`.
 
-## `+`, `*` and `in` with every kind of operand
+## Practice: `+`, `*` and `in` with every kind of operand
 
 `+` joins a tuple only to another tuple: `sizes + ()` is the same items, and `sizes + (("L",),)` adds **one** item, the tuple `("L",)`. `*` takes a whole number on either side; 0 or a negative number gives `()`. `in` compares the value with each **item** with `==`: `"s"` is not `"S"`, and in `(("S", "M"),)` the only item is a tuple, so `"S"` is not an item of it.
 
@@ -100,7 +100,7 @@ They look alike and are not all the same. `a * 3` repeats the **items** of `a`: 
 | `("S",) in sizes` | `False` |
 | `"S" in (("S", "M"),)` | `False` |
 
-## `+=` on a tuple, line by line
+## Explained: `+=` on a tuple, line by line
 
 For a tuple, `t += x` is `t = t + x`: a new tuple, and the name moves to it, so `old` keeps the first tuple. `x` must be a tuple (line 4 makes one with a comma). For a **list**, `+=` accepts any sequence and adds to the same list (section 13.5): here the two differ.
 
@@ -112,7 +112,7 @@ For a tuple, `t += x` is `t = t + x`: a new tuple, and the name moves to it, so 
 | `sizes += "XL",` | `('S', 'M', 'L', 'XL')` | `('S', 'M')` |
 | `sizes += ["XXL"]` | stops: `TypeError: can only concatenate tuple (not "list") to tuple` | |
 
-## One program, a list and a tuple
+## Explained: One program, a list and a tuple
 
 The same steps on a list `c` and a tuple `t` with the same prices. Reading works the same on both, and each answer comes back in the brackets of its own type. The program stops at line 9, the first change to the tuple; line 7 changed the list without complaint.
 
@@ -143,7 +143,7 @@ TypeError: 'tuple' object does not support item assignment
 <div class="syl-box syl-box--sometimes" markdown="1">
 <p class="syl-box__label">Sometimes asked</p>
 
-## Comparing two tuples: `==`, `<`, `>`
+## Sometimes asked: Comparing two tuples: `==`, `<`, `>`
 
 Two tuples are **equal** when they have the same items in the same order. For `<` and `>`, Python compares them **item by item from the start**, as it compares two strings character by character (section 12.5): the **first** pair of items that differ decides, and the rest are never looked at. If one tuple runs out first, with all its items equal so far, the shorter tuple is the smaller.
 
@@ -160,8 +160,8 @@ Two tuples are **equal** when they have the same items in the same order. For `<
 | `(4, 12, 2026) < (5, 1, 2026)` | `True` |
 | `(1, "a") < (1, 2)` | error: `TypeError: '<' not supported between instances of 'str' and 'int'` |
 | `(1, "a") == (1, 2)` | `False` |
-| `(1, 2) == [1, 2]` | `False` |
-| `(1, 2) < [1, 2]` | error: `TypeError: '<' not supported between instances of 'tuple' and 'list'` |
+| `("S", "M") == ["S", "M"]` | `False` |
+| `("S",) < ["S"]` | error: `TypeError: '<' not supported between instances of 'tuple' and 'list'` |
 
 `(1, 2, 9) < (1, 3)`: the first items are equal; the second, 2 and 3, differ, and 2 < 3 decides. `(2, 3) == (2.0, 3.0)` is `True`, because `2 == 2.0`. `(4, 12, 2026) < (5, 1, 2026)` compares the days first, so dates written as (day, month, year) do **not** compare in date order. `(1, "a") < (1, 2)` is a `TypeError`: the first different pair is a string and a number, which cannot be ordered; `==` between them is simply `False`. A tuple and a list are never equal, and cannot be ordered.
 
@@ -192,4 +192,4 @@ Because tuples compare item by item, `sorted()` of a list of tuples sorts by the
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

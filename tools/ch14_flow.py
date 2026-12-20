@@ -44,8 +44,81 @@ def fence_input(label):
     raise KeyError(label)
 
 
+def qblock(n):
+    """Book v8 (plan v6-1, O-E): the program of question Qn, found by its "**Qn.**" line (not by its label), and its
+    typed inputs."""
+    part = MD.split(f'\n**Q{n}.**', 1)[1]
+    part = re.split(r'\n\*\*Q\d+\.\*\*', part, 1)[0]
+    m = re.search(r'```python \{([^}]*)\}\n(.*?)\n```', part, re.S)
+    assert m, f'Q{n} has no program'
+    inp = re.search(r'input=(.*?)(?: label=|$)', m.group(1))
+    return m.group(2) + '\n', (inp.group(1).split('|') if inp else [])
+
+
+def section_of(label):
+    """The section (14.x) in which the block labelled `label` is printed."""
+    for m in re.finditer(r'```python \{([^}]*)\}\n', MD):
+        if re.search(r'label=' + re.escape(label) + r'$', m.group(1)):
+            return re.findall(r'(?m)^## (14\.\d+) ', MD[:m.start()])[-1]
+    raise KeyError(label)
+
+
+# Book v8 (plan v6-1, O-E): the short programs of the sections, one idea each; their flowcharts on the 1412 page.
+DEMOS = [('A placed order', 'd-placed-order'), ('Changing the price', 'd-changing-price'), ('tuple()', 'd-tuple'),
+         ('Commas', 'd-commas'), ('Positions and slices', 'd-positions'), ('Position 4', 'd-position-4'),
+         ('Operations', 'd-operations'), ('Three loops', 'd-three-loops'), ('del sizes', 'd-del'),
+         ('A new tuple', 'd-new-tuple'), ('Through a list', 'd-through-list'), ('By slicing', 'd-by-slicing'),
+         ('A list inside a tuple', 'd-list-inside'), ('sorted()', 'd-sorted'),
+         ('Unpacking a placed order', 'd-unpack-order'), ('Unpacking a list', 'd-unpack-list'),
+         ('Expressions on the right', 'd-right-side'), ('The swap', 'd-swap'), ('divmod()', 'd-divmod'),
+         ('Two indices', 'd-two-indices'), ('partition()', 'd-partition'), ('Three names', 'd-three-names')]
+
+# Book v8: the questions with a program, under v8's numbers: number, title, one more input (Q17 is three lines, each
+# run on its own after line 1, so it is not one program with a path)
+QUESTIONS = [(6, 'slices, len(), max() and min(), repetition', None), (7, 'a tuple of characters', None),
+             (8, '"update" the last mark, with the error', None), (9, 'a position with a decimal point', None),
+             (10, 'a tuple into a list without methods', None), (11, 'total, percentage and highest', None),
+             (12, 'index(), count(), + and the functions', None), (15, 'a new tuple, the same list: is', None),
+             (16, 't = (5) and len()', None), (18, 'expressions on the right, then a swap', None),
+             (19, 'positions and slices with a step', None), (20, 'the mean and the grade', None),
+             (21, 'descending order, "update" the last item, count', ['5 3 9']),
+             (22, 'positive and negative numbers', None), (23, 'user names and domains of e-mail IDs', ['1', 'admin']),
+             (24, 'the sizes without repeats', None), (25, 'a nested tuple of marks, read from input', ['1', '40 50 60'])]
+
+
 class Builder(F13.Builder):
-    """Chapter 13's builder + a for loop whose target is several names (unpacking each item)."""
+    """Chapter 13's builder + a for loop whose target is several names (unpacking each item); book v8 (Q23): an
+    input() inside a longer expression, `ids = ids + (input("E-mail ID: "),)`, is drawn as an input box
+    (`e_id = input(...)`) and a process box (`ids = ids + (e_id,)`), both tied to that line."""
+
+    def _expand(self, stmts):
+        out = []
+        for st in super()._expand(stmts):
+            v = getattr(st, 'value', None)
+            if isinstance(st, ast.Assign) and v is not None and not F13._is_input(v):
+                found = [n for n in ast.walk(v) if F13._is_input(n)]
+                inner = v.args[0] if (isinstance(v, ast.Call) and getattr(v.func, 'id', '') in ('int', 'float')
+                                      and v.args) else None
+                if found and found[0] is not inner:
+                    a = ast.Assign(targets=[ast.Name('e_id', ast.Store())], value=found[0])
+                    a.lineno = st.lineno
+                    b = ast.Pass()
+                    b.lineno = st.lineno
+                    b._ch12 = ast.get_source_segment(self.src, st).replace(ast.get_source_segment(self.src, found[0]),
+                                                                           'e_id')
+                    out += [a, b]
+                    continue
+            out.append(st)
+        return out
+
+    def simple(self, st):
+        """Book v8 (O-C, NCERT's circle program on the 14.6 page): a `def` is one process box, "Define the function
+        circle(r)", tied to all its lines; running the box defines the function, and a later box calls it."""
+        if isinstance(st, ast.FunctionDef):
+            args = ', '.join(a.arg for a in st.args.args)
+            return ('process', f'Define the function\n{st.name}({args})', ast.get_source_segment(self.src, st),
+                    list(range(st.lineno, st.end_lineno + 1)))
+        return super().simple(st)
 
     def loop_for(self, st, x, ytop):
         if not isinstance(st.target, ast.Name):
@@ -110,11 +183,11 @@ def walk(item, typed):
     return F12.walk(item, typed)
 
 
+CIRCLE = ('def circle(r):\n    area = 3.14 * r * r\n    circumference = 2 * 3.14 * r\n    return area, circumference\n\n'
+          'r = float(input("Radius: "))\na, c = circle(r)\nprint("Area:", round(a, 2))\n'
+          'print("Circumference:", round(c, 2))\n')
 READ = 'T = ()\nfor w in input("Numbers: ").split():\n    T = T + (int(w),)\n'
 MORE = {
-    'email': ('line = input("E-mail IDs: ")\nids = tuple(line.split())\nusers = ()\ndomains = ()\nfor e in ids:\n'
-              '    user, at, domain = e.partition("@")\n    users = users + (user,)\n    domains = domains + (domain,)\n'
-              'print(ids)\nprint(users)\nprint(domains)\n'),
     'second': READ + ('big = max(T)\nsecond = None\nfor n in T:\n    if n != big:\n        if second is None or n > second:\n'
                       '            second = n\nif second is None:\n    print("No second largest: all items are", big)\n'
                       'else:\n    print("Largest:", big, "Second largest:", second)\n'),
@@ -129,9 +202,6 @@ MORE = {
                           'if ok:\n    print("In descending order")\nelse:\n    print("Not in descending order")\n'),
     'all-same': READ + ('if T.count(T[0]) == len(T):\n    print("All the items are the same")\nelse:\n'
                         '    print("The items are not all the same")\n'),
-    'grade': ('m = ()\nfor w in input("Five marks: ").split():\n    m = m + (int(w),)\navg = sum(m) / len(m)\n'
-              'if avg >= 75:\n    grade = "A"\nelif avg >= 60:\n    grade = "B"\nelif avg >= 33:\n    grade = "C"\nelse:\n'
-              '    grade = "F"\nprint("Average:", avg, "Grade:", grade)\n'),
     'in-range': READ + ('lo = int(input("From: "))\nhi = int(input("To: "))\ncount = 0\nfor n in T:\n    if lo <= n <= hi:\n'
                         '        count = count + 1\nprint(count, "items from", lo, "to", hi)\n'),
     'common': ('line = input("First: ")\na = tuple(line.split())\nline = input("Second: ")\nb = tuple(line.split())\nboth = ()\nfor x in a:\n'
@@ -151,9 +221,13 @@ def items():
         'of the record, as a tuple assignment does.')
     add('row-means', 'The mean of each row (14.7, `row_means.py`)', block('row_means.py'), [[]], 'section 14.7', '14.7',
         'Each `row` is a whole tuple of three marks; `sum(row) / len(row)` is its mean.')
-    # ---------------- 14.8 (O13)
-    add('email', "NCERT's problem 1: user names and domains of e-mail IDs", MORE['email'],
-        [['riya@shop.in aman@mail.com geet@school.org'], ['admin']], "NCERT's programming problem 1, our words", '14.8')
+    # ---------------- 14.6 (book v8, O-C): NCERT's Program 10-3 in our words, a function that gives back a tuple
+    add('circle', "NCERT's circle program: a function that gives back a tuple", CIRCLE, [['5'], ['2.5']],
+        "NCERT's Program 10-3, our words", '14.6')
+    # ---------------- 14.8 (O13; book v8, O-D: drawn from the printed Q23, a count and then each ID)
+    q23, typed = qblock(23)
+    add('email', "NCERT's problem 1: user names and domains of e-mail IDs (Q23)", q23,
+        [typed, ['2', 'admin', 'meera@cs.org']], "NCERT's programming problem 1, printed as Q23", '14.8')
     # ---------------- 14.9 (O14)
     for lab, key, title, more in (
             ('stats.py', 'stats', 'Maximum, minimum and mean (14.9, `stats.py`)', []),
@@ -169,24 +243,19 @@ def items():
     add('first-half', 'Is the smallest in the first half?', MORE['first-half'], [['8 2 9 7 6 5'], ['8 9 7 2']], 'online', '14.9')
     add('descending', 'Is the tuple in descending order?', MORE['descending'], [['9 7 7 3'], ['9 4 6 1'], ['5']], 'online', '14.9')
     add('all-same', 'Are all the items the same?', MORE['all-same'], [['23 23 23 23'], ['23 23 32']], 'online', '14.9')
-    add('grade', 'A grade from five marks', MORE['grade'], [['78 85 62 90 71'], ['40 35 52 30 28'], ['20 30 25 31 10']],
-        'online', '14.9')
     add('in-range', 'How many items lie in a range?', MORE['in-range'], [['12 7 15 9 15 4 11', '9', '12'], ['1 2', '5', '9']],
         'online', '14.9')
     add('common', 'The items common to two tuples', MORE['common'], [['S M L XL', 'M XL XXL M'], ['S', 'M']], 'online', '14.9')
     add('ncert-2', "NCERT's problem 2: is the name in the tuple?", MORE['ncert-2'],
         [['3', 'Riya', 'Aman', 'Geet', 'Aman'], ['2', 'Riya', 'Aman', 'Ravi']], "NCERT's programming problem 2, our words",
         '14.9')
-    # ---------------- the questions (O16)
-    for lab, title, more in (('Q6', 'Q6: slices, len(), max() and min(), repetition', []),
-                             ('Q7', 'Q7: a tuple of characters', []),
-                             ('Q8', 'Q8: "update" the last mark, with the error', []),
-                             ('Q9', 'Q9: a position with a decimal point', []),
-                             ('Q10', 'Q10: a tuple into a list without methods', []),
-                             ('Q11', 'Q11: total, percentage and highest', []),
-                             ('Q12', 'Q12: descending order, "update" the last item, count', [['5 3 9']]),
-                             ('Q13', 'Q13: positive and negative numbers', [])):
-        add(lab.lower(), title, block(lab), [fence_input(lab)] + more, lab, 'Q')
+    # ---------------- book v8 (plan v6-1, O-E): the short programs of the sections and the questions, under v8's numbers
+    for lab, key in DEMOS:
+        sec = section_of(lab)
+        add(key, f'{lab} ({sec})', block(lab), [fence_input(lab)], f'section {sec}', sec)
+    for n, title, more in QUESTIONS:
+        prog, typed = qblock(n)
+        add(f'q{n}', f'Q{n}: {title}', prog, [typed] + ([more] if more else []), f'Q{n}', 'Q')
     return ITEMS
 
 

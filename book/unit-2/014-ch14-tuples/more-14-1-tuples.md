@@ -2,7 +2,7 @@
 
 *Chapter 14 · section 14.1. Records on three more examples, why each is a tuple, items of every type, and how a tuple differs from a list that holds the same items.*
 
-## Records on more examples
+## Practice: Records on more examples
 
 The book's record was a placed order. Here are three more records of the store's app. Each is a group of values about **one** thing, each field at a fixed position, and none of them should change once it is made.
 
@@ -42,7 +42,7 @@ The book's record was a placed order. Here are three more records of the store's
 
 **Why a tuple:** The width and height of a screen in dots (pixels) are fixed for that phone; their product is the number of dots.
 
-## Items of any type
+## Explained: Items of any type
 
 The items of one tuple may be of different types, even lists, tuples and `None`. An item that is itself a tuple or a list counts as **one** item. **The order matters**: two tuples with the same items in another order are not equal. And `((),)` is not empty: it holds one item, the empty tuple.
 
@@ -57,7 +57,7 @@ The items of one tuple may be of different types, even lists, tuples and `None`.
 | `len(((),))` | `1` |
 | `() == tuple()` | `True` |
 
-## A tuple is not a list with the same items
+## Explained: A tuple is not a list with the same items
 
 A list and a tuple with the same items are **not equal**: `==` compares the type as well. Turn one into the other with `list()` or `tuple()` to compare the items.
 
@@ -73,4 +73,4 @@ A list and a tuple with the same items are **not equal**: `==` compares the type
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -37,7 +37,7 @@ VALUES = [
 ]
 
 PROGRAMS = [
-    ('t = (4, 5)\nu = t\nt = t + (6,)\nprint(t, u, t is u)', ()),
+    ('t = (4, 5, 6)\nx, y, z = t\nt = z, y, x\nprint(t)', ()),
     ('a, b, c = 2, 5, 9\na, b, c = c, a, b\nprint(a, b, c)', ()),
     ('T = (("Asha", 7), ("Ravi", 9))\ntotal = 0\nfor name, n in T:\n    total = total + n\n    print(name[0], total)', ()),
 ]
