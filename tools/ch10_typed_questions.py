@@ -308,7 +308,7 @@ def short_answer():
         ('Which of `break` and `continue` lets the loop go on with its next iteration? What does the other one do?', '`continue`: it skips the rest of the current iteration and the loop goes on. `break` leaves the whole loop at once.', 'E', '10.7'),
         ('What are jump statements? Name two.', 'Statements that send the program to another place: `break` and `continue`.', 'E', '10.7'),
         ('How does Python write a loop that must run at least once?', '`while True:` with the work first and `if condition: break` at the end of the body.', 'M', '10.7'),
-        ('What is a nested loop? How many times does the inner body run for an outer loop of 3 and an inner loop of 4?', 'A loop inside the body of another loop; 3 × 4 = 12 times.', 'E', '10.8'),
+        ('In `for r in range(5):` with `for c in range(2):` inside it, how many times does the inner body run? Which loop finishes first in each round?', '5 × 2 = 10 times; the inner loop makes both its iterations before the outer loop moves on.', 'E', '10.8'),
         ('What do `sep` and `end` do in `print()`?', '`sep` is put between the values (a space unless given); `end` is put after the last value (a new line unless given).', 'E', '10.8'),
         ('What is a keyword argument? Give an example.', 'A value given to a function by its name, after the plain values: `end=""` in `print("*", end="")`.', 'M', '10.8'),
         ('How do you take the digits of a number one by one?', '`d = n % 10` gives the last digit, `n = n // 10` removes it; repeat while `n > 0`.', 'E', '10.9'),

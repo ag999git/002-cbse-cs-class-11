@@ -9,8 +9,8 @@
 3. Why should a loop not test a float with `!=`? *(10.3)*
 4. Write the range for the odd numbers from 1 to 19. *(10.4)*
 5. What is the value of the loop variable after `for k in range(2, 11, 3):`? *(10.5)*
-6. What is the difference between `break` and `continue`? *(10.7)*
-7. What is a nested loop? How many times does the inner body run for an outer loop of 3 and an inner loop of 4? *(10.8)*
+6. Which of `break` and `continue` lets the loop go on with its next iteration? What does the other one do? *(10.7)*
+7. In `for r in range(5):` with `for c in range(2):` inside it, how many times does the inner body run? Which loop finishes first in each round? *(10.8)*
 8. How do you take the digits of a number one by one? *(10.9)*
 
 ## Sheet B: predict the output (2 marks each)

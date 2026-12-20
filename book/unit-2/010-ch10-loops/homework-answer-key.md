@@ -1,6 +1,6 @@
 # Answer key to the homework sheets: Chapter 10
 
-*Chapter 10 · Practice. Every output and count was made by running Python 3.12.7.*
+*Chapter 10 · Practice. Every output and count was made by running Python 3.12.0.*
 
 ## Sheet A
 
@@ -9,8 +9,8 @@
 3. Floats such as 0.1 are not stored exactly, so the value may jump past the number tested and `!=` stays true for ever. Use `<` or count with whole numbers.
 4. `range(1, 20, 2)`.
 5. 8: the last value it was given (2, 5, 8).
-6. `break` leaves the whole loop at once; `continue` ends only the current iteration and the loop goes on.
-7. A loop inside the body of another loop; 3 × 4 = 12 times.
+6. `continue`: it skips the rest of the current iteration and the loop goes on. `break` leaves the whole loop at once.
+7. 5 × 2 = 10 times; the inner loop makes both its iterations before the outer loop moves on.
 8. `d = n % 10` gives the last digit, `n = n // 10` removes it; repeat while `n > 0`.
 
 ## Sheet B

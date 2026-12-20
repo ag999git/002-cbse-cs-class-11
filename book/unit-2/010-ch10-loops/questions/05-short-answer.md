@@ -78,9 +78,9 @@
 
 **Answer.** `while True:` with the work first and `if condition: break` at the end of the body.
 
-**Q20.** What is a nested loop? How many times does the inner body run for an outer loop of 3 and an inner loop of 4? *(E · 10.8)*
+**Q20.** In `for r in range(5):` with `for c in range(2):` inside it, how many times does the inner body run? Which loop finishes first in each round? *(E · 10.8)*
 
-**Answer.** A loop inside the body of another loop; 3 × 4 = 12 times.
+**Answer.** 5 × 2 = 10 times; the inner loop makes both its iterations before the outer loop moves on.
 
 **Q21.** What do `sep` and `end` do in `print()`? *(E · 10.8)*
 
