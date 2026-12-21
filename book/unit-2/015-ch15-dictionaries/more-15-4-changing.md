@@ -1,8 +1,8 @@
 # Online for 15.4: changing a dictionary
 
-*Chapter 15 · section 15.4. Adding and modifying traced line by line, `update()` in three forms, `setdefault()` for groups, the "which one do I need?" chart for removing, `popitem()` in a loop, a third dictionary from two, look up or add, and a drill.*
+*Chapter 15 · section 15.4. Adding and modifying traced line by line, `update()` in three forms, `setdefault()` for groups, the "which one do I need?" chart for removing, `popitem()` in a loop, a third dictionary from two, look up or add, and a drill. To try every method on a dictionary of your choice, open the [Dictionary lab](see-it-mapping-explorer.md).*
 
-## Adding and modifying, line by line
+## Explained: Adding and modifying, line by line
 
 A new key is added at the end; a key that is there keeps its place and gets the new value. `stock["XL"] += 1` means `stock["XL"] = stock["XL"] + 1`: the right side reads a key that is not there, so it stops.
 
@@ -16,7 +16,7 @@ A new key is added at the end; a key that is there keeps its place and gets the 
 
 The cure for the last line: `stock["XL"] = stock.get("XL", 0) + 1`.
 
-## `update()` in three forms
+## Explained: `update()` in three forms
 
 `update()` accepts what `dict()` accepts: another dictionary, a list of pairs, or names with `=`. In every form, a new key is added at the end and a key that is there gets the new value.
 
@@ -38,7 +38,11 @@ The cure for the last line: `stock["XL"] = stock.get("XL", 0) + 1`.
 {'S': 0, 'M': 5, 'L': 3, 'XL': 4, 'XXL': 1}
 ```
 
-## `setdefault()` to start a group
+**What each call gives back.** The book's figure of section 15.4: `update()` changes the dictionary and gives back `None`; `setdefault()` gives back the value (and adds the pair only when the key is missing); `get()` gives back the value and never changes the dictionary.
+
+![What update(), setdefault() and get() give back, and what each does to the dictionary](../../assets/images/ch15/c15-gives-back-v5-2.png){ width="990" }
+
+## Explained: `setdefault()` to start a group
 
 `setdefault(size, [])` gives the list of a size that is there; for a new size it first adds an empty list and gives that. Either way, `append()` adds the item to the right list. (Section 15.9's online programs group the same way with `if size not in by_size`.)
 
@@ -56,13 +60,13 @@ The cure for the last line: `stock["XL"] = stock.get("XL", 0) + 1`.
 {'M': ['Cap'], 'L': ['Jeans'], 'S': ['Cap']}
 ```
 
-## Which one do I need? Removing
+## Explained: Which one do I need? Removing
 
 ![A chart of questions that leads to clear(), popitem(), pop(k, None), pop(k) or del](../../assets/images/ch15/c15-remove-choice.png){ width="600" }
 
 *Answer the questions from the top: the first Yes gives the statement to use.*
 
-## `popitem()` in a loop
+## Sometimes asked: `popitem()` in a loop
 
 Predict the output first. `while prices:` goes on as long as the dictionary is not empty; each `popitem()` removes the pair added last and gives it back, so the pairs come out **newest first**.
 
@@ -86,9 +90,9 @@ Predict the output first. `while prices:` goes on as long as the dictionary is n
 
     The loop stops when `prices` is empty: `{}` counts as `False`.
 
-## A third dictionary from two
+## Sometimes asked: A third dictionary from two
 
-A recent school paper asked for a third dictionary made from two, with the values of the common keys added (the book's Q14 does the same with `get()`).
+A recent school paper asked for a third dictionary made from two, with the values of the common keys added (the book's Q23 does the same with `get()`).
 
 Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -133,7 +137,7 @@ Each program is drawn box by box, with the path of one run in orange, a table of
 
 **Answer.** `total` starts as a copy of `week1` (`dict(week1)` makes a new dictionary, as `copy()` does). For a key already in `total` the two counts are added; a new key is added with its count. `update()` alone would give the socks 2, not 7.
 
-## Look up, or add
+## Explained: Look up, or add
 
 The owner types an item: a known item shows its price; a new one is added with the price she types.
 
@@ -176,9 +180,9 @@ Added: Scarf 349
 5 items
 ```
 
-## Drill: the dictionary after each statement
+## Practice: The dictionary after each statement
 
-Each statement works on the dictionary the one before left. Write `d` after each, then open the answer.
+A drill. Each statement works on the dictionary the one before left. Write `d` after each, then open the answer.
 
 ```python
 d = {"a": 1, "b": 2}
@@ -209,4 +213,4 @@ del d["c"]
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

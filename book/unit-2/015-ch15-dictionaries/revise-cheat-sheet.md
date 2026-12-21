@@ -71,6 +71,7 @@ With `m = {"Ravi": 64, "Asha": 81}`, functions work on the **keys**:
 |---|---|
 | `max(m)` | `'Ravi'` |
 | `sorted(m)` | `['Asha', 'Ravi']` |
+| `tuple(m)` | `('Ravi', 'Asha')` |
 | `max(m.values())` | `81` |
 | `sum(m.values())` | `145` |
 

@@ -101,8 +101,9 @@ MCQ = [
      None, 'With a default, a missing key gives the default.', 'M', '15.4'),
     (f'For `{A}`, `apps.popitem()` gives:', 'apps.popitem()', A, ["`('Notes', 15)`", "`('Maps', 85)`", '`15`', "`'Notes'`"],
      None, 'It removes the pair added last and gives it back as a tuple.', 'M', '15.4'),
-    ('`{}.popitem()` stops with:', '{}.popitem()', '', ['`KeyError`', '`ValueError`', '`IndexError`', '`None`'], None,
-     'An empty dictionary has no pair to remove.', 'M', '15.4'),
+    ('`dict.fromkeys(["S", "M"])` gives:', 'dict.fromkeys(["S", "M"])', '',
+     ["`{'S': None, 'M': None}`", "`{'S': 0, 'M': 0}`", "`['S', 'M']`", '`TypeError`'], None,
+     'Without a value, every key gets `None`.', 'M', '15.2'),
     (f'For `{A}`, what does `apps.clear()` give back?', 'apps.clear()', A, ['`None`', '`{}`', '`0`', '`4`'], None,
      '`clear()` empties the dictionary in place and gives back `None`.', 'M', '15.4'),
     (f'For `{A}`, after `apps.update({{"Maps": 0, "Pay": 30}})`, `len(apps)` is:', 'len(apps)',
@@ -200,18 +201,18 @@ FILL = [
      '`setdefault()`', None, '', 'M', '15.4'),
     (f'For `{A}`, `apps.pop("Maps")` gives ______.', '85', 'apps.pop("Maps")', A, 'E', '15.4'),
     (f'For `{A}`, `type(apps.items())` is ______.', "<class 'dict_items'>", 'type(apps.items())', A, 'M', '15.5'),
-    ('`sorted({"b": 1, "a": 2})` gives ______.', "['a', 'b']", 'sorted({"b": 1, "a": 2})', '', 'E', '15.6'),
+    ('`min({"b": 1, "a": 2})` gives ______.', "'a'", 'min({"b": 1, "a": 2})', '', 'E', '15.6'),
     (f'For `{A}`, `len(apps.keys())` gives ______.', '4', 'len(apps.keys())', A, 'E', '15.5'),
     ('A dictionary is ______ (mutable or immutable).', 'mutable', None, '', 'E', '15.4'),
-    ('`{} == dict()` gives ______.', 'True', '{} == dict()', '', 'E', '15.2'),
+    ('`bool({})` gives ______.', 'False', 'bool({})', '', 'E', '15.2'),
     ('`bool({})` gives ______.', 'False', 'bool({})', '', 'M', '15.2'),
     ('`max({3: "x", 10: "y"})` gives ______.', '10', 'max({3: "x", 10: "y"})', '', 'M', '15.6'),
     ('`"y" in {"x": "y"}` gives ______.', 'False', '"y" in {"x": "y"}', '', 'M', '15.3'),
-    ('`list({"x": "y"}.items())` gives ______.', "[('x', 'y')]", 'list({"x": "y"}.items())', '', 'E', '15.5'),
+    ('`list({"x": "y"}.values())` gives ______.', "['y']", 'list({"x": "y"}.values())', '', 'E', '15.5'),
     ('After `d = {"a": 1}` and `d.update(a=5)`, `d["a"]` is ______.', '5', 'd["a"]', 'd = {"a": 1}\nd.update(a=5)', 'M',
      '15.4'),
     ('`dict([("k", 1), ("k", 2)])` gives ______.', "{'k': 2}", 'dict([("k", 1), ("k", 2)])', '', 'M', '15.2'),
-    ('`{1: "a", True: "b"}` gives ______.', "{1: 'b'}", '{1: "a", True: "b"}', '', 'H', '15.2'),
+    ('`len({"a": 1, "A": 1})` gives ______.', '2', 'len({"a": 1, "A": 1})', '', 'M', '15.2'),
     ('The function that gives a list of the keys in ascending order is ______.', '`sorted()`', None, '', 'E', '15.6'),
     ('`del d` removes the ______ `d` itself, not only its pairs.', 'name', None, '', 'E', '15.4'),
     ('A copy made with `copy()` is called a ______ copy: a list kept as a value is shared.', 'shallow', None, '', 'M', '15.7'),
@@ -250,9 +251,10 @@ TF = [
     ('`update()` gives back the changed dictionary.', False, 'apps.update({}) == apps', A,
      'It changes the dictionary in place and gives back `None`.', 'M', '15.4'),
     ('`pop(k)` gives back the value of the key it removes.', True, 'apps.pop("Maps") == 85', A, '', 'E', '15.4'),
-    ('`popitem()` removes the first pair of a dictionary.', False, 'apps.popitem() == ("Maps", 85)', A,
-     'It removes the pair added **last**.', 'E', '15.4'),
-    ('`d.clear()` deletes the name `d`.', False, None, '', 'It empties the dictionary; `del d` deletes the name.', 'E', '15.4'),
+    ('`popitem()` gives back the pair as a list.', False, 'type(apps.popitem()) == list', A,
+     "It gives a tuple: `('Notes', 15)`.", 'E', '15.4'),
+    ('After `d.clear()`, `len(d)` is 0.', True, '(d.clear(), len(d))[1] == 0', 'd = {"a": 1}',
+     'The name `d` stays, tied to an empty dictionary.', 'E', '15.4'),
     (f'For `{A}`, `len(apps)` is 8, because it counts the keys and the values.', False, 'len(apps) == 8', A,
      '`len()` counts the pairs: 4.', 'E', '15.6'),
     (f'For `{A}`, `max(apps)` is `"Music"`, the largest app.', False, 'max(apps) == "Music"', A,
@@ -272,10 +274,10 @@ TF = [
     ('`{0: 0}` counts as `False` in a condition.', False, 'not {0: 0}', '', 'It has a pair; only `{}` is false.', 'H', '15.2'),
     ('`dict()` with nothing inside the brackets gives an empty dictionary.', True, 'dict() == {}', '', '', 'E', '15.2'),
     ('A list can be a value of a dictionary.', True, '{"a": [1]}["a"] == [1]', '', 'Only keys must be immutable.', 'E', '15.8'),
-    ('`sum({1: 10, 2: 20})` adds the values and gives 30.', False, 'sum({1: 10, 2: 20}) == 30', '',
-     'It adds the keys: 3.', 'H', '15.6'),
-    ('`1` and `1.0` are two different keys.', False, 'len({1: "a", 1.0: "b"}) == 2', '', '`1 == 1.0`: they are one key.',
-     'H', '15.2'),
+    (f'For `{A}`, `sum(apps.values())` is 260.', True, 'sum(apps.values()) == 260', A,
+     '85 + 40 + 120 + 15.', 'M', '15.6'),
+    ('`(1, 2)` and `(2, 1)` are two different keys.', True, 'len({(1, 2): "a", (2, 1): "b"}) == 2', '',
+     'Tuples with the same items in another order are not equal.', 'M', '15.2'),
     ('`"1"` and `1` are two different keys.', True, 'len({"1": "a", 1: "b"}) == 2', '', 'A string is not equal to a number.',
      'M', '15.2'),
     ('A dictionary keeps its pairs in the order they were added.', True, 'list({"z": 1, "a": 2}) == ["z", "a"]', '',
@@ -325,8 +327,8 @@ AR = [
     (f'For `{A}`, `max(apps)` is `"Notes"`.', '`max()` compares the keys of a dictionary.', 'a', '', 'M', '15.6'),
     (f'For `{A}`, `apps.update({{"Pay": 30}})` gives back `None`.', '`update()` changes the dictionary in place.', 'a', '',
      'M', '15.4'),
-    ('`x = del d["a"]` is a `SyntaxError`.', '`del` is a statement, not a function that gives back a value.', 'a', '', 'M',
-     '15.4'),
+    ('`d.get("z", 0)` gives 0 when `"z"` is not a key.', 'The second argument of `get()` is given back for a missing key.',
+     'a', '', 'E', '15.3'),
     ('`d.popitem()` gives back a tuple.', '`popitem()` removes the pair added last.', 'b',
      'Both are true, but the tuple comes from giving back the whole pair, key and value, not from which pair is chosen.',
      'H', '15.4'),
@@ -336,16 +338,16 @@ AR = [
      'Both are true; a dictionary is mutable because pairs can be added, changed and removed.', 'M', '15.4'),
     ('`{"x": 1, "y": 2} == {"y": 2, "x": 1}` is `True`.', '`==` compares the pairs of two dictionaries, not their order.',
      'a', '', 'M', '15.10'),
-    ('`sorted({"b": 1, "a": 2})` gives `{\'a\': 2, \'b\': 1}`.', '`sorted()` always gives a list.', 'd',
-     'It gives `[\'a\', \'b\']`.', 'M', '15.6'),
+    (f'For `{C}`, `list(codes)` gives `[\'DEL\', \'BOM\', \'MAA\']`.',
+     'Going through a dictionary gives its keys in the order they were added.', 'a', '', 'M', '15.5'),
     ('`sum({1: 5, 2: 5})` is 3.', 'Going through a dictionary gives its keys.', 'a', '', 'H', '15.6'),
     ('Deleting keys inside `for k in d:` stops the program.', 'The dictionary changes size during the loop.', 'a', '',
      'M', '15.5'),
     ('`len({"a": (1, 2, 3)})` is 3.', 'A tuple kept as a value counts as one value.', 'd', '`len()` counts the pairs: 1.',
      'M', '15.8'),
     ('A roll number is a better key than a name.', 'Two students may have the same name.', 'a', '', 'E', '15.8'),
-    ('`{1: "a", 1.0: "b"}` has two keys.', '`1 == 1.0` is `True`.', 'd', 'Equal keys are one key: `{1: \'b\'}`.', 'H',
-     '15.2'),
+    ('`{(1, 2): "x"}` is a valid dictionary.', 'A tuple of numbers is immutable.', 'a',
+     'An immutable value can be a key.', 'M', '15.2'),
     ('`d.keys()[0]` stops with a `TypeError`.', 'A view has no positions.', 'a', '', 'M', '15.5'),
 ]
 
@@ -404,9 +406,9 @@ SHORT = [
      'What `keys()`, `values()` and `items()` give: a live look at the dictionary, not a copy. (1) It shows changes made '
      'to the dictionary later. (2) It has no positions: `d.keys()[0]` is a `TypeError`; `list()` makes a list of it.',
      'M', '15.5'),
-    ('Why does `for k in d: del d[k]` stop with an error? Give the cure.',
-     'The loop goes through the dictionary itself, which changes size: `RuntimeError: dictionary changed size during '
-     'iteration`. Cure: `for k in list(d):`, a list of the keys made before the loop (or simply `d.clear()`).', 'M', '15.5'),
+    ('Write the lines that remove every pair with the value 0 from `stock = {"S": 0, "M": 4, "L": 0}`.',
+     '`for k in list(stock):`, then `if stock[k] == 0: del stock[k]`. The loop goes through a list of the keys made '
+     "first, so deleting from `stock` is safe. `stock` becomes `{'M': 4}`.", 'M', '15.5'),
     ('What is the difference between `b = apps` and `c = apps.copy()`?',
      '`b = apps` ties a second name to the same dictionary: a change through `b` shows in `apps`. `c = apps.copy()` makes '
      'a new dictionary with the same pairs: a change to `c` does not change `apps`.', 'E', '15.7'),
@@ -420,9 +422,9 @@ SHORT = [
      '15.2'),
     ('Write `d` after each line: `d = {}`, `d["x"] = 1`, `d["y"] = 2`, `d["x"] = d["x"] + 5`.',
      "`{}`, `{'x': 1}`, `{'x': 1, 'y': 2}`, `{'x': 6, 'y': 2}`.", 'E', '15.4'),
-    ('Give two differences between `d.clear()` and `del d`.',
-     '(1) `clear()` removes all the pairs and keeps the empty dictionary under the name `d`; `del d` removes the name. '
-     '(2) After `clear()`, `print(d)` shows `{}`; after `del d`, it is a `NameError`.', 'E', '15.4'),
+    ('Give two differences between `d.pop(k)` and `d.get(k)`.',
+     '(1) `pop()` removes the pair and gives its value; `get()` only reads the value. (2) For a missing key, `pop(k)` '
+     'stops with a `KeyError`; `get(k)` gives `None`.', 'E', '15.4'),
     ('Why do books call a dictionary "unordered", when Python keeps the pairs in the order they were added?',
      'A dictionary has no positions: no first or second item can be read by number, and it is not a sequence. Since '
      'Python 3.7 it does keep the order of adding, which loops and `print()` show; `==` ignores it.', 'M', '15.10'),
@@ -430,16 +432,15 @@ SHORT = [
      f'`{R}`; `R[2][1]` gives 88: the key 2 gives the tuple, position 1 the marks.', 'E', '15.8'),
     ('What dictionary does counting each vowel of `"education"` with `get()` give, if only vowels are counted?',
      "`{'e': 1, 'u': 1, 'a': 1, 'i': 1, 'o': 1}`: each vowel once, in the order first met.", 'M', '15.9'),
-    ('What error does `{}.popitem()` give, and why?',
-     "`KeyError: 'popitem(): dictionary is empty'`: there is no pair to remove.", 'E', '15.4'),
+    ('What does `d.pop("z", 0)` give when `"z"` is not a key of `d`, and what happens to `d`?',
+     'It gives 0, the default, and `d` does not change: there was no pair to remove.', 'E', '15.4'),
     ('Name two things a list can do that a dictionary cannot, and one thing a dictionary can do that a list cannot.',
      'A list can be read by position and sliced (`L[0]`, `L[1:3]`). A dictionary can go straight to a value by a name '
      '(its key), without a search.', 'M', '15.10'),
     ('What is `len({"a": [1, 2], "b": (3, 4, 5)})`, and why?',
      '2: `len()` counts the pairs; each list or tuple is one value.', 'E', '15.8'),
-    ('How many keys does `{1: "a", True: "b"}` have, and why?',
-     "One: `True == 1`, so they are the same key. The first key written stays, with the last value: `{1: 'b'}`.", 'H',
-     '15.2'),
+    ('How many keys does `{"S": 1, "M": 2, "S": 3}` have, and what is the value of `"S"`?',
+     "Two: a key written twice is one key, and the last value stays: `{'S': 3, 'M': 2}`.", 'M', '15.2'),
     ('Write one statement that gives every key of a dictionary `stock` the value 0.',
      '`stock = dict.fromkeys(stock, 0)` (going through `stock` gives its keys). Or a loop: `for k in stock: stock[k] = 0`.',
      'H', '15.5'),
@@ -452,7 +453,7 @@ def short_answer():
     for e, want, setup in [('apps.get("Clock")', 'None', A), ('list(codes.keys())', "['DEL', 'BOM', 'MAA']", C),
                            ('list(codes.items())[0]', "('DEL', 'Delhi')", C), ('max(apps)', "'Notes'", A),
                            ('max(apps.values())', '120', A), ('dict.fromkeys("SML", 0)', "{'S': 0, 'M': 0, 'L': 0}", ''),
-                           ('R[2][1]', '88', R), ('{1: "a", True: "b"}', "{1: 'b'}", ''),
+                           ('R[2][1]', '88', R), ('{"S": 1, "M": 2, "S": 3}', "{'S': 3, 'M': 2}", ''),
                            ('len({"a": [1, 2], "b": (3, 4, 5)})', '2', ''), ('list(codes.values())[0]', "'Delhi'", C),
                            ('dict.fromkeys(stock, 0)', "{'S': 0, 'M': 0}", 'stock = {"S": 3, "M": 5}')]:
         ok(value(e, setup) == ('value', want), e)
@@ -461,7 +462,9 @@ def short_answer():
     ok(value('d', 'd = {}\nd["x"] = 1\nd["y"] = 2\nd["x"] = d["x"] + 5') == ('value', "{'x': 6, 'y': 2}"))
     src = 'counts = {}\nfor ch in "education":\n    if ch in "aeiou":\n        counts[ch] = counts.get(ch, 0) + 1\nprint(counts)'
     ok(screen(src)[0] == "{'e': 1, 'u': 1, 'a': 1, 'i': 1, 'o': 1}")
-    ok(value('{}.popitem()') == ('error', "KeyError: 'popitem(): dictionary is empty'"))
+    ok(value('(d.pop("z", 0), d)', 'd = {"a": 1}') == ('value', "(0, {'a': 1})"))
+    src = 'stock = {"S": 0, "M": 4, "L": 0}\nfor k in list(stock):\n    if stock[k] == 0:\n        del stock[k]\nprint(stock)'
+    ok(screen(src)[0] == "{'M': 4}")
     src = A + '\nbig = list(apps)[0]\nfor a in apps:\n    if apps[a] > apps[big]:\n        big = a\nprint(big)'
     ok(screen(src)[0] == 'Music')
     ok(screen('d = {"a": 1}\ndel d\nprint(d)')[1].startswith("NameError: name 'd' is not defined"))
@@ -594,13 +597,14 @@ PREDICT = [
      'A new key goes to the end; a changed value keeps its place.'),
     (A + '\nprint(apps.pop("Camera"), len(apps))\nprint(apps.popitem())\nprint(apps)', (), 'M', '15.4',
      '`pop()` gives the value; `popitem()` the pair added last, as a tuple.'),
-    ('d = {"x": 1}\nd.update({"y": 2, "x": 3})\nprint(d)\nprint(d.update({}))', (), 'M', '15.4',
-     '`update()` gives back `None`.'),
+    ('d = {"x": 1}\nd.update({"y": 2, "x": 3})\nprint(d)\nprint(d.get("x") + len(d))', (), 'M', '15.4',
+     '`update()` changes the value of `"x"` and adds `"y"`.'),
     ('d = {}\nfor w in ["red", "blue", "red", "red"]:\n    d[w] = d.get(w, 0) + 1\nprint(d)', (), 'M', '15.9', ''),
     (C + '\nfor code in codes:\n    print(code, end=" ")\nprint()\nfor city in codes.values():\n    print(city[0], end="")',
      (), 'M', '15.5', '`city[0]` is the first letter of each city.'),
     (C + '\nfor code, city in codes.items():\n    print(code + ":" + city)', (), 'E', '15.5', ''),
-    ('d = {1: "a", 2: "b"}\nprint(d.get(1), d.get(3), d.get(3, "-"))', (), 'E', '15.3', ''),
+    ('d = {1: "a", 2: "b"}\nprint(d.get(2, "-"), d.get("2", "-"))', (), 'E', '15.3',
+     'The key `2` is a number; `"2"` is a string, another key.'),
     ('d = {}\nd[1] = "one"\nd["1"] = "string"\nd[1.0] = "float"\nprint(d)\nprint(len(d))', (), 'H', '15.2',
      '`1.0 == 1`: the key 1 gets a new value; `"1"` is another key.'),
     ('print({"a": 1, "b": 2} == {"b": 2, "a": 1})\nprint([1, 2] == [2, 1])\nprint({"a": 1} != {"a": 1.0})', (), 'M', '15.10',
@@ -676,21 +680,20 @@ ERRORS = [
      'An empty dictionary has nothing to remove; test it first.', 'M', '15.4'),
     (A + '\nprint(apps.keys()[0])', A + '\nprint(list(apps.keys())[0])', 'A view has no positions; make a list of it.', 'M',
      '15.5'),
-    ('d = {"a": 1, "b": 0}\nfor k in d:\n    if d[k] == 0:\n        del d[k]\nprint(d)',
-     'd = {"a": 1, "b": 0}\nfor k in list(d):\n    if d[k] == 0:\n        del d[k]\nprint(d)',
-     'The dictionary changes size during the loop; loop over a list of the keys.', 'M', '15.5'),
+    ('d = {"a": 1, "b": 2}\nprint(d.pop())', 'd = {"a": 1, "b": 2}\nprint(d.popitem())',
+     '`pop()` needs a key; `popitem()` removes the pair added last without one.', 'M', '15.4'),
     ('d = {"x": 1}\nd = d.update({"y": 2})\nprint(d["y"])', 'd = {"x": 1}\nd.update({"y": 2})\nprint(d["y"])',
      '`update()` gives back `None`, so `d` was tied to `None`.', 'H', '15.4'),
-    ('d = {"b": 2, "a": 1}\nprint(sort(d))', 'd = {"b": 2, "a": 1}\nprint(sorted(d))', 'There is no function `sort()`.', 'E',
-     '15.6'),
+    ('d = {"a": 1}\nd.update("b", 2)\nprint(d)', 'd = {"a": 1}\nd.update({"b": 2})\nprint(d)',
+     '`update()` takes one dictionary of pairs, not a key and a value.', 'M', '15.4'),
     ('d = {"b": 2, "a": 1}\nd.sort()\nprint(d)', 'd = {"b": 2, "a": 1}\nprint(sorted(d))',
      'A dictionary has no method `sort()`.', 'M', '15.6'),
     ('d = {"a": 1}\nd.append("b", 2)\nprint(d)', 'd = {"a": 1}\nd["b"] = 2\nprint(d)',
      'A dictionary has no `append()`; assign to the new key.', 'E', '15.4'),
-    ('d = {"a": 1}\nx = del d["a"]\nprint(x)', 'd = {"a": 1}\nx = d.pop("a")\nprint(x)',
-     '`del` is a statement and gives back no value; `pop()` does.', 'M', '15.4'),
-    ('d = {"a": 1, "b": 2}\nprint(d[1:2])', 'd = {"a": 1, "b": 2}\nprint(list(d.items())[1:2])',
-     'A dictionary cannot be sliced; a list of its pairs can.', 'H', '15.10'),
+    ('d = {"a": 1}\nx = d.get["a"]\nprint(x)', 'd = {"a": 1}\nx = d.get("a")\nprint(x)',
+     '`get` is a method: it is called with round brackets.', 'E', '15.3'),
+    ('d = {"a": 1, "b": 2}\nprint(d + {"c": 3})', 'd = {"a": 1, "b": 2}\nd.update({"c": 3})\nprint(d)',
+     'Two dictionaries cannot be joined with `+`; `update()` adds the pairs of one to the other.', 'M', '15.10'),
     ('d = dict([("a", 1), ("b")])\nprint(d)', 'd = dict([("a", 1), ("b", 2)])\nprint(d)',
      'Every item given to `dict()` must be a pair; `("b")` is only a string.', 'H', '15.2'),
     ('d = {"a": 1}\nprint(d.get())', 'd = {"a": 1}\nprint(d.get("a"))', '`get()` needs a key.', 'E', '15.3'),
@@ -786,7 +789,7 @@ def index_page(counts):
             ('09-find-the-error.md', 'Find the error'), ('10-write-the-program.md', 'Write the program')]
     t = (f'# Chapter 15: Dictionaries: questions\n\n*Chapter 15 · Questions (online). {sum(counts)} questions with answers, '
          'by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on '
-         '[their own page](../practice-question-flowcharts.md). Every value, output and error message was made by '
+         '[their own page](../practice-flowcharts-of-the-programs.md). Every value, output and error message was made by '
          f'running Python {PYV}.*\n\n| Page | Questions |\n|---|:-:|\n'
          + ''.join(f'| [{title}]({f}) | {c} |\n' for (f, title), c in zip(rows, counts))
          + f'| **All** | **{sum(counts)}** |\n')

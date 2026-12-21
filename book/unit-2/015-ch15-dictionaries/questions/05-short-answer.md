@@ -1,6 +1,6 @@
 # Chapter 15: Dictionaries: Short-answer questions (25)
 
-*Chapter 15 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 15 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Write two ways to make an empty dictionary, and one way to test whether a dictionary `d` is empty. [2] *(E · 15.2)*
 
@@ -42,9 +42,9 @@
 
 **Answer.** What `keys()`, `values()` and `items()` give: a live look at the dictionary, not a copy. (1) It shows changes made to the dictionary later. (2) It has no positions: `d.keys()[0]` is a `TypeError`; `list()` makes a list of it.
 
-**Q11.** Why does `for k in d: del d[k]` stop with an error? Give the cure. [2] *(M · 15.5)*
+**Q11.** Write the lines that remove every pair with the value 0 from `stock = {"S": 0, "M": 4, "L": 0}`. [2] *(M · 15.5)*
 
-**Answer.** The loop goes through the dictionary itself, which changes size: `RuntimeError: dictionary changed size during iteration`. Cure: `for k in list(d):`, a list of the keys made before the loop (or simply `d.clear()`).
+**Answer.** `for k in list(stock):`, then `if stock[k] == 0: del stock[k]`. The loop goes through a list of the keys made first, so deleting from `stock` is safe. `stock` becomes `{'M': 4}`.
 
 **Q12.** What is the difference between `b = apps` and `c = apps.copy()`? [2] *(E · 15.7)*
 
@@ -62,9 +62,9 @@
 
 **Answer.** `{}`, `{'x': 1}`, `{'x': 1, 'y': 2}`, `{'x': 6, 'y': 2}`.
 
-**Q16.** Give two differences between `d.clear()` and `del d`. [2] *(E · 15.4)*
+**Q16.** Give two differences between `d.pop(k)` and `d.get(k)`. [2] *(E · 15.4)*
 
-**Answer.** (1) `clear()` removes all the pairs and keeps the empty dictionary under the name `d`; `del d` removes the name. (2) After `clear()`, `print(d)` shows `{}`; after `del d`, it is a `NameError`.
+**Answer.** (1) `pop()` removes the pair and gives its value; `get()` only reads the value. (2) For a missing key, `pop(k)` stops with a `KeyError`; `get(k)` gives `None`.
 
 **Q17.** Why do books call a dictionary "unordered", when Python keeps the pairs in the order they were added? [2] *(M · 15.10)*
 
@@ -78,9 +78,9 @@
 
 **Answer.** `{'e': 1, 'u': 1, 'a': 1, 'i': 1, 'o': 1}`: each vowel once, in the order first met.
 
-**Q20.** What error does `{}.popitem()` give, and why? [2] *(E · 15.4)*
+**Q20.** What does `d.pop("z", 0)` give when `"z"` is not a key of `d`, and what happens to `d`? [2] *(E · 15.4)*
 
-**Answer.** `KeyError: 'popitem(): dictionary is empty'`: there is no pair to remove.
+**Answer.** It gives 0, the default, and `d` does not change: there was no pair to remove.
 
 **Q21.** Name two things a list can do that a dictionary cannot, and one thing a dictionary can do that a list cannot. [2] *(M · 15.10)*
 
@@ -90,9 +90,9 @@
 
 **Answer.** 2: `len()` counts the pairs; each list or tuple is one value.
 
-**Q23.** How many keys does `{1: "a", True: "b"}` have, and why? [2] *(H · 15.2)*
+**Q23.** How many keys does `{"S": 1, "M": 2, "S": 3}` have, and what is the value of `"S"`? [2] *(M · 15.2)*
 
-**Answer.** One: `True == 1`, so they are the same key. The first key written stays, with the last value: `{1: 'b'}`.
+**Answer.** Two: a key written twice is one key, and the last value stays: `{'S': 3, 'M': 2}`.
 
 **Q24.** Write one statement that gives every key of a dictionary `stock` the value 0. [2] *(H · 15.5)*
 

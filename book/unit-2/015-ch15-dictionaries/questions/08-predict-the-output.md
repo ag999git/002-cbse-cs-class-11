@@ -1,6 +1,6 @@
 # Chapter 15: Dictionaries: Predict the output or the error (35)
 
-*Chapter 15 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 15 · Questions (online). One or two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Write exactly what the screen shows. If the program stops with an error, write the lines printed before it and the last line of the message.
 
@@ -46,17 +46,17 @@ print(apps)
 d = {"x": 1}
 d.update({"y": 2, "x": 3})
 print(d)
-print(d.update({}))
+print(d.get("x") + len(d))
 ```
 
 **Answer.**
 
 ```text
 {'x': 3, 'y': 2}
-None
+5
 ```
 
-*Why:* `update()` gives back `None`.
+*Why:* `update()` changes the value of `"x"` and adds `"y"`.
 
 **Q4.** *(M · 15.9)*
 
@@ -115,15 +115,16 @@ MAA:Chennai
 
 ```python
 d = {1: "a", 2: "b"}
-print(d.get(1), d.get(3), d.get(3, "-"))
+print(d.get(2, "-"), d.get("2", "-"))
 ```
 
 **Answer.**
 
 ```text
-a None -
+b -
 ```
 
+*Why:* The key `2` is a number; `"2"` is a string, another key.
 
 **Q8.** *(H · 15.2)*
 

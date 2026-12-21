@@ -79,7 +79,7 @@ BOXES = [
     ]),
     ('Functions (15.6) and copying (15.7)', [
         ('t', 'With <code>m = {"Ravi": 64, "Asha": 81}</code>, functions work on the <b>keys</b>:'),
-        ('stk', values('m = {"Ravi": 64, "Asha": 81}', ['max(m)', 'sorted(m)', 'max(m.values())', 'sum(m.values())'])),
+        ('stk', values('m = {"Ravi": 64, "Asha": 81}', ['max(m)', 'sorted(m)', 'tuple(m)', 'max(m.values())', 'sum(m.values())'])),
         ('t', '<code>b = a</code>: a second name, the <b>same</b> dictionary. <code>c = a.copy()</code> or '
               '<code>dict(a)</code>: a <b>new</b> dictionary (a list inside is still shared).'),
     ]),

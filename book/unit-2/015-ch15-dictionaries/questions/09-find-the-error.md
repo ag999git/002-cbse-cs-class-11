@@ -1,6 +1,6 @@
 # Chapter 15: Dictionaries: Find the error (20)
 
-*Chapter 15 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 15 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Each program stops with an error. Name the error, say why, and correct the program.
 
@@ -187,32 +187,26 @@ print(list(apps.keys())[0])
 Maps
 ```
 
-**Q9.** *(M · 15.5)*
+**Q9.** *(M · 15.4)*
 
 ```python
-d = {"a": 1, "b": 0}
-for k in d:
-    if d[k] == 0:
-        del d[k]
-print(d)
+d = {"a": 1, "b": 2}
+print(d.pop())
 ```
 
-**Answer.** Python stops with `RuntimeError: dictionary changed size during iteration`. *Why:* The dictionary changes size during the loop; loop over a list of the keys.
+**Answer.** Python stops with `TypeError: pop expected at least 1 argument, got 0`. *Why:* `pop()` needs a key; `popitem()` removes the pair added last without one.
 
 *Corrected:*
 
 ```python
-d = {"a": 1, "b": 0}
-for k in list(d):
-    if d[k] == 0:
-        del d[k]
-print(d)
+d = {"a": 1, "b": 2}
+print(d.popitem())
 ```
 
 *It prints:*
 
 ```text
-{'a': 1}
+('b', 2)
 ```
 
 **Q10.** *(H · 15.4)*
@@ -239,26 +233,28 @@ print(d["y"])
 2
 ```
 
-**Q11.** *(E · 15.6)*
+**Q11.** *(M · 15.4)*
 
 ```python
-d = {"b": 2, "a": 1}
-print(sort(d))
+d = {"a": 1}
+d.update("b", 2)
+print(d)
 ```
 
-**Answer.** Python stops with `NameError: name 'sort' is not defined. Did you mean: 'sorted'?`. *Why:* There is no function `sort()`.
+**Answer.** Python stops with `TypeError: update expected at most 1 argument, got 2`. *Why:* `update()` takes one dictionary of pairs, not a key and a value.
 
 *Corrected:*
 
 ```python
-d = {"b": 2, "a": 1}
-print(sorted(d))
+d = {"a": 1}
+d.update({"b": 2})
+print(d)
 ```
 
 *It prints:*
 
 ```text
-['a', 'b']
+{'a': 1, 'b': 2}
 ```
 
 **Q12.** *(M · 15.6)*
@@ -308,21 +304,21 @@ print(d)
 {'a': 1, 'b': 2}
 ```
 
-**Q14.** *(M · 15.4)*
+**Q14.** *(E · 15.3)*
 
 ```python
 d = {"a": 1}
-x = del d["a"]
+x = d.get["a"]
 print(x)
 ```
 
-**Answer.** Python stops with `SyntaxError: invalid syntax`. *Why:* `del` is a statement and gives back no value; `pop()` does.
+**Answer.** Python stops with `TypeError: 'builtin_function_or_method' object is not subscriptable`. *Why:* `get` is a method: it is called with round brackets.
 
 *Corrected:*
 
 ```python
 d = {"a": 1}
-x = d.pop("a")
+x = d.get("a")
 print(x)
 ```
 
@@ -332,26 +328,27 @@ print(x)
 1
 ```
 
-**Q15.** *(H · 15.10)*
+**Q15.** *(M · 15.10)*
 
 ```python
 d = {"a": 1, "b": 2}
-print(d[1:2])
+print(d + {"c": 3})
 ```
 
-**Answer.** Python stops with `KeyError: slice(1, 2, None)`. *Why:* A dictionary cannot be sliced; a list of its pairs can.
+**Answer.** Python stops with `TypeError: unsupported operand type(s) for +: 'dict' and 'dict'`. *Why:* Two dictionaries cannot be joined with `+`; `update()` adds the pairs of one to the other.
 
 *Corrected:*
 
 ```python
 d = {"a": 1, "b": 2}
-print(list(d.items())[1:2])
+d.update({"c": 3})
+print(d)
 ```
 
 *It prints:*
 
 ```text
-[('b', 2)]
+{'a': 1, 'b': 2, 'c': 3}
 ```
 
 **Q16.** *(H · 15.2)*

@@ -1,6 +1,6 @@
 # Chapter 15: Dictionaries: Fill in the blanks (30)
 
-*Chapter 15 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 15 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** `{"a": 1}` has ______ item. *(E · 15.1)*
 
@@ -50,9 +50,9 @@
 
 **Answer.** `<class 'dict_items'>`
 
-**Q13.** `sorted({"b": 1, "a": 2})` gives ______. *(E · 15.6)*
+**Q13.** `min({"b": 1, "a": 2})` gives ______. *(E · 15.6)*
 
-**Answer.** `['a', 'b']`
+**Answer.** `'a'`
 
 **Q14.** For `apps = {"Maps": 85, "Camera": 40, "Music": 120, "Notes": 15}`, `len(apps.keys())` gives ______. *(E · 15.5)*
 
@@ -62,9 +62,9 @@
 
 **Answer.** mutable
 
-**Q16.** `{} == dict()` gives ______. *(E · 15.2)*
+**Q16.** `bool({})` gives ______. *(E · 15.2)*
 
-**Answer.** `True`
+**Answer.** `False`
 
 **Q17.** `bool({})` gives ______. *(M · 15.2)*
 
@@ -78,9 +78,9 @@
 
 **Answer.** `False`
 
-**Q20.** `list({"x": "y"}.items())` gives ______. *(E · 15.5)*
+**Q20.** `list({"x": "y"}.values())` gives ______. *(E · 15.5)*
 
-**Answer.** `[('x', 'y')]`
+**Answer.** `['y']`
 
 **Q21.** After `d = {"a": 1}` and `d.update(a=5)`, `d["a"]` is ______. *(M · 15.4)*
 
@@ -90,9 +90,9 @@
 
 **Answer.** `{'k': 2}`
 
-**Q23.** `{1: "a", True: "b"}` gives ______. *(H · 15.2)*
+**Q23.** `len({"a": 1, "A": 1})` gives ______. *(M · 15.2)*
 
-**Answer.** `{1: 'b'}`
+**Answer.** `2`
 
 **Q24.** The function that gives a list of the keys in ascending order is ______. *(E · 15.6)*
 

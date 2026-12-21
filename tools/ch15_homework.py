@@ -23,10 +23,10 @@ SHORT = [
      'to 500. Why do both use the same form?',
      '`fees["Yoga"] = 700` and `fees["Art"] = 500`. Assignment to `d[key]` adds the pair when the key is new and '
      'replaces the value when the key is already there.', '15.4'),
-    ('Differentiate between `del d[k]` and `d.pop(k)`.',
-     'Both remove the pair with key `k` (and both give `KeyError` if it is missing). `del` is a statement and gives '
-     'back nothing; `pop()` gives back the value that was removed, and `pop(k, default)` gives the default instead of '
-     'an error.', '15.4'),
+    ('Differentiate between `d.keys()` and `list(d.keys())`.',
+     '`d.keys()` is a view: a live look at the keys that shows later changes to `d` and has no positions. '
+     '`list(d.keys())` is a new list of the keys as they are now: it has positions (`[0]`) and does not change '
+     'when `d` changes.', '15.5'),
     ('What does `for x in d:` give in `x`, one turn at a time? How do you get the keys and the values together?',
      'The keys, in the order they were added. `for k, v in d.items():` gives each key with its value.', '15.5'),
     ('What do `len()`, `max()` and `sorted()` work on when given a dictionary?',
@@ -40,7 +40,7 @@ F = 'f = {"Gym": 900, "Music": 600, "Art": 450, "Yoga": 700}'
 VALUES = [
     ('f["Music"]', F), ('f.get("Dance", 0)', F), ('len(f)', F), ('list(f)[-1]', F), ('"Art" in f', F),
     ('600 in f', F), ('max(f)', F), ('sorted(f.values())[0]', F), ('f.pop("Gym") + len(f)', F),
-    ('{1: "a", 1.0: "b"}', ''), ('dict([("x", 2), ("y", 3)])["y"]', ''), ('{"a": 1} == {"a": 1.0}', ''),
+    ('{"1": "a", 1: "b"}', ''), ('dict([("x", 2), ("y", 3)])["y"]', ''), ('{"a": 1} == {"a": 1.0}', ''),
 ]
 
 PROGRAMS = [

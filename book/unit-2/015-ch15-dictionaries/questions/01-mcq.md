@@ -1,6 +1,6 @@
 # Chapter 15: Dictionaries: Multiple-choice questions (48)
 
-*Chapter 15 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 15 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Which of these makes an empty dictionary? (a) `""` (b) `[]` (c) `()` (d) `{}` *(E · 15.2)*
 
@@ -86,9 +86,9 @@
 
 **Answer.** (b) `('Notes', 15)`. *Why:* It removes the pair added last and gives it back as a tuple.
 
-**Q22.** `{}.popitem()` stops with: (a) `IndexError` (b) `None` (c) `KeyError` (d) `ValueError` *(M · 15.4)*
+**Q22.** `dict.fromkeys(["S", "M"])` gives: (a) `['S', 'M']` (b) `TypeError` (c) `{'S': None, 'M': None}` (d) `{'S': 0, 'M': 0}` *(M · 15.2)*
 
-**Answer.** (c) `KeyError`. *Why:* An empty dictionary has no pair to remove.
+**Answer.** (c) `{'S': None, 'M': None}`. *Why:* Without a value, every key gets `None`.
 
 **Q23.** For `apps = {"Maps": 85, "Camera": 40, "Music": 120, "Notes": 15}`, what does `apps.clear()` give back? (a) `{}` (b) `0` (c) `4` (d) `None` *(M · 15.4)*
 

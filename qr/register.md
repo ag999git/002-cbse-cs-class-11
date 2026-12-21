@@ -225,17 +225,17 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1412 | Practice | Program flowcharts | Questions | **Flowcharts of the programs, online.** | unit-2/014-ch14-tuples/practice-flowcharts-of-the-programs.md |
 | 1413 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/014-ch14-tuples/practise-and-revise.md |
 | 1501 | Index | All online pages | Start | **Some values are found by a name, not by a position.** | unit-2/015-ch15-dictionaries/index.md |
-| 1502 | Online | More on 15.1 | 15.1 | **A dictionary is a mapping.** | unit-2/015-ch15-dictionaries/more-15-1-why-a-dictionary.md |
-| 1503 | Online | More on 15.2 | 15.2 | **Five ways to make a dictionary.** | unit-2/015-ch15-dictionaries/more-15-2-creating.md |
-| 1504 | Online | More on 15.3 | 15.3 | **`in` looks at the keys only.** | unit-2/015-ch15-dictionaries/more-15-3-reading.md |
-| 1505 | Online | More on 15.4 | 15.4 | **One statement, two jobs.** | unit-2/015-ch15-dictionaries/more-15-4-changing.md |
-| 1506 | Online | More on 15.5 | 15.5 | **Three loops.** | unit-2/015-ch15-dictionaries/more-15-5-traversing.md |
-| 1507 | Online | More on 15.6 | 15.6 | `sorted()` always gives back a **list** | unit-2/015-ch15-dictionaries/more-15-6-functions.md |
-| 1508 | Online | More on 15.7 | 15.7 | **Two names, or a copy.** | unit-2/015-ch15-dictionaries/more-15-7-copying.md |
-| 1509 | Online | More on 15.8 | 15.8 | **A record as the value.** | unit-2/015-ch15-dictionaries/more-15-8-records.md |
-| 1510 | Online | More on 15.9 | 15.9 | Lines 3 to 5 count each size | unit-2/015-ch15-dictionaries/more-15-9-programs.md |
-| 1511 | Online | More on 15.10 | 15.10 | **Other languages.** | unit-2/015-ch15-dictionaries/more-15-10-dictionary-or-list.md |
-| 1512 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/015-ch15-dictionaries/practice-question-flowcharts.md |
+| 1502 | Online | More on 15.1 | 15.1 | **Online for 15.1.** | unit-2/015-ch15-dictionaries/more-15-1-why-a-dictionary.md |
+| 1503 | Online | More on 15.2 | 15.2 | **Online for 15.2.** | unit-2/015-ch15-dictionaries/more-15-2-creating.md |
+| 1504 | Online | More on 15.3 | 15.3 | **Online for 15.3.** | unit-2/015-ch15-dictionaries/more-15-3-reading.md |
+| 1505 | Online | More on 15.4 | 15.4 | **Online for 15.4.** | unit-2/015-ch15-dictionaries/more-15-4-changing.md |
+| 1506 | Online | More on 15.5 | 15.5 | **Online for 15.5.** | unit-2/015-ch15-dictionaries/more-15-5-traversing.md |
+| 1507 | Online | More on 15.6 | 15.6 | **Online for 15.6.** | unit-2/015-ch15-dictionaries/more-15-6-functions.md |
+| 1508 | Online | More on 15.7 | 15.7 | **Online for 15.7.** | unit-2/015-ch15-dictionaries/more-15-7-copying.md |
+| 1509 | Online | More on 15.8 | 15.8 | **Online for 15.8.** | unit-2/015-ch15-dictionaries/more-15-8-records.md |
+| 1510 | Online | More on 15.9 | 15.9 | **Online for 15.9.** | unit-2/015-ch15-dictionaries/more-15-9-programs.md |
+| 1511 | Online | More on 15.10 | 15.10 | **Online for 15.10.** | unit-2/015-ch15-dictionaries/more-15-10-dictionary-or-list.md |
+| 1512 | Practice | Program flowcharts | Questions | These questions are for **learning** | unit-2/015-ch15-dictionaries/practice-flowcharts-of-the-programs.md |
 | 1513 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/015-ch15-dictionaries/practise-and-revise.md |
 | 1601 | Index | All online pages | Start | **Python comes with thousands of ready-made functions | unit-2/016-ch16-python-modules/index.md |
 | 1602 | Online | More on 16.1 | 16.1 | **Functions that are always there, and functions that are not.** | unit-2/016-ch16-python-modules/more-16-1-why-modules.md |

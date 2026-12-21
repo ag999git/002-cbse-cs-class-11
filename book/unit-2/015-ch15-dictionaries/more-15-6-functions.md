@@ -2,7 +2,7 @@
 
 *Chapter 15 · section 15.6. The functions on the keys and on the values of more dictionaries, what `sum()` of a dictionary adds, sorting the keys by their values, and the flowcharts of the dearest item and the highest two marks.*
 
-## Keys or values?
+## Explained: Keys or values?
 
 On a dictionary, `max()`, `min()` and `sorted()` work on the **keys**: here the names, in alphabetical order. On `marks.values()` they work on the marks.
 
@@ -22,7 +22,7 @@ marks = {"Aman": 82, "Geet": 74, "Riya": 91, "Kabir": 88}
 | `sorted(marks.values())` | `[74, 82, 88, 91]` |
 | `sum(marks.values()) / len(marks)` | `83.75` |
 
-## `sum()` of a dictionary adds its keys
+## Explained: `sum()` of a dictionary adds its keys
 
 `sum()` goes through a dictionary as a loop does, so it adds the **keys**: 1 + 2 + 3 = 6. String keys cannot be added to the starting 0. To add the values, write `sum(d.values())`. The same rule makes `max()` compare the keys: as strings, small letters come after capitals (`"a"` after `"B"`), and `"2"` after `"10"`, because the first characters decide (Chapter 12).
 
@@ -35,7 +35,7 @@ marks = {"Aman": 82, "Geet": 74, "Riya": 91, "Kabir": 88}
 | `max({2: "x", 10: "y"})` | `10` |
 | `max({"2": "x", "10": "y"})` | `'2'` |
 
-## The names in the order of their marks
+## Practice: The names in the order of their marks
 
 `sorted(marks)` sorts the names. To sort by the marks, make a list of (marks, name) tuples, with the marks **first**: tuples compare item by item (Chapter 14), so the list is sorted by the marks.
 
@@ -60,9 +60,9 @@ Aman 82
 Geet 74
 ```
 
-## The flowcharts of this section's programs
+## Explained: The flowcharts of this section's programs
 
-`max(prices.values())` gives the highest price but not its item: a loop finds the key. NCERT's exercise asks for the highest **two** values in one loop.
+`max(prices.values())` gives the highest price but not its item: a loop finds the key. NCERT's exercise asks for the highest **two** values in one loop; the book's **Q20** answers it with `sorted()`.
 
 Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -86,7 +86,7 @@ Each program is drawn box by box, with the path of one run in orange, a table of
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | prices = {"T-shirt": 499, "Jeans": 1299,           "Cap": 299, "Socks": 149} dear = list(prices)[0] | 1: `prices = {"T-shirt": 499, "Jeans": 1299,`; 3: `dear = list(prices)[0]` |
+| 2 | prices = {"T-shirt": 499, "Jeans": 1299, "Cap": 299, "Socks": 149} dear = list(prices)[0] | 1–2: `prices = {"T-shirt": 499, "Jeans": 1299, "Cap": 299, "Socks": 149}`; 3: `dear = list(prices)[0]` |
 | 3 | Take the keys of prices | 4: `for item in prices:` |
 | 4 | A key left? | 4: `for item in prices:` |
 | 5 | item = the next key | 4: `for item in prices:` |
@@ -104,11 +104,11 @@ Jeans 1299
 
 **Answer.** `dear` starts at the first key; the decision keeps a key whose price is higher than the price of `dear`.
 
-### The two highest marks (NCERT exercise 3) {#highest-two}
+### The two highest marks in one loop (NCERT's exercise; Q20 with `sorted()`) {#highest-two}
 
 *A program for this page.* The marks of four students are `{"Aman": 82, "Geet": 74, "Riya": 91, "Kabir": 88}`. Print the names and marks of the two students with the highest marks, with one loop.
 
-![Flowchart of The two highest marks (NCERT exercise 3): its path in orange](../../assets/images/ch15/c15-web-highest-two-path.png){ width="480" }
+![Flowchart of The two highest marks in one loop (NCERT's exercise; Q20 with sorted()): its path in orange](../../assets/images/ch15/c15-web-highest-two-path.png){ width="480" }
 
 *The orange path is the run of the program (it reads nothing).*
 
@@ -153,4 +153,4 @@ Kabir 88
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

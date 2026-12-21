@@ -26,9 +26,14 @@ online pages").
   bridge-to-class-xii.md               O18 a stack from a dictionary
   index.md                             O1  every page in three groups, NCERT's order, the price-screen picture (QR 1501)
   practise-and-revise.md               O25 the end page (QR 1513)
+Book v7 (21 Dec 2026, online plan ch15-online-plan-v6-1.md): O-A every section page's headings begin with the label
+of its "Online for 15.x" paragraph, in the printed order, checked by promises(); O-B W2 in colour on the 15.8 page, W1,
+W3, W4 as the printed line drawings (tools/ch15_v7_figures.py); O-C the 15.9 page with all five programs and NCERT's
+SMIS; O-D the items v6 prints taken out or pointed to; O-I revise-exam-bytes.md, the 22 Exam Bytes.
 Every value, output and message is made by a fresh Python 3.12 (ch15_common.evals, screen, message_of, run).
 Run from the repository root:  python tools/ch15_pages.py"""
 import json
+import re
 import sys
 import timeit
 from pathlib import Path
@@ -125,14 +130,15 @@ PROBLEMS = {
                '(name, marks) as the value). Display the names of the students with marks above 75.',
     'mode': 'The sizes of the T-shirts sold today are `["M", "L", "M", "S", "M", "XL", "L", "M"]`. Find the size sold '
             'most often.',
-    'words': 'Read a number and print it in words, digit by digit: 876 is "Eight Seven Six".',
+    'words': 'Read a number and print it in words, digit by digit: 876 is "Eight Seven Six" (Program 5).',
+    'smis': 'NCERT\'s student-management case study, without functions: read the roll number, name and percentage of n '
+            'students into a dictionary (the roll number as the key, the record (name, percentage) as the value); then '
+            'read a roll number and show that student\'s record, or say there is none; then show the topper.',
     'votes': 'The votes for the class representative are typed on one line, one name (here a letter) for each vote. '
              'Count the votes of each candidate, and print the counts and the name of the candidate elected.',
     'group': 'The items sold are the list of (item, size) pairs `[("Cap", "M"), ("Jeans", "L"), ("Cap", "S"), '
              '("T-shirt", "M")]`. Make a dictionary with each size as a key and the list of the items sold in that size '
              'as its value.',
-    'phone': 'A phone book keeps each friend\'s number under the friend\'s name. Read a name: if the friend is there, '
-             'print the number; otherwise read the new number and add the friend. Print how many friends there are.',
     'two-lists': 'The items are the list `["T-shirt", "Jeans", "Cap"]` and their prices the list `[499, 1299, 299]`, in '
                  'the same order. Make a dictionary of the prices from the two lists.',
 }
@@ -159,24 +165,29 @@ ANSWERS = {
     'mode': 'The first loop counts each size, as Program 1 counts characters; the second keeps the key with the largest '
             'count so far.',
     'words': 'Each digit of the typed string is a key of `names`: the key is the string `"8"`, not the number 8, which is '
-             'why `input()` is not turned into an `int`. `strip()` removes the space after the last word.',
+             'why `input()` is not turned into an `int`. *In NCERT:* the same program (Program 10-8) is written as a '
+             'function of its own, `convert(num)` (Class XII).',
     'votes': 'The counting is Program 1\'s; the second loop finds the key with the largest count, starting from the first '
              'vote. With a tie, the candidate who comes first in `count` is elected.',
     'group': 'A size seen for the first time gets an empty list; then the item is appended to the list of its size. Each '
              'value is a list that grows.',
-    'phone': '`in` decides between reading and adding; a new friend is added with `book[name] = number`.',
+    'smis': 'Each record is a tuple (name, percentage) under its roll number, as in section 15.8. `in` decides whether '
+            'the roll number is a key before it is read. `top` starts as `None`, meaning "none yet"; the loop keeps the '
+            'roll number whose percentage is the highest so far. NCERT writes the same steps as functions of its own '
+            '(Class XII).',
     'two-lists': 'Position `i` of one list gives the key, and the same position of the other list gives the value.',
 }
 
 
-def flows(keys, intro, heading="## The flowcharts of this section's programs"):
+def flows(keys, intro, heading="## Explained: The flowcharts of this section's programs"):
     items = F.items()
     t = heading + '\n\n' + intro + (
         'Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the '
         'screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.\n\n')
     for k in keys:
         it = items[k]
-        lab = f'In the book: {it.where}' if it.where.startswith('section') else 'A program for this page'
+        lab = (f'In the book: {it.where}' if it.where.startswith('section') else it.where[0].upper() + it.where[1:]
+               if it.where.startswith("NCERT") else 'A program for this page')
         t += render(it, lab, PROBLEMS[k], it.hint or ANSWERS.get(k, ''), level='###')
     return t
 
@@ -194,7 +205,7 @@ def page_151():
     t += ('*The book\'s Figure in colour. On the left, the positions 0 to 4 are only the order of the boxes; on the right, '
           'each key has one arrow, two keys may share a value (299), and `"Hat"` has no arrow, so `prices["Hat"]` is a '
           '`KeyError`.*\n\n')
-    t += ('## A list against a dictionary, on three more examples\n\nIn each example the same facts are kept twice: as a '
+    t += ('## Practice: A list against a dictionary, on three more examples\n\nIn each example the same facts are kept twice: as a '
           'list, read by **position**, and as a dictionary, read by **key**. Look at which question each one answers '
           'easily.\n\n')
     ex = [('Size names', 'names_list = ["Small", "Medium", "Large"]\nnames = {"S": "Small", "M": "Medium", "L": "Large"}',
@@ -233,7 +244,7 @@ def page_151():
     def ns(x):
         v = x * 1e9
         return f'{v:,.0f} ns' if v < 10000 else f'{v / 1000:,.0f} µs'
-    t += ('## Lookup times, measured\n\nThe book says that a lookup takes about the same time in a dictionary of four '
+    t += ('## Beyond the syllabus: Lookup times, measured\n\nThe book says that a lookup takes about the same time in a dictionary of four '
           'pairs as in one of a million. Here it is measured. For each size n, a list of n strings `"0"`, `"1"`, … and a '
           'dictionary with the same strings as keys were made, and Python\'s `timeit` timed the question "is the **last** '
           'string there?" (`k in L` and `k in D`) many times; the table gives the time of one question. '
@@ -256,7 +267,7 @@ def page_152():
                         'dict(S=1, M=2)', 'dict({"S": 1})', 'dict(["ab", "cd"])', 'dict.fromkeys("SML", 0)',
                         'dict.fromkeys(["S", "M"])', 'dict.fromkeys(range(3), "")'])
     ok(rs[7][1] == "{'a': 'b', 'c': 'd'}" and rs[8][1] == "{'S': 0, 'M': 0, 'L': 0}" and rs[10][1] == "{0: '', 1: '', 2: ''}")
-    t += ('## Every way to make a dictionary\n\n`dict()` takes a list (or tuple) of **pairs**: anything of exactly two '
+    t += ('## Explained: Every way to make a dictionary\n\n`dict()` takes a list (or tuple) of **pairs**: anything of exactly two '
           'items is a pair, so even the two-character string `"ab"` gives the key `"a"` and the value `"b"`. '
           '`fromkeys()` takes anything that can be gone through item by item: a string gives one key per character, '
           '`range(3)` the keys 0, 1, 2.\n\n' + tb)
@@ -265,30 +276,31 @@ def page_152():
     ok(ms[0].startswith('TypeError: cannot convert dictionary update sequence element #0'))
     ok(ms[1] == 'ValueError: dictionary update sequence element #0 has length 3; 2 is required')
     ok(ms[5].startswith('SyntaxError'))
-    t += ('## What `dict()` refuses\n\nEach item given to `dict()` must be a pair. A number is not a pair; a tuple of three '
+    t += ('## Explained: What `dict()` refuses\n\nEach item given to `dict()` must be a pair. A number is not a pair; a tuple of three '
           'is one item too many. `dict()` takes at most **one** thing to go through, and the names written with `=` must '
           'be valid names, so `1=2` is refused before the program runs.\n\n' + tb)
     tb, rs = table('', ['{1: "a", 1.0: "b"}', '{1.0: "a", 1: "b"}', '{1: "a", True: "b"}', '{0: "x", False: "y"}',
                         'len({1: "a", 1.0: "b", True: "c"})', '{"1": "a", 1: "b"}', '1 == 1.0 == True', '"1" == 1'])
     ok(rs[0][1] == "{1: 'b'}" and rs[1][1] == "{1.0: 'b'}" and rs[2][1] == "{1: 'b'}" and rs[4][1] == '1')
     ok(rs[5][1] == "{'1': 'a', 1: 'b'}" and rs[6][1] == 'True')
-    t += ('## Equal keys are one key\n\nTwo keys are the **same key** when they are equal with `==`. `1`, `1.0` and '
+    t += ('## Sometimes asked: Equal keys are one key\n\nTwo keys are the **same key** when they are equal with `==`. `1`, `1.0` and '
           '`True` are equal (`True` counts as 1), so a dictionary keeps only **one** of them: the key **written first** '
           'stays, with the value **written last**. `"1"` is a string, not equal to the number 1, so it is another key.\n\n'
           + tb)
-    src = 'd = {}\nd[1] = "one"\nd["1"] = "string one"\nd[1.0] = "one point zero"\nprint(d)\nprint(len(d))\n'
+    # book v6 prints the school paper's question (1, "1" and 1.0) as Q10 (O-D): another one here, with 0
+    src = 'd = {0: "zero"}\nd[False] = "no"\nd[0.0] = "nothing"\nd["0"] = "text"\nprint(d)\nprint(len(d))\n'
     out = run(src)
-    ok(out == "{1: 'one point zero', '1': 'string one'}\n2\n")
-    t += ('**A question from a recent school paper, rewritten.** Predict the output, and justify it.\n\n'
-          + code(numbered(src), 'text') + '\n' + answer_box(
-              code(out, 'text') + '\nLine 2 adds the key 1. Line 3 adds a **new** key, the string `"1"`. Line 4: `1.0 == '
-              '1`, so `1.0` is the key 1 already there; its value changes, and the key stays as it was first written, '
-              '`1`. Two keys remain.'))
+    ok(out == "{0: 'nothing', '0': 'text'}\n2\n")
+    t += ('The book\'s **Q10** asks this about `1`, `"1"` and `1.0`. **Try the same with 0.** Predict the output, and '
+          'justify it.\n\n' + code(numbered(src), 'text') + '\n' + answer_box(
+              code(out, 'text') + '\n`False == 0` and `0.0 == 0`, so lines 2 and 3 change the value of the key 0 already '
+              'there, and the key stays as it was first written, `0`. Line 4 adds a **new** key, the string `"0"`. Two '
+              'keys remain.'))
     tb, rs = table('cart = {}\nfull = {"Cap": 1}', ['bool(cart)', 'bool(full)', 'not cart', 'len(cart) == 0', 'cart == {}',
                                                      'cart == dict()', 'bool({"Cap": 0})', 'bool({0: 0})'])
     ok(rs[0][1] == 'False' and rs[2][1] == 'True' and rs[6][1] == 'True' and rs[7][1] == 'True')
     src = 'cart = {}\nif not cart:\n    print("Your cart is empty")\ncart["Cap"] = 1\nif cart:\n    print(len(cart), "item in the cart")\n'
-    t += ('## Is the dictionary empty?\n\nAn empty dictionary counts as `False` in a condition, and every other dictionary '
+    t += ('## Explained: Is the dictionary empty?\n\nAn empty dictionary counts as `False` in a condition, and every other dictionary '
           'as `True`, even one whose only value is 0: it has a pair (truth values, Chapter 9). Three tests say the same: '
           '`not d`, `len(d) == 0` and `d == {}`.\n\n' + tb + prog(src))
     tb, rs = table('order = {"id": 1042, "sizes": ("S", "M"), "price": 499.0, "gift": None, "paid": True,\n'
@@ -296,7 +308,7 @@ def page_152():
                    ['len(order)', 'type(order["price"])', 'order["sizes"][1]', 'order["items"][-1]', 'order["stock"]["S"]',
                     'order["gift"] is None', 'type(order["stock"])'])
     ok(rs[0][1] == '7' and rs[4][1] == '3' and rs[6][1] == "<class 'dict'>")
-    t += ('## Values of every type\n\nOnly keys have rules; a value may be a number, a string, `None`, a truth value, a '
+    t += ('## Explained: Values of every type\n\nOnly keys have rules; a value may be a number, a string, `None`, a truth value, a '
           'tuple, a list or another dictionary. A value that is a collection is read in two steps: first the key, then '
           'the position (or the key) inside the value.\n\n' + tb)
     write('more-15-2-creating.md', t)
@@ -311,7 +323,7 @@ def page_153():
     tb, rs = table(stock, ['stock["S"]', 'stock["XL"]', 'stock.get("M")', 'stock.get("XL")', 'stock.get("XL", 0)',
                            '"XL" in stock', '0 in stock', '0 in stock.values()', '"M" not in stock', 'stock.get("S", 0) + 1'])
     ok(rs[1] == ('error', "KeyError: 'XL'") and rs[3][1] == 'None' and rs[6][1] == 'False' and rs[7][1] == 'True')
-    t += '## Three ways to read, on the stock of each size\n\n' + code(stock) + '\n' + tb
+    t += '## Practice: Three ways to read, on the stock of each size\n\n' + code(stock) + '\n' + tb
     tb, rows, err = state_table(stock + '\nx = stock.get("XL")\ny = stock.get("XL", 0)\nn = len(stock)', ['x', 'y', 'n'])
     ok(rows[-1][1] == ['None', '0', '3'])
     t += ('`get()` only reads: after both calls the dictionary still has three pairs.\n\n' + tb)
@@ -319,7 +331,7 @@ def page_153():
            'if size in stock:\n    print(size, "is a size we sell")\n')
     out = run(src)
     ok(out == 'M not in stock\nM is a size we sell\n')
-    t += ('## A value 0 is a value\n\n`stock.get("M")` gives 0: the key is there, with the value 0. In a condition 0 '
+    t += ('## Explained: A value 0 is a value\n\n`stock.get("M")` gives 0: the key is there, with the value 0. In a condition 0 '
           'counts as `False`, so `if stock.get(size):` cannot tell "no stock" from "no such size". `in` asks only about '
           'the key.\n\n' + prog(src))
     sit = [('A customer types an item name; it may be one the store does not sell', '`get(item)` or `in` first'),
@@ -332,7 +344,7 @@ def page_153():
            ('Read the stock of a size, where a missing size means 0 in stock', '`get(size, 0)`'),
            ('Check a user name before reading its PIN', '`if user in users:`'),
            ('Read one field of a record kept under a roll number that exists', '`d[roll][0]`')]
-    t += ('## Which to use? Ten situations\n\n| Situation | Use |\n|---|---|\n' + ''.join(f'| {a} | {b} |\n' for a, b in sit)
+    t += ('## Practice: Which to use? Ten situations\n\n| Situation | Use |\n|---|---|\n' + ''.join(f'| {a} | {b} |\n' for a, b in sit)
           + '\n')
     tb, rs = table(PRICES, ['prices["Cap"]', "prices['Cap']", 'prices["cap"]', 'prices["Cap "]', 'prices["CAP"]',
                             '"cap".capitalize()', 'prices["cap".capitalize()]', '"t-shirt".title()',
@@ -341,7 +353,7 @@ def page_153():
     ok(rs[7][1] == "'T-Shirt'" and rs[8][1] == "'T-shirt'")
     m = message_of(PRICES + '\nprint(prices[Socks])\n')
     ok(m == "NameError: name 'Socks' is not defined")
-    t += ('## A key must match exactly\n\nSingle and double quotes make the same string. But a capital letter, a space, or '
+    t += ('## Explained: A key must match exactly\n\nSingle and double quotes make the same string. But a capital letter, a space, or '
           'missing quotes give another key, or no key at all: without quotes, `prices[Socks]` looks for a **name** `Socks` and '
           f'stops with `{m}`. To read an item a customer types, tidy the string first (Chapter 12): `strip()` removes '
           'the spaces and `capitalize()` makes the first letter a capital. Watch `title()`: it capitalises after the '
@@ -358,11 +370,12 @@ def page_154():
     t = head('Online for 15.4: changing a dictionary', 'section 15.4',
              'Adding and modifying traced line by line, `update()` in three forms, `setdefault()` for groups, the "which '
              'one do I need?" chart for removing, `popitem()` in a loop, a third dictionary from two, look up or add, and '
-             'a drill.')
+             'a drill. To try every method on a dictionary of your choice, open the [Dictionary lab]'
+             '(see-it-mapping-explorer.md).')
     src = 'stock = {"S": 12, "M": 0}\nstock["L"] = 5\nstock["M"] = 8\nstock["S"] = stock["S"] - 2\nstock["XL"] += 1'
     tb, rows, err = state_table(src, ['stock'])
     ok(rows[-1][1][0] == "{'S': 10, 'M': 8, 'L': 5}" and err == "KeyError: 'XL'")
-    t += ('## Adding and modifying, line by line\n\nA new key is added at the end; a key that is there keeps its place and '
+    t += ('## Explained: Adding and modifying, line by line\n\nA new key is added at the end; a key that is there keeps its place and '
           'gets the new value. `stock["XL"] += 1` means `stock["XL"] = stock["XL"] + 1`: the right side reads a key that '
           'is not there, so it stops.\n\n' + tb +
           'The cure for the last line: `stock["XL"] = stock.get("XL", 0) + 1`.\n\n')
@@ -370,40 +383,47 @@ def page_154():
            'd.update(XXL=1)\nprint(d)\n')
     out = run(src)
     ok(out == "{'S': 1, 'M': 5, 'L': 3}\n{'S': 0, 'M': 5, 'L': 3, 'XL': 4}\n{'S': 0, 'M': 5, 'L': 3, 'XL': 4, 'XXL': 1}\n")
-    t += ('## `update()` in three forms\n\n`update()` accepts what `dict()` accepts: another dictionary, a list of pairs, '
-          'or names with `=`. In every form, a new key is added at the end and a key that is there gets the new value.\n\n'
-          + prog(src))
+    t += ('## Explained: `update()` in three forms\n\n`update()` accepts what `dict()` accepts: another dictionary, a list '
+          'of pairs, or names with `=`. In every form, a new key is added at the end and a key that is there gets the new '
+          'value.\n\n' + prog(src))
+    t += ('**What each call gives back.** The book\'s figure of section 15.4: `update()` changes the dictionary and '
+          'gives back `None`; `setdefault()` gives back the value (and adds the pair only when the key is missing); '
+          '`get()` gives back the value and never changes the dictionary.\n\n'
+          + pic('c15-gives-back-v5-2.png', 'What update(), setdefault() and get() give back, and what each does to the '
+                'dictionary', 990))
+    ok(run('p = {"Jeans": 1299, "Cap": 299}\nprint(p.update({"Cap": 249}), p.setdefault("Hat", 199), p.get("Belt"))\n')
+       == 'None 199 None\n')
     src = ('sold = [("Cap", "M"), ("Jeans", "L"), ("Cap", "S")]\nby_size = {}\nfor item, size in sold:\n'
            '    by_size.setdefault(size, []).append(item)\nprint(by_size)\n')
     out = run(src)
     ok(out == "{'M': ['Cap'], 'L': ['Jeans'], 'S': ['Cap']}\n")
-    t += ('## `setdefault()` to start a group\n\n`setdefault(size, [])` gives the list of a size that is there; for a new '
+    t += ('## Explained: `setdefault()` to start a group\n\n`setdefault(size, [])` gives the list of a size that is there; for a new '
           'size it first adds an empty list and gives that. Either way, `append()` adds the item to the right list. '
           '(Section 15.9\'s online programs group the same way with `if size not in by_size`.)\n\n' + prog(src))
-    t += ('## Which one do I need? Removing\n\n' + pic('c15-remove-choice.png', 'A chart of questions that leads to '
+    t += ('## Explained: Which one do I need? Removing\n\n' + pic('c15-remove-choice.png', 'A chart of questions that leads to '
           'clear(), popitem(), pop(k, None), pop(k) or del', 600) +
           '*Answer the questions from the top: the first Yes gives the statement to use.*\n\n')
     src = PRICES + '\nwhile prices:\n    item, price = prices.popitem()\n    print(item, price)\nprint(prices)\n'
     out = run(src)
     ok(out == 'Socks 149\nCap 299\nJeans 1299\nT-shirt 499\n{}\n')
-    t += ('## `popitem()` in a loop\n\nPredict the output first. `while prices:` goes on as long as the dictionary is not '
+    t += ('## Sometimes asked: `popitem()` in a loop\n\nPredict the output first. `while prices:` goes on as long as the dictionary is not '
           'empty; each `popitem()` removes the pair added last and gives it back, so the pairs come out **newest '
           'first**.\n\n' + code(numbered(src), 'text') + '\n' + answer_box(code(out, 'text') + '\nThe loop stops when '
           '`prices` is empty: `{}` counts as `False`.'))
     t += flows(['third'], 'A recent school paper asked for a third dictionary made from two, with the values of the '
-               'common keys added (the book\'s Q14 does the same with `get()`).\n\n',
-               heading='## A third dictionary from two')
+               'common keys added (the book\'s Q23 does the same with `get()`).\n\n',
+               heading='## Sometimes asked: A third dictionary from two')
     src = (PRICES + '\nitem = input("Item: ")\nif item in prices:\n    print("Price:", prices[item])\nelse:\n'
            '    prices[item] = int(input("New item. Price: "))\n    print("Added:", item, prices[item])\nprint(len(prices), "items")\n')
     out, _ = screen(src, ['Scarf', '349'])
     ok(out.endswith('Added: Scarf 349\n5 items\n'))
-    t += ('## Look up, or add\n\nThe owner types an item: a known item shows its price; a new one is added with the price '
+    t += ('## Explained: Look up, or add\n\nThe owner types an item: a known item shows its price; a new one is added with the price '
           'she types.\n\n' + prog(src, ['Cap']) + prog(src, ['Scarf', '349']))
     steps = 'd = {"a": 1, "b": 2}\nd["c"] = 3\nd["a"] = 10\nd.pop("b")\nd.setdefault("d", 4)\nd.setdefault("a", 0)\n' \
             'd.update({"a": 0, "e": 5})\nd.popitem()\ndel d["c"]'
     tb, rows, err = state_table(steps, ['d'], head_line='Statement')
     ok(not err and rows[-1][1][0] == "{'a': 0, 'd': 4}")
-    t += ('## Drill: the dictionary after each statement\n\nEach statement works on the dictionary the one before left. '
+    t += ('## Practice: The dictionary after each statement\n\nA drill. Each statement works on the dictionary the one before left. '
           'Write `d` after each, then open the answer.\n\n' + code(steps) + '\n' + answer_box(tb))
     write('more-15-4-changing.md', t)
 
@@ -418,25 +438,27 @@ def page_155():
            'for size, n in stock.items():\n    print(size, "*" * n)\n')
     out = run(src)
     ok(out.startswith('Pieces: 17\nA size is sold out\nS ************\nM \nL *****\n'))
-    t += ('## The three loops on the stock\n\nThe keys to add up the stock (reading each value by its key), the values to '
+    t += ('## Practice: The three loops on the stock\n\nThe keys to add up the stock (reading each value by its key), the values to '
           'find a size sold out, and the pairs to draw a bar of stars for each size.\n\n' + prog(src))
     tb, rs = table('stock = {"S": 12, "M": 0, "L": 5}',
                    ['type(stock.keys())', 'list(stock.items())', 'len(stock.values())', '"S" in stock.keys()',
                     '12 in stock.values()', '("S", 12) in stock.items()', 'sorted(stock.items())', 'list(stock)[-1]',
                     'stock.items()[0]'])
     ok(rs[5][1] == 'True' and rs[6][1] == "[('L', 5), ('M', 0), ('S', 12)]" and rs[8][0] == 'error')
-    t += ('## Views on more examples\n\nA view can be counted with `len()`, asked with `in`, turned into a list, and '
+    t += ('## Explained: Views on more examples\n\nA view can be counted with `len()`, asked with `in`, turned into a list, and '
           'sorted (`sorted()` gives a list), but not read by position. `in` on `items()` asks about a whole pair.\n\n' + tb)
     tb, rs = table('stock = {"S": 12, "M": 0, "L": 5}',
                    ['tuple({1: "1", 2: "2"})', 'tuple(stock)', 'tuple(stock.values())', 'tuple(stock.items())'])
     ok(rs[0][1] == '(1, 2)' and rs[1][1] == "('S', 'M', 'L')" and rs[2][1] == '(12, 0, 5)'
        and rs[3][1] == "(('S', 12), ('M', 0), ('L', 5))")
-    t += ('## `tuple()` and `list()` of a dictionary\n\nLike a loop, `tuple()` and `list()` go through a dictionary by '
+    t += ('## Explained: `tuple()` and `list()` of a dictionary\n\nLike a loop, `tuple()` and `list()` go through a dictionary by '
           'its **keys**, so `tuple({1: "1", 2: "2"})` is `(1, 2)`, the keys only. To keep the values or the pairs, '
           'convert the view instead.\n\n' + tb)
-    t += flows(['reverse', 'cure', 'invert'],
+    t += flows(['reverse', 'cure'],
                'Finding a key from a value needs a loop over the pairs; deleting needs a list of the keys made before the '
-               'loop; swapping keys and values builds a new dictionary.\n\n')
+               'loop.\n\n')
+    t += flows(['invert'], 'Swapping keys and values builds a **new** dictionary, with each value as a key.\n\n',
+               heading='## Sometimes asked: Swapping keys and values')
     t += three_parts('thinking that swapping keys and values keeps every pair',
                      '`by_price` has as many pairs as `prices`.',
                      'two items with the same price give the same new key; keys are unique, so the later item replaces '
@@ -446,7 +468,7 @@ def page_155():
     src = PRICES + '\nfor item in prices:\n    prices[item] = prices[item] + 50\nprint(prices)\n'
     out = run(src)
     ok(out == "{'T-shirt': 549, 'Jeans': 1349, 'Cap': 349, 'Socks': 199}\n")
-    t += ('## Changing the values in a loop is allowed\n\nOnly adding or removing keys disturbs the loop; changing a value '
+    t += ('## Explained: Changing the values in a loop is allowed\n\nOnly adding or removing keys disturbs the loop; changing a value '
           'keeps the size the same.\n\n' + prog(src))
     write('more-15-5-traversing.md', t)
 
@@ -461,13 +483,13 @@ def page_156():
                            'max(marks.values())', 'min(marks.values())', 'sorted(marks.values())',
                            'sum(marks.values()) / len(marks)'])
     ok(rs[1][1] == "'Riya'" and rs[2][1] == "'Aman'" and rs[5][1] == '91' and rs[8][1] == '83.75')
-    t += ('## Keys or values?\n\nOn a dictionary, `max()`, `min()` and `sorted()` work on the **keys**: here the names, '
+    t += ('## Explained: Keys or values?\n\nOn a dictionary, `max()`, `min()` and `sorted()` work on the **keys**: here the names, '
           'in alphabetical order. On `marks.values()` they work on the marks.\n\n' + code(marks) + '\n' + tb)
     tb, rs = table('', ['sum({1: "a", 2: "b", 3: "c"})', 'sum({10: 1, 20: 1}.values())', 'sum({"a": 1, "b": 2})',
                         'max({"apple": 1, "Banana": 2})', 'max({2: "x", 10: "y"})', 'max({"2": "x", "10": "y"})'])
     ok(rs[0][1] == '6' and rs[1][1] == '2' and rs[2] == ('error', "TypeError: unsupported operand type(s) for +: 'int' and 'str'"))
     ok(rs[3][1] == "'apple'" and rs[4][1] == '10' and rs[5][1] == "'2'")
-    t += ('## `sum()` of a dictionary adds its keys\n\n`sum()` goes through a dictionary as a loop does, so it adds the '
+    t += ('## Explained: `sum()` of a dictionary adds its keys\n\n`sum()` goes through a dictionary as a loop does, so it adds the '
           '**keys**: 1 + 2 + 3 = 6. String keys cannot be added to the starting 0. To add the values, write '
           '`sum(d.values())`. The same rule makes `max()` compare the keys: as strings, small letters come after '
           'capitals (`"a"` after `"B"`), and `"2"` after `"10"`, because the first characters decide (Chapter 12).\n\n' + tb)
@@ -475,12 +497,12 @@ def page_156():
            'print(pairs)\nfor m, name in pairs:\n    print(name, m)\n')
     out = run(src)
     ok(out.split('\n')[0] == "[(91, 'Riya'), (88, 'Kabir'), (82, 'Aman'), (74, 'Geet')]")
-    t += ('## The names in the order of their marks\n\n`sorted(marks)` sorts the names. To sort by the marks, make a list '
+    t += ('## Practice: The names in the order of their marks\n\n`sorted(marks)` sorts the names. To sort by the marks, make a list '
           'of (marks, name) tuples, with the marks **first**: tuples compare item by item (Chapter 14), so the list is '
           'sorted by the marks.\n\n' + prog(src))
     t += flows(['dearest', 'highest-two'],
                '`max(prices.values())` gives the highest price but not its item: a loop finds the key. NCERT\'s exercise '
-               'asks for the highest **two** values in one loop.\n\n')
+               'asks for the highest **two** values in one loop; the book\'s **Q20** answers it with `sorted()`.\n\n')
     write('more-15-6-functions.md', t)
 
 
@@ -494,31 +516,31 @@ def page_157():
     ok(rows[3][1] == ["{'Cap': 249}", "{'Cap': 249}", "{'Cap': 299}"])
     tb2, rs = table(src, ['a is b', 'a is c', 'a == b', 'a == c', 'd == a', 'd is a'])
     ok(rs[0][1] == 'True' and rs[1][1] == 'False' and rs[5][1] == 'False')
-    t += ('## Two names and a copy, line by line\n\n`b = a` ties a second name to the same dictionary; `a.copy()` and '
+    t += ('## Explained: Two names and a copy, line by line\n\n`b = a` ties a second name to the same dictionary; `a.copy()` and '
           '`dict(a)` make new ones. A change through `b` shows in `a`; a change to `c` does not.\n\n' + tb +
           '`is` asks "the same dictionary?", `==` asks "the same pairs?" (Chapter 8):\n\n' + tb2)
     src = 'sizes = {"Cap": ["S", "M"]}\nnew = sizes.copy()\nnew["Cap"].append("L")\nnew["Belt"] = ["M"]\nnew["Cap"] = ["XL"]'
     tb, rows, err = state_table(src, ['sizes', 'new'])
     ok(rows[2][1] == ["{'Cap': ['S', 'M', 'L']}", "{'Cap': ['S', 'M', 'L']}"])
     ok(rows[4][1] == ["{'Cap': ['S', 'M', 'L']}", "{'Cap': ['XL'], 'Belt': ['M']}"])
-    t += ('## A shallow copy shares a list\n\n`copy()` makes a new dictionary with the same keys and the **same values**. '
+    t += ('## Beyond the syllabus: A shallow copy shares a list\n\n`copy()` makes a new dictionary with the same keys and the **same values**. '
           'When a value is a list, both dictionaries hold that one list: an `append()` through the copy shows in the '
           'original (line 3). Giving a key a **new** value, as lines 4 and 5 do, changes only the copy. (A copy that '
           'copies the lists too, a deep copy, is on the Further-study page.)\n\n' + tb)
-    t += flows(['sale'], '')
+    t += flows(['sale'], '', heading='## Explained: The flowchart of the sale prices on a copy')
     write('more-15-7-copying.md', t)
 
 
 # ================================================================ O11: 15.8
 def page_158():
     t = head('Online for 15.8: records as values', 'section 15.8',
-             'Records and lists as values on more examples, a dictionary as a value (sometimes asked), and the flowchart '
-             'of the records program.')
+             'Records and lists as values on more examples, a dictionary as a value (beyond the syllabus) with the book\'s '
+             'figure in colour, and the flowchart of the records program.')
     staff = 'staff = {"E1": ("Alice", 32000), "E2": ("Bob", 28000), "E3": ("Carol", 30000)}'
     tb, rs = table(staff, ['staff["E2"]', 'staff["E2"][0]', 'staff["E3"][1] + 1000', 'len(staff["E1"])',
                            'staff["E4"][0]'])
     ok(rs[1][1] == "'Bob'" and rs[2][1] == '31000' and rs[4] == ('error', "KeyError: 'E4'"))
-    t += ('## A record under an employee code\n\nThe code is the key (no two members of staff share it); the value is the '
+    t += ('## Explained: A record under an employee code\n\nThe code is the key (no two members of staff share it); the value is the '
           'record (name, salary). Reading a field takes two steps: the key, then the position.\n\n' + code(staff) + '\n' + tb)
     src = (staff + '\nfor code, (name, salary) in staff.items():\n    if salary >= 30000:\n        print(code, name)\n')
     out = run(src)
@@ -528,11 +550,14 @@ def page_158():
            'for name, cart in carts.items():\n    print(name, len(cart), cart)\n')
     out = run(src)
     ok(out == "Riya 2 ['Cap', 'Socks']\nAman 2 ['Jeans', 'Belt']\nGeet 0 []\n")
-    t += ('## A list as a value\n\nA record (a tuple) cannot change; a **list** as the value can grow. Each customer\'s cart '
+    t += ('## Sometimes asked: A list as a value\n\nA record (a tuple) cannot change; a **list** as the value can grow. Each customer\'s cart '
           'is a list kept under the customer\'s name: line 2 appends to Aman\'s list in place.\n\n' + prog(src))
-    box = ('## A dictionary as a value\n\nThe value may itself be a dictionary: each member of staff\'s details under '
-           'names. It is read in two steps, as `order["items"][1]` is in the book: `staff["Bob"]` gives Bob\'s dictionary, '
-           'and `["sales"]` the value in it.\n\n')
+    box = ('## Beyond the syllabus: A dictionary as a value\n\nThe book\'s figure of section 15.8, in colour: '
+           '`marks[103][1]` is read in two steps, the key first and then the position inside the record.\n\n'
+           + pic('c15-col-record.png', 'The record dictionary marks: each roll number leads to a (name, marks) tuple; '
+                 'marks[103][1] is read in two steps, the key 103 gives the record and the position 1 gives 91', 990) +
+           'The value may itself be a dictionary: each member of staff\'s details under names. It is read in the same two '
+           'steps: `staff["Bob"]` gives Bob\'s dictionary, and `["sales"]` the value in it.\n\n')
     setup = 'staff = {"Alice": {"sales": 45, "city": "Noida"}, "Bob": {"sales": 38, "city": "Pune"}}'
     tb, rs = table(setup, ['staff["Bob"]', 'staff["Bob"]["sales"]', 'staff["Alice"]["city"]', 'len(staff["Alice"])',
                            '"city" in staff', '"city" in staff["Bob"]', 'staff["Bob"]["age"]'])
@@ -542,20 +567,28 @@ def page_158():
     ok(out == 'Alice 45\nBob 43\n')
     box += code(setup) + '\n' + tb + '`"city" in staff` is `False`: `in` asks about the keys of `staff`, the names. A '\
         'value inside is changed in the same two steps:\n\n' + prog(src)
-    t += sometimes_box(box)
-    t += flows(['records'], '')
+    t += further_box(box)
+    t += flows(['records'], '', heading='## Explained: The flowchart of the names above 75')
     write('more-15-8-records.md', t)
 
 
 # ================================================================ O12: 15.9
 def page_159():
     t = head('Online for 15.9: programs with dictionaries', 'section 15.9',
-             'The flowcharts of the four programs, and five more programs, each with its flowchart and its runs.')
-    t += flows(['count', 'count2', 'salaries', 'above75', 'mode'],
+             'The flowcharts of the five programs of the section, and four more programs, NCERT\'s case study SMIS among '
+             'them, each with its flowchart and its runs.')
+    t += ('**The counting pattern.** The book\'s figure of section 15.9: is the character already a key? Yes: add 1 to '
+          'its count. No: start its count at 1. The one line with `get()` does both. To watch the dictionary grow '
+          'character by character, open [Count as you go](see-it-count-as-you-go.md).\n\n'
+          + pic('c15-count-flow-v5-2.png', 'The counting pattern: for each character, is it a key of counts? Yes: add 1; '
+                'No: start at 1; boxes 2 to 4 in one line with get()', 990))
+    t += flows(['count', 'count2', 'salaries', 'above75', 'mode', 'words'],
                'The printed input is drawn in orange; other inputs are given under each program.\n\n')
-    t += flows(['words', 'votes', 'group', 'phone', 'two-lists'],
-               'Five more problems that school papers and NCERT ask, rewritten for the store and the class.\n\n',
-               heading='## More programs')
+    t += flows(['votes', 'group', 'two-lists', 'smis'],
+               'Four more problems that school papers and NCERT ask, rewritten for the store and the class. The menu of '
+               'customers\' phone numbers is printed in the book as **Q25**: its flowchart is on the [Flowcharts of the '
+               'programs page](practice-flowcharts-of-the-programs.md#q25).\n\n',
+               heading='## Practice: More programs')
     write('more-15-9-programs.md', t)
 
 
@@ -569,31 +602,36 @@ def page_1510():
                     '299 in L', 'd == {"Cap": 299}', '{"a": 1, "b": 2} == {"b": 2, "a": 1}', '[1, 2] == [2, 1]'])
     ok(rs[2] == ('error', 'KeyError: 0') and rs[4][0] == 'error' and rs[5][1] == "{'a': 2}")
     ok(rs[10][1] == 'True' and rs[11][1] == 'False')
-    t += '## The table, run\n\n' + tb
+    t += '## Explained: The table, run\n\n' + tb
     src = ('d1 = {"alice": 32000, "bob": 28000}\nd2 = {"bob": 28000, "alice": 32000}\nd3 = {"alice": 32000}\n'
            'print("alice" in d1, 32000 in d1)\nprint(d1 == d2, d1 != d3)\nprint(d1 == d3)\n')
     out = run(src)
     ok(out == 'True False\nTrue True\nFalse\n')
     m = message_of(src + 'print(d1 > d2)\n')
     ok(m == "TypeError: '>' not supported between instances of 'dict' and 'dict'")
-    t += ('## `==` on more pairs\n\nTwo dictionaries are equal when they hold the **same pairs**; the order in which the '
+    t += ('## Practice: `==` on more pairs\n\nTwo dictionaries are equal when they hold the **same pairs**; the order in which the '
           'pairs were added does not matter. `!=` is the opposite. Two questions of recent school papers, rewritten:\n\n'
           '**Question 1.** Predict the output of the program below, and say what a last line `print(d1 > d2)` would '
           'do.\n\n' + code(numbered(src), 'text') + '\n' + answer_box(
               code(out, 'text') + f'\n`32000 in d1` is `False`: `in` tests the keys. `d1` and `d2` hold the same two '
               f'pairs, so they are equal. `print(d1 > d2)` stops with `{m}`: dictionaries cannot be put in order.'))
-    src = ('d1 = {1: "Cap", 2: "Socks", 4: "Belt"}\nd3 = d1\nd1.update({5: "Scarf"})\nd1.pop(4)\nprint(d1)\n'
-           'print(d1 == d3, d1 is d3)\n')
+    # book v6 prints the other paper's question (two names, update() and pop()) as Q9 (O-D): a copy against a name here
+    src = 'a = {"S": 1}\nb = a.copy()\nc = a\na["M"] = 2\nprint(a == b, a == c, b != c)\nprint(len(b), len(c))\n'
     out = run(src)
-    ok(out == "{1: 'Cap', 2: 'Socks', 5: 'Scarf'}\nTrue True\n")
-    t += ('**Question 2.** Predict the output.\n\n' + code(numbered(src), 'text') + '\n' + answer_box(
-        code(out, 'text') + '\nLine 2 does **not** copy: `d1` and `d3` are two names for one dictionary, so after any '
-        'change they are still equal, and `is` is `True`. With `d3 = d1.copy()`, line 6 would print `False False`.'))
-    t += ('## Ordered or unordered?\n\nA dictionary has **no positions**: in that sense it is unordered, as the syllabus '
+    ok(out == 'False True True\n1 2\n')
+    t += ('**Question 2.** The book\'s **Q9** asks about two names for one dictionary. Here a copy and a second name meet. '
+          'Predict the output.\n\n' + code(numbered(src), 'text') + '\n' + answer_box(
+        code(out, 'text') + '\n`b` is a copy made in line 2, so the pair added in line 4 is not in it: `a == b` is `False`. '
+        '`c` is a second name for `a`, so it sees the new pair: `a == c` is `True`, and `b != c` is `True`.'))
+    t += ('## Explained: Ordered or unordered?\n\nA dictionary has **no positions**: in that sense it is unordered, as the syllabus '
           'says, and `d[0]` is a key, never "the first pair". Since Python 3.7 it **keeps the order in which the pairs '
           'were added**: loops and `print()` show that order, and `popitem()` takes the newest pair. `==` ignores the '
           'order. For the assertion "(A) Items in dictionaries are unordered. (R) We may not get back the data in the '
-          'order in which we entered it", the answer is (c): A is true, R is false.\n\n')
+          'order in which we entered it", the answer is (c): A is true, R is false.\n\n'
+          '**Dictionary, list or tuple?** The book\'s figure of section 15.10 asks two questions about the values: is each '
+          'value found by a name (a dictionary), and if not, will the values change (a list) or not (a tuple)?\n\n'
+          + pic('c15-choose-v5-2.png', 'Two questions about the values: found by a key? Yes: a dictionary. No: will it '
+                'change? Yes: a list; No: a tuple', 990))
     sit = [('The price of each item, found by its name', 'Dictionary'),
            ('The items in a customer\'s cart, in the order added', 'List'),
            ('The marks of each roll number', 'Dictionary'),
@@ -604,7 +642,7 @@ def page_1510():
            ('The temperature at each hour from 0 to 23', 'List (the hour is the position)'),
            ('The capital of each state', 'Dictionary'),
            ('The steps of a recipe in an app', 'List')]
-    t += ('## Dictionary or list? Ten situations\n\nAsk: is each value found by a **name** (a dictionary), or are the '
+    t += ('## Practice: Dictionary or list? Ten situations\n\nAsk: is each value found by a **name** (a dictionary), or are the '
           'values kept in an **order** and reached by position (a list)?\n\n| Situation | Choose |\n|---|---|\n'
           + ''.join(f'| {a} | {b} |\n' for a, b in sit) + '\n')
     write('more-15-10-dictionary-or-list.md', t)
@@ -613,8 +651,8 @@ def page_1510():
 # ================================================================ O16: sometimes asked
 def page_sometimes():
     t = head('Sometimes asked: more on dictionaries', 'sections 15.5 to 15.9',
-             'A list of dictionaries and a dictionary of lists, the items sorted by price, and NCERT\'s exercises on '
-             'dictionaries, rewritten and answered.')
+             'A list of dictionaries and a dictionary of lists, the items sorted by price, and where the book answers '
+             'NCERT\'s exercises on dictionaries.')
     src = ('rows = [{"item": "Cap", "price": 299}, {"item": "Jeans", "price": 1299}, {"item": "Socks", "price": 149}]\n'
            'total = 0\nfor row in rows:\n    total = total + row["price"]\nprint(rows[1]["item"], total)\n'
            'cols = {"item": ["Cap", "Jeans", "Socks"], "price": [299, 1299, 149]}\nprint(cols["item"][1], sum(cols["price"]))\n')
@@ -630,26 +668,21 @@ def page_sometimes():
     ok(out == 'Socks 149\nCap 299\nT-shirt 499\nJeans 1299\n')
     t += ('## The items from the cheapest\n\nA list of (price, item) tuples, sorted, puts the items in the order of their '
           'prices (see also the section 15.6 page).\n\n' + prog(src))
-    # NCERT exercise 2, rewritten
-    src = ('capital = {"Kerala": "Thiruvananthapuram", "Bihar": "Patna", "Assam": "Dispur"}\nprint(capital.get("Bihar"))\n'
-           'print(list(capital.keys()))\nprint(len(capital))\nprint("Goa" in capital)\nprint(capital.get("Goa"))\n'
-           'del capital["Assam"]\nprint(capital)\n')
-    out = run(src)
-    ok(out == "Patna\n['Kerala', 'Bihar', 'Assam']\n3\nFalse\nNone\n{'Kerala': 'Thiruvananthapuram', 'Bihar': 'Patna'}\n")
-    t += ("## NCERT's exercises, rewritten\n\n**Exercise (predict the output).** The capitals of three states:\n\n"
-          + code(numbered(src), 'text') + '\n' + answer_box(code(out, 'text') + '\n`get()` of a missing key gives `None` '
-          'and adds nothing; `del` removes Assam\'s pair.'))
-    src = ('book = {"Alice": "98100 11111", "Bob": "98100 22222"}\nbook["Carol"] = "98100 33333"\n'
-           'for name, number in book.items():\n    print(name, number)\ndel book["Bob"]\nbook["Alice"] = "98100 44444"\n'
-           'print("Dave" in book, "Carol" in book)\nprint(sorted(book))\n')
-    out = run(src)
-    ok(out.endswith("False True\n['Alice', 'Carol']\n"))
-    t += ('**Exercise (a phone book, six jobs).** Keep friends\' phone numbers under their names: add a friend, show all, '
-          'delete a friend, change a number, check whether a friend is there, and show the names in order.\n\n' + prog(src))
-    t += ('**Exercise (the highest two values).** Answered with its flowchart on the [section 15.6 page]'
-          '(more-15-6-functions.md#highest-two).\n\n**Case study (the marks of a class).** NCERT\'s student-management '
-          'case study keeps a record per roll number and shows the students above a mark: the book\'s Program 3, with its '
-          'flowchart on the [section 15.9 page](more-15-9-programs.md#above75).\n\n')
+    # book v7 (O-D): NCERT's exercises are printed in v6 (Q11, Q12, Q20, Q25); here they are pointed to, not repeated
+    t += ("## NCERT's exercises, where they are\n\nThe book now prints NCERT's exercises on dictionaries as questions of "
+          'its own, each with its answer:\n\n'
+          '- **The odd positions** (`ODD`, which keys and values): **Q11**, the items on the shelves 1, 3, 5, 7 and 9.\n'
+          '- **The capitals of the states** (`stateCapital`, predict the output): **Q12**, the store\'s main branch in '
+          'each state.\n'
+          '- **The highest two values**: **Q20** with `sorted()`, and in one loop with its flowchart on the '
+          '[section 15.6 page](more-15-6-functions.md#highest-two).\n'
+          '- **A phone book with a menu** (friends\' numbers: add, show, delete, change, search, sort): **Q25**, the '
+          'customers\' phone numbers, with its flowchart on the [Flowcharts of the programs page]'
+          '(practice-flowcharts-of-the-programs.md#q25).\n'
+          '- **The number in words** (Program 10-8): the book\'s **Program 5**, with its flowchart on the '
+          '[section 15.9 page](more-15-9-programs.md#words).\n'
+          '- **The case study SMIS** (the records of the students): written without functions, with its flowchart, on the '
+          '[section 15.9 page](more-15-9-programs.md#smis).\n\n')
     write('sometimes-asked-more-on-dictionaries.md', t)
 
 
@@ -737,6 +770,104 @@ def page_bridge():
     write('bridge-to-class-xii.md', '---\nsyllabus: further\n---\n\n' + t)
 
 
+# ================================================================ O-I: the Exam Bytes of book v7
+def exam_bytes():
+    """O-I of plan v6-1: the 22 Exam Bytes of book v7, in the order of the book, each fact checked by Python (Chapter
+    14's page is the model). Each byte is found by its first words, not by its position."""
+    t = ('# Revise: Exam Bytes of Chapter 15\n\n*Chapter 15 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all 22 of them, with their sections.*\n\n')
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', F.MD, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            blocks.append((sec, m.group(2)))
+    ok(len(blocks) == 22, len(blocks))
+    for sec, b in blocks:
+        mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
+        ok(mt, b[:40])
+        where = (f'Section {sec.split()[0]}' if re.match(r'15\.\d+ ', sec) else
+                 'Questions' if sec.startswith(('Questions', 'Quick practice')) else 'End of the chapter')
+        title, body = mt.group(1).rstrip('.:,?'), mt.group(2).strip()
+        if body[:1].islower() or body[:1] in ',;':
+            body = f'**{mt.group(1)}**' + ('' if body[:1] in ',;' else ' ') + body
+        t += f'## {where}: {title}\n\n{body}\n\n'
+    B = [b for _, b in blocks]
+
+    def by(start):
+        hit = [b for b in B if b.startswith('**' + start)]
+        ok(len(hit) == 1, start)
+        return hit[0] if hit else ''
+
+    R = 'review = "good fit good price"\ncounts = {}\nfor ch in review:\n    counts[ch] = counts.get(ch, 0) + 1\n'
+    ok(val('{1: "a", 1.0: "b", True: "c"}') == "{1: 'c'}" and "`{1: 'c'}`" in by('1, 1.0 and True'))
+    ok(message_of('d = {"Cap": 299}\nx = d["Hat"] + 1') == "KeyError: 'Hat'" and '`KeyError`' in by('A missing key on'))
+    ok(run('d = {}\nprint(d.setdefault("Hat"), d)\n') == "None {'Hat': None}\n" and '`"Hat": None`' in by('`setdefault()` with'))
+    ok(run('prices = {"Cap": 299, "Socks": 149}\nprices["Cap"] = 249\nprices["Wallet"] = 399\nprint(list(prices))\n')
+       == "['Cap', 'Socks', 'Wallet']\n" and '`"Wallet"` last' in by('A changed value'))
+    ok(run('prices = {"Cap": 299, "Socks": 149}\nk, v = prices.popitem()\nprint(k, v)\n') == 'Socks 149\n'
+       and '`Socks` and 149' in by('Unpack what'))
+    P2 = 'prices = {"Cap": 299, "Socks": 149}\n'
+    ok(run(P2 + 'print(149 in prices.values(), 149 in prices, "Cap" in prices.keys())\n') == 'True False True\n'
+       and '`149 in prices` is `False`' in by('`in` on a view'))
+    ok(val('list({"Cap": 299, "Socks": 149}.items())[0]') == "('Cap', 299)" and "`('Cap', 299)`" in by('The first pair'))
+    ok(message_of('marks = {103: ("Riya", 91)}\nmarks["103"]') == "KeyError: '103'" and "`KeyError: '103'`" in by('103 is not'))
+    ok(run(R + 'print(len(counts), sum(counts.values()), len(review), counts[" "])\n') == '11 19 19 3\n'
+       and 'is 11' in by('Two different counts') and 'is 3' in by('A space is'))
+    ok(run('review = "good fit good price"\ncounts = dict.fromkeys(review, 0)\nfor ch in review:\n'
+           '    counts[ch] = counts[ch] + 1\nprint(counts["o"])\n') == '4\n' and 'dict.fromkeys(review, 0)' in by('Start every'))
+    ok(run('review = "good fit good price"\nc = {}\nfor w in review.split():\n    c[w] = c.get(w, 0) + 1\nprint(c)\n')
+       == "{'good': 2, 'fit': 1, 'price': 1}\n" and "`{'good': 2, 'fit': 1, 'price': 1}`" in by('Words, not'))
+    ok(val('({} == dict(), len({}))') == '(True, 0)' and '`len({})` is 0' in by('Two empty'))
+    ok(val('dict(a=1, b=2)') == "{'a': 1, 'b': 2}" and "`{'a': 1, 'b': 2}`" in by('Names become'))
+    ok(val('sorted({"b": 2, "a": 1})') == "['a', 'b']" and "`['a', 'b']`" in by('`sorted()` never'))
+    ok(val('list({"Cap": 299, "Belt": 349}.values())') == '[299, 349]' and '`[299, 349]`' in by('Values in the order'))
+    ok(message_of('d = {"Cap": 299}\nd[0]') == 'KeyError: 0' and '`KeyError: 0`' in by('`d[0]` is not'))
+    ok(run('d = {}\na = d.get("Hat", 0)\nb = len(d)\nc = d.setdefault("Hat", 0)\nprint(a, b, c, d)\n')
+       == "0 0 0 {'Hat': 0}\n" and 'Both give back 0' in by('`get()` only reads'))
+    ok(run('d = {"Cap": 1}\nprint(d.copy() == dict(d) == d, d.copy() is d, dict(d) is d)\ne = d\nprint(e is d)\n')
+       == 'True False False\nTrue\n' and 'only a second name' in by('Two ways to copy'))
+    ok(run('d = {"a": 1, "b": 2}\nfor k in d:\n    print(k, d[k])\nfor k, v in d.items():\n    print(k, v)\n')
+       == 'a 1\nb 2\na 1\nb 2\n' and 'the same lines' in by('Two loops'))
+    ok(run('contacts = {"Riya": "1"}\nprint(contacts.pop("Dev", None), contacts.pop("Riya", None), contacts)\n')
+       == 'None 1 {}\n' and 'no `KeyError`' in by('Delete without'))
+    ok(run('contacts = {"Riya": 1, "Aman": 2}\nfor name in sorted(contacts):\n    print(name)\nprint(list(contacts))\n')
+       == "Aman\nRiya\n['Riya', 'Aman']\n" and 'keeps the order of adding' in by('Sorted, but not'))
+    t += ('Each Exam Byte is also a card on the [flashcards page](flashcards.md). Every value on this page was checked by '
+          'running Python.\n\n')
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-A and O-J of plan v6-1): every "Online for 15.x" paragraph of the newest book version names labelled
+    items; each is a labelled heading of its page, in the printed order, and the page has no other labelled heading. The
+    count in words ("Four items", "Two parts") must equal the items named. Code spans are masked before the *...* labels
+    are read."""
+    pages = {'15.1': 'more-15-1-why-a-dictionary.md', '15.2': 'more-15-2-creating.md', '15.3': 'more-15-3-reading.md',
+             '15.4': 'more-15-4-changing.md', '15.5': 'more-15-5-traversing.md', '15.6': 'more-15-6-functions.md',
+             '15.7': 'more-15-7-copying.md', '15.8': 'more-15-8-records.md', '15.9': 'more-15-9-programs.md',
+             '15.10': 'more-15-10-dictionary-or-list.md'}
+    words = {'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5, 'Six': 6, 'Seven': 7, 'Eight': 8}
+    lab = r'(Explained|Practice|See it|Try it|Flowcharts|Sometimes asked|Beyond the syllabus|Compare|Common mistakes|In NCERT)'
+    for sec, f in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(sec) + r'\.\*\* (\w+) (?:items?|parts?)[,.] (.*)', F.MD)
+        ok(m, sec)
+        body = re.sub(r'`[^`]*`', lambda x: x.group(0).replace('*', '\x01'), m.group(2))
+        named = [seg.replace('\x01', '*').replace('`', '').rstrip(':., ') for seg in re.findall(r'\*([^*]+)\*', body)
+                 if re.match(lab + ':', seg)]
+        ok(len(named) == words.get(m.group(1), 0), f'{sec}: the book says "{m.group(1)}" and names {len(named)}')
+        heads = [h.replace('`', '') for h in re.findall(r'(?m)^## (.*?)(?: \{#[^}]*\})?$', (D / f).read_text(encoding='utf-8'))]
+        labelled = [h for h in heads if re.match(lab + ':', h)]
+        want = []
+        for item in named:
+            k = ' '.join(item.split()[:4]).lower().rstrip(',:')
+            hit = [h for h in labelled if h.lower().startswith(k)]
+            ok(hit, f'{sec}: "{item}" is not a heading of {f}')
+            want += hit[:1]
+        ok(want == labelled, (sec, want, labelled))
+    print(f'promises: {len(pages)} paragraphs match their pages')
+
+
 # ================================================================ O1 index and O25
 PAGES = [  # file, title, group, section
     ('revise-chapter-map.md', 'The whole chapter map', 'syllabus', 'the whole chapter'),
@@ -748,11 +879,12 @@ PAGES = [  # file, title, group, section
     ('more-15-5-traversing.md', 'Online for 15.5: the loops, views, swapping keys and values', 'syllabus', '15.5'),
     ('more-15-6-functions.md', 'Online for 15.6: keys or values, `sum()`, the highest two', 'syllabus', '15.6'),
     ('more-15-7-copying.md', 'Online for 15.7: two names and a copy, a shared list', 'syllabus', '15.7'),
-    ('more-15-8-records.md', 'Online for 15.8: records and lists as values, a dictionary as a value', 'syllabus', '15.8'),
-    ('more-15-9-programs.md', 'Online for 15.9: the flowcharts, five more programs', 'syllabus', '15.9'),
+    ('more-15-8-records.md', 'Online for 15.8: records and lists as values, the record figure in colour', 'syllabus', '15.8'),
+    ('more-15-9-programs.md', 'Online for 15.9: the five programs, four more, NCERT\'s SMIS', 'syllabus', '15.9'),
     ('see-it-count-as-you-go.md', 'Count as you go', 'syllabus', '15.9'),
     ('more-15-10-dictionary-or-list.md', 'Online for 15.10: the table run, `==` on more pairs', 'syllabus', '15.10'),
-    ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'syllabus', 'questions'),
+    ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs: the sections and the questions', 'syllabus', 'every section, the questions'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 22 short facts of the book', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'Questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -761,7 +893,7 @@ PAGES = [  # file, title, group, section
     ('flashcards.md', 'Flashcards', 'syllabus', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'syllabus', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'syllabus', 'end of the chapter'),
-    ('sometimes-asked-more-on-dictionaries.md', 'Lists of dictionaries, sorting by price, NCERT\'s exercises', 'sometimes', '15.5 to 15.9'),
+    ('sometimes-asked-more-on-dictionaries.md', 'Lists of dictionaries, sorting by price, where NCERT\'s exercises are', 'sometimes', '15.5 to 15.9'),
     ('beyond-more-about-dictionaries.md', '`hash()`, `zip()`, a comprehension, a deep copy, JSON, `Counter`', 'further', '15.2, 15.7, 15.9'),
     ('bridge-to-class-xii.md', 'Bridge to Class XII: a stack from a dictionary', 'further', '15.8'),
     ('compare-dictionaries-in-java-and-c.md', 'Dictionaries in Python, maps in Java, and C', 'further', '15.10'),
@@ -772,7 +904,8 @@ NCERT = [('10.7 Introduction to dictionaries', '15.1'), ('10.7.1 Creating a dict
          ('10.7.2 Accessing items in a dictionary', '15.3'), ('10.8 Dictionaries are mutable: adding, modifying', '15.4'),
          ('10.9 Dictionary operations: membership', '15.3'), ('10.10 Traversing a dictionary', '15.5'),
          ('10.11 Dictionary methods and built-in functions', '15.2 to 15.7'),
-         ('10.12 Manipulating dictionaries (programs)', '15.9'),
+         ('10.12 Manipulating dictionaries (programs)', '15.9 (Program 5 is NCERT\'s Program 10-8)'),
+         ('Case study SMIS (students\' records)', '15.9 (*In NCERT*; online without functions)'),
          ('Copying, records as values, dictionary or list (not sections of NCERT)', '15.7, 15.8, 15.10')]
 
 
@@ -804,8 +937,9 @@ def index():
     p += links([('questions/index.md', 'Questions with answers', 'By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, case studies, predict the output, find the error, write the program'),
                 ('see-it-mapping-explorer.md', 'Dictionary lab: the mapping explorer', 'Choose a dictionary and an operation: see the value it gives back, the dictionary afterwards, or Python\'s error'),
                 ('see-it-count-as-you-go.md', 'Count as you go', 'The counting dictionary drawn after each character of a word'),
-                ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'Every printed question with a program: flowchart, program matched to the boxes, answer'),
-                ('more-15-9-programs.md', 'More programs on dictionaries', 'The four programs and five more, with their flowcharts'),
+                ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Every program of the chapter, of the sections and of the questions: flowchart, program matched to the boxes, screen, other inputs'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 22 Exam Bytes of the book, each checked by Python'),
+                ('more-15-9-programs.md', 'More programs on dictionaries', 'The five programs of section 15.9 and four more, NCERT\'s case study SMIS among them, with their flowcharts'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
                 ('practice-colab-notebook.md', 'Dictionaries notebook', 'Making, reading, changing, removing, loops, copying, the four programs; fix-it cells with self-checks'),
@@ -830,5 +964,7 @@ if __name__ == '__main__':
     page_sometimes()
     page_beyond()
     page_bridge()
+    exam_bytes()
     index()
+    promises()
     print(f'{checks[0]} checks (Python {PYV})')

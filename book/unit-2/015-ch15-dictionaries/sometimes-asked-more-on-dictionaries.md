@@ -1,6 +1,6 @@
 # Sometimes asked: more on dictionaries
 
-*Chapter 15 · sections 15.5 to 15.9. A list of dictionaries and a dictionary of lists, the items sorted by price, and NCERT's exercises on dictionaries, rewritten and answered.*
+*Chapter 15 · sections 15.5 to 15.9. A list of dictionaries and a dictionary of lists, the items sorted by price, and where the book answers NCERT's exercises on dictionaries.*
 
 ## A list of dictionaries, or a dictionary of lists
 
@@ -45,62 +45,18 @@ T-shirt 499
 Jeans 1299
 ```
 
-## NCERT's exercises, rewritten
+## NCERT's exercises, where they are
 
-**Exercise (predict the output).** The capitals of three states:
+The book now prints NCERT's exercises on dictionaries as questions of its own, each with its answer:
 
-```text
- 1  capital = {"Kerala": "Thiruvananthapuram", "Bihar": "Patna", "Assam": "Dispur"}
- 2  print(capital.get("Bihar"))
- 3  print(list(capital.keys()))
- 4  print(len(capital))
- 5  print("Goa" in capital)
- 6  print(capital.get("Goa"))
- 7  del capital["Assam"]
- 8  print(capital)
-```
-
-??? success "The answer (try first)"
-
-    ```text
-    Patna
-    ['Kerala', 'Bihar', 'Assam']
-    3
-    False
-    None
-    {'Kerala': 'Thiruvananthapuram', 'Bihar': 'Patna'}
-    ```
-
-    `get()` of a missing key gives `None` and adds nothing; `del` removes Assam's pair.
-
-**Exercise (a phone book, six jobs).** Keep friends' phone numbers under their names: add a friend, show all, delete a friend, change a number, check whether a friend is there, and show the names in order.
-
-```text
- 1  book = {"Alice": "98100 11111", "Bob": "98100 22222"}
- 2  book["Carol"] = "98100 33333"
- 3  for name, number in book.items():
- 4      print(name, number)
- 5  del book["Bob"]
- 6  book["Alice"] = "98100 44444"
- 7  print("Dave" in book, "Carol" in book)
- 8  print(sorted(book))
-```
-
-*The screen:*
-
-```text
-Alice 98100 11111
-Bob 98100 22222
-Carol 98100 33333
-False True
-['Alice', 'Carol']
-```
-
-**Exercise (the highest two values).** Answered with its flowchart on the [section 15.6 page](more-15-6-functions.md#highest-two).
-
-**Case study (the marks of a class).** NCERT's student-management case study keeps a record per roll number and shows the students above a mark: the book's Program 3, with its flowchart on the [section 15.9 page](more-15-9-programs.md#above75).
+- **The odd positions** (`ODD`, which keys and values): **Q11**, the items on the shelves 1, 3, 5, 7 and 9.
+- **The capitals of the states** (`stateCapital`, predict the output): **Q12**, the store's main branch in each state.
+- **The highest two values**: **Q20** with `sorted()`, and in one loop with its flowchart on the [section 15.6 page](more-15-6-functions.md#highest-two).
+- **A phone book with a menu** (friends' numbers: add, show, delete, change, search, sort): **Q25**, the customers' phone numbers, with its flowchart on the [Flowcharts of the programs page](practice-flowcharts-of-the-programs.md#q25).
+- **The number in words** (Program 10-8): the book's **Program 5**, with its flowchart on the [section 15.9 page](more-15-9-programs.md#words).
+- **The case study SMIS** (the records of the students): written without functions, with its flowchart, on the [section 15.9 page](more-15-9-programs.md#smis).
 
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

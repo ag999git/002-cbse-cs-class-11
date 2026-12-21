@@ -1,8 +1,12 @@
 # Online for 15.9: programs with dictionaries
 
-*Chapter 15 · section 15.9. The flowcharts of the four programs, and five more programs, each with its flowchart and its runs.*
+*Chapter 15 · section 15.9. The flowcharts of the five programs of the section, and four more programs, NCERT's case study SMIS among them, each with its flowchart and its runs.*
 
-## The flowcharts of this section's programs
+**The counting pattern.** The book's figure of section 15.9: is the character already a key? Yes: add 1 to its count. No: start its count at 1. The one line with `get()` does both. To watch the dictionary grow character by character, open [Count as you go](see-it-count-as-you-go.md).
+
+![The counting pattern: for each character, is it a key of counts? Yes: add 1; No: start at 1; boxes 2 to 4 in one line with get()](../../assets/images/ch15/c15-count-flow-v5-2.png){ width="990" }
+
+## Explained: The flowcharts of this section's programs
 
 The printed input is drawn in orange; other inputs are given under each program.
 
@@ -108,8 +112,8 @@ Each program is drawn box by box, with the path of one run in orange, a table of
 | 3 | pay = {} | 2: `pay = {}` |
 | 4 | i = 0 | 3: `for i in range(n):` |
 | 5 | i < n? | 3: `for i in range(n):` |
-| 6 | Input name, salary | 4: `name = input("Name: ")`; 5: `pay[name] = int(input("Salary: "))` |
-| 7 | pay[name] = salary | 5: `pay[name] = int(input("Salary: "))` |
+| 6 | Input name, typed | 4: `name = input("Name: ")`; 5: `pay[name] = int(input("Salary: "))` |
+| 7 | pay[name] = typed | 5: `pay[name] = int(input("Salary: "))` |
 | 8 | i = i + 1 | 3: `for i in range(n):` |
 | 9 | Take the pairs of pay.items() | 6: `for name, salary in pay.items():` |
 | 10 | A pair left? | 6: `for name, salary in pay.items():` |
@@ -232,7 +236,7 @@ Riya
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | sold = ["M", "L", "M", "S",         "M", "XL", "L", "M"] tally = {} | 1: `sold = ["M", "L", "M", "S",`; 3: `tally = {}` |
+| 2 | sold = ["M", "L", "M", "S", "M", "XL", "L", "M"] tally = {} | 1–2: `sold = ["M", "L", "M", "S", "M", "XL", "L", "M"]`; 3: `tally = {}` |
 | 3 | Take the items of sold | 4: `for size in sold:` |
 | 4 | An item left? | 4: `for size in sold:` |
 | 5 | size = the next item | 4: `for size in sold:` |
@@ -257,51 +261,53 @@ Sold most: M 4
 
 **Answer.** The first loop counts each size, as Program 1 counts characters; the second keeps the key with the largest count so far.
 
-## More programs
+### A number in words (15.9, `words.py`) {#words}
 
-Five more problems that school papers and NCERT ask, rewritten for the store and the class.
+*In the book: section 15.9.* Read a number and print it in words, digit by digit: 876 is "Eight Seven Six" (Program 5).
 
-Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
-
-### A number in words, digit by digit {#words}
-
-*A program for this page.* Read a number and print it in words, digit by digit: 876 is "Eight Seven Six".
-
-![Flowchart of A number in words, digit by digit: the path of "876" in orange](../../assets/images/ch15/c15-web-words-path.png){ width="480" }
+![Flowchart of A number in words (15.9, words.py): the path of "876" in orange](../../assets/images/ch15/c15-web-words-path.png){ width="480" }
 
 *The orange path is the run with the input "876".*
 
 ```text
- 1  names = {"0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four",
- 2           "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Nine"}
- 3  number = input("Number: ")
- 4  result = ""
- 5  for d in number:
- 6      result = result + names[d] + " "
- 7  print(result.strip())
+ 1  names = {0: "Zero", 1: "One", 2: "Two",
+ 2           3: "Three", 4: "Four", 5: "Five",
+ 3           6: "Six", 7: "Seven", 8: "Eight",
+ 4           9: "Nine"}
+ 5  num = input("Enter a number: ")
+ 6  words = ""
+ 7  for ch in num:
+ 8      words = words + names[int(ch)] + " "
+ 9  print(words)
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | names = {"0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four",          "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Nine"} | 1: `names = {"0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four",` |
-| 3 | Input number | 3: `number = input("Number: ")` |
-| 4 | result = "" | 4: `result = ""` |
-| 5 | Take the items of number | 5: `for d in number:` |
-| 6 | An item left? | 5: `for d in number:` |
-| 7 | d = the next item | 5: `for d in number:` |
-| 8 | result = result + names[d] + " " | 6: `result = result + names[d] + " "` |
-| 9 | Print result.strip() | 7: `print(result.strip())` |
+| 2 | names = {0: "Zero", 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"} | 1–4: `names = {0: "Zero", 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"}` |
+| 3 | Input num | 5: `num = input("Enter a number: ")` |
+| 4 | words = "" | 6: `words = ""` |
+| 5 | Take the items of num | 7: `for ch in num:` |
+| 6 | An item left? | 7: `for ch in num:` |
+| 7 | ch = the next item | 7: `for ch in num:` |
+| 8 | words = words + names[int(ch)] + " " | 8: `words = words + names[int(ch)] + " "` |
+| 9 | Print words | 9: `print(words)` |
 
 *The screen for "876":*
 
 ```text
-Number: 876
+Enter a number: 876
 Eight Seven Six
 ```
 
-**Answer.** Each digit of the typed string is a key of `names`: the key is the string `"8"`, not the number 8, which is why `input()` is not turned into an `int`. `strip()` removes the space after the last word.
+**Answer.** Each digit of the typed string is a key of `names`: the key is the string `"8"`, not the number 8, which is why `input()` is not turned into an `int`. *In NCERT:* the same program (Program 10-8) is written as a function of its own, `convert(num)` (Class XII).
 
-*Other inputs:* "2025" → `Two Zero Two Five`.
+*Other inputs:* "2025" → `Two Zero Two Five `.
+
+## Practice: More programs
+
+Four more problems that school papers and NCERT ask, rewritten for the store and the class. The menu of customers' phone numbers is printed in the book as **Q25**: its flowchart is on the [Flowcharts of the programs page](practice-flowcharts-of-the-programs.md#q25).
+
+Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
 ### Votes for the class representative {#votes}
 
@@ -392,49 +398,6 @@ Elected: a
 
 **Answer.** A size seen for the first time gets an empty list; then the item is appended to the list of its size. Each value is a list that grows.
 
-### A phone book: find a friend, or add one {#phone}
-
-*A program for this page.* A phone book keeps each friend's number under the friend's name. Read a name: if the friend is there, print the number; otherwise read the new number and add the friend. Print how many friends there are.
-
-![Flowchart of A phone book: find a friend, or add one: the path of "Bob" in orange](../../assets/images/ch15/c15-web-phone-path.png){ width="480" }
-
-*The orange path is the run with the input "Bob".*
-
-```text
- 1  book = {"Alice": "98100 11111", "Bob": "98100 22222"}
- 2  name = input("Name: ")
- 3  if name in book:
- 4      print(name, book[name])
- 5  else:
- 6      number = input("New number: ")
- 7      book[name] = number
- 8      print("Added:", name, number)
- 9  print(len(book), "friends")
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | book = {"Alice": "98100 11111", "Bob": "98100 22222"} | 1: `book = {"Alice": "98100 11111", "Bob": "98100 22222"}` |
-| 3 | Input name | 2: `name = input("Name: ")` |
-| 4 | name in book? | 3: `if name in book:` |
-| 5 | Print name, book[name] | 4: `print(name, book[name])` |
-| 6 | Input number | 6: `number = input("New number: ")` |
-| 7 | book[name] = number | 7: `book[name] = number` |
-| 8 | Print "Added:", name, number | 8: `print("Added:", name, number)` |
-| 9 | Print len(book), "friends" | 9: `print(len(book), "friends")` |
-
-*The screen for "Bob":*
-
-```text
-Name: Bob
-Bob 98100 22222
-2 friends
-```
-
-**Answer.** `in` decides between reading and adding; a new friend is added with `book[name] = number`.
-
-*Other inputs:* "Carol", "98100 33333" → `Added: Carol 98100 33333` / `3 friends`.
-
 ### A dictionary from two lists {#two-lists}
 
 *A program for this page.* The items are the list `["T-shirt", "Jeans", "Cap"]` and their prices the list `[499, 1299, 299]`, in the same order. Make a dictionary of the prices from the two lists.
@@ -469,7 +432,80 @@ Bob 98100 22222
 
 **Answer.** Position `i` of one list gives the key, and the same position of the other list gives the value.
 
+### NCERT's case study SMIS, without functions {#smis}
+
+*NCERT's case study, our words.* NCERT's student-management case study, without functions: read the roll number, name and percentage of n students into a dictionary (the roll number as the key, the record (name, percentage) as the value); then read a roll number and show that student's record, or say there is none; then show the topper.
+
+![Flowchart of NCERT's case study SMIS, without functions: the path of "3", "101", "Aman", "82.5", "102", "Geet", "74", "103", "Riya", "91.2", "102" in orange](../../assets/images/ch15/c15-web-smis-path.png){ width="480" }
+
+*The orange path is the run with the input "3", "101", "Aman", "82.5", "102", "Geet", "74", "103", "Riya", "91.2", "102".*
+
+```text
+ 1  n = int(input("How many students? "))
+ 2  smis = {}
+ 3  for i in range(n):
+ 4      roll = int(input("Roll number: "))
+ 5      name = input("Name: ")
+ 6      pct = float(input("Percentage: "))
+ 7      smis[roll] = (name, pct)
+ 8  r = int(input("Search roll number: "))
+ 9  if r in smis:
+10      print("Found:", smis[r][0], smis[r][1])
+11  else:
+12      print("No student with roll number", r)
+13  top = None
+14  for roll in smis:
+15      if top is None or smis[roll][1] > smis[top][1]:
+16          top = roll
+17  print("Topper:", smis[top][0], smis[top][1])
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | Input n | 1: `n = int(input("How many students? "))` |
+| 3 | smis = {} | 2: `smis = {}` |
+| 4 | i = 0 | 3: `for i in range(n):` |
+| 5 | i < n? | 3: `for i in range(n):` |
+| 6 | Input roll, name, pct | 4: `roll = int(input("Roll number: "))`; 5: `name = input("Name: ")`; 6: `pct = float(input("Percentage: "))` |
+| 7 | smis[roll] = (name, pct) | 7: `smis[roll] = (name, pct)` |
+| 8 | i = i + 1 | 3: `for i in range(n):` |
+| 9 | Input r | 8: `r = int(input("Search roll number: "))` |
+| 10 | r in smis? | 9: `if r in smis:` |
+| 11 | Print "Found:", smis[r][0], smis[r][1] | 10: `print("Found:", smis[r][0], smis[r][1])` |
+| 12 | Print "No student with roll number", r | 12: `print("No student with roll number", r)` |
+| 13 | top = None | 13: `top = None` |
+| 14 | Take the keys of smis | 14: `for roll in smis:` |
+| 15 | A key left? | 14: `for roll in smis:` |
+| 16 | roll = the next key | 14: `for roll in smis:` |
+| 17 | top is None or smis[roll][1] > smis[top][1]? | 15: `if top is None or smis[roll][1] > smis[top][1]:` |
+| 18 | top = roll | 16: `top = roll` |
+| 19 | Print "Topper:", smis[top][0], smis[top][1] | 17: `print("Topper:", smis[top][0], smis[top][1])` |
+
+*Box note:* a `for` loop over a dictionary is drawn as three boxes: *take the keys* (or *the pairs*, for `items()`), *a key left?*, and *the next key*. The flowchart's run takes a list of the keys first, because a dictionary has no positions; Python's own loop gives the same keys in the same order.
+
+*The screen for "3", "101", "Aman", "82.5", "102", "Geet", "74", "103", "Riya", "91.2", "102":*
+
+```text
+How many students? 3
+Roll number: 101
+Name: Aman
+Percentage: 82.5
+Roll number: 102
+Name: Geet
+Percentage: 74
+Roll number: 103
+Name: Riya
+Percentage: 91.2
+Search roll number: 102
+Found: Geet 74.0
+Topper: Riya 91.2
+```
+
+**Answer.** Each record is a tuple (name, percentage) under its roll number, as in section 15.8. `in` decides whether the roll number is a key before it is read. `top` starts as `None`, meaning "none yet"; the loop keeps the roll number whose percentage is the highest so far. NCERT writes the same steps as functions of its own (Class XII).
+
+*Other inputs:* "2", "7", "Dev", "66", "8", "Isha", "88", "9" → `No student with roll number 9` / `Topper: Isha 88.0`.
+
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

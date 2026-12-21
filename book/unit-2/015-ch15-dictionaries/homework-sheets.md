@@ -8,7 +8,7 @@
 2. Why can a list not be a key of a dictionary, while a tuple can? *(15.2)*
 3. For `fees = {"Gym": 900, "Art": 450}`, what do `fees["Yoga"]` and `fees.get("Yoga")` give? Why are they different? *(15.3)*
 4. Write one statement that adds the key `"Yoga"` with the value 700 to `fees`, and one that changes the fee for `"Art"` to 500. Why do both use the same form? *(15.4)*
-5. Differentiate between `del d[k]` and `d.pop(k)`. *(15.4)*
+5. Differentiate between `d.keys()` and `list(d.keys())`. *(15.5)*
 6. What does `for x in d:` give in `x`, one turn at a time? How do you get the keys and the values together? *(15.5)*
 7. What do `len()`, `max()` and `sorted()` work on when given a dictionary? *(15.6)*
 8. After `b = a` and `c = a.copy()`, `a["x"] = 1` is run. Which of `b` and `c` show the new pair? Why? *(15.7)*
@@ -32,7 +32,7 @@ With `f = {"Gym": 900, "Music": 600, "Art": 450, "Yoga": 700}`:
 
 With no setup:
 
-10. `{1: "a", 1.0: "b"}`
+10. `{"1": "a", 1: "b"}`
 11. `dict([("x", 2), ("y", 3)])["y"]`
 12. `{"a": 1} == {"a": 1.0}`
 

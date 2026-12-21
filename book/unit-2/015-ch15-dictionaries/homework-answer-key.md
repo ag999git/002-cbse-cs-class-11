@@ -1,6 +1,6 @@
 # Answer key to the homework sheets: Chapter 15
 
-*Chapter 15 · Practice. Every value and every screen was made by running Python 3.12.7; every model program was run.*
+*Chapter 15 · Practice. Every value and every screen was made by running Python 3.12.0; every model program was run.*
 
 ## Sheet A
 
@@ -8,7 +8,7 @@
 2. A key must be immutable (hashable): a list can change after it is stored, so Python refuses it (`TypeError: unhashable type: 'list'`); a tuple of numbers or strings cannot change.
 3. `fees["Yoga"]` stops the program with `KeyError: 'Yoga'`; `fees.get("Yoga")` gives `None`: `get()` is the safe read for a key that may be missing.
 4. `fees["Yoga"] = 700` and `fees["Art"] = 500`. Assignment to `d[key]` adds the pair when the key is new and replaces the value when the key is already there.
-5. Both remove the pair with key `k` (and both give `KeyError` if it is missing). `del` is a statement and gives back nothing; `pop()` gives back the value that was removed, and `pop(k, default)` gives the default instead of an error.
+5. `d.keys()` is a view: a live look at the keys that shows later changes to `d` and has no positions. `list(d.keys())` is a new list of the keys as they are now: it has positions (`[0]`) and does not change when `d` changes.
 6. The keys, in the order they were added. `for k, v in d.items():` gives each key with its value.
 7. On its keys: `len(d)` counts the pairs, `max(d)` is the largest key, `sorted(d)` is a list of the keys in order.
 8. `b` shows it: `b` is a second name for the same dictionary. `c` does not: `copy()` made a new dictionary.
@@ -24,7 +24,7 @@
 7. `'Yoga'`
 8. `450`
 9. `903`
-10. `{1: 'b'}`
+10. `{'1': 'a', 1: 'b'}`
 11. `3`
 12. `True`
 

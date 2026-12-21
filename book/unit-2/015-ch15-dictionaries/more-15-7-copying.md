@@ -2,7 +2,7 @@
 
 *Chapter 15 · section 15.7. Two names and a copy traced line by line, a shallow copy that shares a list kept as a value, and the flowchart of the sale program.*
 
-## Two names and a copy, line by line
+## Explained: Two names and a copy, line by line
 
 `b = a` ties a second name to the same dictionary; `a.copy()` and `dict(a)` make new ones. A change through `b` shows in `a`; a change to `c` does not.
 
@@ -26,7 +26,7 @@
 | `d == a` | `True` |
 | `d is a` | `False` |
 
-## A shallow copy shares a list
+## Beyond the syllabus: A shallow copy shares a list
 
 `copy()` makes a new dictionary with the same keys and the **same values**. When a value is a list, both dictionaries hold that one list: an `append()` through the copy shows in the original (line 3). Giving a key a **new** value, as lines 4 and 5 do, changes only the copy. (A copy that copies the lists too, a deep copy, is on the Further-study page.)
 
@@ -38,7 +38,7 @@
 | `new["Belt"] = ["M"]` | `{'Cap': ['S', 'M', 'L']}` | `{'Cap': ['S', 'M', 'L'], 'Belt': ['M']}` |
 | `new["Cap"] = ["XL"]` | `{'Cap': ['S', 'M', 'L']}` | `{'Cap': ['XL'], 'Belt': ['M']}` |
 
-## The flowcharts of this section's programs
+## Explained: The flowchart of the sale prices on a copy
 
 Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -89,4 +89,4 @@ Each program is drawn box by box, with the path of one run in orange, a table of
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

@@ -1,6 +1,6 @@
 # Chapter 15: Dictionaries: True or false (35)
 
-*Chapter 15 · Questions (online). One mark each. Give the reason too. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 15 · Questions (online). One mark each. Give the reason too. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** A dictionary can hold the same key twice. *(E · 15.2)*
 
@@ -34,13 +34,13 @@
 
 **Answer.** True.
 
-**Q9.** `popitem()` removes the first pair of a dictionary. *(E · 15.4)*
+**Q9.** `popitem()` gives back the pair as a list. *(E · 15.4)*
 
-**Answer.** False. *Why:* It removes the pair added **last**.
+**Answer.** False. *Why:* It gives a tuple: `('Notes', 15)`.
 
-**Q10.** `d.clear()` deletes the name `d`. *(E · 15.4)*
+**Q10.** After `d.clear()`, `len(d)` is 0. *(E · 15.4)*
 
-**Answer.** False. *Why:* It empties the dictionary; `del d` deletes the name.
+**Answer.** True. *Why:* The name `d` stays, tied to an empty dictionary.
 
 **Q11.** For `apps = {"Maps": 85, "Camera": 40, "Music": 120, "Notes": 15}`, `len(apps)` is 8, because it counts the keys and the values. *(E · 15.6)*
 
@@ -94,13 +94,13 @@
 
 **Answer.** True. *Why:* Only keys must be immutable.
 
-**Q24.** `sum({1: 10, 2: 20})` adds the values and gives 30. *(H · 15.6)*
+**Q24.** For `apps = {"Maps": 85, "Camera": 40, "Music": 120, "Notes": 15}`, `sum(apps.values())` is 260. *(M · 15.6)*
 
-**Answer.** False. *Why:* It adds the keys: 3.
+**Answer.** True. *Why:* 85 + 40 + 120 + 15.
 
-**Q25.** `1` and `1.0` are two different keys. *(H · 15.2)*
+**Q25.** `(1, 2)` and `(2, 1)` are two different keys. *(M · 15.2)*
 
-**Answer.** False. *Why:* `1 == 1.0`: they are one key.
+**Answer.** True. *Why:* Tuples with the same items in another order are not equal.
 
 **Q26.** `"1"` and `1` are two different keys. *(M · 15.2)*
 

@@ -2,7 +2,7 @@
 
 *Chapter 15 · section 15.3. `d[k]`, `get()` and `in` on more dictionaries, the trap of a value 0, ten situations to choose for, and keys that differ by a capital letter, a space or quotes.*
 
-## Three ways to read, on the stock of each size
+## Practice: Three ways to read, on the stock of each size
 
 ```python
 stock = {"S": 12, "M": 0, "L": 5}
@@ -30,7 +30,7 @@ stock = {"S": 12, "M": 0, "L": 5}
 | `y = stock.get("XL", 0)` | `None` | `0` | – |
 | `n = len(stock)` | `None` | `0` | `3` |
 
-## A value 0 is a value
+## Explained: A value 0 is a value
 
 `stock.get("M")` gives 0: the key is there, with the value 0. In a condition 0 counts as `False`, so `if stock.get(size):` cannot tell "no stock" from "no such size". `in` asks only about the key.
 
@@ -52,7 +52,7 @@ M not in stock
 M is a size we sell
 ```
 
-## Which to use? Ten situations
+## Practice: Which to use? Ten situations
 
 | Situation | Use |
 |---|---|
@@ -67,7 +67,7 @@ M is a size we sell
 | Check a user name before reading its PIN | `if user in users:` |
 | Read one field of a record kept under a roll number that exists | `d[roll][0]` |
 
-## A key must match exactly
+## Explained: A key must match exactly
 
 Single and double quotes make the same string. But a capital letter, a space, or missing quotes give another key, or no key at all: without quotes, `prices[Socks]` looks for a **name** `Socks` and stops with `NameError: name 'Socks' is not defined`. To read an item a customer types, tidy the string first (Chapter 12): `strip()` removes the spaces and `capitalize()` makes the first letter a capital. Watch `title()`: it capitalises after the hyphen too.
 
@@ -112,4 +112,4 @@ Hat not sold here
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

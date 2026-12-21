@@ -1,8 +1,8 @@
 # Online for 15.8: records as values
 
-*Chapter 15 · section 15.8. Records and lists as values on more examples, a dictionary as a value (sometimes asked), and the flowchart of the records program.*
+*Chapter 15 · section 15.8. Records and lists as values on more examples, a dictionary as a value (beyond the syllabus) with the book's figure in colour, and the flowchart of the records program.*
 
-## A record under an employee code
+## Explained: A record under an employee code
 
 The code is the key (no two members of staff share it); the value is the record (name, salary). Reading a field takes two steps: the key, then the position.
 
@@ -34,7 +34,7 @@ E1 Alice
 E3 Carol
 ```
 
-## A list as a value
+## Sometimes asked: A list as a value
 
 A record (a tuple) cannot change; a **list** as the value can grow. Each customer's cart is a list kept under the customer's name: line 2 appends to Aman's list in place.
 
@@ -54,12 +54,16 @@ Aman 2 ['Jeans', 'Belt']
 Geet 0 []
 ```
 
-<div class="syl-box syl-box--sometimes" markdown="1">
-<p class="syl-box__label">Sometimes asked</p>
+<div class="syl-box" markdown="1">
+<p class="syl-box__label">Not in syllabus: further study</p>
 
-## A dictionary as a value
+## Beyond the syllabus: A dictionary as a value
 
-The value may itself be a dictionary: each member of staff's details under names. It is read in two steps, as `order["items"][1]` is in the book: `staff["Bob"]` gives Bob's dictionary, and `["sales"]` the value in it.
+The book's figure of section 15.8, in colour: `marks[103][1]` is read in two steps, the key first and then the position inside the record.
+
+![The record dictionary marks: each roll number leads to a (name, marks) tuple; marks[103][1] is read in two steps, the key 103 gives the record and the position 1 gives 91](../../assets/images/ch15/c15-col-record.png){ width="990" }
+
+The value may itself be a dictionary: each member of staff's details under names. It is read in the same two steps: `staff["Bob"]` gives Bob's dictionary, and `["sales"]` the value in it.
 
 ```python
 staff = {"Alice": {"sales": 45, "city": "Noida"}, "Bob": {"sales": 38, "city": "Pune"}}
@@ -93,7 +97,7 @@ Bob 43
 
 </div>
 
-## The flowcharts of this section's programs
+## Explained: The flowchart of the names above 75
 
 Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
@@ -120,7 +124,7 @@ Each program is drawn box by box, with the path of one run in orange, a table of
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | marks = {101: ("Aman", 82), 102: ("Geet", 74),          103: ("Riya", 91), 104: ("Kabir", 75)} | 1: `marks = {101: ("Aman", 82), 102: ("Geet", 74),` |
+| 2 | marks = {101: ("Aman", 82), 102: ("Geet", 74), 103: ("Riya", 91), 104: ("Kabir", 75)} | 1–2: `marks = {101: ("Aman", 82), 102: ("Geet", 74), 103: ("Riya", 91), 104: ("Kabir", 75)}` |
 | 3 | Print marks[103] | 3: `print(marks[103])` |
 | 4 | Print marks[103][0] | 4: `print(marks[103][0])` |
 | 5 | above = [] | 5: `above = []` |
@@ -147,4 +151,4 @@ Riya
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*

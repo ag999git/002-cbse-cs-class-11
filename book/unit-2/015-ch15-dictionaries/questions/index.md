@@ -1,6 +1,6 @@
 # Chapter 15: Dictionaries: questions
 
-*Chapter 15 · Questions (online). 247 questions with answers, by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on [their own page](../practice-question-flowcharts.md). Every value, output and error message was made by running Python 3.12.7.*
+*Chapter 15 · Questions (online). 247 questions with answers, by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on [their own page](../practice-flowcharts-of-the-programs.md). Every value, output and error message was made by running Python 3.12.0.*
 
 | Page | Questions |
 |---|:-:|

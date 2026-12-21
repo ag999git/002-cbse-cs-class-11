@@ -49,4 +49,26 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">b = a for a dictionary</div><div class="b">a second name for the same dictionary</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">a.copy() or dict(a)</div><div class="b">a new dictionary; a list inside is still shared</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">The counting line</div><div class="b">counts[x] = counts.get(x, 0) + 1</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: {1: &quot;a&quot;, 1.0: &quot;b&quot;, True: &quot;c&quot;}</div><div class="b">{1: &#x27;c&#x27;}: equal keys are one key; the first form, the last value</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: d[&quot;Hat&quot;] = 199 against x = d[&quot;Hat&quot;] + 1</div><div class="b">the first adds the pair; the second is a KeyError if &quot;Hat&quot; is missing</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: d.setdefault(&quot;Hat&quot;) with no value</div><div class="b">adds &quot;Hat&quot;: None and gives back None</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: prices[&quot;Cap&quot;] = 249 for a key that is there</div><div class="b">the value changes and keeps its place; only a new key goes last</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: k, v = prices.popitem()</div><div class="b">unpacks the last pair added: the key in k, the value in v</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: 149 in prices and 149 in prices.values()</div><div class="b">False and True: in looks at the keys unless you ask the values view</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the first pair of d</div><div class="b">list(d.items())[0], for example (&#x27;Cap&#x27;, 299): a view cannot be indexed</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: marks[&quot;103&quot;] when the key is the number 103</div><div class="b">KeyError: &#x27;103&#x27;; convert input() with int() first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: len(counts) and sum(counts.values())</div><div class="b">the number of different characters, and of all the characters</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: counts[&quot; &quot;] in a character count</div><div class="b">the number of spaces; test if ch != &quot; &quot;: to leave them out</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: counts = dict.fromkeys(review, 0)</div><div class="b">every count starts at 0, so counts[ch] = counts[ch] + 1 needs no test</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: counting words, not characters</div><div class="b">loop over review.split(): &quot;good fit good price&quot; gives {&#x27;good&#x27;: 2, &#x27;fit&#x27;: 1, &#x27;price&#x27;: 1}</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: {} == dict()</div><div class="b">True; len({}) is 0</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: dict(a=1, b=2)</div><div class="b">{&#x27;a&#x27;: 1, &#x27;b&#x27;: 2}: each name before = becomes a string key</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: sorted({&quot;b&quot;: 2, &quot;a&quot;: 1})</div><div class="b">[&#x27;a&#x27;, &#x27;b&#x27;]: a list, never a dictionary; sorted(d.items()) for the pairs</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: list({&quot;Cap&quot;: 299, &quot;Belt&quot;: 349}.values())</div><div class="b">[299, 349]: in the order the keys were added</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: d[0] on {&quot;Cap&quot;: 299}</div><div class="b">KeyError: 0: no positions; the first key is list(d)[0]</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: d.get(&quot;Hat&quot;, 0) against d.setdefault(&quot;Hat&quot;, 0)</div><div class="b">both give 0; only setdefault() adds &quot;Hat&quot;: 0 to d</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: d.copy(), dict(d) and e = d</div><div class="b">the first two make a new dictionary; e = d only a second name</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: for k in d: print(k, d[k])</div><div class="b">prints the same lines as for k, v in d.items(): print(k, v)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: contacts.pop(name, None)</div><div class="b">removes the name if it is there, gives None if not: no KeyError, no if</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: for name in sorted(contacts):</div><div class="b">goes from A to Z; the dictionary keeps the order of adding</div></div>
 </div>

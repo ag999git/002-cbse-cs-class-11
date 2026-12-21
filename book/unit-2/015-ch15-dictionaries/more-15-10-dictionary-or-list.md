@@ -2,7 +2,7 @@
 
 *Chapter 15 · section 15.10. The book's table with every cell run by Python, `==` on more pairs of dictionaries (two recent papers' questions answered in full), `<` and `>` refused, ordered or unordered, and ten situations to choose for.*
 
-## The table, run
+## Explained: The table, run
 
 | Expression | Python gives |
 |---|---|
@@ -19,7 +19,7 @@
 | `{"a": 1, "b": 2} == {"b": 2, "a": 1}` | `True` |
 | `[1, 2] == [2, 1]` | `False` |
 
-## `==` on more pairs
+## Practice: `==` on more pairs
 
 Two dictionaries are equal when they hold the **same pairs**; the order in which the pairs were added does not matter. `!=` is the opposite. Two questions of recent school papers, rewritten:
 
@@ -44,31 +44,35 @@ Two dictionaries are equal when they hold the **same pairs**; the order in which
 
     `32000 in d1` is `False`: `in` tests the keys. `d1` and `d2` hold the same two pairs, so they are equal. `print(d1 > d2)` stops with `TypeError: '>' not supported between instances of 'dict' and 'dict'`: dictionaries cannot be put in order.
 
-**Question 2.** Predict the output.
+**Question 2.** The book's **Q9** asks about two names for one dictionary. Here a copy and a second name meet. Predict the output.
 
 ```text
- 1  d1 = {1: "Cap", 2: "Socks", 4: "Belt"}
- 2  d3 = d1
- 3  d1.update({5: "Scarf"})
- 4  d1.pop(4)
- 5  print(d1)
- 6  print(d1 == d3, d1 is d3)
+ 1  a = {"S": 1}
+ 2  b = a.copy()
+ 3  c = a
+ 4  a["M"] = 2
+ 5  print(a == b, a == c, b != c)
+ 6  print(len(b), len(c))
 ```
 
 ??? success "The answer (try first)"
 
     ```text
-    {1: 'Cap', 2: 'Socks', 5: 'Scarf'}
-    True True
+    False True True
+    1 2
     ```
 
-    Line 2 does **not** copy: `d1` and `d3` are two names for one dictionary, so after any change they are still equal, and `is` is `True`. With `d3 = d1.copy()`, line 6 would print `False False`.
+    `b` is a copy made in line 2, so the pair added in line 4 is not in it: `a == b` is `False`. `c` is a second name for `a`, so it sees the new pair: `a == c` is `True`, and `b != c` is `True`.
 
-## Ordered or unordered?
+## Explained: Ordered or unordered?
 
 A dictionary has **no positions**: in that sense it is unordered, as the syllabus says, and `d[0]` is a key, never "the first pair". Since Python 3.7 it **keeps the order in which the pairs were added**: loops and `print()` show that order, and `popitem()` takes the newest pair. `==` ignores the order. For the assertion "(A) Items in dictionaries are unordered. (R) We may not get back the data in the order in which we entered it", the answer is (c): A is true, R is false.
 
-## Dictionary or list? Ten situations
+**Dictionary, list or tuple?** The book's figure of section 15.10 asks two questions about the values: is each value found by a name (a dictionary), and if not, will the values change (a list) or not (a tuple)?
+
+![Two questions about the values: found by a key? Yes: a dictionary. No: will it change? Yes: a list; No: a tuple](../../assets/images/ch15/c15-choose-v5-2.png){ width="990" }
+
+## Practice: Dictionary or list? Ten situations
 
 Ask: is each value found by a **name** (a dictionary), or are the values kept in an **order** and reached by position (a list)?
 
@@ -88,4 +92,4 @@ Ask: is each value found by a **name** (a dictionary), or are the values kept in
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7.*
+*Every output and every error message on this page was made by running Python 3.12.0.*
