@@ -4,6 +4,8 @@ The boxes hold definitions, tables and rules taken from the printed chapter's wo
 No company or brand names; people-first words.
 Writes:  book/assets/cheatsheets/ch20-cheat-sheet.html, .pdf (exactly 1 page, checked with pdfinfo)
          book/unit-3/020-ch20-e-waste-technology-and-society/revise-cheat-sheet.md
+22 Dec 2026, book v5 (online plan ch20-online-plan-v5-1.md, O-G): NCERT's measurements and
+looking after the device added.
 Run from the repository root:  python tools/ch20_cheatsheet.py"""
 import subprocess
 import sys
@@ -63,12 +65,15 @@ BOXES = [
     ]),
     ('Health and ergonomics (20.5)', [
         ('t', '<b>Ergonomics</b>: designing and arranging a workplace, its furniture and equipment so that it is '
-              '<b>safe and comfortable</b>. Head to toe: eyes slightly down, an arm\'s length away; neck upright; back '
-              'supported; elbows 90°, wrists straight; knees 90°; feet flat.'),
+              '<b>safe and comfortable</b>. Head to toe (NCERT): eyes about <b>30°</b> down, <b>19–24 inches</b> (an '
+              'arm\'s length) away; neck upright; back supported at 90°; elbows 90°, wrists straight; knees 90°, seat '
+              '<b>23–28 inches</b> high; feet flat.'),
         ('tab', [('Eye strain', 'breaks; look far away; less glare'),
                  ('Neck, back pain', 'screen height; supporting chair'),
                  ('Wrist pain', 'wrists straight; keyboard at elbow height'),
                  ('Addiction, stress, obesity', 'screen-free times; outdoor games')]),
+        ('t', '<b>Looking after the device</b> (reduce): clean it regularly; wipe the screen with a microfibre cloth; '
+              'away from direct heat and sunlight; no food or drink over the keyboard.'),
     ]),
 ]
 

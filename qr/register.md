@@ -276,11 +276,11 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1908 | Practice | Questions by type | Questions | **Answer.** A virus can delete | unit-3/019-ch19-cyber-crime-safety-and-it-act/questions/index.md |
 | 1909 | Practice | Practise, revise | End | **Answer.** (a) **Hacking** | unit-3/019-ch19-cyber-crime-safety-and-it-act/practise-and-revise.md |
 | 2001 | Index | All online pages | Start | The grey line under every question | unit-3/020-ch20-e-waste-technology-and-society/index.md |
-| 2002 | Online | More on 20.1 | 20.1 | **Why e-waste must not go in the dustbin.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-1-e-waste-and-harm.md |
-| 2003 | Online | More on 20.2 | 20.2 | **E-waste management.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-2-proper-disposal.md |
-| 2004 | Online | More on 20.3 | 20.3 | **The issue.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-3-gender-issues.md |
-| 2005 | Online | More on 20.4 | 20.4 | **What disability means.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-4-disability-issues.md |
-| 2006 | Online | More on 20.5 | 20.5 | **The problems.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-5-health-and-ergonomics.md |
+| 2002 | Online | More on 20.1 | 20.1 | **Online for 20.1.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-1-e-waste-and-harm.md |
+| 2003 | Online | More on 20.2 | 20.2 | **Online for 20.2.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-2-proper-disposal.md |
+| 2004 | Online | More on 20.3 | 20.3 | **Online for 20.3.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-3-gender-issues.md |
+| 2005 | Online | More on 20.4 | 20.4 | **Online for 20.4.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-4-disability-issues.md |
+| 2006 | Online | More on 20.5 | 20.5 | **Online for 20.5.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-5-health-and-ergonomics.md |
 | 2007 | Practice | Questions by type | Questions | All are 1 mark each | unit-3/020-ch20-e-waste-technology-and-society/questions/index.md |
 | 2008 | Practice | Practise, revise | End | **Revise online:** | unit-3/020-ch20-e-waste-technology-and-society/practise-and-revise.md |
 

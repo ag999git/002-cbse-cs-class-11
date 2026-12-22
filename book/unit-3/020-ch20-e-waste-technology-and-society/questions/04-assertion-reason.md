@@ -4,9 +4,9 @@
 
 *(a) Both A and R are true, and R explains A. (b) Both are true, but R does not explain A. (c) A is true, R is false. (d) A is false, R is true.*
 
-**Q1.** **A:** E-waste should not be put in the household dustbin. **R:** In a landfill its toxic substances can leach into soil and water. *(M · 20.1)*
+**Q1.** **A:** The valuable metals in old phones are worth recovering. **R:** Recovering them means less new metal has to be mined. *(M · 20.1)*
 
-**Answer.** (a). *Why:* R is the reason for A.
+**Answer.** (a). *Why:* R explains why they are worth it.
 
 **Q2.** **A:** E-waste is one of the fastest-growing kinds of waste. **R:** Gadgets are used for a short time and replaced cheaply. *(M · 20.1)*
 
@@ -16,9 +16,9 @@
 
 **Answer.** (c). *Why:* Gold is valuable, not toxic.
 
-**Q4.** **A:** Reuse comes before recycle. **R:** Recycling recovers copper and gold. *(M · 20.2)*
+**Q4.** **A:** Getting an old phone repaired is often better than buying a new one. **R:** Phones contain toxic metals such as lead. *(M · 20.2)*
 
-**Answer.** (b). *Why:* Both true, but R does not say why reuse is better (a working gadget saves more than its materials).
+**Answer.** (b). *Why:* Both are true, but R does not explain A: repair is better because the phone stays in use and no new one has to be made.
 
 **Q5.** **A:** A phone should be reset to factory settings before it is sold. **R:** A reset removes your accounts and data from it. *(M · 20.2)*
 
@@ -40,15 +40,15 @@
 
 **Answer.** (a). *Why:* That is the idea of EPR.
 
-**Q10.** **A:** Fewer girls choose computer science. **R:** Girls are less able at computing. *(M · 20.3)*
+**Q10.** **A:** Mixed pairs with rotating roles help girls in the computer lab. **R:** Girls do not like using computers. *(M · 20.3)*
 
-**Answer.** (c). *Why:* A is true; R is false: the gap is in opportunity, not ability.
+**Answer.** (c). *Why:* A is true; R is false: rotating roles give both partners time at the keyboard.
 
 **Q11.** **A:** Rotating roles in pair work helps girls in the computer lab. **R:** Both partners then get time at the keyboard. *(M · 20.3)*
 
 **Answer.** (a). *Why:* R explains A.
 
-**Q12.** **A:** Captions make a video accessible to a person who cannot hear. **R:** Captions show spoken words as text. *(M · 20.4)*
+**Q12.** **A:** A sign-language interpreter in a video lesson helps a student who cannot hear. **R:** Sign language shows the spoken words with the hands. *(M · 20.4)*
 
 **Answer.** (a). *Why:* R explains A.
 

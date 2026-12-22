@@ -22,9 +22,9 @@
 
 **Answer.** True. *Why:* Through ground water, wells, crops and fish.
 
-**Q6.** Burning cables in the open is a safe way to recover copper. *(E · 20.1)*
+**Q6.** E-waste harms only the country where the gadget was made. *(M · 20.1)*
 
-**Answer.** False. *Why:* The smoke carries toxic fumes.
+**Answer.** False. *Why:* The harm happens where it is dumped or burnt, which may be far from where it was made.
 
 **Q7.** Reduce means buying a gadget only when you need it. *(E · 20.2)*
 
@@ -42,9 +42,9 @@
 
 **Answer.** False. *Why:* They become harder to reuse and batteries may swell.
 
-**Q11.** Repair comes before recycling in the order of preference. *(E · 20.2)*
+**Q11.** A gadget that is reused must still be recycled one day. *(M · 20.2)*
 
-**Answer.** True. *Why:* Reduce, reuse, repair, recycle.
+**Answer.** True. *Why:* Reuse and repair delay its last day; recycling is for when it is truly finished.
 
 **Q12.** Some books count repair inside reuse and give only three Rs. *(E · 20.2)*
 
@@ -70,9 +70,9 @@
 
 **Answer.** False. *Why:* Only to authorised recyclers, never to unorganised scrap dealers.
 
-**Q18.** Fewer girls choose computer science because of differences in opportunity and encouragement. *(E · 20.3)*
+**Q18.** A coding club that meets only late in the evening may keep some girls away. *(M · 20.3)*
 
-**Answer.** True. *Why:* Not ability.
+**Answer.** True. *Why:* Getting home late can be a barrier; meeting in school hours is fairer to everyone.
 
 **Q19.** Role models help girls see that computing is for everyone. *(E · 20.3)*
 
@@ -90,9 +90,9 @@
 
 **Answer.** False. *Why:* The difficulty together with the barriers around them.
 
-**Q23.** A screen reader can read aloud a button that has no text label. *(E · 20.4)*
+**Q23.** A screen reader can describe any photo on a page, even one with no text description. *(M · 20.4)*
 
-**Answer.** False. *Why:* It can only say "button".
+**Answer.** False. *Why:* It reads text; a photo needs a short text description to be read aloud.
 
 **Q24.** Voice typing types what is spoken. *(E · 20.4)*
 
@@ -106,9 +106,9 @@
 
 **Answer.** False. *Why:* Larger text and captions help everyone at times.
 
-**Q27.** Ergonomics is about recycling old computers. *(E · 20.5)*
+**Q27.** Ergonomics matters only for people who work in offices. *(E · 20.5)*
 
-**Answer.** False. *Why:* It is about safe and comfortable workplaces.
+**Answer.** False. *Why:* Anyone at a screen, a student at home too, needs a safe and comfortable set-up.
 
 **Q28.** Bending over a phone for hours can cause neck pain. *(E · 20.5)*
 
@@ -118,9 +118,9 @@
 
 **Answer.** False. *Why:* Flat on the floor, or on a footrest.
 
-**Q30.** Looking at something far away from time to time reduces eye strain. *(E · 20.5)*
+**Q30.** Staring at a screen makes us blink less, which is one reason the eyes feel dry. *(M · 20.5)*
 
-**Answer.** True. *Why:* The eyes relax.
+**Answer.** True. *Why:* Blinking keeps the eyes moist; the 20.5 page explains it.
 
 
 ---

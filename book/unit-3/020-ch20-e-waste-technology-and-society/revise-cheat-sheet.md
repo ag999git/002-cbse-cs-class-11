@@ -65,7 +65,7 @@ Fewer girls choose computing (**under-representation**), and the lab culture is 
 
 ## Health and ergonomics (20.5)
 
-**Ergonomics**: designing and arranging a workplace, its furniture and equipment so that it is **safe and comfortable**. Head to toe: eyes slightly down, an arm's length away; neck upright; back supported; elbows 90°, wrists straight; knees 90°; feet flat.
+**Ergonomics**: designing and arranging a workplace, its furniture and equipment so that it is **safe and comfortable**. Head to toe (NCERT): eyes about **30°** down, **19–24 inches** (an arm's length) away; neck upright; back supported at 90°; elbows 90°, wrists straight; knees 90°, seat **23–28 inches** high; feet flat.
 
 | | |
 |---|---|
@@ -73,4 +73,6 @@ Fewer girls choose computing (**under-representation**), and the lab culture is 
 | Neck, back pain | screen height; supporting chair |
 | Wrist pain | wrists straight; keyboard at elbow height |
 | Addiction, stress, obesity | screen-free times; outdoor games |
+
+**Looking after the device** (reduce): clean it regularly; wipe the screen with a microfibre cloth; away from direct heat and sunlight; no food or drink over the keyboard.
 

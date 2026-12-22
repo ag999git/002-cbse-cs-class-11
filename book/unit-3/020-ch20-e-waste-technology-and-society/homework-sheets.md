@@ -26,9 +26,9 @@
 
 **What helps?**
 
-7. A student who cannot see must read a chapter on the computer.
-8. A student who cannot hear watches a recorded lesson.
-9. A student who cannot use the hands must type an answer.
+7. A student with low vision finds small text on the screen hard to read.
+8. A student who cannot speak must answer in a class quiz.
+9. A student who tires quickly when using a mouse.
 10. A student with a reading difficulty finds long texts hard.
 11. A student in a wheelchair cannot reach the lab.
 12. An app marks wrong fields only in red.
@@ -38,4 +38,4 @@
 1. Your housing society wants to "get rid of" its old electronics by selling them to the highest bidder. Write a better plan for the society in four steps.
 2. A coding club of 30 has only 4 girls. As its student secretary, suggest three things you would do this term.
 3. The school is making its website. Write four checks it should make so that every student can use it.
-4. Your younger brother plays games on a phone for five hours a day, bent over, late at night. Write him a plan.
+4. Your school is setting up a new computer lab. Write four checks that would make every seat safe and comfortable for students.

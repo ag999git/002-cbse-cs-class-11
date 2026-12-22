@@ -74,9 +74,9 @@
 
 **Answer.** Any four: larger text, high contrast, magnifier, read-aloud (screen reader), captions, voice typing.
 
-**Q19.** Give two health problems caused by long use of screens, with a prevention for each. [2] *(E · 20.5)*
+**Q19.** Write four steps you would take to keep your phone in good condition for a longer time. [2] *(E · 20.5)*
 
-**Answer.** Any two: eye strain: breaks and looking far away; neck and back pain: screen at the right height, a supporting chair; wrist pain: straight wrists, keyboard at elbow height.
+**Answer.** Any four: a cover and a screen guard against falls; only a proper charger; keep it away from heat, water and sand; install its updates; clean the charging port gently, never with a pin.
 
 **Q20.** Describe the correct position of the wrists, knees and feet at a computer. [2] *(E · 20.5)*
 

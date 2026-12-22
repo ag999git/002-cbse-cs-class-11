@@ -11,6 +11,7 @@
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |
 | [Remember it](revise-remember-it.md) | Every memory aid, in colour: Soil-Water-Air, the four Rs, Careful Doctors, People-Planet-Pocket, RAISE, Many Teachers Can Include, head to toe |
+| [Exam Bytes](revise-exam-bytes.md) | The 2 exam tips printed in the chapter, in one place |
 | [Flashcards](flashcards.md) | Cards that turn over when you click them |
 | [Glossary](glossary.md) | Every word of the chapter, with its section |
 | [The whole chapter map](revise-chapter-map.md) | Concept by concept, with the key points and the common mistakes |

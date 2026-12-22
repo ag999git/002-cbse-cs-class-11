@@ -42,9 +42,9 @@
 
 **Answer.** Infrastructure: a ramp or lift, a wide door and an adjustable desk.
 
-**Q11.** Riya studies on her phone in bed for four hours every night and now has neck pain and tired eyes. Advise her. [3] *(M · 20.5)*
+**Q11.** Dadi has a new tablet for video calls and the news. She holds it on her lap for hours, and her eyes and neck ache. Help her grandson list the health points he should tell her. [3] *(M · 20.5)*
 
-**Answer.** Sit at a table with the screen at eye level, an arm's length away; take breaks and look far away; fix screen-free times before sleep.
+**Answer.** Any three: hold it on a stand or a cushion at eye level, about an arm's length away (neck and eyes); look at something far away every few minutes and take breaks (eye strain); make the text larger so she does not lean close; no screen in the last hour before sleep (rest).
 
 **Q12.** A cyber café has low chairs and high desks; users complain of wrist pain. Using ergonomics, suggest two changes. [3] *(M · 20.5)*
 

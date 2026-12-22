@@ -1,24 +1,10 @@
 # Online for 20.5: health and ergonomics
 
-*Chapter 20 · section 20.5. The book shows the posture from head to toe and the health problems with their prevention. This page gives the posture with its measurements, each problem in more detail, and how to look after the device*
+*Chapter 20 · section 20.5. The book shows the posture from head to toe with NCERT's measurements, the health problems with their prevention, and NCERT's four points on looking after the device; its questions include NCERT's two exercises on keeping a computer in good condition and on the health hazards of a laptop. This page explains each problem in more detail, and adds one more habit for the device.*
 
-![Correct posture at a computer, from head to toe](../../assets/images/ch20/c20-col-posture.png){ width="560" }
+![Correct posture at a computer, from head to toe, with the measurements](../../assets/images/ch20/c20-col-posture.png){ width="560" }
 
-## The posture, with its measurements
-
-The measurements are those of NCERT's figure:
-
-| Part | What to do | The measurement |
-|---|---|---|
-| Eyes | Look slightly down at the screen | About 30° below eye level |
-| Screen | About an arm's length away | 19 to 24 inches (about 48 to 61 cm) |
-| Elbows and wrists | Elbows bent, wrists straight | About 90° at the elbow |
-| Back | Upright, the lower back supported | Seat back at about 90° |
-| Knees | Bent at a right angle | About 90° |
-| Seat | Adjustable | 23 to 28 inches high |
-| Feet | Flat on the floor | A footrest for shorter people |
-
-An exam never asks the numbers; it asks what ergonomics is and how it affects health. The numbers help you set up your own desk.
+*Figure 20.3 of the book in colour, with NCERT's measurements: eyes about 30° down to the screen, 19–24 inches away; elbows, the seat back and the knees at about 90°; the seat 23–28 inches high.*
 
 ## Each problem, and why it happens
 
@@ -27,13 +13,10 @@ An exam never asks the numbers; it asks what ergonomics is and how it affects he
 - **Wrist and finger pain.** Typing or swiping with bent wrists, for long, strains them; in the long run it may need a doctor. *Prevention:* wrists straight, keyboard at elbow height, breaks.
 - **Addiction, stress and obesity.** Too much time online can become a habit that is hard to break (addiction), and brings stress, tiredness and weight gain (obesity). *Prevention:* fixed screen-free times (meals, the last hour before sleep), outdoor games, hobbies and friends met in person.
 
-## Looking after the device
+## Looking after the device: one more habit
 
-A device that is cared for lasts longer, which is the first R, reduce:
+The book prints NCERT's four points (clean it, wipe the screen with a soft cloth, keep it away from heat and sunlight, no food or drink over the keyboard). One more:
 
-- Clean it regularly to keep the dust off; wipe the screen with a soft cloth (the kind used for spectacles), and use only a liquid made for screens.
-- Keep it away from direct heat and sunlight, in a room with enough air.
-- Do not eat or drink over the keyboard: crumbs and spilt liquid damage it.
 - Charge it with a proper charger, and do not leave a swollen battery in use: take it to a repair shop.
 
 !!! example "Try it: check your own desk"
@@ -48,11 +31,11 @@ A device that is cared for lasts longer, which is the first R, reduce:
 
     It rests the eye's focusing muscles, which work hard at one near distance, and makes us blink again, which keeps the eyes moist.
 
-**2.** A student studies on a laptop placed flat on the bed. Name two problems this posture can cause.
+**2.** Why does a laptop used for hours at a desk often need a stand or a separate keyboard?
 
 ??? success "The answer (try first)"
 
-    Neck and back pain (the head bent forward), and wrist pain (the wrists bent); eye strain too, if the screen is too close.
+    Its screen and keyboard are joined. With the keyboard at elbow height the screen is too low, so the neck bends; with the screen at eye level the keyboard is too high for straight wrists. A stand raises the screen, and a separate keyboard stays low.
 
 
 ---

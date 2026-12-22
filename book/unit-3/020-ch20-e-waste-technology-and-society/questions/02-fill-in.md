@@ -46,9 +46,9 @@
 
 **Answer.** Recovery. *Why:* The fourth step.
 
-**Q12.** In India, e-waste may be processed only by ______ recyclers. *(E · 20.2)*
+**Q12.** Getting a cracked screen or a weak battery mended, so the phone lasts longer, is the R called ______. *(E · 20.2)*
 
-**Answer.** Registered. *Why:* Registered with the Pollution Control Board.
+**Answer.** Repair. *Why:* It delays the day the phone becomes e-waste.
 
 **Q13.** India's e-waste law, the E-Waste (Management) Rules, was made in the year ______. *(M · 20.2)*
 

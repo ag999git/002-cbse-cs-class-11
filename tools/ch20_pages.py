@@ -313,21 +313,14 @@ def p_20_4():
 # ============================================================== P7 20.5
 def p_20_5():
     md = head('Online for 20.5: health and ergonomics', 'section 20.5',
-              'The book shows the posture from head to toe and the health problems with their prevention. This page '
-              'gives the posture with its measurements, each problem in more detail, and how to look after the device')
-    md += pic('c20-col-posture.png', 'Correct posture at a computer, from head to toe', 560)
-    md += ('## The posture, with its measurements\n\nThe measurements are those of NCERT\'s figure'
-           + fact('G3', '19"–24"', '30°', '90°', '23"–28"') + ':\n\n'
-           '| Part | What to do | The measurement |\n|---|---|---|\n'
-           '| Eyes | Look slightly down at the screen | About 30° below eye level |\n'
-           '| Screen | About an arm\'s length away | 19 to 24 inches (about 48 to 61 cm) |\n'
-           '| Elbows and wrists | Elbows bent, wrists straight | About 90° at the elbow |\n'
-           '| Back | Upright, the lower back supported | Seat back at about 90° |\n'
-           '| Knees | Bent at a right angle | About 90° |\n'
-           '| Seat | Adjustable | 23 to 28 inches high |\n'
-           '| Feet | Flat on the floor | A footrest for shorter people |\n\n'
-           'An exam never asks the numbers; it asks what ergonomics is and how it affects health. The numbers help you '
-           'set up your own desk.\n\n')
+              'The book shows the posture from head to toe with NCERT\'s measurements, the health problems with their '
+              'prevention, and NCERT\'s four points on looking after the device; its questions include NCERT\'s two '
+              'exercises on keeping a computer in good condition and on the health hazards of a laptop. This page explains '
+              'each problem in more detail, and adds one more habit for the device.')
+    md += pic('c20-col-posture.png', 'Correct posture at a computer, from head to toe, with the measurements' +
+              fact('G3', '19"–24"', '30°', '90°', '23"–28"'), 560)
+    md += ('*Figure 20.3 of the book in colour, with NCERT\'s measurements: eyes about 30° down to the screen, 19–24 '
+           'inches away; elbows, the seat back and the knees at about 90°; the seat 23–28 inches high.*\n\n')
     md += ('## Each problem, and why it happens\n\n- **Eye strain.** Staring at a bright screen, we blink less, so '
            'the eyes dry; looking at one distance for long tires the eye\'s focusing muscles; a small screen held close '
            'makes both worse. *Prevention:* look at something far away from time to time, take breaks outdoors, reduce '
@@ -342,11 +335,8 @@ def p_20_5():
                                                                  'and weight gain (obesity)') +
            '. *Prevention:* fixed screen-free times (meals, the last hour before sleep), outdoor games, hobbies and '
            'friends met in person.\n\n')
-    md += ('## Looking after the device\n\nA device that is cared for lasts longer, which is the first R, reduce:\n\n'
-           '- Clean it regularly to keep the dust off; wipe the screen with a soft cloth (the kind used for '
-           'spectacles), and use only a liquid made for screens.\n'
-           '- Keep it away from direct heat and sunlight, in a room with enough air.\n'
-           '- Do not eat or drink over the keyboard: crumbs and spilt liquid damage it.\n'
+    md += ('## Looking after the device: one more habit\n\nThe book prints NCERT\'s four points (clean it, wipe the '
+           'screen with a soft cloth, keep it away from heat and sunlight, no food or drink over the keyboard). One more:\n\n'
            '- Charge it with a proper charger, and do not leave a swollen battery in use: take it to a repair shop.\n\n')
     md += try_it('check your own desk', 'Sit at the desk or table where you study with a screen. Go from head to toe: '
                  'eyes, neck, back, wrists, knees, feet. Which one is wrong? What can you change today (a cushion, a '
@@ -354,9 +344,10 @@ def p_20_5():
     md += check2('**1.** Why does looking at something far away every few minutes help the eyes?\n\n'
                  + answer_box('It rests the eye\'s focusing muscles, which work hard at one near distance, and makes us '
                               'blink again, which keeps the eyes moist.'),
-                 '**2.** A student studies on a laptop placed flat on the bed. Name two problems this posture can cause.\n\n'
-                 + answer_box('Neck and back pain (the head bent forward), and wrist pain (the wrists bent); eye strain '
-                              'too, if the screen is too close.'))
+                 '**2.** Why does a laptop used for hours at a desk often need a stand or a separate keyboard?\n\n'
+                 + answer_box('Its screen and keyboard are joined. With the keyboard at elbow height the screen is too '
+                              'low, so the neck bends; with the screen at eye level the keyboard is too high for straight '
+                              'wrists. A stand raises the screen, and a separate keyboard stays low.'))
     write('more-20-5-health-and-ergonomics.md', md)
 
 
@@ -531,12 +522,13 @@ EXAM = [
     ('more-20-4-disability-issues.md', 'Online for 20.4: the kinds of disability, the full assistive table', '20.4'),
     ('see-it-hear-the-page.md', 'Hear the page: a passage read aloud; an unlabelled and a labelled button', '20.4'),
     ('see-it-is-this-app-easy-for-everyone.md', 'Is this app easy for everyone? Eight screens', '20.4'),
-    ('more-20-5-health-and-ergonomics.md', 'Online for 20.5: the posture with measurements, each problem, device care', '20.5'),
+    ('more-20-5-health-and-ergonomics.md', 'Online for 20.5: each problem, one more habit, the colour posture', '20.5'),
     ('questions/index.md', 'Questions with answers, by type', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 20 cheat sheet (printable A4)', 'the whole chapter'),
     ('revise-remember-it.md', 'Remember it: every memory aid of the chapter, in colour', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 2 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('revise-chapter-map.md', 'The whole chapter map', 'the whole chapter'),
@@ -548,7 +540,8 @@ FURTHER = [('beyond-e-waste-law-and-figures.md', 'The E-Waste Rules 2022, the di
            ('beyond-the-digital-divide.md', 'The digital divide: access, cost, skills, language', '20.3')]
 GENERATED_LATER = {'revise-chapter-map.md', 'revise-remember-it.md', 'see-it-where-should-it-go.md',
                    'see-it-hear-the-page.md', 'see-it-is-this-app-easy-for-everyone.md', 'homework-sheets.md',
-                   'homework-answer-key.md', 'revise-cheat-sheet.md', 'practise-and-revise.md'}
+                   'homework-answer-key.md', 'revise-cheat-sheet.md', 'practise-and-revise.md',
+                   'revise-exam-bytes.md'}
 
 
 def p_index():
@@ -576,7 +569,9 @@ def p_index():
            '| XII IP 6.8.3 Management of e-waste (reduce, reuse, recycle) | 20.2 (four Rs, with repair) |\n'
            '| XII IP 6.8.4 E-waste management in India | 20.2 (registered recyclers); the law on the Further page |\n'
            '| (not in NCERT) Gender and disability issues | 20.3, 20.4 |\n'
-           '| XI CS 11.7 and XII IP 6.9 Impact on health | 20.5 |\n\n')
+           '| XI CS 11.7 and XII IP 6.9 Impact on health | 20.5 |\n'
+           '| XI CS 11.7 the posture measurements (Figure 11.5) and Device Safety | 20.5, printed (NCERT, so in print) |\n'
+           '| XI CS chapter 11 exercises 16(a) and 21 | printed as Q7 and Q11, in our words |\n\n')
     md += ('## The pictures in colour\n\n' + pic('c20-col-harm.png', 'Soil, Water, Air, then us', 900)
            + pic('c20-col-mem-v3.png', 'Careful Doctors Save Real Diamonds', 900)
            + pic('c20-col-mem-v6.png', 'Many Teachers Can Include', 900))
@@ -596,11 +591,36 @@ def p_end():
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
         ('revise-remember-it.md', 'Remember it', 'Every memory aid, in colour: Soil-Water-Air, the four Rs, Careful '
          'Doctors, People-Planet-Pocket, RAISE, Many Teachers Can Include, head to toe'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 2 exam tips printed in the chapter, in one place'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
         ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common mistakes'),
     ])
     write('practise-and-revise.md', md, foot=False)
+
+
+
+def exam_bytes():
+    """O-H of plan v5-1: the 2 Exam Bytes of book v5, in section order (as Chapters 6-19)."""
+    import re
+    from ch20_common import chapter_md
+    md5 = chapter_md()
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', md5, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            mt = re.match(r'\*\*(.+?)\*\* ?(.*)', m.group(2), re.S)
+            ok(mt and re.match(r'20\.\d ', sec), m.group(2)[:40])
+            blocks.append((sec.split()[0], mt.group(1), mt.group(2).strip()))
+    ok([b[0] for b in blocks] == ['20.3', '20.5'], blocks)
+    t = ('# Revise: Exam Bytes of Chapter 20\n\n*Chapter 20 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are both of them, by the section of the book they belong '
+         'to.*\n\n')
+    for s_, title, body in blocks:
+        t += f'## Section {s_}: {title.rstrip(".:,?")}\n\n{body}\n\n'
+    t += 'Each Exam Byte is also a card on the [flashcards page](flashcards.md).\n\n'
+    write('revise-exam-bytes.md', t)
 
 
 p_20_1()
@@ -614,4 +634,5 @@ p_law()
 p_divide()
 p_index()
 p_end()
+exam_bytes()
 print('pages:', checks[0], 'checks, 0 wrong')

@@ -21,9 +21,9 @@
 4. Recycle.
 5. Reuse (and reduce).
 6. Repair.
-7. A screen reader (or text to speech).
-8. Captions.
-9. Voice typing.
+7. A screen magnifier or larger text.
+8. Typing the answer, read out by text to speech.
+9. Keyboard shortcuts (everything works from the keyboard).
 10. Text to speech.
 11. A ramp and wide doors.
 12. A written message under each wrong field.
@@ -33,4 +33,4 @@
 1. List what works and give or sell it for reuse, after erasing data; repair what can be repaired; collect the rest safely, never opened or broken; hand it to a registered recycler and keep the receipt.
 2. Invite a woman engineer to speak; run a beginners' session open to all with mixed pairs and rotating roles; make sure everyone gets equal time at the computers and is encouraged by name.
 3. Every button and picture has a text label; videos have captions; no meaning is shown by colour alone; buttons are large and apart, and everything works with a keyboard.
-4. Sit at a table, phone at eye level, an arm's length away; a break every half hour, looking far away; no screens an hour before sleep; outdoor games and time with friends every day.
+4. Chairs that adjust in height and support the lower back; screens at or slightly below eye level, about an arm's length away; keyboards at elbow height so the wrists stay straight; footrests for shorter students, and no glare from windows on the screens.

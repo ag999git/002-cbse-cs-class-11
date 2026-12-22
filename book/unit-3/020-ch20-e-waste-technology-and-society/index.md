@@ -18,12 +18,13 @@ The online pages of Chapter 20 of *Computer Science with Python, CBSE Class XI*,
 | [Online for 20.4: the kinds of disability, the full assistive table](more-20-4-disability-issues.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 20.4 |
 | [Hear the page: a passage read aloud; an unlabelled and a labelled button](see-it-hear-the-page.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 20.4 |
 | [Is this app easy for everyone? Eight screens](see-it-is-this-app-easy-for-everyone.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 20.4 |
-| [Online for 20.5: the posture with measurements, each problem, device care](more-20-5-health-and-ergonomics.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 20.5 |
+| [Online for 20.5: each problem, one more habit, the colour posture](more-20-5-health-and-ergonomics.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 20.5 |
 | [Questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Chapter 20 cheat sheet (printable A4)](revise-cheat-sheet.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Remember it: every memory aid of the chapter, in colour](revise-remember-it.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 2 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
@@ -53,6 +54,8 @@ NCERT's Class XI Computer Science book has no e-waste, gender or disability sect
 | XII IP 6.8.4 E-waste management in India | 20.2 (registered recyclers); the law on the Further page |
 | (not in NCERT) Gender and disability issues | 20.3, 20.4 |
 | XI CS 11.7 and XII IP 6.9 Impact on health | 20.5 |
+| XI CS 11.7 the posture measurements (Figure 11.5) and Device Safety | 20.5, printed (NCERT, so in print) |
+| XI CS chapter 11 exercises 16(a) and 21 | printed as Q7 and Q11, in our words |
 
 ## The pictures in colour
 

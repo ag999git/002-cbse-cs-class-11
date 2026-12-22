@@ -35,9 +35,11 @@ WHICH_R = [('Using the old phone for one more year instead of buying a new one',
            ('A cut cable and a dead power bank taken to a registered recycler', 'Recycle'),
            ('Buying a refurbished laptop instead of a new one', 'Reuse (and reduce)'),
            ('A loose charging port fixed at a repair shop', 'Repair')]
-WHICH_HELP = [('A student who cannot see must read a chapter on the computer', 'A screen reader (or text to speech)'),
-              ('A student who cannot hear watches a recorded lesson', 'Captions'),
-              ('A student who cannot use the hands must type an answer', 'Voice typing'),
+# book v5 (22 Dec 2026, plan ch20-online-plan-v5-1.md, O-D): the first three needs repeated printed items (Check
+# yourself 20.4 (1) and Q9) and became three other needs; Sheet C item 4 repeated the printed Q11 and became a lab check.
+WHICH_HELP = [('A student with low vision finds small text on the screen hard to read', 'A screen magnifier or larger text'),
+              ('A student who cannot speak must answer in a class quiz', 'Typing the answer, read out by text to speech'),
+              ('A student who tires quickly when using a mouse', 'Keyboard shortcuts (everything works from the keyboard)'),
               ('A student with a reading difficulty finds long texts hard', 'Text to speech'),
               ('A student in a wheelchair cannot reach the lab', 'A ramp and wide doors'),
               ('An app marks wrong fields only in red', 'A written message under each wrong field')]
@@ -52,9 +54,11 @@ APPLY = [
     ('The school is making its website. Write four checks it should make so that every student can use it.',
      'Every button and picture has a text label; videos have captions; no meaning is shown by colour alone; buttons are '
      'large and apart, and everything works with a keyboard.'),
-    ('Your younger brother plays games on a phone for five hours a day, bent over, late at night. Write him a plan.',
-     'Sit at a table, phone at eye level, an arm\'s length away; a break every half hour, looking far away; no screens an '
-     'hour before sleep; outdoor games and time with friends every day.'),
+    ('Your school is setting up a new computer lab. Write four checks that would make every seat safe and comfortable '
+     'for students.',
+     'Chairs that adjust in height and support the lower back; screens at or slightly below eye level, about an arm\'s '
+     'length away; keyboards at elbow height so the wrists stay straight; footrests for shorter students, and no glare '
+     'from windows on the screens.'),
 ]
 
 

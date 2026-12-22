@@ -26,9 +26,9 @@
 
 **Answer.** (d) leach into the soil and ground water. *Why:* Leach means seep out.
 
-**Q7.** Burning cables in the open to get the copper mainly pollutes the (a) screen (b) battery (c) keyboard (d) air *(E · 20.1)*
+**Q7.** Which of these is NOT e-waste? (a) a broken mouse (b) an old charger (c) a dead phone battery (d) a used paper notebook *(E · 20.1)*
 
-**Answer.** (d) air. *Why:* The smoke carries toxic fumes and dust.
+**Answer.** (d) a used paper notebook. *Why:* E-waste is electrical or electronic equipment thrown away; paper is not electronic.
 
 **Q8.** Who is harmed most by e-waste dumped or burnt carelessly? (a) the shop that sold the gadget (b) the gadget's maker (c) nobody (d) children living near the site *(M · 20.1)*
 
@@ -78,9 +78,9 @@
 
 **Answer.** (b) collection. *Why:* It must first reach the recycler.
 
-**Q20.** In India, e-waste may be processed only by (a) any scrap dealer (b) registered recyclers (c) any shop (d) anyone who pays *(E · 20.2)*
+**Q20.** A maker that collects its own old gadgets from buyers, to send them for recycling, runs a (a) refurbishing shop (b) take-back scheme (c) landfill (d) scrap yard *(M · 20.2)*
 
-**Answer.** (b) registered recyclers. *Why:* Registration with the Pollution Control Board.
+**Answer.** (b) take-back scheme. *Why:* A take-back scheme is one of the safe places for e-waste, beside a registered recycler and a school drive.
 
 **Q21.** India's law on e-waste is the (a) Information Technology Act, 2000 (b) Copyright Act, 1957 (c) E-Waste (Management) Rules, 2022 (d) Digital Personal Data Protection Act, 2023 *(M · 20.2)*
 
@@ -118,17 +118,17 @@
 
 **Answer.** (d) under-representation. *Why:* Fewer than their share.
 
-**Q30.** In a pair at the computer, the fairest arrangement is (a) the boy types, the girl watches (b) rotating roles at fixed times (c) the faster typist always types (d) each works alone without talking *(E · 20.3)*
+**Q30.** Which of these has technology made possible for society? (a) a phone that never needs charging (b) a doctor consulted on a video call from a village (c) gadgets that never become e-waste (d) free internet in every home *(E · 20.3)*
 
-**Answer.** (b) rotating roles at fixed times. *Why:* Both get practice.
+**Answer.** (b) a doctor consulted on a video call from a village. *Why:* Health care, learning, payments and government services can now reach people wherever they are.
 
-**Q31.** A device or program that helps a person with a disability use a computer is (a) assistive technology (b) malware (c) a firewall (d) a landfill *(E · 20.4)*
+**Q31.** Making an app or a website usable by everyone, including people with a disability, is called (a) accessibility (b) ergonomics (c) recycling (d) refurbishment *(E · 20.4)*
 
-**Answer.** (a) assistive technology. *Why:* Assist means help.
+**Answer.** (a) accessibility. *Why:* Accessible means anyone can reach and use it.
 
-**Q32.** Voice typing helps most a person who (a) cannot hear (b) has no internet (c) types very fast (d) cannot use the hands easily *(E · 20.4)*
+**Q32.** Which of these is NOT assistive technology? (a) a screen reader (b) voice typing (c) a Braille keyboard (d) a printer cable *(E · 20.4)*
 
-**Answer.** (d) cannot use the hands easily. *Why:* It types what is spoken.
+**Answer.** (d) a printer cable. *Why:* A cable helps no one with a difficulty; each of the other three helps a person with a disability.
 
 **Q33.** Captions help most a person who (a) cannot hear (b) cannot see (c) cannot walk (d) has a slow phone *(E · 20.4)*
 

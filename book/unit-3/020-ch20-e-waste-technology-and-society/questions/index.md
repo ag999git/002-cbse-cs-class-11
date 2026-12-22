@@ -1,6 +1,6 @@
 # Chapter 20: E-waste, Technology and Society: questions
 
-*Chapter 20 · Questions (online). 180 questions with answers, by type. None repeats a question printed in the book. Some are based on NCERT's exercises on e-waste and health, rewritten in our own words.*
+*Chapter 20 · Questions (online). 180 questions with answers, by type. None repeats a question printed in the book. NCERT's exercises 16(a) and 21 of its chapter 11 are printed in the book (Q7 and Q11); two items here practise their shapes on a phone and a tablet.*
 
 | Page | Questions |
 |---|:-:|

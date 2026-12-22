@@ -3,7 +3,8 @@
                           (chapter tools/figures_v2.py, harm), run with a colour palette; Soil, Water, Air each its colour
   c20-col-rs.png          Figure 20.2 (the four Rs as questions) in colour, the same way (rs)
   c20-col-divide.png      the digital divide figure of v1 (chapter tools/figures_v1.py, divide), already in colour
-  c20-col-posture.png     the AI posture picture with its callouts (approved sample), full colour
+  c20-col-posture.png     the AI posture picture with its callouts (approved sample), full colour; from book v5 (22 Dec,
+                          plan ch20-online-plan-v5-1.md O-B) with NCERT's measurements as labels, as the printed Figure 20.3
   c20-col-mem-v3/v4/v5/v6 the memory pictures in full colour (V6 made by chapter tools/memory_v6_colour_v3_1.py)
   c20-app-1 ... -8.png    eight screens of the store's app for "Is this app easy for everyone?", drawn here by program
 No company or brand names; every word on a picture is drawn by program.
@@ -49,7 +50,7 @@ book_figure('figures_v2.py', 'harm', 'c20-col-harm.png', COLOURS,
             {'S': '#795548', 'W': '#0277BD', 'A': '#607D8B'})
 book_figure('figures_v2.py', 'rs', 'c20-col-rs.png', {**COLOURS, 'OR': '#2E7D32', 'OR3': '#E8F5E9'},
             {'1': '#1565C0', '2': '#2E7D32', '3': '#EF6C00', '4': '#6A1B9A'})
-for src, dst in [('c20-divide-v1.png', 'c20-col-divide.png'), ('c20-posture-colour-v1-1.png', 'c20-col-posture.png'),
+for src, dst in [('c20-divide-v1.png', 'c20-col-divide.png'), ('c20-posture-colour-v4-2.png', 'c20-col-posture.png'),
                  ('c20-mem-v3-colour-v1-2.png', 'c20-col-mem-v3.png'), ('c20-mem-v4-colour-v1-2.png', 'c20-col-mem-v4.png'),
                  ('c20-mem-v5-colour-v1-2.png', 'c20-col-mem-v5.png'), ('c20-mem-v6-colour-v3-1.png', 'c20-col-mem-v6.png')]:
     ok((CIMG / src).exists(), f'missing {src}')

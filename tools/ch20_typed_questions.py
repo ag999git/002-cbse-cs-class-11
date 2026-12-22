@@ -5,6 +5,7 @@ MCQ answers are placed by a seeded shuffle (spread over (a)-(d)); every option s
 about half true; assertion-reason answers use all four letters. None repeats a printed question (rule 6.37). No company,
 brand or app names; people-first words; no "polluter pays", Environment (Protection) Act or right to repair (all checked
 by ch20_common.page_check). Facts from outside the printed chapter are asserted against the facts file with fact().
+22 Dec 2026, book v5: 18 items that repeat a printed item replaced (V5 below; plan ch20-online-plan-v5-1.md).
 Run from the repository root:  python tools/ch20_typed_questions.py"""
 import random
 import sys
@@ -573,6 +574,127 @@ def issue_solution():
     return page('09-issue-and-solution.md', 'Issue and solution', 'One mark each.', body, len(ISSUE))
 
 
+# ============================================================== book v5 (22 Dec 2026): repeats replaced
+# Plan ch20-online-plan-v5-1.md, O-D and O-E ("approved, build the chapter 20 online pages"). Book v5 prints NCERT's
+# exercises 16(a) and 21 as Q7 and Q11; two items came to repeat them, and sixteen already repeated printed items that
+# v5 did not change (the check of 8 Dec compared whole stems only). The 18 items (part 3 of the plan, read by hand), and
+# MCQ Q20 (registered recyclers only: printed item 11), found while building, are
+# each replaced here by a new item of the same type and section; the old stem is named by its start, and must match
+# exactly one item. Two practise the new printed shapes on other data (O-E): short answer Q19 (Q7's four steps, for a
+# phone) and case Q11 (Q11's health points, for a grandmother's tablet).
+V5 = {
+    'MCQ': [
+        ('Burning cables in the open to get the copper',
+         ('Which of these is NOT e-waste?', 'a used paper notebook',
+          ['a broken mouse', 'an old charger', 'a dead phone battery'],
+          'E-waste is electrical or electronic equipment thrown away; paper is not electronic.', 'E', '20.1')),
+        ('In a pair at the computer, the fairest arrangement',
+         ('Which of these has technology made possible for society?',
+          'a doctor consulted on a video call from a village',
+          ['a phone that never needs charging', 'gadgets that never become e-waste', 'free internet in every home'],
+          'Health care, learning, payments and government services can now reach people wherever they are.', 'E',
+          '20.3')),
+        ('A device or program that helps a person with a disability',
+         ('Making an app or a website usable by everyone, including people with a disability, is called',
+          'accessibility', ['ergonomics', 'recycling', 'refurbishment'],
+          'Accessible means anyone can reach and use it.', 'E', '20.4')),
+        ('Voice typing helps most a person who',
+         ('Which of these is NOT assistive technology?', 'a printer cable',
+          ['a screen reader', 'voice typing', 'a Braille keyboard'],
+          'A cable helps no one with a difficulty; each of the other three helps a person with a disability.', 'E',
+          '20.4')),
+        ('In India, e-waste may be processed only by',
+         ('A maker that collects its own old gadgets from buyers, to send them for recycling, runs a',
+          'take-back scheme', ['refurbishing shop', 'landfill', 'scrap yard'],
+          'A take-back scheme is one of the safe places for e-waste, beside a registered recycler and a school drive.',
+          'M', '20.2')),
+    ],
+    'FILL': [
+        ('In India, e-waste may be processed only by',
+         ('Getting a cracked screen or a weak battery mended, so the phone lasts longer, is the R called ______.',
+          'Repair', 'It delays the day the phone becomes e-waste.', 'E', '20.2')),
+    ],
+    'TF': [
+        ('Burning cables in the open is a safe way',
+         ('E-waste harms only the country where the gadget was made.', False,
+          'The harm happens where it is dumped or burnt, which may be far from where it was made.', 'M', '20.1')),
+        ('Repair comes before recycling in the order',
+         ('A gadget that is reused must still be recycled one day.', True,
+          'Reuse and repair delay its last day; recycling is for when it is truly finished.', 'M', '20.2')),
+        ('Fewer girls choose computer science because of differences',
+         ('A coding club that meets only late in the evening may keep some girls away.', True,
+          'Getting home late can be a barrier; meeting in school hours is fairer to everyone.', 'M', '20.3')),
+        ('A screen reader can read aloud a button that has no text label',
+         ('A screen reader can describe any photo on a page, even one with no text description.', False,
+          'It reads text; a photo needs a short text description to be read aloud.', 'M', '20.4')),
+        ('Ergonomics is about recycling old computers',
+         ('Ergonomics matters only for people who work in offices.', False,
+          'Anyone at a screen, a student at home too, needs a safe and comfortable set-up.', 'E', '20.5')),
+        ('Looking at something far away from time to time',
+         ('Staring at a screen makes us blink less, which is one reason the eyes feel dry.', True,
+          'Blinking keeps the eyes moist; the 20.5 page explains it.', 'M', '20.5')),
+    ],
+    'AR': [
+        ('E-waste should not be put in the household dustbin',
+         ('The valuable metals in old phones are worth recovering.',
+          'Recovering them means less new metal has to be mined.', 'a', 'R explains why they are worth it.', '20.1')),
+        ('Reuse comes before recycle',
+         ('Getting an old phone repaired is often better than buying a new one.',
+          'Phones contain toxic metals such as lead.', 'b',
+          'Both are true, but R does not explain A: repair is better because the phone stays in use and no new one '
+          'has to be made.', '20.2')),
+        ('Fewer girls choose computer science.',
+         ('Mixed pairs with rotating roles help girls in the computer lab.', 'Girls do not like using computers.', 'c',
+          'A is true; R is false: rotating roles give both partners time at the keyboard.', '20.3')),
+        ('Captions make a video accessible',
+         ('A sign-language interpreter in a video lesson helps a student who cannot hear.',
+          'Sign language shows the spoken words with the hands.', 'a', 'R explains A.', '20.4')),
+    ],
+    'SHORT': [
+        ('Give two health problems caused by long use of screens',
+         ('Write four steps you would take to keep your phone in good condition for a longer time.',
+          'Any four: a cover and a screen guard against falls; only a proper charger; keep it away from heat, water and '
+          'sand; install its updates; clean the charging port gently, never with a pin.', 'E', '20.5')),
+    ],
+    'LONG': [
+        ('Describe the five steps by which a registered recycler',
+         ('Compare giving e-waste to a registered recycler with selling it to an unregistered scrap dealer, under four '
+          'headings: who does the work, how it is done, what happens to the toxic parts, and what happens to the '
+          'valuable metals.', [
+              '**Who:** a registered recycler is a factory with permission, with trained workers; a scrap dealer is '
+              'often a small yard with untrained workers, sometimes children.',
+              '**How:** the recycler dismantles with tools, safety gear and the dangerous parts first; the dealer breaks '
+              'gadgets by hand and burns cables in the open.',
+              '**Toxic parts:** the recycler keeps lead, mercury and cadmium sealed and disposes of them safely; at the '
+              'dealer they reach soil, water and air, and the workers and their neighbours.',
+              '**Valuable metals:** the recycler recovers copper, gold and silver fully; the dealer takes only the easy '
+              'copper and loses the rest.',
+              '**So:** only registered recyclers may process e-waste in India, even if the dealer pays more.'], '20.2')),
+    ],
+    'CASE': [
+        ('Riya studies on her phone in bed',
+         ('Dadi has a new tablet for video calls and the news. She holds it on her lap for hours, and her eyes and neck '
+          'ache. Help her grandson list the health points he should tell her.',
+          'Any three: hold it on a stand or a cushion at eye level, about an arm\'s length away (neck and eyes); look '
+          'at something far away every few minutes and take breaks (eye strain); make the text larger so she does not '
+          'lean close; no screen in the last hour before sleep (rest).', '20.5')),
+    ],
+}
+
+
+def _swap(lst, name):
+    for start, new in V5[name]:
+        hits = [i for i, item in enumerate(lst) if item[0].startswith(start)]
+        ok(len(hits) == 1, f'{name}: {start!r} matches {len(hits)} items')
+        lst[hits[0]] = new
+
+
+for _name, _lst in (('MCQ', MCQ), ('FILL', FILL), ('TF', TF), ('AR', AR), ('SHORT', SHORT), ('LONG', LONG),
+                    ('CASE', CASE)):
+    _swap(_lst, _name)
+ok(sum(len(v) for v in V5.values()) == 19, 'nineteen items replaced')
+
+
 def index_page(counts):
     rows = [('01-mcq.md', 'Multiple-choice questions'), ('02-fill-in.md', 'Fill in the blanks'),
             ('03-true-false.md', 'True or false'), ('04-assertion-reason.md', 'Assertion and reason'),
@@ -580,8 +702,8 @@ def index_page(counts):
             ('07-case-study.md', 'Case studies'), ('08-which-way-is-right.md', 'Which way is right?'),
             ('09-issue-and-solution.md', 'Issue and solution')]
     t = (f'# {TITLE}: questions\n\n*Chapter 20 · Questions (online). {sum(counts)} questions with answers, by type. '
-         'None repeats a question printed in the book. Some are based on NCERT\'s exercises on e-waste and health, '
-         'rewritten in our own words.*\n\n| Page | Questions |\n|---|:-:|\n'
+         'None repeats a question printed in the book. NCERT\'s exercises 16(a) and 21 of its chapter 11 are '
+         'printed in the book (Q7 and Q11); two items here practise their shapes on a phone and a tablet.*\n\n| Page | Questions |\n|---|:-:|\n'
          + ''.join(f'| [{title}]({f}) | {c} |\n' for (f, title), c in zip(rows, counts))
          + f'| **All** | **{sum(counts)}** |\n\n'
          'Also: the [Where should it go?](../see-it-where-should-it-go.md), [Hear the page](../see-it-hear-the-page.md) '

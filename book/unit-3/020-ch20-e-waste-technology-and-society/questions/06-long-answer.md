@@ -22,16 +22,15 @@
 - **Recycle:** a dead laptop goes to a registered recycler.
 - **Why this order:** the earlier ways keep the whole gadget in use; recycling saves only the materials and uses energy.
 
-**Q3.** Describe the five steps by which a registered recycler handles e-waste, and give the memory aid for them. [5] *(M · 20.2)*
+**Q3.** Compare giving e-waste to a registered recycler with selling it to an unregistered scrap dealer, under four headings: who does the work, how it is done, what happens to the toxic parts, and what happens to the valuable metals. [5] *(M · 20.2)*
 
 **Answer.**
 
-- **Collection** from homes, schools, offices and shops.
-- **Dismantling** by trained workers; batteries, lamps and screens first.
-- **Segregation** into metals, plastics and glass (shredded where needed).
-- **Recovery** of copper, gold, silver, aluminium, iron and plastics for factories.
-- **Safe disposal** of the rest in places built for hazardous waste.
-- **Memory aid:** Careful Doctors Save Real Diamonds.
+- **Who:** a registered recycler is a factory with permission, with trained workers; a scrap dealer is often a small yard with untrained workers, sometimes children.
+- **How:** the recycler dismantles with tools, safety gear and the dangerous parts first; the dealer breaks gadgets by hand and burns cables in the open.
+- **Toxic parts:** the recycler keeps lead, mercury and cadmium sealed and disposes of them safely; at the dealer they reach soil, water and air, and the workers and their neighbours.
+- **Valuable metals:** the recycler recovers copper, gold and silver fully; the dealer takes only the easy copper and loses the rest.
+- **So:** only registered recyclers may process e-waste in India, even if the dealer pays more.
 
 **Q4.** Your school is starting an e-waste collection drive. Plan it in five points. [5] *(M · 20.2)*
 
