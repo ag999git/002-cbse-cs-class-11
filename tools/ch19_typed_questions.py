@@ -4,6 +4,7 @@ pages in book/unit-3/019-ch19-cyber-crime-safety-and-it-act/questions/. Every qu
 MCQ answers are placed by a seeded shuffle (spread over (a)-(d)); every option set is checked for repeats; true/false
 about half true; assertion-reason answers use all four letters. None repeats a printed question (rule 6.37). No company,
 brand or app names, and no section number of the IT Act (checked by ch19_common.page_check).
+22 Dec 2026, book v7: 50 items that came to repeat a printed question replaced (V7 below; plan ch19-online-plan-v7-1.md).
 Run from the repository root:  python tools/ch19_typed_questions.py"""
 import random
 import sys
@@ -553,6 +554,257 @@ def which_defence():
     return page('09-which-defence.md', 'Which defence?', 'One mark each.', body, len(DEF))
 
 
+# ============================================================== book v7 (22 Dec 2026): repeats replaced
+# Plan ch19-online-plan-v7-1.md, O-E and O-I ("approved as recommended"). Book v7 prints 54 questions (v6: 29), so 50
+# items of these pages came to repeat a printed question (part 3 of the plan, read by hand). Each is replaced here by a
+# new item of the same type and section; the old stem is named by its start, and must match exactly one item. Six of
+# the new items practise the new printed shapes on other data (O-I): the discrepancy (C6), the match (C11), "would you
+# share it with ...?" (C3), "what does the IT Act provide against it?" (L7), the four-mark case in parts (L8), and "four
+# points you would tell" (C4).
+V7 = {
+    'MCQ': [
+        ('An antivirus is useful only if it is',
+         ('A program arrives as an email attachment named invoice.pdf.exe. It is most likely',
+          'a trojan dressed up as a document', ['a genuine bill', 'a firewall update', 'a backup of your files'],
+          'Its real ending is .exe: a program pretending to be a PDF, waiting for you to open it.', 'M', '19.2')),
+        ('An antivirus belongs to which kind of software?',
+         ('Malware most often gets into a phone through', 'an app installed from a link in a message',
+          ['charging it with its own charger', 'turning on aeroplane mode', 'a new screen protector'],
+          'Links and apps from outside the official store are among the ways in of Figure 19.1.', 'E', '19.2')),
+        ('Malware that scrambles files and demands money is',
+         ('Which of these is most likely to bring ransomware onto a laptop?',
+          'a cracked copy of a paid game from an unknown site',
+          ['an update from the laptop\'s maker', 'a photo taken with its camera', 'a video call with a friend'],
+          'Pirated programs are one of the ways ransomware gets in.', 'E', '19.3')),
+        ('"https" and a lock in the address bar mean that',
+         ('Before typing a card number on a shopping site, the first thing to check is',
+          'that the address is spelt exactly as the real one',
+          ['the colour of the page', 'how many pictures it has', 'the time on the clock'],
+          'A look-alike address can look real at a glance; read it letter by letter.', 'E', '19.5')),
+        ('Private (incognito) browsing hides your activity from',
+         ('Anonymous browsing differs from private browsing because it', 'hides your IP address from the sites you visit',
+          ['keeps no history on the device', 'makes your passwords stronger', 'removes malware'],
+          'Private browsing only leaves nothing on the device; anonymous browsing passes through other computers to '
+          'hide your address.', 'M', '19.5')),
+        ('A password and an OTP sent to your phone are an example of',
+         ('Which pair is NOT two-factor authentication?', 'a password and a security question',
+          ['a password and an OTP on your phone', 'a PIN and a fingerprint', 'a bank card and its PIN'],
+          'A password and an answer are both things you know: one kind, used twice.', 'M', '19.5')),
+        ('India\'s helpline for money lost to cyber fraud is',
+         ('If money was lost, a complaint on the national cyber crime portal needs',
+          'the transaction ID and the amount',
+          ['the name of your school', 'your last exam marks', 'the colour of your phone'],
+          'The portal\'s list: date and time, details, an ID, the bank, the transaction ID and the amount.', 'E',
+          '19.6')),
+    ],
+    'FILL': [
+        ('A non-ethical hacker is also called',
+         ('A company\'s written rules that invite outsiders to find its weaknesses, for a reward, are called a ______ '
+          'programme.', 'Bug bounty', 'The rules give the permission in advance.', 'M', '19.1')),
+        ('A ______ needs a host file',
+         ('An antivirus that watches what a program does, not only its signature, can catch malware that is ______.',
+          'New (not yet in its list)', 'Signatures cover only known malware.', 'M', '19.2')),
+        ('Malware that fills the screen',
+         ('Before installing an app, check the ______ it asks for, and refuse those it does not need.', 'Permissions',
+          'An app that wants your contacts for no reason may be spyware.', 'E', '19.2')),
+        ('An OTP stands for',
+         ('An OTP works for only a few ______ and for one use.', 'Minutes',
+          'That is why a cheat calls and asks for it at once.', 'E', '19.3')),
+        ('A backup must be ______ after it is made',
+         ('Phishing through a QR code on a poster or in a message is called ______ phishing.', 'QR',
+          'The code opens a payment or log-in page you did not expect.', 'M', '19.3')),
+        ('HTTPS stands for',
+         ('A ______ hides your IP address from a website and also scrambles your traffic up to its own server.',
+          'VPN', 'A proxy only stands in for you; a VPN also scrambles.', 'E', '19.5')),
+        ('The IT Act gives legal recognition to electronic records and',
+         ('The IT Act applies also to an offence committed ______ India by any person.', 'Outside',
+          'A criminal abroad who attacks a computer in India is covered.', 'E', '19.6')),
+        ('After money is lost to a fraud, the first two calls',
+         ('Before reporting, save ______ of the messages, numbers and links as evidence.', 'Screenshots',
+          'A deleted message cannot be shown to the police.', 'E', '19.6')),
+    ],
+    'TF': [
+        ('Hacking with the owner\'s written permission',
+         ('Copying a few files from someone\'s laptop without permission is not hacking if nothing is deleted.', False,
+          'Getting in and copying without permission is already the wrong.', 'E', '19.1')),
+        ('A worm needs a person to open a file',
+         ('Malware can reach a phone only through an email attachment.', False,
+          'Also pirated apps, links in messages, pen drives and fake advertisements.', 'E', '19.2')),
+        ('An antivirus with an old update',
+         ('Spyware can work for weeks without the owner noticing anything.', True,
+          'It watches quietly; not being noticed is its aim.', 'E', '19.2')),
+        ('Private browsing hides your activity from your internet provider',
+         ('A proxy scrambles everything you send to it.', False,
+          'A proxy only stands in for you; a VPN scrambles.', 'M', '19.5')),
+    ],
+    'AR': [
+        ('A trojan is installed by the user.',
+         ('Adware is a kind of malware.', 'Adware always destroys the files on a computer.', 'c',
+          'R is false: adware fills the screen with advertisements; it does not destroy files.', 'M', '19.2')),
+        ('An antivirus must be updated regularly.',
+         ('A hacker can get in through a program that has not been updated.',
+          'Updates close the weaknesses that hackers use.', 'a',
+          'An old program keeps a weakness that an update would have closed.', 'E', '19.1')),
+        ('Paying the ransom always brings the files back.',
+         ('Identity theft needs a hacker to break into a computer.',
+          'Details can also come from what people post about themselves.', 'd',
+          'A is false: details also come from posts, lost phones and data leaks; R is true.', 'M', '19.3')),
+        ('A disconnected backup survives ransomware.',
+         ('A QR code that says it will send you money is a fraud.', 'Scanning a QR code is only for making payments.',
+          'a', 'To receive money you scan nothing; the code opens a payment out of your account.', 'E', '19.3')),
+        ('A site with a lock is always genuine.',
+         ('A VPN hides your traffic from the VPN company.',
+          'A VPN scrambles the traffic between your device and the VPN server.', 'd',
+          'A is false: the VPN company unscrambles your traffic and can see it; R is true.', 'M', '19.5')),
+        ('Private browsing makes you anonymous on the internet.',
+         ('A password of four common unrelated words is weak because it has no symbols.',
+          'Length matters more than symbols.', 'd',
+          'A is false: its length makes it strong; R is true.', 'M', '19.5')),
+        ('The IT Act gives legal recognition to electronic records.',
+         ('The IT Act recognises digital signatures.', 'The IT Act applies also to offences committed outside India.',
+          'b', 'Both are true, but where the Act applies does not explain what it recognises.', 'E', '19.6')),
+    ],
+    'SHORT': [
+        ('What is adware? How does it usually arrive?',
+         ('Why should you install apps only from the official store?',
+          'Apps from links and unknown sites may carry a trojan, adware or spyware; the official store checks apps, '
+          'removes harmful ones and sends their updates.', 'E', '19.2', 2)),
+        ('Why should one not pay a ransom?',
+         ('Give two differences between phishing and identity theft.',
+          '**Phishing** is a trick to **steal** details (a fake message or page); **identity theft** is **using** stolen '
+          'details to pretend to be the person (a loan in their name). Phishing is one way to get the details; identity '
+          'theft can also follow a data leak or a lost phone.', 'M', '19.3', 2)),
+        ('Why is a public Wi-Fi network risky?',
+         ('Give two reasons why a password should be changed from time to time.',
+          'It may have leaked in a data breach without your knowing; someone may have seen it typed or written down. '
+          'If a site you use reports a leak, change it at once, and wherever you used it.', 'E', '19.5', 2)),
+    ],
+    'LONG': [
+        ('What is hacking? Explain ethical and non-ethical hacking',
+         ('What is eavesdropping? How is it different from snooping and from hacking? Give a case and one defence for '
+          'each.',
+          '**Eavesdropping** is secretly listening to or reading a communication **while it happens**: a person on a '
+          'hotel\'s open Wi-Fi reads what other laptops send; defence: https sites or a VPN. **Snooping** is looking '
+          'through **stored** data without permission: reading the messages on a phone left unlocked; defence: a screen '
+          'lock. **Hacking** is **getting into** a computer or an account without permission: logging in to someone\'s '
+          'email with a guessed password; defence: a strong password and two-factor authentication.', 'M', '19.1', 4)),
+        ('Compare trolling and bullying online',
+         ('What is cyber stalking? How is it different from cyber bullying, and what should the person being stalked do?',
+          '**Cyber stalking** is following and watching one person online, again and again, so that they feel afraid: '
+          'collecting their details, commenting on where they are, making new accounts when blocked. A bully **shames '
+          'or hurts** one person; a stalker wants **control** over them, often with their movements. **What to do:** '
+          'stop sharing live locations and make accounts private; keep screenshots with dates; block and report every '
+          'account; tell the family; report it to the police on cybercrime.gov.in, because it can lead to harm.',
+          'M', '19.4', 4)),
+        ('What is the IT Act, 2000? State its two purposes',
+         ('Give an example of each, and say what the IT Act provides against it: (a) hacking into a shop\'s billing '
+          'computer (b) sharing a classmate\'s private photo that was taken secretly.',
+          '(a) A stranger logs in to the shop\'s billing computer from outside and copies the customer list. The Act '
+          'punishes getting into a computer and copying its data without the owner\'s permission (imprisonment, a fine '
+          'or both), and the person must pay the owner compensation for the damage. (b) A photo taken secretly in a '
+          'changing room is shared in a group. The Act punishes capturing or sharing private images of a person '
+          'without consent, with imprisonment and a fine.', 'E', '19.6', 4)),
+        ('Your aunt receives a call from a "bank officer"',
+         ('Rehan downloads a game "mod" from a forum. A week later his game account and his email are taken over, and '
+          'his friends get messages from "him" asking for money. (a) Which malware most likely came with the mod? [1] '
+          '(b) How did it get his passwords? [1] (c) Which two cyber crimes followed? [1] (d) Give two things he should '
+          'do now. [1]',
+          '(a) A trojan carrying a **keylogger** (spyware). (b) It recorded the keys he typed when he logged in, and sent '
+          'them to the criminal. (c) **Hacking** (getting into his accounts without permission) and **identity theft** '
+          '(pretending to be him to cheat his friends). (d) Any two: from a clean device, change the passwords and turn '
+          'on two-factor authentication; remove the mod and scan with an updated antivirus (or reset the computer); warn '
+          'his friends not to pay; report on cybercrime.gov.in.', 'M', '19.2, 19.6', 4)),
+    ],
+    'CASES': [
+        ('Atharv leaves the school computer',
+         ('Ira\'s phone opens with a four-digit PIN. (i) Why should it not be 1234 or her year of birth? (ii) Would she '
+          'share the PIN with her parents, her best friend, a phone-repair shop and a classmate? Justify. (iii) Name one '
+          'more lock she can add.',
+          '(i) Such PINs are guessed first. (ii) Her parents: yes, for her safety. Her best friend and a classmate: no, '
+          'because a PIN opens all her accounts and messages. The repair shop: no; she can back up and take her accounts '
+          'off the phone, or stay while it is repaired. (iii) A fingerprint or face lock.', 'E', '19.5')),
+        ('An SMS from "your bank" says your account will be frozen',
+         ('A message offers your cousin a job: "Work from home, ₹3,000 a day. Pay ₹999 to register: jobs-now.example." '
+          'Write four points you would tell your cousin about such offers.',
+          '1. A genuine employer does not ask you to pay to get a job. 2. A big promise and a hurry are the signs of a '
+          'fraud. 3. Do not click the link or send money or documents; check the company yourself. 4. If money has gone, '
+          'call 1930 at once and report on cybercrime.gov.in.', 'E', '19.3')),
+        ('The Wi-Fi at Kabir\'s home',
+         ('Your grandmother writes all her passwords in a notebook kept beside the computer. (i) What is the risk? (ii) '
+          'Suggest a better way to remember them. (iii) Which one password matters most, and why?',
+          '(i) Anyone in the house or a visitor can read them and open every account. (ii) A sentence-based password for '
+          'each account, or a password manager locked with one strong password. (iii) Her email password: it can reset '
+          'all the others.', 'E', '19.5')),
+        ('A shop\'s computers suddenly show a message',
+         ('A message says: "Your electricity will be cut tonight at 9:30 pm. Pay your bill now: power-bill-update.example." '
+          'The power company\'s own site is power.example. (i) What is the discrepancy? (ii) What would the link probably '
+          'do? (iii) Which cyber crime is it?',
+          '(i) The link is not the power company\'s own address, though it uses its name. (ii) Open a fake payment page '
+          'that takes the card details and the OTP. (iii) Phishing (smishing, by SMS).', 'E', '19.3')),
+        ('A school hires a company to test its result server',
+         ('Match each term with its meaning, and give one protection for any two of them: (1) trojan (2) troll (3) '
+          'smishing (4) ransomware; (a) a person who posts provoking comments for a reaction (b) phishing by SMS (c) a '
+          'program that looks useful but hides a harmful one (d) malware that locks files for money.',
+          '1–(c), 2–(a), 3–(b), 4–(d). Protections, any two: a trojan: install only from the official store; a troll: '
+          'do not reply, block and report; smishing: do not click links in messages, open the app yourself; ransomware: '
+          'a disconnected backup.', 'E', '19.1–19.4')),
+    ],
+    'NAME': [
+        ('Every document on a laptop is locked',
+         ('An email shows the principal\'s name as the sender, but it came from a stranger\'s address.',
+          'Spoofing (a part of phishing)', 'A faked sender.')),
+        ('A call: "I am from the bank, tell me your PIN',
+         ('A message from a friend\'s account, which a stranger has taken over, asks you to send ₹2,000 at once.',
+          'Identity theft', 'Someone pretends to be your friend.')),
+        ('Pop-up ads after installing a free video player',
+         ('A program quietly sends the photos on a phone to a stranger\'s server.', 'Spyware', 'It watches and reports.')),
+        ('A bank tester breaks into the bank\'s app',
+         ('A student finds a weakness in the school website and, without asking, breaks in to "prove" it, then tells '
+          'the principal.', 'Hacking (a grey hat)', 'No permission before.')),
+        ('A video call is recorded secretly',
+         ('A stranger connects to your home computer over the internet and opens your files.', 'PC intrusion (hacking)',
+          'Getting into a personal computer without permission.')),
+        ('An email that looks like the school\'s asks for your password',
+         ('A poster in a mall has a QR code that promises a ₹100 gift but opens a payment page.', 'Phishing (QR phishing)',
+          'A gift that needs a payment.')),
+        ('A website is flooded with requests',
+         ('Without its owner knowing, a home computer is one of thousands used to flood a website.',
+          'Malware (the computer is part of a botnet)', 'Infected devices used in a DDoS attack (Sometimes asked).')),
+    ],
+    'DEF': [
+        ('You must use a café\'s open Wi-Fi.',
+         ('Someone at the next desk can see your screen as you type.', 'Cover the screen while typing, and lock it when '
+          'you leave', 'What is seen need not be hacked.')),
+        ('Your laptop shows a ransom note.',
+         ('Your files must survive even if the laptop is stolen.', 'A backup kept in another place',
+          'A copy beside the laptop is stolen with it.')),
+        ('A message asks you to click a link to "verify"',
+         ('A pop-up says your phone has five viruses and to install a cleaner now.',
+          'Close it; install nothing; scan with your own updated antivirus', 'The pop-up itself may be the malware.')),
+        ('Strangers might join your home network.',
+         ('An email attachment named results.zip comes from an unknown sender.',
+          'Do not open it; delete it, or scan it first with an updated antivirus', 'Attachments are a way in for malware.')),
+        ('Money has left your account after a fraud.',
+         ('Your email account shows a log-in from a city you have never visited.',
+          'Change the password at once, log out of all devices and turn on two-factor authentication',
+          'Someone else has your password.')),
+    ],
+}
+
+
+def _swap(lst, name):
+    for start, new in V7[name]:
+        hits = [i for i, item in enumerate(lst) if item[0].startswith(start)]
+        ok(len(hits) == 1, f'{name}: {start!r} matches {len(hits)} items')
+        lst[hits[0]] = new
+
+
+for _name, _lst in (('MCQ', MCQ), ('FILL', FILL), ('TF', TF), ('AR', AR), ('SHORT', SHORT), ('LONG', LONG),
+                    ('CASES', CASES), ('NAME', NAME), ('DEF', DEF)):
+    _swap(_lst, _name)
+ok(sum(len(v) for v in V7.values()) == 50, 'fifty items replaced')
+
+
 def index_page(counts):
     rows = [('01-mcq.md', 'Multiple-choice questions'), ('02-fill-in.md', 'Fill in the blanks'),
             ('03-true-false.md', 'True or false'), ('04-assertion-reason.md', 'Assertion and reason'),
@@ -560,8 +812,8 @@ def index_page(counts):
             ('07-case-study.md', 'Case studies'), ('08-name-the-crime.md', 'Name the crime or the malware'),
             ('09-which-defence.md', 'Which defence?')]
     t = (f'# {TITLE}: questions\n\n*Chapter 19 · Questions (online). {sum(counts)} questions with answers, by type. '
-         'None repeats a question printed in the book. Three are based on NCERT\'s exercises and three on ideas in a '
-         'reference book, rewritten in our own words.*\n\n| Page | Questions |\n|---|:-:|\n'
+         'None repeats a question printed in the book. Three are based on ideas in a reference book, rewritten in our own '
+         'words; NCERT\'s exercises for these lines are printed in the book.*\n\n| Page | Questions |\n|---|:-:|\n'
          + ''.join(f'| [{title}]({f}) | {c} |\n' for (f, title), c in zip(rows, counts))
          + f'| **All** | **{sum(counts)}** |\n\n'
          'Also: the [Name the crime](../see-it-name-the-crime.md), [Spot the phish](../see-it-spot-the-phish.md) and '

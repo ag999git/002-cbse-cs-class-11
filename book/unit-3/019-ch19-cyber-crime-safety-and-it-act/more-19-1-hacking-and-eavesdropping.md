@@ -1,6 +1,6 @@
 # Online for 19.1: cyber crime, hacking and eavesdropping
 
-*Chapter 19 · section 19.1. The book defines cyber crime, hacking, ethical hacking and eavesdropping on the store's week. This page sorts more cases, explains the three hats, and separates eavesdropping from snooping and from hacking*
+*Chapter 19 · section 19.1. The book defines cyber crime (with the computer as the target, the tool or, in NCERT's word, the medium), hacking, PC intrusion, ethical hacking, eavesdropping and sniffing on the store's week, and names a denial-of-service attack. This page sorts more cases, explains the three hats, and separates eavesdropping from snooping and from hacking*
 
 | Online page | What you will find |
 |---|---|

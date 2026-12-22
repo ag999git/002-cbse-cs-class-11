@@ -1,6 +1,6 @@
 # Chapter 19: Cyber Crime, Cyber Safety, Malware and the IT Act: questions
 
-*Chapter 19 · Questions (online). 185 questions with answers, by type. None repeats a question printed in the book. Three are based on NCERT's exercises and three on ideas in a reference book, rewritten in our own words.*
+*Chapter 19 · Questions (online). 185 questions with answers, by type. None repeats a question printed in the book. Three are based on ideas in a reference book, rewritten in our own words; NCERT's exercises for these lines are printed in the book.*
 
 | Page | Questions |
 |---|:-:|

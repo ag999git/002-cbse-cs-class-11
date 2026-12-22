@@ -18,9 +18,9 @@
 **Which crime or malware?**
 
 1. A fake app that looks like a game but sends your contacts to a stranger.
-2. Your files renamed and a note asking for money in 24 hours.
+2. A program that came with a free font quietly records the websites you visit.
 3. A call from "customer care" asking you to read out a code.
-4. Someone listening in on a video call on a hotel's open Wi-Fi.
+4. A person watches one girl's posts, finds out her tuition timings and messages her about where she is.
 5. A stranger logs in to your email with your leaked password and writes to your friends.
 6. Comments under a cricket video posted only to make people angry.
 
@@ -29,13 +29,13 @@
 7. Someone may read your messages on a shared laptop.
 8. A new kind of malware is spreading.
 9. A stolen password.
-10. Your photos might be lost to ransomware.
+10. A strange app has appeared on your phone that you never installed.
 11. A link in an SMS about your bank.
-12. You must use the station's open Wi-Fi.
+12. Your younger brother downloads games from any site he finds.
 
 ## Sheet C: apply (3 marks each)
 
-1. Your grandfather got a message saying his pension will stop unless he updates his details through a link. He has already clicked it and typed his card number. Advise him, step by step.
+1. Your aunt's social media account has been taken over, and her friends are getting messages from "her" asking for money. Advise her, step by step.
 2. A classmate shows you a group where someone posts a morphed photo of another student. What should you do, and what should you not do?
 3. Your cousin uses one password, her name and birth year, for her email, her bank and her games. Write her a better plan in three steps.
 4. A small shop asks how to protect its billing computer from ransomware. Give four measures.

@@ -22,9 +22,9 @@
 
 **Answer.** A virus attaches itself to files and copies itself when they are opened; a trojan looks like a useful program, is installed by the user, and does not copy itself.
 
-**Q6.** What is adware? How does it usually arrive? [2] *(E · 19.2)*
+**Q6.** Why should you install apps only from the official store? [2] *(E · 19.2)*
 
-**Answer.** Malware that shows unwanted advertisements (pop-ups, a changed home page); it usually comes bundled with a free program.
+**Answer.** Apps from links and unknown sites may carry a trojan, adware or spyware; the official store checks apps, removes harmful ones and sends their updates.
 
 **Q7.** What is a keylogger? Give one way to protect against it. [2] *(M · 19.2)*
 
@@ -46,9 +46,9 @@
 
 **Answer.** Financial (a loan in your name), criminal (your name given when someone is caught), medical (treatment claimed in your name).
 
-**Q12.** Why should one not pay a ransom? [2] *(E · 19.3)*
+**Q12.** Give two differences between phishing and identity theft. [2] *(M · 19.3)*
 
-**Answer.** The criminal may never send the key, or may ask for more; paying also funds the next attack. Restore from a disconnected backup and report it.
+**Answer.** **Phishing** is a trick to **steal** details (a fake message or page); **identity theft** is **using** stolen details to pretend to be the person (a loan in their name). Phishing is one way to get the details; identity theft can also follow a data leak or a lost phone.
 
 **Q13.** What is cyber stalking? Give two things a stalker may do. [2] *(M · 19.4)*
 
@@ -58,9 +58,9 @@
 
 **Answer.** Should not: join in, like, laugh at or forward. Should: save the evidence, support the person privately, tell a trusted adult or report it.
 
-**Q15.** Why is a public Wi-Fi network risky? Give one precaution. [2] *(E · 19.5)*
+**Q15.** Give two reasons why a password should be changed from time to time. [2] *(E · 19.5)*
 
-**Answer.** Anyone on an open network may see what devices on it send (eavesdropping). Do not log in to a bank or pay on it; use only https sites, or a VPN.
+**Answer.** It may have leaked in a data breach without your knowing; someone may have seen it typed or written down. If a site you use reports a leak, change it at once, and wherever you used it.
 
 **Q16.** What is the difference between a proxy and a VPN? [2] *(M · 19.5)*
 

@@ -13,6 +13,8 @@
 | **Ethical hacking** | white hat · owner's **written permission** first · weaknesses reported |
 | **Non-ethical** | black hat, cracker · no permission · to steal, damage, show off |
 | **Eavesdropping** | listening in **while** data travels (open Wi-Fi) · defence: **encryption** |
+| **Sniffing** | eavesdropping on a network · **PC intrusion**: breaking into a personal computer |
+| **Denial of service** | a flood of requests: real users cannot reach the site |
 
 ## Malware (19.2)
 
@@ -48,7 +50,7 @@ Three parts: **safely browsing the web**, **identity protection**, **confidentia
 
 | | |
 |---|---|
-| https lock | the line is private, not the site genuine |
+| https lock | the line is private, not the site genuine; certificate warning: **stop** |
 | Private browsing | hides you from the next user of the device only |
 | Proxy | hides your IP from the website, not from the proxy |
 | VPN | also scrambles traffic to its server |
@@ -57,7 +59,7 @@ Three parts: **safely browsing the web**, **identity protection**, **confidentia
 
 ## The IT Act and reporting (19.6)
 
-**Information Technology Act, 2000**, amended in 2008: legal recognition of **electronic records** and **digital signatures**; offences such as access without permission, using another's password, cheating by pretending, sharing private images, cyber terrorism.
+**Information Technology Act, 2000**, amended in 2008: legal recognition of **electronic records** and **digital signatures**; offences such as access without permission, using another's password, cheating by pretending, sharing private images, cyber terrorism; **compensation** for damage. Certificates from a licensed **Certifying Authority**.
 
 **Stop, screenshot, 1930, portal, passwords.** Money lost: call **1930** and the bank at once; report on **cybercrime.gov.in** or at a police station or cyber cell.
 

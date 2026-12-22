@@ -267,12 +267,12 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1808 | Practice | Questions by type | Questions | These questions are for **learning** | unit-3/018-ch18-intellectual-property-and-open-source/questions/index.md |
 | 1809 | Practice | Practise, revise | End | **Revise online:** | unit-3/018-ch18-intellectual-property-and-open-source/practise-and-revise.md |
 | 1901 | Index | All online pages | Start | The grey line under every question | unit-3/019-ch19-cyber-crime-safety-and-it-act/index.md |
-| 1902 | Online | More on 19.1 | 19.1 | **Hacking.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-1-hacking-and-eavesdropping.md |
-| 1903 | Online | More on 19.2 | 19.2 | **Malware.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-2-malware.md |
-| 1904 | Online | More on 19.3 | 19.3 | **Phishing.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-3-phishing-and-ransomware.md |
-| 1905 | Online | More on 19.4 | 19.4 | **Cyber bullying.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-4-trolls-and-bullying.md |
-| 1906 | Online | More on 19.5 | 19.5 | **Safely browsing the web.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-5-safe-browsing.md |
-| 1907 | Online | More on 19.6 | 19.6 | **The store reports.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-6-it-act-and-reporting.md |
+| 1902 | Online | More on 19.1 | 19.1 | **Online for 19.1.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-1-hacking-and-eavesdropping.md |
+| 1903 | Online | More on 19.2 | 19.2 | **Online for 19.2.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-2-malware.md |
+| 1904 | Online | More on 19.3 | 19.3 | **Online for 19.3.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-3-phishing-and-ransomware.md |
+| 1905 | Online | More on 19.4 | 19.4 | **Online for 19.4.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-4-trolls-and-bullying.md |
+| 1906 | Online | More on 19.5 | 19.5 | **Online for 19.5.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-5-safe-browsing.md |
+| 1907 | Online | More on 19.6 | 19.6 | **Online for 19.6.** | unit-3/019-ch19-cyber-crime-safety-and-it-act/more-19-6-it-act-and-reporting.md |
 | 1908 | Practice | Questions by type | Questions | **Answer.** A virus can delete | unit-3/019-ch19-cyber-crime-safety-and-it-act/questions/index.md |
 | 1909 | Practice | Practise, revise | End | **Answer.** (a) **Hacking** | unit-3/019-ch19-cyber-crime-safety-and-it-act/practise-and-revise.md |
 | 2001 | Index | All online pages | Start | The grey line under every question | unit-3/020-ch20-e-waste-technology-and-society/index.md |

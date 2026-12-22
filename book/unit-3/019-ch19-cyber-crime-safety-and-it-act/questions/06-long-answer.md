@@ -2,9 +2,9 @@
 
 *Chapter 19 · Questions (online). Four or five marks each, as shown. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. None of these repeats a question printed in the book.*
 
-**Q1.** What is hacking? Explain ethical and non-ethical hacking, and the hacker in between, with an example of each. [4] *(E · 19.1)*
+**Q1.** What is eavesdropping? How is it different from snooping and from hacking? Give a case and one defence for each. [4] *(M · 19.1)*
 
-**Answer.** **Hacking** is getting into a computer, account or network without permission. An **ethical hacker** (white hat) is hired by the owner, works with written permission and reports weaknesses (a school's expert testing its exam server). A **non-ethical hacker** (black hat, cracker) breaks in to steal, damage or show off and keeps the weakness (a stranger trying thousands of passwords). A **grey hat** breaks in without permission and tells the owner afterwards: still illegal, because permission must come first.
+**Answer.** **Eavesdropping** is secretly listening to or reading a communication **while it happens**: a person on a hotel's open Wi-Fi reads what other laptops send; defence: https sites or a VPN. **Snooping** is looking through **stored** data without permission: reading the messages on a phone left unlocked; defence: a screen lock. **Hacking** is **getting into** a computer or an account without permission: logging in to someone's email with a guessed password; defence: a strong password and two-factor authentication.
 
 **Q2.** Explain virus, worm, trojan, adware and spyware, with how each arrives and what each does. [5] *(M · 19.2)*
 
@@ -14,9 +14,9 @@
 
 **Answer.** **Phishing** is a fake message from a trusted name that steals details or money; prevent it by not clicking, and going to the app yourself. **Identity theft** uses stolen details to pretend to be you; prevent it by guarding your details and using 2FA. **Ransomware** locks files for money; prevent harm with a disconnected backup, official software and an updated antivirus.
 
-**Q4.** Compare trolling and bullying online by their target, aim and repetition, and explain what a target and a bystander should do. [4] *(E · 19.4)*
+**Q4.** What is cyber stalking? How is it different from cyber bullying, and what should the person being stalked do? [4] *(M · 19.4)*
 
-**Answer.** A troll provokes anyone for attention; a bully targets one person again and again. Target: do not reply, keep evidence, block, report, tell an adult, and report threats or private photos to the police. Bystander: do not join in, save evidence, support the person, tell an adult.
+**Answer.** **Cyber stalking** is following and watching one person online, again and again, so that they feel afraid: collecting their details, commenting on where they are, making new accounts when blocked. A bully **shames or hurts** one person; a stalker wants **control** over them, often with their movements. **What to do:** stop sharing live locations and make accounts private; keep screenshots with dates; block and report every account; tell the family; report it to the police on cybercrime.gov.in, because it can lead to harm.
 
 **Q5.** Explain the three parts of cyber safety in the syllabus, with two habits for each. [4] *(E · 19.5)*
 
@@ -26,11 +26,11 @@
 
 **Answer.** Private browsing hides your activity only from the next user of the device. Anonymous browsing hides your IP from websites, not what you type or who you are if you log in. A proxy hides your IP from the website, not from the proxy. A VPN encrypts traffic to its server, hiding it from the local network and your provider, not from the VPN company.
 
-**Q7.** What is the IT Act, 2000? State its two purposes and name four offences it covers. [4] *(E · 19.6)*
+**Q7.** Give an example of each, and say what the IT Act provides against it: (a) hacking into a shop's billing computer (b) sharing a classmate's private photo that was taken secretly. [4] *(E · 19.6)*
 
-**Answer.** India's law for electronic records and cyber crime (amended 2008). Purposes: legal recognition of electronic records and transactions (with digital signatures), and defining and punishing cyber offences. Offences: getting into a computer or copying data without permission; using another's password or identification; cheating by pretending to be someone; sharing private images without consent; obscene material; cyber terrorism.
+**Answer.** (a) A stranger logs in to the shop's billing computer from outside and copies the customer list. The Act punishes getting into a computer and copying its data without the owner's permission (imprisonment, a fine or both), and the person must pay the owner compensation for the damage. (b) A photo taken secretly in a changing room is shared in a group. The Act punishes capturing or sharing private images of a person without consent, with imprisonment and a fine.
 
-**Q8.** Your aunt receives a call from a "bank officer" and money leaves her account after she reads out a code. Explain what happened and what she should do, step by step. [5] *(M · 19.6)*
+**Q8.** Rehan downloads a game "mod" from a forum. A week later his game account and his email are taken over, and his friends get messages from "him" asking for money. (a) Which malware most likely came with the mod? [1] (b) How did it get his passwords? [1] (c) Which two cyber crimes followed? [1] (d) Give two things he should do now. [1] [4] *(M · 19.2, 19.6)*
 
-**Answer.** It was phishing by phone (vishing): the code was the OTP for a payment, and the Act calls this cheating by pretending to be someone. Steps: stop; save evidence (call log, SMS, transaction IDs); call 1930 and the bank at once to block the card or UPI; report on cybercrime.gov.in; change passwords; never share an OTP again.
+**Answer.** (a) A trojan carrying a **keylogger** (spyware). (b) It recorded the keys he typed when he logged in, and sent them to the criminal. (c) **Hacking** (getting into his accounts without permission) and **identity theft** (pretending to be him to cheat his friends). (d) Any two: from a clean device, change the passwords and turn on two-factor authentication; remove the mod and scan with an updated antivirus (or reset the computer); warn his friends not to pay; report on cybercrime.gov.in.
 

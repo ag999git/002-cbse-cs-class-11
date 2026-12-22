@@ -1,6 +1,6 @@
 # Online for 19.5: safe browsing in full
 
-*Chapter 19 · section 19.5. The book gives the safe-browsing habits, Table 19.5 of the four tools and Figure 19.5 of the proxy. This page adds a third lane for a VPN, each tool in more detail, the home Wi-Fi, and cookies on unknown sites*
+*Chapter 19 · section 19.5. The book gives the safe-browsing habits (stop when the browser says a security certificate could not be verified), Table 19.5 of the four tools and Figure 19.6 of the proxy. This page adds a third lane for a VPN, each tool in more detail, the home Wi-Fi, and cookies on unknown sites*
 
 | Online page | What you will find |
 |---|---|
@@ -9,11 +9,11 @@
 | [Follow a packet (Chapter 17)](../017-ch17-digital-footprints-and-netiquette/see-it-follow-a-packet.md) | The six steps of a request, and the two addresses in every packet |
 | [What a website can see about you (Chapter 17)](../017-ch17-digital-footprints-and-netiquette/see-it-what-a-website-can-see.md) | What your own browser tells every site you open |
 
-![The same log-in as an eavesdropper on the café's Wi-Fi sees it, over http and over https (Figure 19.4)](../../assets/images/ch19/c19-col-eavesdrop.png){ width="900" }
+![The same log-in as an eavesdropper on the café's Wi-Fi sees it, over http and over https (Figure 19.5)](../../assets/images/ch19/c19-col-eavesdrop.png){ width="900" }
 
 ## The proxy, and now a VPN
 
-Figure 19.5 of the book followed one request without a proxy and with one. Here a third lane adds a **VPN** (V). Look at packets 1 and 4: the café's Wi-Fi and your internet provider still see that your phone A talks to V, but the data inside is scrambled. V unscrambles it and sends packet 2 to the website on your behalf, so the website's log keeps V, as it kept the proxy B.
+Figure 19.6 of the book followed one request without a proxy and with one. Here a third lane adds a **VPN** (V). Look at packets 1 and 4: the café's Wi-Fi and your internet provider still see that your phone A talks to V, but the data inside is scrambled. V unscrambles it and sends packet 2 to the website on your behalf, so the website's log keeps V, as it kept the proxy B.
 
 ![Without a proxy, with a proxy, with a VPN: packets 1 to 4, and whose log keeps which address](../../assets/images/ch19/c19-col-proxy-vpn.png){ width="900" }
 

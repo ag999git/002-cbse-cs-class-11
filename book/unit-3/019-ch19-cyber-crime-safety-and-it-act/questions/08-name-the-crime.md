@@ -24,9 +24,9 @@
 
 **Answer.** Trojan. *Why:* Disguised, installed by the user.
 
-**Q6.** Every document on a laptop is locked with a demand for money. *(M · 19.1–19.4)*
+**Q6.** An email shows the principal's name as the sender, but it came from a stranger's address. *(M · 19.1–19.4)*
 
-**Answer.** Ransomware. *Why:* Locked files, a ransom.
+**Answer.** Spoofing (a part of phishing). *Why:* A faked sender.
 
 **Q7.** A person makes a fake profile of a classmate to mock her every day. *(M · 19.1–19.4)*
 
@@ -36,9 +36,9 @@
 
 **Answer.** Cyber trolling. *Why:* Anyone, for attention.
 
-**Q9.** A call: "I am from the bank, tell me your PIN to stop a fraud." *(M · 19.1–19.4)*
+**Q9.** A message from a friend's account, which a stranger has taken over, asks you to send ₹2,000 at once. *(M · 19.1–19.4)*
 
-**Answer.** Phishing (vishing). *Why:* A fake trusted name asking for a PIN.
+**Answer.** Identity theft. *Why:* Someone pretends to be your friend.
 
 **Q10.** A program copies itself through a company's network overnight. *(M · 19.1–19.4)*
 
@@ -48,17 +48,17 @@
 
 **Answer.** Virus. *Why:* Attaches to files and spreads.
 
-**Q12.** Pop-up ads after installing a free video player. *(M · 19.1–19.4)*
+**Q12.** A program quietly sends the photos on a phone to a stranger's server. *(M · 19.1–19.4)*
 
-**Answer.** Adware. *Why:* Bundled ads.
+**Answer.** Spyware. *Why:* It watches and reports.
 
-**Q13.** A bank tester breaks into the bank's app with written permission. *(M · 19.1–19.4)*
+**Q13.** A student finds a weakness in the school website and, without asking, breaks in to "prove" it, then tells the principal. *(M · 19.1–19.4)*
 
-**Answer.** Ethical hacking. *Why:* Permission, weakness reported.
+**Answer.** Hacking (a grey hat). *Why:* No permission before.
 
-**Q14.** A video call is recorded secretly as it happens. *(M · 19.1–19.4)*
+**Q14.** A stranger connects to your home computer over the internet and opens your files. *(M · 19.1–19.4)*
 
-**Answer.** Eavesdropping. *Why:* In real time.
+**Answer.** PC intrusion (hacking). *Why:* Getting into a personal computer without permission.
 
 **Q15.** Your photo and name are used to open an account in your name. *(M · 19.1–19.4)*
 
@@ -68,17 +68,17 @@
 
 **Answer.** Cyber stalking. *Why:* Following and watching one person.
 
-**Q17.** An email that looks like the school's asks for your password through a link. *(M · 19.1–19.4)*
+**Q17.** A poster in a mall has a QR code that promises a ₹100 gift but opens a payment page. *(M · 19.1–19.4)*
 
-**Answer.** Phishing. *Why:* A look-alike sender and a link.
+**Answer.** Phishing (QR phishing). *Why:* A gift that needs a payment.
 
 **Q18.** A grade-changing program is planted on the school server by an outsider. *(M · 19.1–19.4)*
 
 **Answer.** Hacking (and malware). *Why:* Without permission, data changed.
 
-**Q19.** A website is flooded with requests from thousands of computers until it stops. *(M · 19.1–19.4)*
+**Q19.** Without its owner knowing, a home computer is one of thousands used to flood a website. *(M · 19.1–19.4)*
 
-**Answer.** DDoS attack. *Why:* Many computers, one target (Sometimes asked).
+**Answer.** Malware (the computer is part of a botnet). *Why:* Infected devices used in a DDoS attack (Sometimes asked).
 
 **Q20.** Typing the store's right address still opens a fake site. *(M · 19.1–19.4)*
 

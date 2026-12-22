@@ -4,6 +4,8 @@ promises): one printable A4 page, made by program, in Chapter 6's layout (tools/
 No IT Act section numbers (F6); no company or brand names.
 Writes:  book/assets/cheatsheets/ch19-cheat-sheet.html, .pdf (exactly 1 page, checked with pdfinfo)
          book/unit-3/019-ch19-cyber-crime-safety-and-it-act/revise-cheat-sheet.md
+22 Dec 2026, book v7 (plan ch19-online-plan-v7-1.md, O-G): sniffing, PC intrusion, denial of service, the certificate
+warning, compensation and the Certifying Authority added; still one page.
 Run from the repository root:  python tools/ch19_cheatsheet.py"""
 import subprocess
 import sys
@@ -22,7 +24,10 @@ BOXES = [
         ('tab', [('<b>Ethical hacking</b>', 'white hat · owner\'s <b>written permission</b> first · weaknesses reported'),
                  ('<b>Non-ethical</b>', 'black hat, cracker · no permission · to steal, damage, show off'),
                  ('<b>Eavesdropping</b>', 'listening in <b>while</b> data travels (open Wi-Fi) · defence: '
-                  '<b>encryption</b>')]),
+                  '<b>encryption</b>'),
+                 ('<b>Sniffing</b>', 'eavesdropping on a network · <b>PC intrusion</b>: breaking into a personal '
+                  'computer'),
+                 ('<b>Denial of service</b>', 'a flood of requests: real users cannot reach the site')]),
     ]),
     ('Malware (19.2)', [
         ('tab', [('Virus', '<b>spreads</b>: needs a host file; opened, it infects others'),
@@ -48,7 +53,7 @@ BOXES = [
     ]),
     ('Cyber safety (19.5)', [
         ('t', 'Three parts: <b>safely browsing the web</b>, <b>identity protection</b>, <b>confidentiality</b>.'),
-        ('tab', [('https lock', 'the line is private, not the site genuine'),
+        ('tab', [('https lock', 'the line is private, not the site genuine; certificate warning: <b>stop</b>'),
                  ('Private browsing', 'hides you from the next user of the device only'),
                  ('Proxy', 'hides your IP from the website, not from the proxy'),
                  ('VPN', 'also scrambles traffic to its server'),
@@ -58,7 +63,8 @@ BOXES = [
     ('The IT Act and reporting (19.6)', [
         ('t', '<b>Information Technology Act, 2000</b>, amended in 2008: legal recognition of <b>electronic '
               'records</b> and <b>digital signatures</b>; offences such as access without permission, using another\'s '
-              'password, cheating by pretending, sharing private images, cyber terrorism.'),
+              'password, cheating by pretending, sharing private images, cyber terrorism; <b>compensation</b> for '
+              'damage. Certificates from a licensed <b>Certifying Authority</b>.'),
         ('t', '<b>Stop, screenshot, 1930, portal, passwords.</b> Money lost: call <b>1930</b> and the bank at once; '
               'report on <b>cybercrime.gov.in</b> or at a police station or cyber cell.'),
     ]),
@@ -109,7 +115,9 @@ CH = chapter_md()
 for w in ['target or the tool', 'written permission', 'malicious software', 'built into the home router',
           'pretends to come from a sender you trust', 'spoofing', 'kept disconnected', 'safely browsing the web',
           'two different kinds', 'Information Technology Act, 2000', 'cyber cell', 'cybercrime.gov.in',
-          'hurry + link + OTP = fraud', 'Stop, screenshot, 1930, portal, passwords', 'a troll wants an **audience**']:
+          'hurry + link + OTP = fraud', 'Stop, screenshot, 1930, portal, passwords', 'a troll wants an **audience**',
+          '**sniffing**', '**PC intrusion**', 'denial-of-service', 'Certifying Authority', 'compensation',
+          'security certificate could not be verified']:
     ok(w.lower() in CH.lower(), f'not in the printed chapter: {w}')
 
 if __name__ == '__main__':

@@ -1,6 +1,7 @@
 """Chapter 19 homework sheets and their answer key (7 Dec 2026; online plan ch19-online-plan-v4-1.md, O20), as Chapter 18:
 three sheets without answers (A short answers; B sort and name: which crime or malware, which defence; C apply: advise
 in a real case), and the key on its own page. None repeats a question of the question pages or of the printed chapter.
+22 Dec 2026, book v7: B2, B4, B10, B12 and C1 replaced (they repeated printed questions; plan ch19-online-plan-v7-1.md).
 Run from the repository root:  python tools/ch19_homework.py"""
 import sys
 from pathlib import Path
@@ -33,24 +34,25 @@ SHORT = [
      'swaps are tried by cracking programs.', '19.5'),
 ]
 CRIMES = [('A fake app that looks like a game but sends your contacts to a stranger', 'Trojan (and spyware)'),
-          ('Your files renamed and a note asking for money in 24 hours', 'Ransomware'),
+          ('A program that came with a free font quietly records the websites you visit', 'Spyware'),
           ('A call from "customer care" asking you to read out a code', 'Phishing (vishing)'),
-          ('Someone listening in on a video call on a hotel\'s open Wi-Fi', 'Eavesdropping'),
+          ('A person watches one girl\'s posts, finds out her tuition timings and messages her about where she is', 'Cyber stalking'),
           ('A stranger logs in to your email with your leaked password and writes to your friends', 'Hacking and '
            'identity theft'),
           ('Comments under a cricket video posted only to make people angry', 'Trolling')]
 DEFS = [('Someone may read your messages on a shared laptop', 'Log out and lock the screen'),
         ('A new kind of malware is spreading', 'Update the antivirus and the operating system'),
         ('A stolen password', 'Two-factor authentication'),
-        ('Your photos might be lost to ransomware', 'A disconnected backup'),
+        ('A strange app has appeared on your phone that you never installed', 'Remove it and scan with an updated antivirus'),
         ('A link in an SMS about your bank', 'Do not click; open the bank\'s own app'),
-        ('You must use the station\'s open Wi-Fi', 'Use a VPN or https sites only; do not pay')]
+        ('Your younger brother downloads games from any site he finds', 'Install apps only from the official store, with an adult')]
 APPLY = [
-    ('Your grandfather got a message saying his pension will stop unless he updates his details through a link. He has '
-     'already clicked it and typed his card number. Advise him, step by step.',
-     'Stop; do not type anything more. Save the message (screenshot). Call 1930 and the bank at once to block the card. '
-     'Report on cybercrime.gov.in. Change his passwords. Tell him that no genuine office asks for card details through '
-     'a link.'),
+    ('Your aunt\'s social media account has been taken over, and her friends are getting messages from "her" asking '
+     'for money. Advise her, step by step.',
+     'From a clean device, recover the account through the platform\'s help for hacked accounts and change the '
+     'password; log out of all devices and turn on two-factor authentication; warn her friends by another way not to '
+     'pay; save screenshots and report on cybercrime.gov.in; check that the email linked to the account is still '
+     'hers.'),
     ('A classmate shows you a group where someone posts a morphed photo of another student. What should you do, and what '
      'should you not do?',
      'Do not like, laugh at or forward it. Save the evidence, support the student privately, and tell a trusted adult; '

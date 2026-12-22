@@ -9,6 +9,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Antivirus</div><div class="b">a program that finds, blocks and removes malware; useful only when updated (19.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Authentication</div><div class="b">checking that you really are who you say you are (19.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Backup</div><div class="b">a copy of your files, made before a problem and kept disconnected (19.3).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Certifying Authority</div><div class="b">a licensed body that issues digital signature certificates after checking who the owner is (19.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Confidentiality</div><div class="b">keeping information readable only by the people meant to read it (19.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cracker</div><div class="b">a black hat; breaks into systems without permission to steal, damage or spy (19.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cyber bullying</div><div class="b">repeatedly harassing, threatening, shaming or excluding a person by digital means (19.4).</div></div>
@@ -17,6 +18,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cyber safety</div><div class="b">using the internet in ways that protect you, your data and others from harm (19.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cyber stalking</div><div class="b">following and watching a person online again and again so that they feel afraid (19.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cyber troll</div><div class="b">a person who posts insulting or provoking comments to upset people and get attention (19.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Denial-of-service</div><div class="b">an attack that floods a website or a server with requests so that real users cannot reach it (19.1, NCERT).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Digital signature</div><div class="b">an electronic signature made with a private key and checked with a public key (19.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Eavesdropping</div><div class="b">secretly listening to or reading a private communication while it happens (19.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Encryption</div><div class="b">scrambling data with a key so that only the holder of the right key can read it (19.5).</div></div>
@@ -30,8 +32,10 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Keylogger</div><div class="b">spyware that records every key pressed (19.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Malware</div><div class="b">malicious software, any program written to harm a computer or its user (19.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">OTP</div><div class="b">one-time password; a code sent to your phone that works once, for a few minutes (19.3).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">PC intrusion</div><div class="b">breaking into a personal computer without permission, over a network or the internet; a form of hacking (19.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Phishing</div><div class="b">a fake message that pretends to be from a trusted sender, to steal details or money (19.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Ransomware</div><div class="b">malware that locks or scrambles files and demands money to unlock them (19.3).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Sniffing</div><div class="b">eavesdropping on a network, by reading the data that passes over it (19.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Spoofing</div><div class="b">making a message look as if it came from someone else (19.3).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Spyware</div><div class="b">malware that secretly watches what the user does and sends it to someone else (19.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Trojan</div><div class="b">malware that looks like a useful program and hides a harmful one; it does not copy itself (19.2).</div></div>
@@ -50,4 +54,12 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">A strong password</div><div class="b">long first: three unrelated words with a number and a symbol, then your own swaps</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">The three parts of cyber safety</div><div class="b">safely browsing the web, identity protection, confidentiality</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">When something goes wrong</div><div class="b">Stop, screenshot, 1930, portal (cybercrime.gov.in), passwords</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: phishing, smishing, vishing</div><div class="b">the same trick by email, by SMS and by a phone call; in a case the crime is phishing in each; name the channel only if asked</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: OTP, PIN, password</div><div class="b">never: no bank, store, delivery person or officer ever asks; answer &quot;it is phishing&quot; and &quot;do not share it; check in the official app yourself&quot;</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the IT Act&#x27;s two jobs</div><div class="b">legal recognition of electronic records and digital signatures; and the punishment of cyber crime; a 2-mark &quot;primary objective&quot; wants the first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: 1930 or the portal?</div><div class="b">money lost: call 1930 and the bank at once; any other cyber crime: report on cybercrime.gov.in</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: virus, worm, trojan</div><div class="b">a virus needs a host file and a person to open it; a worm needs neither and crawls over the network; a trojan is installed by you, fooled by its disguise</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: white, grey, black</div><div class="b">permission decides: with written permission it is ethical hacking; without it a crime, even if the weakness is reported afterwards (grey hat)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: troll or bully?</div><div class="b">a troll provokes anyone, for attention; a bully targets one person, again and again</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: 2FA is two different kinds</div><div class="b">know (password, PIN), have (phone, OTP), are (face, fingerprint); a password and a PIN are both &quot;know&quot;: still one factor</div></div>
 </div>

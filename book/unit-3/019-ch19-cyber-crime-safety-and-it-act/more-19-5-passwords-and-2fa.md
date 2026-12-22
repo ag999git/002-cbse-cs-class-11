@@ -1,6 +1,6 @@
 # Online for 19.5: passwords and two-factor authentication
 
-*Chapter 19 · section 19.5. The book builds a strong password in four steps, adds the swaps box, and explains know, have, are. This page adds a sentence as a password, why swaps alone fail, NCERT's Activity 11.3, and the three factors on your own phone*
+*Chapter 19 · section 19.5. The book builds a strong password in four steps (long, not about you, different for every account, and changed from time to time), adds the swaps box, and explains know, have, are. This page adds a sentence as a password, why swaps alone fail, NCERT's Activity 11.3, and the three factors on your own phone*
 
 | Online page | What you will find |
 |---|---|
@@ -49,7 +49,7 @@ A different password for every important account is hard to remember. A **passwo
 
 ## Know, have, are: on the exam hall and on your phone
 
-![Know, have, are: two factors must be of two different kinds (Figure 19.6)](../../assets/images/ch19/c19-col-factors.png){ width="560" }
+![Know, have, are: two factors must be of two different kinds (Figure 19.7)](../../assets/images/ch19/c19-col-factors.png){ width="560" }
 
 | Factor | At the board-exam hall | On your own phone |
 |---|---|---|

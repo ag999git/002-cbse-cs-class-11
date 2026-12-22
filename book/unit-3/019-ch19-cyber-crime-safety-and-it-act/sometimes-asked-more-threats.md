@@ -30,6 +30,8 @@ A **threat** is anything that **could** harm a system: a weak password, an un-up
 
 ## DoS and DDoS
 
+*The book names a denial-of-service attack in section 19.1 (NCERT does too). Here: how it works, DDoS, and why it is harder to stop.*
+
 A **denial-of-service (DoS) attack** floods a website or a server with so many requests that it cannot answer real users: the store's app would simply stop loading. A **distributed denial-of-service (DDoS)** attack sends the flood from **thousands of computers at once**, often computers and devices infected with malware whose owners do not know they are taking part (such a group of infected devices is called a **botnet**). Nothing is stolen; the harm is that the service is unavailable, which can cost a business its sales and its customers' trust. Defences are mostly the business's: extra capacity, filters that drop the flood, and a firewall. Your part is not to let your own devices become part of a botnet: updates, an antivirus, and a changed router password.
 
 ## Check yourself

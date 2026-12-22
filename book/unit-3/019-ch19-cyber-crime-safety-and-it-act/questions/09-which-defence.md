@@ -8,13 +8,13 @@
 
 **Answer.** Two-factor authentication (and change the password). *Why:* The thief still needs your phone.
 
-**Q2.** You must use a café's open Wi-Fi. *(E · 19.2–19.6)*
+**Q2.** Someone at the next desk can see your screen as you type. *(E · 19.2–19.6)*
 
-**Answer.** Use only https sites, or a VPN; do not pay or log in to the bank. *Why:* Scrambled data means nothing to a listener.
+**Answer.** Cover the screen while typing, and lock it when you leave. *Why:* What is seen need not be hacked.
 
-**Q3.** Your laptop shows a ransom note. *(E · 19.2–19.6)*
+**Q3.** Your files must survive even if the laptop is stolen. *(E · 19.2–19.6)*
 
-**Answer.** A disconnected backup. *Why:* Restore from it; do not pay.
+**Answer.** A backup kept in another place. *Why:* A copy beside the laptop is stolen with it.
 
 **Q4.** A new kind of malware appears. *(E · 19.2–19.6)*
 
@@ -24,13 +24,13 @@
 
 **Answer.** Deny the permissions it does not need. *Why:* Give apps only what they need.
 
-**Q6.** A message asks you to click a link to "verify" your account. *(E · 19.2–19.6)*
+**Q6.** A pop-up says your phone has five viruses and to install a cleaner now. *(E · 19.2–19.6)*
 
-**Answer.** Open the app yourself; do not click. *Why:* Stop. Check. Go to the app yourself.
+**Answer.** Close it; install nothing; scan with your own updated antivirus. *Why:* The pop-up itself may be the malware.
 
-**Q7.** Strangers might join your home network. *(E · 19.2–19.6)*
+**Q7.** An email attachment named results.zip comes from an unknown sender. *(E · 19.2–19.6)*
 
-**Answer.** A strong Wi-Fi password and a changed router password. *Why:* Keeps them off your network.
+**Answer.** Do not open it; delete it, or scan it first with an updated antivirus. *Why:* Attachments are a way in for malware.
 
 **Q8.** Someone might see your history on a shared computer. *(E · 19.2–19.6)*
 
@@ -60,7 +60,7 @@
 
 **Answer.** Encryption. *Why:* Only the right key reads it.
 
-**Q15.** Money has left your account after a fraud. *(E · 19.2–19.6)*
+**Q15.** Your email account shows a log-in from a city you have never visited. *(E · 19.2–19.6)*
 
-**Answer.** Call 1930 and your bank at once. *Why:* The sooner, the better the chance.
+**Answer.** Change the password at once, log out of all devices and turn on two-factor authentication. *Why:* Someone else has your password.
 

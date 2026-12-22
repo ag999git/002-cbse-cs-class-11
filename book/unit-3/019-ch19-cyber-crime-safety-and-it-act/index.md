@@ -28,6 +28,7 @@ The online pages of Chapter 19 of *Computer Science with Python, CBSE Class XI*,
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Chapter 19 cheat sheet (printable A4)](revise-cheat-sheet.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Remember it: every memory aid of the chapter](revise-remember-it.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 8 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Practise and revise](practise-and-revise.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | end of the chapter |
@@ -61,4 +62,6 @@ NCERT teaches these lines in its chapter 11 (Societal Impact), sections 11.5 and
 | Activity 11.5 (unsubscribe, block) | Try it on the Sometimes-asked page |
 | Activity 11.6 (your cyber cell) | Try it on the 19.6 page |
 | Malware, antivirus, firewall, eavesdropping (Class XII) | 19.1, 19.2 |
+| Denial of service; the computer as the medium (11.5); the Certifying Authority and the tribunal (11.6) | 19.1, 19.6 (printed as *In NCERT* lines) |
+| Chapter 11 exercises 1, 4, 6, 7, 11, 15, 16 (b) and 19 | Printed in the book's questions (exercise 6, the match of four terms, is Q13) |
 

@@ -6,6 +6,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Antivirus**: a program that finds, blocks and removes malware; useful only when updated (19.2).
 - **Authentication**: checking that you really are who you say you are (19.5).
 - **Backup**: a copy of your files, made before a problem and kept disconnected (19.3).
+- **Certifying Authority**: a licensed body that issues digital signature certificates after checking who the owner is (19.6).
 - **Confidentiality**: keeping information readable only by the people meant to read it (19.5).
 - **Cracker**: a black hat; breaks into systems without permission to steal, damage or spy (19.1).
 - **Cyber bullying**: repeatedly harassing, threatening, shaming or excluding a person by digital means (19.4).
@@ -14,6 +15,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Cyber safety**: using the internet in ways that protect you, your data and others from harm (19.5).
 - **Cyber stalking**: following and watching a person online again and again so that they feel afraid (19.4).
 - **Cyber troll**: a person who posts insulting or provoking comments to upset people and get attention (19.4).
+- **Denial-of-service**: an attack that floods a website or a server with requests so that real users cannot reach it (19.1, NCERT).
 - **Digital signature**: an electronic signature made with a private key and checked with a public key (19.6).
 - **Eavesdropping**: secretly listening to or reading a private communication while it happens (19.1).
 - **Encryption**: scrambling data with a key so that only the holder of the right key can read it (19.5).
@@ -27,8 +29,10 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Keylogger**: spyware that records every key pressed (19.2).
 - **Malware**: malicious software, any program written to harm a computer or its user (19.2).
 - **OTP**: one-time password; a code sent to your phone that works once, for a few minutes (19.3).
+- **PC intrusion**: breaking into a personal computer without permission, over a network or the internet; a form of hacking (19.1).
 - **Phishing**: a fake message that pretends to be from a trusted sender, to steal details or money (19.3).
 - **Ransomware**: malware that locks or scrambles files and demands money to unlock them (19.3).
+- **Sniffing**: eavesdropping on a network, by reading the data that passes over it (19.1).
 - **Spoofing**: making a message look as if it came from someone else (19.3).
 - **Spyware**: malware that secretly watches what the user does and sends it to someone else (19.2).
 - **Trojan**: malware that looks like a useful program and hides a harmful one; it does not copy itself (19.2).

@@ -1,6 +1,6 @@
 # Online for 19.6: the IT Act and reporting a cyber crime
 
-*Chapter 19 · section 19.6. The book explains the IT Act's two jobs, the offences in the Act's words, and the six reporting steps with Figure 19.7. This page adds the Certifying Authority, a case for each offence, the figure in colour, and a Try-it*
+*Chapter 19 · section 19.6. The book explains the IT Act's two jobs, the offences in the Act's words, and the six reporting steps with Figure 19.8, and names the Certifying Authority, the rules for sensitive information, compensation for damage and the appeals tribunal. This page explains the Certifying Authority, gives a case for each offence, the figure in colour, and a Try-it*
 
 | Online page | What you will find |
 |---|---|
@@ -28,7 +28,7 @@ The Act names these wrongs (in its own words, as in the book), and punishes them
 | Publishing obscene material | Indecent pictures posted on a public page |
 | Cyber terrorism: attacks on computers that threaten the unity, integrity, security or sovereignty of India | An attack on a power grid's control computers |
 
-![Reporting a cyber crime: the same step numbers as the list of the book (Figure 19.7)](../../assets/images/ch19/c19-col-report.png){ width="900" }
+![Reporting a cyber crime: the same step numbers as the list of the book (Figure 19.8)](../../assets/images/ch19/c19-col-report.png){ width="900" }
 
 ## What to keep ready before you report
 
@@ -52,11 +52,11 @@ The portal's own page lists what a complaint needs: the "Incident Date and Time"
 
     Anyone can make a key pair and claim it is someone else's. A licensed Certifying Authority vouches, with a certificate, that the public key belongs to that person, so a signature checked with it can be trusted.
 
-**2.** A man reads out an OTP to a caller who said he was from the bank, and money leaves his account. Which offence named in the Act is this, and what should he do first?
+**2.** A shopkeeper finds that someone has logged in to his billing computer from outside, copied the customer list and deleted a month of bills. Name two things the IT Act provides against this.
 
 ??? success "The answer (try first)"
 
-    Cheating by pretending to be someone else. He should call 1930 and his bank at once, then complete the complaint on cybercrime.gov.in with the screenshots and transaction IDs.
+    It punishes getting into a computer and copying its data without the owner's permission (imprisonment, a fine or both), and it makes the person who did it pay the owner compensation for the damage.
 
 
 ---

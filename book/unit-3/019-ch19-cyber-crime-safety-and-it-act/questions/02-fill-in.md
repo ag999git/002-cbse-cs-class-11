@@ -6,9 +6,9 @@
 
 **Answer.** Cyber crime. *Why:* The book's definition.
 
-**Q2.** A non-ethical hacker is also called a ______. *(E · 19.1)*
+**Q2.** A company's written rules that invite outsiders to find its weaknesses, for a reward, are called a ______ programme. *(M · 19.1)*
 
-**Answer.** Cracker. *Why:* Or a black hat.
+**Answer.** Bug bounty. *Why:* The rules give the permission in advance.
 
 **Q3.** Ethical hacking is done with the owner's ______ permission. *(E · 19.1)*
 
@@ -18,13 +18,13 @@
 
 **Answer.** Snooping. *Why:* Eavesdropping is in real time; snooping is on stored data.
 
-**Q5.** A ______ needs a host file; a ______ does not. *(E · 19.2)*
+**Q5.** An antivirus that watches what a program does, not only its signature, can catch malware that is ______. *(M · 19.2)*
 
-**Answer.** Virus; worm. *Why:* A worm spreads by itself.
+**Answer.** New (not yet in its list). *Why:* Signatures cover only known malware.
 
-**Q6.** Malware that fills the screen with unwanted advertisements is ______. *(E · 19.2)*
+**Q6.** Before installing an app, check the ______ it asks for, and refuse those it does not need. *(E · 19.2)*
 
-**Answer.** Adware. *Why:* It shouts ads.
+**Answer.** Permissions. *Why:* An app that wants your contacts for no reason may be spyware.
 
 **Q7.** Malware that secretly sends your activity to someone else is ______. *(E · 19.2)*
 
@@ -42,17 +42,17 @@
 
 **Answer.** Fishing. *Why:* The bait is the message, the hook the link.
 
-**Q11.** An OTP stands for ______. *(E · 19.3)*
+**Q11.** An OTP works for only a few ______ and for one use. *(E · 19.3)*
 
-**Answer.** One-time password. *Why:* It works once, for a few minutes.
+**Answer.** Minutes. *Why:* That is why a cheat calls and asks for it at once.
 
 **Q12.** Ransomware demands money called a ______. *(E · 19.3)*
 
 **Answer.** Ransom. *Why:* To unlock the files.
 
-**Q13.** A backup must be ______ after it is made, so that ransomware cannot reach it. *(E · 19.3)*
+**Q13.** Phishing through a QR code on a poster or in a message is called ______ phishing. *(M · 19.3)*
 
-**Answer.** Disconnected. *Why:* Ransomware scrambles every connected drive.
+**Answer.** QR. *Why:* The code opens a payment or log-in page you did not expect.
 
 **Q14.** Using a person's details to get treatment or insurance in their name is ______ identity theft. *(M · 19.3)*
 
@@ -70,9 +70,9 @@
 
 **Answer.** Confidentiality. *Why:* The syllabus's three parts.
 
-**Q18.** HTTPS stands for HyperText Transfer Protocol ______. *(E · 19.5)*
+**Q18.** A ______ hides your IP address from a website and also scrambles your traffic up to its own server. *(E · 19.5)*
 
-**Answer.** Secure. *Why:* The data is encrypted on the way.
+**Answer.** VPN. *Why:* A proxy only stands in for you; a VPN also scrambles.
 
 **Q19.** Checking that you really are who you say you are is called ______. *(E · 19.5)*
 
@@ -90,15 +90,15 @@
 
 **Answer.** Private. *Why:* Checked with the public key.
 
-**Q23.** The IT Act gives legal recognition to electronic records and ______. *(E · 19.6)*
+**Q23.** The IT Act applies also to an offence committed ______ India by any person. *(E · 19.6)*
 
-**Answer.** Electronic transactions. *Why:* Its first job (electronic commerce).
+**Answer.** Outside. *Why:* A criminal abroad who attacks a computer in India is covered.
 
 **Q24.** A police unit that deals with cyber crime is called a cyber ______. *(E · 19.6)*
 
 **Answer.** Cell. *Why:* A complaint can be made there.
 
-**Q25.** After money is lost to a fraud, the first two calls are to ______ and your bank. *(E · 19.6)*
+**Q25.** Before reporting, save ______ of the messages, numbers and links as evidence. *(E · 19.6)*
 
-**Answer.** 1930. *Why:* At once; then the portal.
+**Answer.** Screenshots. *Why:* A deleted message cannot be shown to the police.
 

@@ -49,7 +49,7 @@ The four steps of section 19.4, with one question first: is anyone in danger?
 
 ## Check yourself
 
-**1.** Someone keeps creating new accounts to message Neha after she blocks each one, and comments on where she is. Is this trolling, bullying or stalking? Why?
+**1.** Someone keeps creating new accounts to message Simran after she blocks each one, and comments on where she is. Is this trolling, bullying or stalking? Why?
 
 ??? success "The answer (try first)"
 

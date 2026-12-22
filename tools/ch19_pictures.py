@@ -3,10 +3,12 @@ Copied from the chapter (the printed figures are already drawn in colour: blue, 
   c19-col-ways-in.png        Figure 19.1, five ways malware gets in
   c19-col-phishing-sms.png   Figure 19.2, the fake "order on hold" SMS and its five warning signs
   c19-col-backup.png         Figure 19.3, the backup in two panels (Monday, Thursday)
-  c19-col-eavesdrop.png      Figure 19.4, the eavesdropper's view over http and https
-  c19-col-proxy.png          Figure 19.5, the proxy with Chapter 17's packets
-  c19-col-factors.png        Figure 19.6, know, have, are
-  c19-col-report.png         Figure 19.7, reporting a cyber crime
+  c19-ransomware.png         Figure 19.4 (book v7, 22 Dec), one ransomware attack in four steps (the printed line
+                             drawing, copied by hand from images/c19-ransomware-v6-2.png; plan v7-1, O-B)
+  c19-col-eavesdrop.png      Figure 19.5 (19.4 before v7), the eavesdropper's view over http and https
+  c19-col-proxy.png          Figure 19.6 (19.5 before v7), the proxy with Chapter 17's packets
+  c19-col-factors.png        Figure 19.7 (19.6 before v7), know, have, are
+  c19-col-report.png         Figure 19.8 (19.7 before v7), reporting a cyber crime
   c19-col-mem-malware.png    the malware strip (spreads, crawls, hides, shouts, watches)
 Drawn here, online only:
   c19-col-proxy-vpn.png      the proxy figure with a third lane for a VPN (packets 1 and 4 scrambled; whose log keeps

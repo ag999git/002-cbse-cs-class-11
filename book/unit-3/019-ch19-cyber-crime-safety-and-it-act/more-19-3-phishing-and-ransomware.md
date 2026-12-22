@@ -1,6 +1,6 @@
 # Online for 19.3: phishing, fraud emails, identity theft and ransomware
 
-*Chapter 19 · section 19.3. The book explains phishing with one fake SMS and its five warning signs, identity theft and ransomware. This page shows the same tricks by email, call and QR code, the three kinds of identity theft, and the backup in colour*
+*Chapter 19 · section 19.3. The book explains phishing with one fake SMS and its five warning signs, identity theft and ransomware (which may also threaten to publish the victim's photos), and follows one attack in Figure 19.4. This page shows the same tricks by email, call and QR code, the three kinds of identity theft, the backup in colour, and Figure 19.4 again*
 
 | Online page | What you will find |
 |---|---|
@@ -47,6 +47,14 @@ An OTP confirms that **you** are paying or logging in. So reading it out to anyo
 3. **Check** now and then that the backup opens: a backup you cannot restore from is no backup.
 
 If ransomware strikes: disconnect the computer from the network, do not pay, report it (19.6), wipe the computer and restore from the backup.
+
+## One attack, from the way in to the recovery
+
+Figure 19.4 of the book follows one ransomware attack in four steps: it comes in (a pirated program, an attachment in a spam email, a malicious advertisement), it strikes (the files are locked and a ransom is demanded, sometimes with a threat to publish photos), you act (disconnect, do not pay, report), and you recover (wipe, then restore from the backup).
+
+![How ransomware reaches you, and what to do: it comes in, it strikes, you act, you recover (Figure 19.4)](../../assets/images/ch19/c19-ransomware.png){ width="900" }
+
+**Reading the figure:** steps 1 and 2 are the criminal's, steps 3 and 4 are yours. Step 4 works only if the backup of Figure 19.3 was made before step 1 and kept disconnected.
 
 ## Check yourself
 

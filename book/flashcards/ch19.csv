@@ -2,6 +2,7 @@
 Antivirus,"a program that finds, blocks and removes malware; useful only when updated (19.2)."
 Authentication,checking that you really are who you say you are (19.5).
 Backup,"a copy of your files, made before a problem and kept disconnected (19.3)."
+Certifying Authority,a licensed body that issues digital signature certificates after checking who the owner is (19.6).
 Confidentiality,keeping information readable only by the people meant to read it (19.5).
 Cracker,"a black hat; breaks into systems without permission to steal, damage or spy (19.1)."
 Cyber bullying,"repeatedly harassing, threatening, shaming or excluding a person by digital means (19.4)."
@@ -10,6 +11,7 @@ Cyber crime,"a crime in which a computer, phone or network is the target or the 
 Cyber safety,"using the internet in ways that protect you, your data and others from harm (19.5)."
 Cyber stalking,following and watching a person online again and again so that they feel afraid (19.4).
 Cyber troll,a person who posts insulting or provoking comments to upset people and get attention (19.4).
+Denial-of-service,"an attack that floods a website or a server with requests so that real users cannot reach it (19.1, NCERT)."
 Digital signature,an electronic signature made with a private key and checked with a public key (19.6).
 Eavesdropping,secretly listening to or reading a private communication while it happens (19.1).
 Encryption,scrambling data with a key so that only the holder of the right key can read it (19.5).
@@ -23,8 +25,10 @@ IT Act,"the Information Technology Act, 2000 (amended 2008), India's law for ele
 Keylogger,spyware that records every key pressed (19.2).
 Malware,"malicious software, any program written to harm a computer or its user (19.2)."
 OTP,"one-time password; a code sent to your phone that works once, for a few minutes (19.3)."
+PC intrusion,"breaking into a personal computer without permission, over a network or the internet; a form of hacking (19.1)."
 Phishing,"a fake message that pretends to be from a trusted sender, to steal details or money (19.3)."
 Ransomware,malware that locks or scrambles files and demands money to unlock them (19.3).
+Sniffing,"eavesdropping on a network, by reading the data that passes over it (19.1)."
 Spoofing,making a message look as if it came from someone else (19.3).
 Spyware,malware that secretly watches what the user does and sends it to someone else (19.2).
 Trojan,malware that looks like a useful program and hides a harmful one; it does not copy itself (19.2).
@@ -43,3 +47,11 @@ The three factors,"something you know (PIN), have (phone), are (fingerprint); 2F
 A strong password,"long first: three unrelated words with a number and a symbol, then your own swaps"
 The three parts of cyber safety,"safely browsing the web, identity protection, confidentiality"
 When something goes wrong,"Stop, screenshot, 1930, portal (cybercrime.gov.in), passwords"
+"Exam Byte: phishing, smishing, vishing","the same trick by email, by SMS and by a phone call; in a case the crime is phishing in each; name the channel only if asked"
+"Exam Byte: OTP, PIN, password","never: no bank, store, delivery person or officer ever asks; answer ""it is phishing"" and ""do not share it; check in the official app yourself"""
+Exam Byte: the IT Act's two jobs,"legal recognition of electronic records and digital signatures; and the punishment of cyber crime; a 2-mark ""primary objective"" wants the first"
+Exam Byte: 1930 or the portal?,money lost: call 1930 and the bank at once; any other cyber crime: report on cybercrime.gov.in
+"Exam Byte: virus, worm, trojan","a virus needs a host file and a person to open it; a worm needs neither and crawls over the network; a trojan is installed by you, fooled by its disguise"
+"Exam Byte: white, grey, black","permission decides: with written permission it is ethical hacking; without it a crime, even if the weakness is reported afterwards (grey hat)"
+Exam Byte: troll or bully?,"a troll provokes anyone, for attention; a bully targets one person, again and again"
+Exam Byte: 2FA is two different kinds,"know (password, PIN), have (phone, OTP), are (face, fingerprint); a password and a PIN are both ""know"": still one factor"

@@ -16,13 +16,13 @@
 
 **Answer.** (a). *Why:* Thousands of copies and their traffic slow the network.
 
-**Q4.** **A:** A trojan is installed by the user. **R:** A trojan copies itself into other files. *(M · 19.2)*
+**Q4.** **A:** Adware is a kind of malware. **R:** Adware always destroys the files on a computer. *(M · 19.2)*
 
-**Answer.** (c). *Why:* R is false: that is a virus.
+**Answer.** (c). *Why:* R is false: adware fills the screen with advertisements; it does not destroy files.
 
-**Q5.** **A:** An antivirus must be updated regularly. **R:** New malware appears every day. *(E · 19.2)*
+**Q5.** **A:** A hacker can get in through a program that has not been updated. **R:** Updates close the weaknesses that hackers use. *(E · 19.1)*
 
-**Answer.** (a). *Why:* Its list must include the new patterns.
+**Answer.** (a). *Why:* An old program keeps a weakness that an update would have closed.
 
 **Q6.** **A:** A firewall can be a separate device. **R:** Spyware sends your activity to someone else. *(M · 19.2)*
 
@@ -32,13 +32,13 @@
 
 **Answer.** (a). *Why:* Hurry is a hook.
 
-**Q8.** **A:** Paying the ransom always brings the files back. **R:** The criminal may never send the key. *(M · 19.3)*
+**Q8.** **A:** Identity theft needs a hacker to break into a computer. **R:** Details can also come from what people post about themselves. *(M · 19.3)*
 
-**Answer.** (d). *Why:* A is false; R is true and is the reason A is false.
+**Answer.** (d). *Why:* A is false: details also come from posts, lost phones and data leaks; R is true.
 
-**Q9.** **A:** A disconnected backup survives ransomware. **R:** Ransomware scrambles only drives connected when it strikes. *(M · 19.3)*
+**Q9.** **A:** A QR code that says it will send you money is a fraud. **R:** Scanning a QR code is only for making payments. *(E · 19.3)*
 
-**Answer.** (a). *Why:* The unplugged drive is out of its reach.
+**Answer.** (a). *Why:* To receive money you scan nothing; the code opens a payment out of your account.
 
 **Q10.** **A:** A troll wants a reaction. **R:** Trolls target one person again and again. *(E · 19.4)*
 
@@ -48,19 +48,19 @@
 
 **Answer.** (a). *Why:* Evidence makes action possible.
 
-**Q12.** **A:** A site with a lock is always genuine. **R:** HTTPS encrypts the connection. *(M · 19.5)*
+**Q12.** **A:** A VPN hides your traffic from the VPN company. **R:** A VPN scrambles the traffic between your device and the VPN server. *(M · 19.5)*
 
-**Answer.** (d). *Why:* A is false (a phishing site can have a lock); R is true.
+**Answer.** (d). *Why:* A is false: the VPN company unscrambles your traffic and can see it; R is true.
 
 **Q13.** **A:** Two-factor authentication protects an account whose password has been stolen. **R:** The thief also needs the second factor, such as the phone. *(E · 19.5)*
 
 **Answer.** (a). *Why:* One stolen factor is not enough.
 
-**Q14.** **A:** Private browsing makes you anonymous on the internet. **R:** It keeps no history on the device. *(M · 19.5)*
+**Q14.** **A:** A password of four common unrelated words is weak because it has no symbols. **R:** Length matters more than symbols. *(M · 19.5)*
 
-**Answer.** (d). *Why:* A is false: the network and the websites still see you; R is true.
+**Answer.** (d). *Why:* A is false: its length makes it strong; R is true.
 
-**Q15.** **A:** The IT Act gives legal recognition to electronic records. **R:** It was amended in 2008. *(M · 19.6)*
+**Q15.** **A:** The IT Act recognises digital signatures. **R:** The IT Act applies also to offences committed outside India. *(E · 19.6)*
 
-**Answer.** (b). *Why:* Both are true, but the amendment does not explain the recognition.
+**Answer.** (b). *Why:* Both are true, but where the Act applies does not explain what it recognises.
 

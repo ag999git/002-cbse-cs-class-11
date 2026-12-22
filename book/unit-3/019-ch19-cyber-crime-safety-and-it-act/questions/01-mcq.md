@@ -46,17 +46,17 @@
 
 **Answer.** (b) keylogger. *Why:* It captures passwords as they are typed.
 
-**Q12.** An antivirus is useful only if it is (a) installed twice (b) switched off at night (c) kept on a pen drive (d) updated regularly *(E · 19.2)*
+**Q12.** A program arrives as an email attachment named invoice.pdf.exe. It is most likely (a) a genuine bill (b) a firewall update (c) a backup of your files (d) a trojan dressed up as a document *(M · 19.2)*
 
-**Answer.** (d) updated regularly. *Why:* It knows only the malware in its last update.
+**Answer.** (d) a trojan dressed up as a document. *Why:* Its real ending is .exe: a program pretending to be a PDF, waiting for you to open it.
 
 **Q13.** A firewall checks (a) the spelling of emails (b) the battery of a phone (c) the size of files (d) the traffic entering and leaving a computer or network *(M · 19.2)*
 
 **Answer.** (d) the traffic entering and leaving a computer or network. *Why:* It blocks what its rules do not allow.
 
-**Q14.** An antivirus belongs to which kind of software? (a) utility (system software) (b) application software (c) a programming language (d) a compiler *(M · 19.2)*
+**Q14.** Malware most often gets into a phone through (a) an app installed from a link in a message (b) charging it with its own charger (c) turning on aeroplane mode (d) a new screen protector *(E · 19.2)*
 
-**Answer.** (a) utility (system software). *Why:* It looks after the computer (Chapter 2).
+**Answer.** (a) an app installed from a link in a message. *Why:* Links and apps from outside the official store are among the ways in of Figure 19.1.
 
 **Q15.** A message pretending to be from your bank, asking for your card number through a link, is (a) eavesdropping (b) ransomware (c) a worm (d) phishing *(E · 19.3)*
 
@@ -82,9 +82,9 @@
 
 **Answer.** (d) identity theft. *Why:* Pretending to be them.
 
-**Q21.** Malware that scrambles files and demands money is (a) adware (b) a worm (c) ransomware (d) a firewall *(E · 19.3)*
+**Q21.** Which of these is most likely to bring ransomware onto a laptop? (a) an update from the laptop's maker (b) a photo taken with its camera (c) a cracked copy of a paid game from an unknown site (d) a video call with a friend *(E · 19.3)*
 
-**Answer.** (c) ransomware. *Why:* The money is the ransom.
+**Answer.** (c) a cracked copy of a paid game from an unknown site. *Why:* Pirated programs are one of the ways ransomware gets in.
 
 **Q22.** The real cure for ransomware is (a) a disconnected backup made before the attack (b) paying quickly (c) restarting the computer (d) a bigger hard disk *(M · 19.3)*
 
@@ -106,13 +106,13 @@
 
 **Answer.** (d) keep the evidence (screenshots). *Why:* Without evidence no one can act.
 
-**Q27.** "https" and a lock in the address bar mean that (a) the site is genuine (b) the site is free (c) the connection is encrypted (d) the site has no ads *(M · 19.5)*
+**Q27.** Before typing a card number on a shopping site, the first thing to check is (a) the colour of the page (b) how many pictures it has (c) that the address is spelt exactly as the real one (d) the time on the clock *(E · 19.5)*
 
-**Answer.** (c) the connection is encrypted. *Why:* The lock does not prove who is at the other end.
+**Answer.** (c) that the address is spelt exactly as the real one. *Why:* A look-alike address can look real at a glance; read it letter by letter.
 
-**Q28.** Private (incognito) browsing hides your activity from (a) the websites you visit (b) your internet provider (c) the next person who uses the same device (d) your school's network *(M · 19.5)*
+**Q28.** Anonymous browsing differs from private browsing because it (a) keeps no history on the device (b) makes your passwords stronger (c) hides your IP address from the sites you visit (d) removes malware *(M · 19.5)*
 
-**Answer.** (c) the next person who uses the same device. *Why:* It keeps no history on the device; the network still sees it.
+**Answer.** (c) hides your IP address from the sites you visit. *Why:* Private browsing only leaves nothing on the device; anonymous browsing passes through other computers to hide your address.
 
 **Q29.** A proxy hides your IP address from (a) the proxy itself (b) everyone (c) the website (d) nobody *(M · 19.5)*
 
@@ -126,9 +126,9 @@
 
 **Answer.** (a) Tile7!River!Lamp. *Why:* Long, unrelated words with a number and symbols; the others are on every cracking list.
 
-**Q32.** A password and an OTP sent to your phone are an example of (a) one factor used twice (b) encryption (c) two-factor authentication (d) a firewall *(E · 19.5)*
+**Q32.** Which pair is NOT two-factor authentication? (a) a password and an OTP on your phone (b) a PIN and a fingerprint (c) a password and a security question (d) a bank card and its PIN *(M · 19.5)*
 
-**Answer.** (c) two-factor authentication. *Why:* Know and have: two different kinds.
+**Answer.** (c) a password and a security question. *Why:* A password and an answer are both things you know: one kind, used twice.
 
 **Q33.** Your fingerprint is a factor of the kind (a) something you are (b) something you know (c) something you have (d) something you share *(E · 19.5)*
 
@@ -154,9 +154,9 @@
 
 **Answer.** (b) public key. *Why:* The private key signs; anyone can check with the public key.
 
-**Q39.** India's helpline for money lost to cyber fraud is (a) 1930 (b) 100 (c) 112 (d) 1098 *(E · 19.6)*
+**Q39.** If money was lost, a complaint on the national cyber crime portal needs (a) the transaction ID and the amount (b) the name of your school (c) your last exam marks (d) the colour of your phone *(E · 19.6)*
 
-**Answer.** (a) 1930. *Why:* Call it at once, with your bank.
+**Answer.** (a) the transaction ID and the amount. *Why:* The portal's list: date and time, details, an ID, the bank, the transaction ID and the amount.
 
 **Q40.** India's National Cybercrime Reporting Portal is (a) cybercrime.gov.in (b) cyber-help.example (c) report.example (d) police-portal.example *(E · 19.6)*
 

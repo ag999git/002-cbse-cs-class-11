@@ -6,9 +6,9 @@
 
 **Answer.** True. *Why:* The criminal can sit anywhere.
 
-**Q2.** Hacking with the owner's written permission is a crime. *(E · 19.1)*
+**Q2.** Copying a few files from someone's laptop without permission is not hacking if nothing is deleted. *(E · 19.1)*
 
-**Answer.** False. *Why:* That is ethical hacking, a profession.
+**Answer.** False. *Why:* Getting in and copying without permission is already the wrong.
 
 **Q3.** A grey hat's break-in is legal if the weakness is reported afterwards. *(M · 19.1)*
 
@@ -22,9 +22,9 @@
 
 **Answer.** True. *Why:* The listener sees only scrambled data.
 
-**Q6.** A worm needs a person to open a file before it can spread. *(E · 19.2)*
+**Q6.** Malware can reach a phone only through an email attachment. *(E · 19.2)*
 
-**Answer.** False. *Why:* It spreads over the network by itself.
+**Answer.** False. *Why:* Also pirated apps, links in messages, pen drives and fake advertisements.
 
 **Q7.** A virus can travel on a pen drive. *(E · 19.2)*
 
@@ -34,9 +34,9 @@
 
 **Answer.** True. *Why:* As with the coupon finder in the book.
 
-**Q9.** An antivirus with an old update can miss new malware. *(E · 19.2)*
+**Q9.** Spyware can work for weeks without the owner noticing anything. *(E · 19.2)*
 
-**Answer.** True. *Why:* It knows only the patterns in its list.
+**Answer.** True. *Why:* It watches quietly; not being noticed is its aim.
 
 **Q10.** A firewall removes viruses from files you open. *(M · 19.2)*
 
@@ -78,9 +78,9 @@
 
 **Answer.** True. *Why:* It spreads the post and the hurt.
 
-**Q20.** Private browsing hides your activity from your internet provider. *(M · 19.5)*
+**Q20.** A proxy scrambles everything you send to it. *(M · 19.5)*
 
-**Answer.** False. *Why:* Only from the next person on the same device.
+**Answer.** False. *Why:* A proxy only stands in for you; a VPN scrambles.
 
 **Q21.** A proxy's own log can keep your IP address and what you asked for. *(M · 19.5)*
 

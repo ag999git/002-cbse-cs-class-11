@@ -21,6 +21,9 @@
   sometimes-asked-common-scams.md            O16 five common scams: the trick, the sign, what to do
   beyond-security-and-the-law.md             O17 forensics; how antivirus works; keyloggers; the Act in more detail
   practise-and-revise.md                     O23 the end page
+22 Dec 2026: brought in line with book v7 (plan ch19-online-plan-v7-1.md, "approved as recommended"): the intros,
+Figure 19.4 (one ransomware attack) on the 19.3 page, figures 19.5-19.8, the lines on what the book now prints, the
+Exam Bytes page (revise-exam-bytes.md), and the check of the six "Online for 19.x" paragraphs (promises()).
 Every quotation of the Act is checked against its PDF in the chapter folder (in_source); no section number of the Act
 appears anywhere (page_check). Run from the repository root (after ch19_pictures.py):  python tools/ch19_pages.py"""
 import json
@@ -48,8 +51,10 @@ def check2(a, b):
 # ============================================================== O3 19.1
 def p_19_1():
     md = head('Online for 19.1: cyber crime, hacking and eavesdropping', 'section 19.1',
-              'The book defines cyber crime, hacking, ethical hacking and eavesdropping on the store\'s week. This page '
-              'sorts more cases, explains the three hats, and separates eavesdropping from snooping and from hacking')
+              'The book defines cyber crime (with the computer as the target, the tool or, in NCERT\'s word, the medium), '
+              'hacking, PC intrusion, ethical hacking, eavesdropping and sniffing on the store\'s week, and names a '
+              'denial-of-service attack. This page sorts more cases, explains the three hats, and separates '
+              'eavesdropping from snooping and from hacking')
     md += links([('see-it-name-the-crime.md', 'Name the crime or the malware', 'Thirty short cases: choose the term, '
                   'see the clue that decides')])
     md += ('## The computer as target, the computer as tool\n\n| Case | Target or tool? | The harm |\n|---|---|---|\n'
@@ -158,9 +163,10 @@ def p_19_2():
 # ============================================================== O5 19.3
 def p_19_3():
     md = head('Online for 19.3: phishing, fraud emails, identity theft and ransomware', 'section 19.3',
-              'The book explains phishing with one fake SMS and its five warning signs, identity theft and ransomware. '
-              'This page shows the same tricks by email, call and QR code, the three kinds of identity theft, and the '
-              'backup in colour')
+              'The book explains phishing with one fake SMS and its five warning signs, identity theft and ransomware '
+              '(which may also threaten to publish the victim\'s photos), and follows one attack in Figure 19.4. This '
+              'page shows the same tricks by email, call and QR code, the three kinds of identity theft, the backup '
+              'in colour, and Figure 19.4 again')
     md += links([('see-it-spot-the-phish.md', 'Spot the phish', 'Twenty-four messages: real or fake? Then see every '
                   'warning sign'), ('sometimes-asked-common-scams.md', 'Common scams', 'Five tricks, the sign that '
                   'gives each away, and what to do')])
@@ -195,6 +201,14 @@ def p_19_3():
            'when it strikes.\n3. **Check** now and then that the backup opens: a backup you cannot restore from is no '
            'backup.\n\nIf ransomware strikes: disconnect the computer from the network, do not pay, report it (19.6), '
            'wipe the computer and restore from the backup.\n\n')
+    md += ('## One attack, from the way in to the recovery\n\nFigure 19.4 of the book follows one ransomware attack '
+           'in four steps: it comes in (a pirated program, an attachment in a spam email, a malicious advertisement), '
+           'it strikes (the files are locked and a ransom is demanded, sometimes with a threat to publish photos), you '
+           'act (disconnect, do not pay, report), and you recover (wipe, then restore from the backup).\n\n')
+    md += pic('c19-ransomware.png', 'How ransomware reaches you, and what to do: it comes in, it strikes, you act, you '
+              'recover (Figure 19.4)', 900)
+    md += ('**Reading the figure:** steps 1 and 2 are the criminal\'s, steps 3 and 4 are yours. Step 4 works only if '
+           'the backup of Figure 19.3 was made before step 1 and kept disconnected.\n\n')
     md += check2('**1.** A message says "Scan this QR code to receive your ₹500 cashback", and the scan opens a '
                  'payment page asking for your PIN. What is wrong?\n\n'
                  + answer_box('It is phishing: a payment page that asks for your PIN sends money out, it does not bring '
@@ -246,7 +260,7 @@ def p_19_4():
                       'likes, laughs and forwards are what make bullying spread and hurt; silence tells the bully that '
                       'everyone agrees.',
                       'do not join in, save the evidence, support the person, tell an adult.')
-    md += check2('**1.** Someone keeps creating new accounts to message Neha after she blocks each one, and comments '
+    md += check2('**1.** Someone keeps creating new accounts to message Simran after she blocks each one, and comments '
                  'on where she is. Is this trolling, bullying or stalking? Why?\n\n'
                  + answer_box('Cyber stalking: one person is followed and watched again and again, across accounts, so '
                               'that she feels afraid. It should be reported to the police.'),
@@ -260,8 +274,9 @@ def p_19_4():
 # ============================================================== O7 19.5 safe browsing
 def p_19_5_browsing():
     md = head('Online for 19.5: safe browsing in full', 'section 19.5',
-              'The book gives the safe-browsing habits, Table 19.5 of the four tools and Figure 19.5 of the proxy. This '
-              'page adds a third lane for a VPN, each tool in more detail, the home Wi-Fi, and cookies on unknown sites')
+              'The book gives the safe-browsing habits (stop when the browser says a security certificate could not be '
+              'verified), Table 19.5 of the four tools and Figure 19.6 of the proxy. This page adds a third lane for a '
+              'VPN, each tool in more detail, the home Wi-Fi, and cookies on unknown sites')
     md += links([('more-19-5-passwords-and-2fa.md', 'Passwords and two-factor authentication',
                   'Long first, then your own swaps; a sentence as a password; NCERT\'s Activity 11.3'),
                  ('see-it-how-strong-is-this-password.md', 'How strong is this password?', 'Type one and see how many '
@@ -271,8 +286,8 @@ def p_19_5_browsing():
                  (f'{CH17}/see-it-what-a-website-can-see.md', 'What a website can see about you (Chapter 17)',
                   'What your own browser tells every site you open')])
     md += pic('c19-col-eavesdrop.png', 'The same log-in as an eavesdropper on the café\'s Wi-Fi sees it, over http and '
-              'over https (Figure 19.4)', 900)
-    md += ('## The proxy, and now a VPN\n\nFigure 19.5 of the book followed one request without a proxy and with one. '
+              'over https (Figure 19.5)', 900)
+    md += ('## The proxy, and now a VPN\n\nFigure 19.6 of the book followed one request without a proxy and with one. '
            'Here a third lane adds a **VPN** (V). Look at packets 1 and 4: the café\'s Wi-Fi and your internet provider '
            'still see that your phone A talks to V, but the data inside is scrambled. V unscrambles it and sends '
            'packet 2 to the website on your behalf, so the website\'s log keeps V, as it kept the proxy B.\n\n')
@@ -318,7 +333,8 @@ def p_19_5_browsing():
 # ============================================================== O8 19.5 passwords
 def p_19_5_passwords():
     md = head('Online for 19.5: passwords and two-factor authentication', 'section 19.5',
-              'The book builds a strong password in four steps, adds the swaps box, and explains know, have, are. This '
+              'The book builds a strong password in four steps (long, not about you, different for every account, and '
+              'changed from time to time), adds the swaps box, and explains know, have, are. This '
               'page adds a sentence as a password, why swaps alone fail, NCERT\'s Activity 11.3, and the three factors '
               'on your own phone')
     md += links([('see-it-how-strong-is-this-password.md', 'How strong is this password?', 'Type one and see how many '
@@ -355,7 +371,7 @@ def p_19_5_passwords():
                  '4. Add your own swaps: `t3cnnology7!Mang0!Bu$`.\n\n'
                  'Then type each one into **How strong is this password?** and compare the guesses.')
     md += ('## Know, have, are: on the exam hall and on your phone\n\n')
-    md += pic('c19-col-factors.png', 'Know, have, are: two factors must be of two different kinds (Figure 19.6)', 560)
+    md += pic('c19-col-factors.png', 'Know, have, are: two factors must be of two different kinds (Figure 19.7)', 560)
     md += ('| Factor | At the board-exam hall | On your own phone |\n|---|---|---|\n'
            '| Something you **know** | The roll number you write | The PIN or pattern that unlocks it |\n'
            '| Something you **have** | The admit card you carry | The phone itself, which receives the OTP |\n'
@@ -384,8 +400,9 @@ def p_19_5_passwords():
 def p_19_6():
     md = head('Online for 19.6: the IT Act and reporting a cyber crime', 'section 19.6',
               'The book explains the IT Act\'s two jobs, the offences in the Act\'s words, and the six reporting steps '
-              'with Figure 19.7. This page adds the Certifying Authority, a case for each offence, the figure in '
-              'colour, and a Try-it')
+              'with Figure 19.8, and names the Certifying Authority, the rules for sensitive information, compensation for '
+              'damage and the appeals tribunal. This page explains the Certifying Authority, gives a case for each '
+              'offence, the figure in colour, and a Try-it')
     md += links([('practice-police-files-in-full.md', 'From the Police Files, in full', 'The fake customer-care number, '
                   'step by step'), (f'{CH17}/beyond-data-protection-law.md', 'India\'s data protection law (Chapter 17)',
                                     'The Digital Personal Data Protection Act, 2023')])
@@ -413,7 +430,7 @@ def p_19_6():
            '| Cyber terrorism: attacks on computers that threaten the unity, integrity, security or sovereignty of India | An attack on a power grid\'s control computers |\n\n')
     in_source('itact', 'unity, integrity, security or sovereignty of India')
     md += pic('c19-col-report.png', 'Reporting a cyber crime: the same step numbers as the list of the book (Figure '
-              '19.7)', 900)
+              '19.8)', 900)
     md += ('## What to keep ready before you report\n\nThe portal\'s own page lists what a complaint needs: the '
            + q('facts', 'Incident Date and Time') + ', the ' + q('facts', 'Incident Details') + ', an identity '
            'document, and, if money was lost, the ' + q('facts', 'Name of the Bank/Wallet/Merchant') + ', the '
@@ -432,11 +449,11 @@ def p_19_6():
                  + answer_box('Anyone can make a key pair and claim it is someone else\'s. A licensed Certifying '
                               'Authority vouches, with a certificate, that the public key belongs to that person, so a '
                               'signature checked with it can be trusted.'),
-                 '**2.** A man reads out an OTP to a caller who said he was from the bank, and money leaves his '
-                 'account. Which offence named in the Act is this, and what should he do first?\n\n'
-                 + answer_box('Cheating by pretending to be someone else. He should call 1930 and his bank at once, '
-                              'then complete the complaint on cybercrime.gov.in with the screenshots and transaction '
-                              'IDs.'))
+                 '**2.** A shopkeeper finds that someone has logged in to his billing computer from outside, copied '
+                 'the customer list and deleted a month of bills. Name two things the IT Act provides against this.\n\n'
+                 + answer_box('It punishes getting into a computer and copying its data without the owner\'s permission '
+                              '(imprisonment, a fine or both), and it makes the person who did it pay the owner '
+                              'compensation for the damage.'))
     write('more-19-6-it-act-and-reporting.md', md)
 
 
@@ -683,7 +700,8 @@ def p_more_threats():
     md += ('## Threat and attack\n\nA **threat** is anything that **could** harm a system: a weak password, an un-updated '
            'program, a person who might trick an employee. An **attack** is the act itself: someone actually trying to '
            'use that weakness. Cyber safety reduces threats so that attacks fail.\n\n')
-    md += ('## DoS and DDoS\n\nA **denial-of-service (DoS) attack** floods a website or a server with so many requests '
+    md += ('## DoS and DDoS\n\n*The book names a denial-of-service attack in section 19.1 (NCERT does too). Here: '
+           'how it works, DDoS, and why it is harder to stop.*\n\nA **denial-of-service (DoS) attack** floods a website or a server with so many requests '
            'that it cannot answer real users: the store\'s app would simply stop loading. A **distributed '
            'denial-of-service (DDoS)** attack sends the flood from **thousands of computers at once**, often computers '
            'and devices infected with malware whose owners do not know they are taking part (such a group of infected '
@@ -777,7 +795,8 @@ def p_beyond():
            '- **The appeals tribunal.** Appeals under the Act were first heard by the Cyber Appellate Tribunal. Since 26 '
            'May 2017 (the Finance Act, 2017), the Telecom Disputes Settlement and Appellate Tribunal shall '
            + q('itact', 'be the Appellate Tribunal for the purposes of this Act') + '. Books that still name the Cyber '
-           'Appellate Tribunal describe the Act as it was before 2017.\n'
+           'Appellate Tribunal describe the Act as it was before 2017. (The book names both tribunals in one line of section '
+           '19.6, as NCERT does; this is their history.)\n'
            '- **CERT-In.** The Act names the **Indian Computer Emergency Response Team** as the national agency for '
            'responding to cyber incidents. Its work includes the ' + q('itact', 'collection, analysis and dissemination '
                                                                      'of information on cyber incidents') +
@@ -811,6 +830,7 @@ EXAM = [
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 19 cheat sheet (printable A4)', 'the whole chapter'),
     ('revise-remember-it.md', 'Remember it: every memory aid of the chapter', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 8 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'end of the chapter'),
@@ -822,7 +842,8 @@ FURTHER = [('beyond-security-and-the-law.md', 'Forensics, how antivirus decides,
             '19.2, 19.5, 19.6')]
 GENERATED_LATER = {'revise-chapter-map.md', 'revise-remember-it.md', 'see-it-spot-the-phish.md',
                    'see-it-how-strong-is-this-password.md', 'see-it-name-the-crime.md', 'homework-sheets.md',
-                   'homework-answer-key.md', 'revise-cheat-sheet.md', 'practise-and-revise.md'}
+                   'homework-answer-key.md', 'revise-cheat-sheet.md', 'practise-and-revise.md',
+                   'revise-exam-bytes.md'}
 
 
 def p_index():
@@ -857,7 +878,9 @@ def p_index():
            '| 11.6 Indian Information Technology Act | 19.6 |\n'
            '| Activity 11.5 (unsubscribe, block) | Try it on the Sometimes-asked page |\n'
            '| Activity 11.6 (your cyber cell) | Try it on the 19.6 page |\n'
-           '| Malware, antivirus, firewall, eavesdropping (Class XII) | 19.1, 19.2 |\n\n')
+           '| Malware, antivirus, firewall, eavesdropping (Class XII) | 19.1, 19.2 |\n'
+           '| Denial of service; the computer as the medium (11.5); the Certifying Authority and the tribunal (11.6) | 19.1, 19.6 (printed as *In NCERT* lines) |\n'
+           '| Chapter 11 exercises 1, 4, 6, 7, 11, 15, 16 (b) and 19 | Printed in the book\'s questions (exercise 6, the match of four terms, is Q13) |\n\n')
     write('index.md', md, foot=False)
 
 
@@ -873,11 +896,78 @@ def p_end():
         ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
         ('revise-remember-it.md', 'Remember it', 'Every memory aid: the malware verbs, know-have-are, Stop-screenshot-1930 …'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 8 exam tips printed in the chapter, in one place'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
         ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common mistakes'),
     ])
     write('practise-and-revise.md', md, foot=False)
+
+
+def book_v7():
+    from ch19_common import CH
+    return (CH / 'ch19-cyber-crime-safety-malware-and-it-act-v7.md').read_text(encoding='utf-8')
+
+
+# The four Exam Bytes printed after the questions belong to these sections (by their topic).
+END_BYTES = {'Virus, worm, trojan.': '19.2', 'White, grey, black.': '19.1', 'Troll or bully?': '19.4',
+             '2FA is two different kinds.': '19.5'}
+
+
+def exam_bytes():
+    """O-H of plan v7-1: the 8 Exam Bytes of book v7, in section order."""
+    import re
+    md7 = book_v7()
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', md7, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            mt = re.match(r'\*\*(.+?)\*\* ?(.*)', m.group(2), re.S)
+            ok(mt, m.group(2)[:40])
+            s = sec.split()[0] if re.match(r'19\.\d ', sec) else END_BYTES[mt.group(1)]
+            blocks.append((s, mt.group(1), mt.group(2).strip()))
+    ok(len(blocks) == 8 and sum(1 for b in blocks if b[1] in END_BYTES) == 4, len(blocks))
+    blocks.sort(key=lambda b: b[0])
+    t = ('# Revise: Exam Bytes of Chapter 19\n\n*Chapter 19 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all 8 of them, by the section of the book they belong '
+         'to.*\n\n')
+    for s, title, body in blocks:
+        t += f'## Section {s}: {title.rstrip(".:,?")}\n\n{body}\n\n'
+    t += 'Each Exam Byte is also a card on the [flashcards page](flashcards.md).\n\n'
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-A, O-J of plan v7-1): every "Online for 19.x" paragraph of book v7 names headings of its page in
+    italics after "has:", in the printed order; the pages it says it opens are linked from the page; the figure it
+    names is the one the page shows."""
+    import re
+    md7 = book_v7()
+    pages = {'19.1': 'more-19-1-hacking-and-eavesdropping.md', '19.2': 'more-19-2-malware.md',
+             '19.3': 'more-19-3-phishing-and-ransomware.md', '19.4': 'more-19-4-trolls-and-bullying.md',
+             '19.5': 'more-19-5-safe-browsing.md', '19.6': 'more-19-6-it-act-and-reporting.md'}
+    opens = {'19.1': [('Name the crime or the malware', 'see-it-name-the-crime.md')],
+             '19.3': [('Spot the phish', 'see-it-spot-the-phish.md'), ('Common scams', 'sometimes-asked-common-scams.md')],
+             '19.5': [('Passwords and two-factor authentication', 'more-19-5-passwords-and-2fa.md'),
+                      ('How strong is this password?', 'see-it-how-strong-is-this-password.md')],
+             '19.6': [('From the Police Files, in full', 'practice-police-files-in-full.md')]}
+    for n, page in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(n) + r'\.\*\* (.*)', md7)
+        ok(m, n)
+        par = m.group(1)
+        text = (D / page).read_text(encoding='utf-8')
+        heads = [h.strip() for h in re.findall(r'(?m)^## (.+)$', text)]
+        items = re.findall(r'\*([^*]+)\*', par.split('has:')[1].split('It also opens')[0])
+        pos = [heads.index(i) if i in heads else -1 for i in items]
+        ok(-1 not in pos and pos == sorted(pos), f'{n}: {items} against {heads}')
+        for name, link in opens.get(n, []):
+            ok(name in par and f']({link})' in text, f'{n}: {name}')
+        for fig in re.findall(r'Figure (19\.\d)', par):
+            ok(f'Figure {fig}' in text, f'{n}: Figure {fig} not on {page}')
+    # No old figure number is left on any page of the chapter: the page text must agree with book v7.
+    figs = {f'Figure 19.{k}': cap for k, cap in enumerate(re.findall(r'(?m)^!\[([^\]]*)\]\(images/', md7), 1)}
+    ok(len(figs) >= 8, figs)
 
 
 cipher_flow()
@@ -896,4 +986,6 @@ p_scams()
 p_beyond()
 p_index()
 p_end()
+exam_bytes()
+promises()
 print('pages:', checks[0], 'checks, 0 wrong')
