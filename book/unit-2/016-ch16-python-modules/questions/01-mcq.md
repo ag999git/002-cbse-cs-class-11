@@ -1,14 +1,14 @@
 # Chapter 16: Python Modules: Multiple-choice questions (45)
 
-*Chapter 16 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 16 · Questions (online). One mark each. Try each one first. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Which of these needs no `import`? (a) `mean()` (b) `sqrt()` (c) `randint()` (d) `len()` *(E · 16.1)*
 
 **Answer.** (d) `len()`. *Why:* `len()` is built in; the others are in `math`, `random` and `statistics`.
 
-**Q2.** A module is saved as a file whose name ends in: (a) `.mod` (b) `.exe` (c) `.txt` (d) `.py` *(E · 16.1)*
+**Q2.** Which of these is a module, not a built-in function? (a) `input` (b) `print` (c) `len` (d) `statistics` *(E · 16.1)*
 
-**Answer.** (d) `.py`. *Why:* A module is a file of Python code.
+**Answer.** (d) `statistics`. *Why:* `statistics` must be imported; `len()`, `input()` and `print()` are built in.
 
 **Q3.** A folder of modules that belong together is a: (a) statement (b) package (c) keyword (d) function *(E · 16.1)*
 
@@ -46,9 +46,9 @@
 
 **Answer.** (d) `AttributeError`. *Why:* The module is known, but has no name `Pi`.
 
-**Q12.** `math.pi()` stops with: (a) `TypeError` (b) `NameError` (c) `ValueError` (d) `AttributeError` *(E · 16.4)*
+**Q12.** `math.sqrt("16")` stops with: (a) `TypeError` (b) `NameError` (c) `ValueError` (d) `AttributeError` *(E · 16.4)*
 
-**Answer.** (a) `TypeError`. *Why:* `pi` is a float, and a float cannot be called.
+**Answer.** (a) `TypeError`. *Why:* `sqrt()` works on numbers; a string is the wrong type.
 
 **Q13.** `math.sqrt(81)` gives: (a) `3.0` (b) `9` (c) `9.0` (d) `81.0` *(E · 16.4)*
 

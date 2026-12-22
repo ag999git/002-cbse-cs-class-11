@@ -1,6 +1,6 @@
 # Sometimes asked: more on modules
 
-*Chapter 16 · sections 16.2, 16.4, 16.5, 16.7. Not named in the syllabus, but asked in some papers or found in the books: `help()`, `dir()`, docstrings, `__name__`, the Lib folder; other `math` functions; `choice()`, `shuffle()`, `sample()`, `uniform()`; `seed()` in full; `multimode()`; composition.*
+*Chapter 16 · sections 16.2, 16.4, 16.5, 16.7. Not named in the syllabus, but asked in some papers or found in the books: `help()`, `dir()`, docstrings, `__name__`, the Lib folder; other `math` functions; `choice()`, `shuffle()`, `sample()`, `uniform()`; `seed()` in full; `multimode()`.*
 
 ## `help()`: what a function does, from Python itself
 
@@ -68,14 +68,10 @@ The modules of the standard library written in Python are ordinary `.py` files, 
 
 ## Other functions of `math`
 
-Some books and papers use these. Each was run after `import math`.
+Some books and papers use these. Each was run after `import math`. (The four more of NCERT's table, `factorial()`, `gcd()`, `fmod()` and `trunc()`, are on the [16.4 page](more-16-4-math.md#in-ncert-its-table-of-math), with composition.)
 
 | Expression | Python gives |
 |---|---|
-| `math.factorial(5)` | `120` |
-| `math.gcd(12, 18)` | `6` |
-| `math.trunc(-7.9)` | `-7` |
-| `math.fmod(17, 5)` | `2.0` |
 | `math.log(math.e)` | `1.0` |
 | `math.log10(1000)` | `3.0` |
 | `math.log(8, 2)` | `3.0` |
@@ -85,7 +81,7 @@ Some books and papers use these. Each was run after `import math`.
 | `math.hypot(3, 4)` | `5.0` |
 | `math.isqrt(20)` | `4` |
 
-`factorial(5)` is 5 × 4 × 3 × 2 × 1; `gcd()` is the greatest common divisor (Chapter 5's Euclid); `trunc()` cuts off the fraction, like `int()`; `fmod()` is the remainder as a float; `log()` is the natural logarithm (base e) unless a base is given; `hypot(3, 4)` is √(3² + 4²); `isqrt()` is the whole part of a square root.
+`log()` is the natural logarithm (base e) unless a base is given; `log10()` is the logarithm to base 10; `exp(x)` is eˣ; `degrees()` and `radians()` change an angle from one unit to the other; `hypot(3, 4)` is √(3² + 4²); `isqrt()` is the whole part of a square root.
 
 ## `choice()`, `shuffle()`, `sample()` and `uniform()`
 
@@ -133,7 +129,7 @@ L
 [1, 1, 1]
 ```
 
-Book Q12 drew three **different** tokens with a loop; `random.sample(range(1, 601), 3)` does it in one line.
+Book Q19 drew three **different** tokens with a loop; `random.sample(range(1, 601), 3)` does it in one line.
 
 ## `seed()` in full
 
@@ -166,15 +162,7 @@ A seed is used to **test** a program that uses random numbers (as this book does
 | `statistics.multimode([4, 5, 4])` | `[4]` |
 | `statistics.mode([1, 1, 2, 2, 3])` | `1` |
 
-## Composition
-
-**Composition** is using the result of one function call as the argument of another, so that calls are written inside calls. Python works out the innermost calls first:
-
-`math.sqrt(math.pow(3, 2) + math.pow(4, 2))`: `math.pow(3, 2)` is 9.0 and `math.pow(4, 2)` is 16.0; their sum is 25.0; `math.sqrt(25.0)` is `5.0`.
-
-Book Q6 has two such lines: `math.sqrt(math.ceil(63.01))` and `math.pow(9, math.sqrt(4))`.
-
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

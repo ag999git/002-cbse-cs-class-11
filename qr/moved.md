@@ -22,3 +22,4 @@ The QR tool (`tools/qr_build.py`) makes each old address forward to the new page
 | `unit-2/013-ch13-lists/practice-question-flowcharts.md` | `unit-2/013-ch13-lists/practice-flowcharts-of-the-programs.md` |
 | `unit-2/014-ch14-tuples/practice-question-flowcharts.md` | `unit-2/014-ch14-tuples/practice-flowcharts-of-the-programs.md` |
 | `unit-2/015-ch15-dictionaries/practice-question-flowcharts.md` | `unit-2/015-ch15-dictionaries/practice-flowcharts-of-the-programs.md` |
+| `unit-2/016-ch16-python-modules/practice-question-flowcharts.md` | `unit-2/016-ch16-python-modules/practice-flowcharts-of-the-programs.md` |

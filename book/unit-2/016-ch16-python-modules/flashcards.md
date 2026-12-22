@@ -7,7 +7,9 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div markdown="0">
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Absolute value</div><div class="b">a number without its sign: <code>math.fabs(-4)</code> gives 4.0 (16.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Alias</div><div class="b">a second, usually shorter name given to a module with <code>as</code>: <code>import statistics as st</code> (16.2).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Built-in function</div><div class="b">a function that is always there, with no <code>import</code>: <code>len()</code>, <code>round()</code>, <code>abs()</code> (16.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Ceiling</div><div class="b">the smallest whole number not less than a number: <code>math.ceil(4.2)</code> gives 5 (16.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Composition</div><div class="b">a function call used as the argument of another; the inner call is worked out first: <code>math.sqrt(math.ceil(63.01))</code> gives 8.0 (16.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Dot notation</div><div class="b"><code>module.name</code>, such as <code>math.sqrt</code>: a name inside a module (16.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Floor</div><div class="b">the largest whole number not more than a number: <code>math.floor(4.7)</code> gives 4 (16.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Import statement</div><div class="b">asks Python for a module, so that a program can use what is in it (16.2).</div></div>
@@ -48,4 +50,11 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">statistics.mean([])</div><div class="b">StatisticsError: mean requires at least one data point</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Your own module</div><div class="b">a .py file in the same folder; import it without .py</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">A file named random.py</div><div class="b">is imported instead of the real module: never name a file after a module</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.ceil(4.2) against math.sqrt(16)</div><div class="b">the int 5, and the float 4.0: write the .0 when a float is printed</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: statistics.median([12, 7, 15])</div><div class="b">12, not 7: median() sorts first (7, 12, 15)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: round(2.5) and round(3.5)</div><div class="b">2 and 4: exactly halfway goes to the even number; ceil() and floor() never do this</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: random.randint(5, 3)</div><div class="b">ValueError: empty range: the smaller end comes first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.sqrt(-1)</div><div class="b">ValueError: math domain error: test the number first, as roots.py does</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: statistics.mode([1, 1, 2, 2])</div><div class="b">1: in a tie, the value met first (Python 3.8 and later)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.sqrt(4) after from math import sqrt</div><div class="b">NameError: from adds only sqrt, not math; write sqrt(4)</div></div>
 </div>

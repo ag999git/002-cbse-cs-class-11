@@ -159,7 +159,7 @@ def page_161():
              'Built in or kept in a module, on more functions; how many modules and names Python 3.12 really has, '
              'counted by Python; module, package and library on real examples; and two functions with the same name '
              'kept apart.')
-    t += ('## Built in, or kept in a module?\n\nA **built-in** function can be called in any program at any time. A '
+    t += ('## Explained: Built in, or kept in a module?\n\nA **built-in** function can be called in any program at any time. A '
           'function kept in a **module** can be called only after the program imports its module. Each line below was '
           'run in a fresh program **with no `import` at all**:\n\n')
     tb, rs = table('', ['len("Cap")', 'round(4.6)', 'abs(-3)', 'max(3, 7, 5)', 'sum([12, 7, 15])', 'sqrt(16)',
@@ -171,6 +171,12 @@ def page_161():
     t += ('The first five are built in. `sqrt()`, `randint()` and `mean()` exist, but in the modules `math`, `random` '
           'and `statistics`, so a program that has not imported them does not know their names; and before `import '
           'math`, not even the name `math` is known.\n\n')
+    t += pic('c16-which-module.png', 'Which module? import math: pi, e, sqrt(), ceil(), floor(), pow(), fabs(), sin(), '
+             'cos(), tan(); import random: random(), randint(), randrange(); import statistics: mean(), median(), mode(); '
+             'no import, built in: abs(), pow(), round(), len(), max(), min(), sum(); also in math: math.pow()', 720)
+    t += ('*The book\'s Figure 16.1, larger: the names of the syllabus in their three modules, and the functions that '
+          'need no `import`. `pow()` is in both: built in, `pow(3, 2)` is 9; `math.pow(3, 2)` is 9.0.*\n\n')
+    ok(val('pow(3, 2)', setup='') == '9' and val('math.pow(3, 2)', setup='import math') == '9.0')
     counts = json.loads(run('import sys, math, random, statistics, builtins, json\n'
                             'mods = [m for m in sys.stdlib_module_names if not m.startswith("_")]\n'
                             'def pub(x):\n    return len([n for n in dir(x) if not n.startswith("_")])\n'
@@ -179,7 +185,7 @@ def page_161():
     nmods, nmath, nrand, nstat, nbuilt = counts
     ok(nmath == 61, nmath)  # the book's "all 61 public names of math"
     ok(nmods > 200, nmods)  # the book's "over 200"
-    t += (f'## How many? Counted by Python {PYV}\n\nThe book says the standard library has "over 200" modules. Python '
+    t += (f'## Explained: How many? Counted by Python {PYV}\n\nThe book says the standard library has "over 200" modules. Python '
           'can count them itself (the program that counted is not shown: it uses things beyond this chapter):\n\n'
           '| What was counted | Python 3.12 has |\n|---|:-:|\n'
           f'| Modules in the standard library (names not starting with `_`) | {nmods} |\n'
@@ -189,7 +195,7 @@ def page_161():
           f'| Public names in `statistics` (the syllabus uses 3) | {nstat} |\n\n'
           'So the syllabus uses 16 of more than a hundred names in three modules, out of about three hundred modules. '
           'Keeping them all in modules is what lets a program start fast and keep its own names apart.\n\n')
-    t += ('## Module, package, library: on real examples\n\n'
+    t += ('## Explained: Module, package, library: on real examples\n\n'
           '| Word | What it is | Examples from Python 3.12 |\n|---|---|---|\n'
           '| **Module** | One file of Python code (or a part of Python built in C that behaves the same) | `math`, `random`, '
           '`statistics`, `copy`, and your own `store_info.py` |\n'
@@ -202,7 +208,7 @@ def page_161():
     ok(rs[0][1] == "<class 'module'>" and rs[1][1] == 'True' and rs[2][1] == 'False')
     t += ('A module and a package are both of the type `module` once imported. A package also has a `__path__`, the '
           'folder its modules come from; a plain module has none:\n\n' + tb)
-    t += ('## Two functions called `sqrt()`, kept apart\n\nThe book says that a module keeps its names apart from other '
+    t += ('## Explained: Two functions called `sqrt()`, kept apart\n\nThe book says that a module keeps its names apart from other '
           'modules\'. The module `cmath` works with complex numbers (Chapter 7), and it has its own `sqrt()`, which can '
           'find the square root of a negative number:\n\n')
     tb, rs = table('import math, cmath', ['math.sqrt(16)', 'cmath.sqrt(16)', 'math.sqrt(-1)', 'cmath.sqrt(-1)'],
@@ -210,7 +216,7 @@ def page_161():
     ok(rs[2] == ('error', 'ValueError: math domain error') and rs[3][1] == '1j')
     t += tb + ('Each `sqrt()` is reached through its module\'s name, so the two never clash. (`1j` is the complex number '
                '*i*; complex numbers are not in the syllabus.)\n\n')
-    t += ('## The three kinds of module\n\n| Kind | Where it comes from | Install? | In this book |\n|---|---|:-:|---|\n'
+    t += ('## Explained: The three kinds of module\n\n| Kind | Where it comes from | Install? | In this book |\n|---|---|:-:|---|\n'
           '| Standard library | Comes with Python | No | `math`, `random`, `statistics` (16.4 to 16.7), `copy` (16.2) |\n'
           '| Installed by you | Written by others, installed with `pip` | Yes | Class XII: modules for data and graphs |\n'
           '| Your own | Any `.py` file of yours in the program\'s folder | No | `store_info.py` (16.3) |\n\n')
@@ -235,7 +241,7 @@ def page_162():
              'import *` both ways round; the errors that come with modules; and namespaces in assertion and reason.')
     t += ('**See it:** the [Import visualiser](see-it-import-visualiser.md) lets you choose an `import` line and try '
           'names after it.\n\n')
-    t += '## Every form, on more examples\n\n'
+    t += '## Explained: Every form, on more examples\n\n'
     forms = [
         ('`import random as r`', 'import random as r\nr.seed(16)\nprint(r.randint(1, 6))\nprint(r.randrange(10, 20))\n',
          'The alias `r` stands for the module everywhere (line 2 sets the seed so that this run can be checked).'),
@@ -252,7 +258,7 @@ def page_162():
     ]
     for title, src, why in forms:
         t += f'### {title}\n\n' + prog(src, seed=None) + why + '\n\n'
-    t += ('## The names a program knows, traced\n\nAfter each line, the table lists the names the program knows (its '
+    t += ('## Explained: The names a program knows, traced\n\nAfter each line, the table lists the names the program knows (its '
           '**namespace**): each `import` line adds only the names it says. The lines were run one after another in one '
           'program.\n\n')
     lines = ['x = 5', 'import math', 'import random as r', 'from statistics import mean, median', 'from math import pi']
@@ -268,14 +274,14 @@ def page_162():
     a = 'e = 5\nfrom math import *\nprint(e)\n'
     b = 'from math import *\ne = 5\nprint(e)\n'
     ok(run(a, seed=None) == '2.718281828459045\n' and run(b, seed=None) == '5\n')
-    t += ('## `from math import *` both ways round\n\nThe book shows our `e` replaced by the module\'s. The other way '
+    t += ('## Explained: Importing everything, both ways round: `from math import *`\n\nThe book shows our `e` replaced by the module\'s. The other way '
           'round, the module\'s `e` is replaced by ours. **The later line wins**: a name is tied to whatever the last '
           'line that set it gave it.\n\n')
     t += '**Our name first:**\n\n' + prog(a, seed=None) + '**The module first:**\n\n' + prog(b, seed=None)
     t += ('Either way, one of the two values of `e` is lost without a word: that is the risk of `*`. With `import math`, '
           'our `e` and `math.e` live side by side.\n\n')
     # errors
-    t += ('## The errors that come with modules, more of them\n\nEach line was run as a short program on its own (after '
+    t += ('## Sometimes asked: More errors that come with modules\n\nEach line was run as a short program on its own (after '
           'the `import` line given, if any). Every message is Python\'s own.\n\n')
     rows = [('', 'import maths', 'The module is `math`'),
             ('', 'import Math', 'Module names are in small letters'),
@@ -317,7 +323,7 @@ def page_162():
           ('`from math import *` is the best form for a long program.',
            'After `*`, a name of the module silently replaces a name of the program that is the same.',
            '(d) The assertion is false, the reason is true: the reason is exactly why `*` is kept for quick tries.')]
-    t += ('## Namespaces in assertion and reason\n\nChoose: (a) both true, and the reason explains the assertion; (b) '
+    t += ('## Practice: Namespaces in assertion and reason\n\nChoose: (a) both true, and the reason explains the assertion; (b) '
           'both true, but the reason does not explain it; (c) the assertion true, the reason false; (d) the assertion '
           'false, the reason true.\n\n')
     for i, (a_, r_, ans) in enumerate(ar, 1):
@@ -337,13 +343,13 @@ def page_163():
     extra = {'store_info.py': STORE_INFO}
     out, err = screen(BILL, extra=extra)
     ok(out == 'store_info is loading\nCap 348\n' and err == '')
-    t += ('## The module and the book\'s program\n\nBoth files are in the same folder. `store_info.py`:\n\n'
+    t += ('## Explained: The module and the book\'s program\n\nBoth files are in the same folder. `store_info.py`:\n\n'
           + code(numbered(STORE_INFO), 'text') + '\n`bill.py`, which imports it:\n\n' + prog(BILL, extra=extra))
     deliv = ('import math\nimport store_info\nitems = 23\nbags = math.ceil(items / store_info.BAG_SIZE)\n'
              'print("Bags:", bags)\nprint("Delivery:", store_info.DELIVERY_CHARGE)\n')
     out, err = screen(deliv, extra=extra)
     ok(out == 'store_info is loading\nBags: 5\nDelivery: 49\n', out)
-    t += ('## A second program using the same module\n\nThe packing program of section 16.4 can read the bag size from '
+    t += ('## Explained: A second program using the same module\n\nThe packing program of section 16.4 can read the bag size from '
           'the store\'s settings instead of writing 5 into the program. If the store changes to bags of 6, only '
           '`store_info.py` changes, and every program that imports it follows:\n\n' + prog(deliv, extra=extra)
           + 'A program may import a module of the standard library and one of its own, in any order.\n\n')
@@ -356,7 +362,7 @@ def page_163():
     thrice = 'import store_info\nimport store_info\nimport store_info\nprint(store_info.BAG_SIZE)\n'
     out, _ = screen(thrice, extra=extra)
     ok(out == 'store_info is loading\n5\n')
-    t += ('## A module runs once in each run\n\nHowever often a program imports a module, the module\'s code runs only the '
+    t += ('## Explained: A module runs once in each run\n\nHowever often a program imports a module, the module\'s code runs only the '
           'first time; after that Python finds the module already loaded and only ties the name again:\n\n'
           + prog(thrice, extra=extra) +
           '**In the IDLE shell, a module runs once in each session.** Suppose you import `store_info` in the shell, then '
@@ -366,7 +372,7 @@ def page_163():
           'the changed file. Running a program with F5 restarts the shell first, so a program run with F5 always reads '
           'the file as it is now.\n\n')
     # the trap, three files
-    t += ('## The file-name trap, three times\n\nWhen Python imports a module, it looks **first in the program\'s own '
+    t += ('## Explained: The file-name trap, three times\n\nWhen Python imports a module, it looks **first in the program\'s own '
           'folder**. Each program below was saved under the name shown and run, so each imports itself instead of the '
           'real module.\n\n')
     traps = [('random.py', 'import random\nprint(random.randint(1, 6))\n'),
@@ -398,7 +404,7 @@ def page_163():
 
 # ================================================================ O7: 16.4
 FORMULAS = [
-    ('The area of a circle of radius r = 7: πr²', 'r = 7', 'math.pi * r ** 2', 'round(math.pi * r ** 2, 2)'),
+    ('The area of a circle of radius r = 5: πr²', 'r = 5', 'math.pi * r ** 2', 'round(math.pi * r ** 2, 2)'),
     ('The hypotenuse of a right triangle with sides a = 5 and b = 12: √(a² + b²)', 'a, b = 5, 12',
      'math.sqrt(a ** 2 + b ** 2)', 'math.sqrt(a ** 2 + b ** 2)'),
     ('The distance between the points (1, 2) and (4, 6): √((x₂ − x₁)² + (y₂ − y₁)²)', 'x1, y1, x2, y2 = 1, 2, 4, 6',
@@ -418,12 +424,53 @@ FORMULAS = [
 ]
 
 
+def ncert_math():
+    """O-C of plan v11-1: the last item of the 16.4 page, *In NCERT: Its table of `math`*: the four functions of
+    NCERT's table that the syllabus does not name, on more values (book v12 prints one value of each), and composition,
+    moved here from the Sometimes page (the book prints it in Q8 and item 16). Every result made by Python."""
+    t = ('## In NCERT: Its table of `math`\n\nNCERT\'s table of the module `math` has four functions that the syllabus '
+         'does not name. The book gives one value of each; here they are on more values, each run after `import '
+         'math`.\n\n')
+    exprs = ['math.factorial(0)', 'math.factorial(6)', 'math.gcd(36, 48)', 'math.gcd(17, 5)', 'math.gcd(0, 9)',
+             'math.fmod(17, 5)', 'math.fmod(-17, 5)', '-17 % 5', 'math.fmod(7.5, 2)', 'math.trunc(8.99)',
+             'math.trunc(-8.99)', 'math.floor(-8.99)', 'int(-8.99)', 'math.factorial(-1)', 'math.factorial(2.5)']
+    tb, rs = table('import math', exprs)
+    t += tb
+    ok(rs[0][1] == '1' and rs[1][1] == '720' and rs[2][1] == '12' and rs[3][1] == '1' and rs[4][1] == '9')
+    ok(rs[5][1] == '2.0' and rs[6][1] == '-2.0' and rs[7][1] == '3' and rs[8][1] == '1.5', rs[5:9])
+    ok(rs[9][1] == '8' and rs[10][1] == '-8' and rs[11][1] == '-9' and rs[12][1] == '-8')
+    ok(rs[13] == ('error', 'ValueError: factorial() not defined for negative values'), rs[13])
+    ok(rs[14][0] == 'error' and rs[14][1].startswith('TypeError'), rs[14])
+    t += ('**What the table shows.**\n\n'
+          '- **`factorial(n)`** is n × (n − 1) × … × 1, and `factorial(0)` is 1. It takes only a whole number that is not '
+          'negative: a negative number is a `ValueError`, a float a `TypeError`.\n'
+          '- **`gcd(a, b)`** is the greatest common divisor, the largest whole number that divides both (Chapter 5\'s '
+          'Euclid). Two numbers with no common divisor but 1, such as 17 and 5, give 1.\n'
+          '- **`fmod(a, b)`** is the remainder of a divided by b, always as a float. With a negative number it keeps the '
+          'sign of a, so `math.fmod(-17, 5)` is -2.0, while `-17 % 5` (Chapter 8) is 3: the two are not the same.\n'
+          '- **`trunc(x)`** cuts off the fraction, towards 0, as `int()` does: `trunc(-8.99)` is -8, but `floor(-8.99)` '
+          'is -9.\n\n')
+    v = val('math.sqrt(math.pow(3, 2) + math.pow(4, 2))', setup='import math')
+    ok(v == '5.0')
+    v2 = val('math.ceil(math.sqrt(50))', setup='import math')
+    v3 = val('math.floor(math.fabs(-7.6))', setup='import math')
+    ok(v2 == '8' and v3 == '7', (v2, v3))
+    t += ('### Composition\n\n**Composition** is NCERT\'s word for using the result of one function call as the argument '
+          'of another, so that calls are written inside calls. Python works out the innermost call first:\n\n'
+          f'- `math.sqrt(math.pow(3, 2) + math.pow(4, 2))`: `math.pow(3, 2)` is 9.0 and `math.pow(4, 2)` is 16.0; their '
+          f'sum is 25.0; `math.sqrt(25.0)` is `{v}`.\n'
+          f'- `math.ceil(math.sqrt(50))`: `math.sqrt(50)` is 7.0710678118654755; its ceiling is `{v2}`.\n'
+          f'- `math.floor(math.fabs(-7.6))`: `math.fabs(-7.6)` is 7.6; its floor is `{v3}`.\n\n'
+          'The book\'s Q8 has two such lines: `math.sqrt(math.ceil(63.01))` and `math.pow(9, math.sqrt(4))`.\n\n')
+    return t
+
+
 def page_164():
     t = head('Online for 16.4: the `math` module', 'section 16.4',
              'The ten syllabus names on more values, with the type of each result; the domain errors; formulas written '
-             'as Python expressions, a practice set; the flowcharts of `roots.py` and `bags.py`, and three more programs; '
-             'the ramp at other angles.')
-    t += '## The ten names on more values\n\nEach expression was run after `import math`.\n\n'
+             'as Python expressions, a practice set; the flowcharts of `roots.py` and `bags.py`, and two more programs; '
+             'the ramp at other angles; and NCERT\'s table of `math`, with composition.')
+    t += '## Explained: The ten names on more values\n\nEach expression was run after `import math`.\n\n'
     exprs = ['math.sqrt(2)', 'math.sqrt(0)', 'math.sqrt(10 ** 2)', 'math.ceil(-0.5)', 'math.floor(-0.5)',
              'math.ceil(7)', 'math.ceil(7.0)', 'math.floor(-7)', 'math.pow(2, 0.5)', 'math.pow(2, -1)', 'math.pow(0, 0)',
              'math.fabs(-0.25)', 'math.fabs(5)', 'math.sin(math.pi)', 'math.cos(math.pi)', 'math.tan(math.pi / 4)',
@@ -436,7 +483,7 @@ def page_164():
           'whole number is the number itself. `math.sin(math.pi)` should be 0, but `math.pi` is only π to the precision '
           'of a float, so the sine is a tiny number, about 1.2 × 10⁻¹⁶, printed with `e-16` (Chapter 7). For the same '
           'reason `tan(π/4)` prints 0.9999999999999999: round such results before you print them.\n\n')
-    t += '## The domain errors\n\nA function given a value outside its **domain** (the values it accepts) stops the program:\n\n'
+    t += '## Explained: The domain errors\n\nA function given a value outside its **domain** (the values it accepts) stops the program:\n\n'
     tb, rs = table('import math', ['math.sqrt(-4)', 'math.pow(0, -1)', 'math.pow(-8, 1 / 3)', 'math.sqrt("16")',
                                    'math.ceil("4.3")'])
     t += tb
@@ -446,7 +493,7 @@ def page_164():
           'root, 0 to a negative power would divide by 0, and a negative number to a fractional power has no real '
           'value. A **`TypeError`** means the type itself is wrong: `math` works on numbers, not strings, so a value '
           'read with `input()` must be converted first.\n\n')
-    t += ('## Formulas as Python expressions: practice\n\nWrite each formula as a Python expression using only the ten '
+    t += ('## Practice: Formulas as Python expressions\n\nWrite each formula as a Python expression using only the ten '
           'names of the syllabus (and `radians()` for angles). Try it first; then open the answer, which was run.\n\n')
     for i, (q, setup, expr, shown_expr) in enumerate(FORMULAS, 1):
         v = val(shown_expr, setup='import math\n' + setup)
@@ -457,19 +504,23 @@ def page_164():
             ok(v == '13.0')
         if i == 7:
             ok(v == '11')
-    t += flows(['roots', 'bags'], 'The section\'s two programs.\n\n')
-    t += flows(['circle', 'sphere', 'energy'], 'Three more programs, each a formula worked out with `math`.\n\n',
-               heading='## More programs with `math`, with their flowcharts')
+    t += flows(['roots', 'bags'], 'The section\'s two programs.\n\n',
+               heading='## Explained: The flowcharts of `roots.py` and `bags.py`')
+    t += flows(['sphere', 'energy'], 'Two more programs, each a formula worked out with `math`. (The area and '
+               'circumference of a circle is printed in the book as Q16; its flowchart is on the [page of the flowcharts '
+               'of the programs](practice-flowcharts-of-the-programs.md#q16).)\n\n',
+               heading='## Explained: More programs with `math`, with their flowcharts')
     rows = []
     for ang in (3, 5, 8, 10, 15):
         v = val(f'round(3.6 * math.sin(math.radians({ang})), 3)', setup='import math')
         rows.append((ang, v))
     ok(rows[1][1] == '0.314')
-    t += ('## The ramp at other angles\n\nThe book\'s ramp is 3.6 m long at 5°. Its rise is `3.6 * math.sin(math.radians'
+    t += ('## Explained: The ramp at other angles\n\nThe book\'s ramp is 3.6 m long at 5°. Its rise is `3.6 * math.sin(math.radians'
           '(angle))`; for other angles:\n\n| Angle | `round(3.6 * math.sin(math.radians(angle)), 3)` |\n|:-:|:-:|\n'
           + ''.join(f'| {a}° | {v} m |\n' for a, v in rows) +
           '\nWithout `radians()`, `math.sin(5)` would take 5 **radians** (about 286°) and give a negative number.\n\n')
     ok(val('math.sin(5) < 0', setup='import math') == 'True')
+    t += ncert_math()
     write('more-16-4-math.md', t)
 
 
@@ -477,7 +528,7 @@ def page_164():
 def page_165():
     t = head('Online for 16.5: the `random` module', 'section 16.5',
              'The three functions on more calls, every range checked on 20,000 calls; scaling `random()`; the flowcharts '
-             'of `draw.py` and `guess.py`, and four more programs, each with a seeded run.')
+             'of `draw.py` and `guess.py`, and three more programs, each with a seeded run.')
     t += ('**See it:** the [Random lab](see-it-random-lab.md) throws a dice 600 times with each of three functions, and '
           'draws the counts.\n\n')
     calls = ['random.randint(1, 6)', 'random.randint(0, 1)', 'random.randint(-3, 3)', 'random.randrange(6)',
@@ -490,7 +541,7 @@ def page_165():
                 [10, 7, 4, 1], [5, 10, 15, 20], list(range(1, 7)), [2, 4, 6, 8, 10, 12]]
     for got, exp in zip(res, expected):
         ok(got == sorted(exp), (got, exp))
-    t += ('## Which values can each call give?\n\nEach call was made **20,000 times**, and every different value seen was '
+    t += ('## Explained: Which values can each call give?\n\nEach call was made **20,000 times**, and every different value seen was '
           'kept. The table lists them: exactly the values the rule of the book predicts, none missing and none extra.\n\n'
           '| Call | Every value seen in 20,000 calls | How many |\n|---|---|:-:|\n'
           + ''.join(f'| {c(e)} | {", ".join(map(str, g))} | {len(g)} |\n' for e, g in zip(calls, res)) + '\n'
@@ -503,17 +554,20 @@ def page_165():
                          'a = [x * 10 for x in v]\nb = [x * (35 - 15) + 15 for x in v]\n'
                          'print(json.dumps([min(v), max(v), min(a), max(a), min(b), max(b)]))\n', seed=None))
     ok(0 <= rng[0] < 0.001 and 0.999 < rng[1] < 1 and 15 <= rng[4] < 15.1 and 34.9 < rng[5] < 35)
-    t += ('## Scaling `random()`\n\n`random()` gives a float from 0.0 up to, not including, 1.0. Multiplying stretches '
+    t += ('## Explained: Scaling `random()`\n\n`random()` gives a float from 0.0 up to, not including, 1.0. Multiplying stretches '
           'that range, and adding moves it:\n\n| Expression | Gives a float from | up to, not including |\n|---|:-:|:-:|\n'
           '| `random.random()` | 0.0 | 1.0 |\n| `random.random() * 10` | 0.0 | 10.0 |\n'
           '| `random.random() * (35 - 15) + 15` | 15.0 | 35.0 |\n| `random.random() * 6 + 20` | 20.0 | 26.0 |\n\n'
           f'In 100,000 calls of `random()` (seed 16), the smallest value was {rng[0]:.6f} and the largest {rng[1]:.6f}; '
           f'scaled to 15 to 35 they were {rng[4]:.4f} and {rng[5]:.4f}. The very end of such a range has a surprise, on '
           'the [Further study page](beyond-more-about-modules.md#the-end-of-a-scaled-range).\n\n')
-    t += flows(['draw', 'guess'], 'The section\'s two programs, each with the printed run (seed 16).\n\n')
-    t += flows(['by-five', 'six-stats', 'until-six', 'quiz'],
-               'Four more programs. Each run shown was made with the seed 16, so it can be checked; yours will differ.\n\n',
-               heading='## More programs with `random`, with their flowcharts')
+    t += flows(['draw', 'guess'], 'The section\'s two programs, each with the printed run (seed 16).\n\n',
+               heading='## Explained: The flowcharts of `draw.py` and `guess.py`')
+    t += flows(['six-stats', 'until-six', 'quiz'],
+               'Three more programs. Each run shown was made with the seed 16, so it can be checked; yours will differ. '
+               '(Three random 3-digit multiples of 5 are printed in the book as Q18; the flowchart is on the [page of the '
+               'flowcharts of the programs](practice-flowcharts-of-the-programs.md#q18).)\n\n',
+               heading='## Explained: More programs with `random`, with their flowcharts')
     write('more-16-5-random.md', t)
 
 
@@ -524,7 +578,7 @@ def shape_section(key, level='###', flow=True):
     items = F.items()
     src = a['src']
     names = [n for n, _ in sh['names']]
-    t = f'{level} {sh["title"]}\n\n'
+    t = f'{level} {sh["title"]} {{#{key}}}\n\n' if key != 'sizes' else f'{level} {sh["title"]}\n\n'
     t += (f'*The shape:* {sh["paper"]}. *Question:* what possible outputs are expected from the program below? Also '
           f'give the minimum and maximum values of ' + ', '.join(f'`{n}`' for n in dict.fromkeys(names)) + '. '
           + ' '.join(f'({lt}) `{tx}`' for lt, tx, _ in sh['options']) + '\n\n')
@@ -554,12 +608,12 @@ def shape_section(key, level='###', flow=True):
 
 def page_166():
     t = head('Online for 16.6: "What possible outputs?"', 'section 16.6',
-             'The method again; the position strip for `sizes.py` in colour; and every shape the papers use, each with its '
-             'flowchart and the output for every value. Every output was made by running the program for every value '
+             'The method again, on `sizes.py` with its flowchart and the position strip in colour; every shape the papers '
+             'use, each with its flowchart and the output for every value; and what each shape teaches. Every output was made by running the program for every value '
              'the random calls can give, and checked against 400 real runs.')
     t += ('**See it:** the [Possible outputs explorer](see-it-possible-outputs-explorer.md) lets you tick the options you '
           'think possible, then shows every output.\n\n')
-    t += ('## The method, in four steps\n\n1. Write each random variable\'s **smallest and largest** value '
+    t += ('## Explained: The method, in four steps\n\n1. Write each random variable\'s **smallest and largest** value '
           '(`randint(a, b)`: a to b; `randrange()`: as `range()`).\n2. Work out what the program prints for the '
           'smallest values and for the largest, and, if needed, for every combination.\n3. For each option, find the '
           'values it **needs**, and check that they are within the ranges of step 1 (and that the items printed can '
@@ -569,19 +623,32 @@ def page_166():
     t += ('*The book\'s `sizes.py` as a strip. `low` (blue) can start the output only at positions 1 to 3; `high` (green) '
           'can end it only at positions 2 to 4; so `"XS"` and `"XXL"` are never printed. Every output is a run of '
           'neighbours from `sizes[low]` to `sizes[high]`.*\n\n')
+    it = F.items()['sizes']
+    _, fp = F.draw(it)
+    t += ('### The flowchart of `sizes.py` {#sizes}\n\nStep 2 of the method follows the flowchart: boxes 2 and 3 choose '
+          '`low` and `high` once; the loop then prints the sizes from position `low` to position `high`. The orange path '
+          'is one real run (seed 16).\n\n'
+          f'![Flowchart of sizes.py, one run in orange]({REL}/{fp.name}){{ width="420" }}\n\n')
     t += ('## How the outputs below were made\n\nA program that uses `random` cannot be run once to find every output. '
           'So each program here was run once **for every value** each random call can give (a call to `randint(1, 3)` '
           'was made to give 1, then 2, then 3, and so on for every combination), and every output was kept. Then the '
           'program was run 400 times with the real `random` module (seeds 0 to 399): every output seen was in the '
           'list, and for every program with 30 outputs or fewer, every output in the list was seen.\n\n')
-    t += '## Every shape the papers use\n\n'
-    for key in ('sizes', 'q7', 'shape-loop', 'shape-count', 'shape-while', 'shape-prints', 'shape-step', 'shape-scaled'):
-        s, a = shape_section(key, flow=key != 'q7')
-        if key == 'q7':
-            s = s.replace('*The shape:*', '*The flowchart is on the [question flowcharts page](practice-question-flowcharts.md#q7).* '
-                          '*The shape:*', 1)
+    t += '## Practice: Every shape the papers use\n\n'
+    for key in ('sizes', 'q10', 'shape-loop', 'shape-count', 'shape-while', 'shape-prints', 'shape-step', 'shape-scaled'):
+        s, a = shape_section(key, flow=key != 'sizes')
+        if key == 'sizes':
+            s = s.replace('*The shape:*', '*Its flowchart is [above](#sizes), with the method.* *The shape:*', 1)
+        if key == 'q10':
+            s = s.replace('*The shape:*', '*In the book: Q10, with the table of its options, given here before the '
+                          'table of every output.* *The shape:*', 1)
+            w2 = re.search(r'(?m)^Table: (The question above, position by position[^\n]*)\n\n((?:\|[^\n]*\n)+)', F.MD)
+            ok(w2, 'W2')
+            s = s.replace('**Answer.**', f'**{w2.group(1)}.**\n\n{w2.group(2)}\nEach column is checked on its own, '
+                          'because each position is picked on its own: one cross makes the option impossible.\n\n'
+                          '**Answer.**', 1)
         t += s
-    t += ('## What the shapes teach\n\n| Shape | What to look for |\n|---|---|\n'
+    t += ('## Explained: What the shapes teach\n\n| Shape | What to look for |\n|---|---|\n'
           '| A loop over a range of positions | The output is a run of neighbours; its first and last items give the two '
           'variables |\n| Positions picked separately | Each item may be any of its range: the items may repeat or go '
           'backwards |\n| A random count of turns | The count is chosen once: every item is printed the same number of '
@@ -606,7 +673,14 @@ def page_167():
              'statistics.mode([1, 1, 2, 2])', 'statistics.mode([2, 2, 1, 1])', 'statistics.mode([5, 6, 7])',
              'statistics.mode("banana")', 'statistics.mode(["M", "L", "M", "S"])', 'statistics.median(["a", "c", "b"])']
     tb, rs = table('import statistics', exprs)
-    t += '## More lists\n\nEach line was run after `import statistics`.\n\n' + tb
+    t += ('## Explained: More lists\n\n'
+          + pic('c16-col-mean-median.png', 'The week\'s sales 12, 7, 15, 9, 15, 4, 11 as dots on a number line: mean '
+                '10.43, median 11. Below, the third day\'s 15 replaced by 200: the mean moves to 36.86, the median stays 11',
+                720)
+          + '*The book\'s figure in 16.7, in colour: one value far from the others pulls the mean (green) a long way; the '
+            'median (orange), the middle of the sorted values, does not move.*\n\n'
+          + pic('c16-mean-median.png', 'The same figure as printed in the book, in its line style', 600)
+          + 'Each line below was run after `import statistics`.\n\n' + tb)
     ok(rs[0][1] == '3' and rs[1][1] == '1.5' and rs[2][1] == '3.0' and rs[5][1] == '2.5' and rs[6][1] == '3.0')
     ok(rs[9][1] == '1' and rs[10][1] == '2' and rs[11][1] == '5' and rs[12][1] == "'a'" and rs[14][1] == "'b'")
     t += ('**What the table shows.**\n\n- **`mean()` keeps whole numbers whole when it can.** The mean of 2 and 4 is the '
@@ -617,7 +691,7 @@ def page_167():
           'is "most common" once, so the first, 5, is given.\n- **`mode()` works on anything that can be counted**: '
           'the letters of `"banana"`, sizes. `median()` of strings works for an odd count (the middle string in '
           'alphabetical order).\n\n')
-    t += ('## A tie in `mode()`: the Python version matters\n\nUp to Python 3.7, `mode()` stopped with `StatisticsError: '
+    t += ('## Explained: A tie in `mode()`: the Python version matters\n\nUp to Python 3.7, `mode()` stopped with `StatisticsError: '
           'no unique mode` when two values were equally common. **From Python 3.8, it gives the first one met** (Python\'s '
           f'own documentation, "Changed in version 3.8"). This page was made with Python {PYV}. An older book or an old '
           'answer key may still say "error": in the exam, write the Python 3.8 answer and, if you like, add one line '
@@ -625,7 +699,7 @@ def page_167():
           '(sometimes-asked-more-on-modules.md), gives every value of a tie.\n\n')
     tb, rs = table('import statistics', ['statistics.mean([])', 'statistics.median([])', 'statistics.mode([])',
                                          'statistics.mean(["a", "b"])', 'statistics.median(["a", "b"])'])
-    t += '## The errors\n\n' + tb
+    t += '## Explained: The errors\n\n' + tb
     ok(rs[0] == ('error', 'StatisticsError: mean requires at least one data point'))
     ok(rs[1] == ('error', 'StatisticsError: no median for empty data') and rs[2] == ('error', 'StatisticsError: no mode for empty data'))
     ok(rs[4][1].startswith('TypeError'), rs[4])
@@ -633,7 +707,8 @@ def page_167():
           'a `TypeError`: they cannot be added. The median of an **even** count of strings is a `TypeError` too, because '
           'the two middle strings would have to be averaged.\n\n')
     t += flows(['week', 'no-module'], 'The section\'s program, and the same three values found without the module, as '
-               'the table of section 16.7 describes.\n\n')
+               'the table of section 16.7 describes.\n\n',
+               heading='## Explained: The flowcharts of `week.py` and of the same three without the module')
     write('more-16-7-statistics.md', t)
 
 
@@ -642,7 +717,7 @@ def page_sometimes():
     t = head('Sometimes asked: more on modules', 'sections 16.2, 16.4, 16.5, 16.7',
              'Not named in the syllabus, but asked in some papers or found in the books: `help()`, `dir()`, docstrings, '
              '`__name__`, the Lib folder; other `math` functions; `choice()`, `shuffle()`, `sample()`, `uniform()`; '
-             '`seed()` in full; `multimode()`; composition.')
+             '`seed()` in full; `multimode()`.')
     hp = run('import math\nhelp(math.sqrt)\n', seed=None)
     ok(hp.startswith('Help on built-in function sqrt in module math:'), hp)
     t += ('## `help()`: what a function does, from Python itself\n\n`help()` prints the description that comes with a '
@@ -675,16 +750,16 @@ def page_sometimes():
           f'two parts are `{f}`. You may open `random.py` in IDLE (File → Open) and read how `randint()` is written; '
           'do not change it. Some modules, such as `math`, are built into Python in the language C, and have no `.py` '
           'file.\n\n')
-    exprs = ['math.factorial(5)', 'math.gcd(12, 18)', 'math.trunc(-7.9)', 'math.fmod(17, 5)', 'math.log(math.e)',
-             'math.log10(1000)', 'math.log(8, 2)', 'math.exp(1)', 'math.degrees(math.pi)', 'math.radians(180)',
-             'math.hypot(3, 4)', 'math.isqrt(20)']
+    exprs = ['math.log(math.e)', 'math.log10(1000)', 'math.log(8, 2)', 'math.exp(1)', 'math.degrees(math.pi)',
+             'math.radians(180)', 'math.hypot(3, 4)', 'math.isqrt(20)']
     tb, rs = table('import math', exprs)
-    ok(rs[0][1] == '120' and rs[1][1] == '6' and rs[2][1] == '-7' and rs[10][1] == '5.0' and rs[11][1] == '4')
-    t += ('## Other functions of `math`\n\nSome books and papers use these. Each was run after `import math`.\n\n' + tb +
-          '`factorial(5)` is 5 × 4 × 3 × 2 × 1; `gcd()` is the greatest common divisor (Chapter 5\'s Euclid); `trunc()` '
-          'cuts off the fraction, like `int()`; `fmod()` is the remainder as a float; `log()` is the natural logarithm '
-          '(base e) unless a base is given; `hypot(3, 4)` is √(3² + 4²); `isqrt()` is the whole part of a square '
-          'root.\n\n')
+    ok(rs[6][1] == '5.0' and rs[7][1] == '4')
+    t += ('## Other functions of `math`\n\nSome books and papers use these. Each was run after `import math`. (The four '
+          'more of NCERT\'s table, `factorial()`, `gcd()`, `fmod()` and `trunc()`, are on the [16.4 page]'
+          '(more-16-4-math.md#in-ncert-its-table-of-math), with composition.)\n\n' + tb +
+          '`log()` is the natural logarithm (base e) unless a base is given; `log10()` is the logarithm to base 10; '
+          '`exp(x)` is eˣ; `degrees()` and `radians()` change an angle from one unit to the other; `hypot(3, 4)` is '
+          '√(3² + 4²); `isqrt()` is the whole part of a square root.\n\n')
     src = ('import random\nrandom.seed(16)\nsizes = ["S", "M", "L", "XL"]\nprint(random.choice(sizes))\n'
            'cards = [1, 2, 3, 4, 5]\nrandom.shuffle(cards)\nprint(cards)\nprint(random.sample(range(1, 50), 6))\n'
            'print(random.uniform(1.5, 2.5))\n')
@@ -702,7 +777,7 @@ def page_sometimes():
           '(**with replacement**):\n\n' + prog('import random\nrandom.seed(16)\nprint(random.sample([1, 2, 3], 3))\n'
                                                'print(random.choices([1, 2, 3], k=3))\n', seed=None))
     ok(len(set(eval(rep.split('\n')[0]))) == 3)
-    t += ('Book Q12 drew three **different** tokens with a loop; `random.sample(range(1, 601), 3)` does it in one '
+    t += ('Book Q19 drew three **different** tokens with a loop; `random.sample(range(1, 601), 3)` does it in one '
           'line.\n\n')
     s = run('import random\nrandom.seed("Annual Day")\nprint(random.randint(1, 600))\nrandom.seed("Annual Day")\n'
             'print(random.randint(1, 600))\n', seed=None)
@@ -720,13 +795,6 @@ def page_sometimes():
     ok(rs[0][1] == '[1, 2]' and rs[1][1] == '[4]')
     t += ('## `multimode()`\n\n`multimode()` gives a **list** of every most-common value; `mode()` gives only the first '
           'one:\n\n' + tb)
-    v = val('math.sqrt(math.pow(3, 2) + math.pow(4, 2))', setup='import math')
-    ok(v == '5.0')
-    t += ('## Composition\n\n**Composition** is using the result of one function call as the argument of another, so '
-          'that calls are written inside calls. Python works out the innermost calls first:\n\n'
-          '`math.sqrt(math.pow(3, 2) + math.pow(4, 2))`: `math.pow(3, 2)` is 9.0 and `math.pow(4, 2)` is 16.0; their '
-          f'sum is 25.0; `math.sqrt(25.0)` is `{v}`.\n\nBook Q6 has two such lines: `math.sqrt(math.ceil(63.01))` and '
-          '`math.pow(9, math.sqrt(4))`.\n\n')
     write('sometimes-asked-more-on-modules.md', t)
 
 
@@ -827,21 +895,95 @@ def page_bridge():
     write('bridge-to-class-xii.md', '---\nsyllabus: further\n---\n\n' + t)
 
 
+# ================================================================ O-I: the Exam Bytes of book v12
+def exam_bytes():
+    """O-I of plan v11-1: the 7 Exam Bytes of book v12, in the order of the book, each fact checked by Python (Chapter
+    15's page is the model). Each byte is found by its first words, not by its position."""
+    t = ('# Revise: Exam Bytes of Chapter 16\n\n*Chapter 16 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all 7 of them, with their sections.*\n\n')
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', F.MD, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            blocks.append((sec, m.group(2)))
+    ok(len(blocks) == 7, len(blocks))
+    for sec, b in blocks:
+        mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
+        ok(mt, b[:40])
+        where = (f'Section {sec.split()[0]}' if re.match(r'16\.\d+ ', sec) else
+                 'Questions' if sec.startswith(('Questions', 'Quick practice')) else 'End of the chapter')
+        title, body = mt.group(1).rstrip('.:,?'), mt.group(2).strip()
+        if body[:1].islower() or body[:1] in ',;':
+            body = f'**{mt.group(1)}**' + ('' if body[:1] in ',;' else ' ') + body
+        t += f'## {where}: {title}\n\n{body}\n\n'
+    B = [b for _, b in blocks]
+
+    def by(start):
+        hit = [b for b in B if b.startswith('**' + start)]
+        ok(len(hit) == 1, start)
+        return hit[0] if hit else ''
+
+    ok(run('import math\nprint(math.ceil(4.2), math.floor(4.7), math.sqrt(16), math.pow(2, 3), math.fabs(-4))\n',
+           seed=None) == '5 4 4.0 8.0 4.0\n' and 'the floats 4.0, 8.0 and 4.0' in by('An int or a float?'))
+    ok(val('statistics.median([12, 7, 15])') == '12' and 'is 12, not 7' in by('`median()` sorts first'))
+    ok(val('(round(2.5), round(3.5))', setup='') == '(2, 4)' and '`round(3.5)` is 4' in by('`round(2.5)` is 2'))
+    ok(message_of('import random\nrandom.randint(5, 3)\n') == 'ValueError: empty range in randrange(5, 4)'
+       and '`ValueError: empty range in randrange(5, 4)`' in by('An empty range'))
+    ok(message_of('import math\nmath.sqrt(-1)\n') == 'ValueError: math domain error'
+       and '`ValueError: math domain error`' in by('No square root'))
+    ok(val('statistics.mode([1, 1, 2, 2])') == '1' and 'is 1' in by('A tie in `mode()`'))
+    ok(message_of('from math import sqrt\nmath.sqrt(4)\n').startswith("NameError: name 'math' is not defined")
+       and '`NameError`' in by('`from` adds no module name'))
+    t += ('Each Exam Byte is also a card on the [flashcards page](flashcards.md). Every value on this page was checked by '
+          'running Python.\n\n')
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-A and O-J of plan v11-1): every "Online for 16.x" paragraph of the newest book version names labelled
+    items; each is a labelled heading of its page, in the printed order, and the page has no other labelled heading. The
+    count in words ("Four items") must equal the items named. Code spans are masked before the *...* labels are read."""
+    pages = {'16.1': 'more-16-1-why-modules.md', '16.2': 'more-16-2-importing.md', '16.3': 'more-16-3-your-own-module.md',
+             '16.4': 'more-16-4-math.md', '16.5': 'more-16-5-random.md', '16.6': 'more-16-6-possible-outputs.md',
+             '16.7': 'more-16-7-statistics.md'}
+    words = {'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5, 'Six': 6, 'Seven': 7, 'Eight': 8}
+    lab = r'(Explained|Practice|See it|Try it|Flowcharts|Sometimes asked|Beyond the syllabus|Compare|Common mistakes|In NCERT)'
+    for sec, f in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(sec) + r'\.\*\* (\w+) (?:items?|parts?)[,.] (.*)', F.MD)
+        ok(m, sec)
+        body = re.sub(r'`[^`]*`', lambda x: x.group(0).replace('*', '\x01'), m.group(2))
+        named = [seg.replace('\x01', '*').replace('`', '').rstrip(':., ') for seg in re.findall(r'\*([^*]+)\*', body)
+                 if re.match(lab + ':', seg)]
+        ok(len(named) == words.get(m.group(1), 0), f'{sec}: the book says "{m.group(1)}" and names {len(named)}')
+        heads = [h.replace('`', '') for h in re.findall(r'(?m)^## (.*?)(?: \{#[^}]*\})?$', (D / f).read_text(encoding='utf-8'))]
+        labelled = [h for h in heads if re.match(lab + ':', h)]
+        want = []
+        for item in named:
+            k = ' '.join(item.split()[:4]).lower().rstrip(',:')
+            hit = [h for h in labelled if h.lower().startswith(k)]
+            ok(hit, f'{sec}: "{item}" is not a heading of {f}')
+            want += hit[:1]
+        ok(want == labelled, (sec, want, labelled))
+    print(f'promises: {len(pages)} paragraphs match their pages')
+
+
 # ================================================================ O1 index and O24
 PAGES = [  # file, title, group, section
-    ('revise-chapter-map.md', 'The whole chapter map', 'syllabus', 'the whole chapter'),
     ('more-16-1-why-modules.md', 'Online for 16.1: built in or in a module, counted; module, package, library', 'syllabus', '16.1'),
     ('more-16-2-importing.md', 'Online for 16.2: every form run, the names traced, `*` both ways, the errors', 'syllabus', '16.2'),
     ('see-it-import-visualiser.md', 'Import visualiser', 'syllabus', '16.2'),
     ('more-16-3-your-own-module.md', 'Online for 16.3: two programs, runs once, the file-name trap', 'syllabus', '16.3'),
-    ('more-16-4-math.md', 'Online for 16.4: more values, formulas as expressions, five flowcharts', 'syllabus', '16.4'),
-    ('more-16-5-random.md', 'Online for 16.5: every range checked, scaling, six flowcharts', 'syllabus', '16.5'),
+    ('more-16-4-math.md', 'Online for 16.4: more values, formulas as expressions, four flowcharts, NCERT\'s table', 'syllabus', '16.4'),
+    ('more-16-5-random.md', 'Online for 16.5: every range checked, scaling, five flowcharts', 'syllabus', '16.5'),
     ('see-it-random-lab.md', 'Random lab: throw a dice 600 times', 'syllabus', '16.5'),
     ('more-16-6-possible-outputs.md', 'Online for 16.6: every shape of the papers, every output', 'syllabus', '16.6'),
     ('see-it-possible-outputs-explorer.md', 'Possible outputs explorer', 'syllabus', '16.6'),
     ('more-16-7-statistics.md', 'Online for 16.7: more lists, a tie, the errors, two flowcharts', 'syllabus', '16.7'),
     ('see-it-mean-median-mode.md', 'Mean, median, mode of any list', 'syllabus', '16.7'),
-    ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'syllabus', 'questions'),
+    ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'syllabus', 'every section and the questions'),
+    ('revise-chapter-map.md', 'The whole chapter map', 'syllabus', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 7 exam tips of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'Questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -895,7 +1037,8 @@ def index():
                 ('see-it-import-visualiser.md', 'Import visualiser', 'Choose an import line; see the names the program knows, and what each name gives'),
                 ('see-it-random-lab.md', 'Random lab', 'A dice thrown 600 times with each of three functions, drawn as bars'),
                 ('see-it-mean-median-mode.md', 'Mean, median, mode', 'Type a list of whole numbers; see the three values and how each was found'),
-                ('practice-question-flowcharts.md', 'The flowcharts of the questions', 'Every printed question with a program: flowchart, program matched to the boxes, answer'),
+                ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'Every program of the chapter, in the sections and in the questions: flowchart, program matched to the boxes, screen'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 7 exam tips printed in the chapter, in one place'),
                 ('more-16-6-possible-outputs.md', 'Every shape of "possible outputs"', 'Eight programs with every output listed'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
@@ -918,5 +1061,7 @@ if __name__ == '__main__':
     page_sometimes()
     page_beyond()
     page_bridge()
+    exam_bytes()
     index()
+    promises()
     print(f'{checks[0]} checks (Python {PYV})')

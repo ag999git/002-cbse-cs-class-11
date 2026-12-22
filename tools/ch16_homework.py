@@ -13,12 +13,14 @@ import ch16_outputs as O  # noqa: E402
 from ch16_common import D, PYV, SEED, checks, evals, message_of, ok, screen  # noqa: E402
 
 SHORT = [
-    ('What is a module? Name the three modules of the syllabus.',
-     'A file of Python code (functions and values) that a program can import and use. The syllabus names `math`, '
-     '`random` and `statistics`.', '16.1'),
-    ('Differentiate between `import math` and `from math import sqrt`. How is `sqrt()` called after each?',
-     'After `import math`, only the name `math` is added; the call is `math.sqrt(x)`. After `from math import sqrt`, '
-     'only the name `sqrt` is added; the call is `sqrt(x)`, and `math` itself is not known.', '16.2'),
+    ('What is the standard library? Name three of its modules and one function of each.',
+     'The modules that come with Python, so nothing has to be installed to use them: for example `math` (`sqrt()`), '
+     '`random` (`randint()`) and `statistics` (`mean()`).', '16.1'),
+    ('Differentiate between `import statistics as st` and `from statistics import mean`. How is `mean()` called after '
+     'each?',
+     'After `import statistics as st`, only the alias `st` is added; the call is `st.mean(data)`, and the name '
+     '`statistics` is not known. After `from statistics import mean`, only the name `mean` is added; the call is '
+     '`mean(data)`.', '16.2'),
     ('Why is `from math import *` not a good habit in a long program?',
      'It adds every public name of `math` at once, without listing them: a reader cannot see where a name came from, '
      'and a name of the program (such as `e` or `pi`) can be replaced without warning.', '16.2'),
@@ -61,10 +63,11 @@ POSS_WHY = {'c': '`"XS"` is position 0, and `a` is at least 1.',
 POSS_MM = '`a`: 1 and 2; `b`: 2 and 4.'
 
 WRITE = [
-    ('Read the radius of a circle and print its area and circumference, each rounded to two places, using `math.pi`.',
-     'import math\nr = float(input("Radius: "))\nprint("Area:", round(math.pi * r * r, 2))\n'
-     'print("Circumference:", round(2 * math.pi * r, 2))',
-     ('2.5',), False),
+    ('Read the area of a square plot in square metres and print its side and the length of fence needed round it '
+     '(4 × the side), each rounded up to the next whole metre with `math.ceil()`.',
+     'import math\narea = float(input("Area: "))\nside = math.sqrt(area)\nprint("Side:", math.ceil(side))\n'
+     'print("Fence:", math.ceil(4 * side))',
+     ('200',), False),
     ('Read the three sides of a triangle and print its area by Heron\'s formula: s = (a + b + c) / 2, '
      'area = √(s(s − a)(s − b)(s − c)).',
      'import math\na = float(input("a: "))\nb = float(input("b: "))\nc = float(input("c: "))\ns = (a + b + c) / 2\n'
@@ -74,12 +77,11 @@ WRITE = [
      'import random\nfor i in range(5):\n    d1 = random.randint(1, 6)\n    d2 = random.randint(1, 6)\n'
      '    print(d1, d2)\n    if d1 == d2:\n        print("Doubles!")',
      (), True),
-    ('Read the marks of five students into a list and print their mean, median and mode, using the module '
-     '`statistics`.',
-     'import statistics\nmarks = []\nfor i in range(5):\n    marks.append(int(input("Marks: ")))\n'
-     'print("Mean:", statistics.mean(marks))\nprint("Median:", statistics.median(marks))\n'
-     'print("Mode:", statistics.mode(marks))',
-     ('62', '75', '88', '75', '50'), False),
+    ('Throw a dice 20 times, keeping the throws in a list; print the list and the throw that came most often, using '
+     'the module `statistics`.',
+     'import random\nimport statistics\nthrows = []\nfor i in range(20):\n    throws.append(random.randint(1, 6))\n'
+     'print(throws)\nprint("Most often:", statistics.mode(throws))',
+     (), True),
 ]
 
 
@@ -159,6 +161,8 @@ def main():
         hw += f'{i}. {task}\n'
         key += (f'{i}. A program:\n\n   ```python\n{indent(src)}\n   ```\n\n   *A run{" (seed " + str(SEED) + ")" if rnd else ""}:*'
                 f'\n\n   ```text\n{indent(out.rstrip())}\n   ```\n\n')
+    out, _ = screen(WRITE[0][1], WRITE[0][2])
+    ok(out.endswith('Side: 15\nFence: 57\n'), out)      # the square root of 200 is 14.14...
     # Heron for 5, 6, 7 is 6 * sqrt(6)
     out, _ = screen(WRITE[1][1], WRITE[1][2])
     ok(abs(float(out.split('Area:')[1]) - 6 * 6 ** 0.5) < 1e-9, out)

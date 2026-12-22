@@ -4,8 +4,8 @@
 
 ## Sheet A: short answers (2 marks each)
 
-1. What is a module? Name the three modules of the syllabus. *(16.1)*
-2. Differentiate between `import math` and `from math import sqrt`. How is `sqrt()` called after each? *(16.2)*
+1. What is the standard library? Name three of its modules and one function of each. *(16.1)*
+2. Differentiate between `import statistics as st` and `from statistics import mean`. How is `mean()` called after each? *(16.2)*
 3. Why is `from math import *` not a good habit in a long program? *(16.2)*
 4. A student saves her program as `random.py` and writes `import random` in it. What goes wrong, and why? *(16.3)*
 5. What do `math.ceil(-2.5)` and `math.floor(-2.5)` give? Why? *(16.4)*
@@ -64,7 +64,7 @@ After `import statistics`:
 
 ## Sheet C: write the program (3 marks each)
 
-1. Read the radius of a circle and print its area and circumference, each rounded to two places, using `math.pi`.
+1. Read the area of a square plot in square metres and print its side and the length of fence needed round it (4 × the side), each rounded up to the next whole metre with `math.ceil()`.
 2. Read the three sides of a triangle and print its area by Heron's formula: s = (a + b + c) / 2, area = √(s(s − a)(s − b)(s − c)).
 3. Throw two dice 5 times. Print each pair, and "Doubles!" when both dice show the same number.
-4. Read the marks of five students into a list and print their mean, median and mode, using the module `statistics`.
+4. Throw a dice 20 times, keeping the throws in a list; print the list and the throw that came most often, using the module `statistics`.

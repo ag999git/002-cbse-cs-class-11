@@ -72,6 +72,9 @@ BOXES = [
         ('t', '<code>sqrt()</code>, <code>pow()</code>, <code>fabs()</code> give a <b>float</b>; <code>ceil()</code>, '
               '<code>floor()</code> an <b>int</b>. Angles in <b>radians</b>. <code>math.sqrt(-1)</code>: <code>'
               + err('import math\nmath.sqrt(-1)') + '</code>'),
+        ('t', '<i>In NCERT:</i> ' + ', '.join('<code>%s</code> %r' % (x, eval(x, {'math': __import__('math')}))
+              for x in ['math.factorial(5)', 'math.gcd(10, 2)', 'math.fmod(4, 4.9)', 'math.trunc(625.7)'])
+              + '; a call inside another is <b>composition</b>.'),
     ]),
     ('random (16.5)', [
         ('tab', [('<code>random.random()</code>', 'a float, 0.0 up to (not incl.) 1.0'),

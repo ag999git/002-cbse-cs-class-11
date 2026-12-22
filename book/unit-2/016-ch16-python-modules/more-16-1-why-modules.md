@@ -2,7 +2,7 @@
 
 *Chapter 16 · section 16.1. Built in or kept in a module, on more functions; how many modules and names Python 3.12 really has, counted by Python; module, package and library on real examples; and two functions with the same name kept apart.*
 
-## Built in, or kept in a module?
+## Explained: Built in, or kept in a module?
 
 A **built-in** function can be called in any program at any time. A function kept in a **module** can be called only after the program imports its module. Each line below was run in a fresh program **with no `import` at all**:
 
@@ -20,7 +20,11 @@ A **built-in** function can be called in any program at any time. A function kep
 
 The first five are built in. `sqrt()`, `randint()` and `mean()` exist, but in the modules `math`, `random` and `statistics`, so a program that has not imported them does not know their names; and before `import math`, not even the name `math` is known.
 
-## How many? Counted by Python 3.12.7
+![Which module? import math: pi, e, sqrt(), ceil(), floor(), pow(), fabs(), sin(), cos(), tan(); import random: random(), randint(), randrange(); import statistics: mean(), median(), mode(); no import, built in: abs(), pow(), round(), len(), max(), min(), sum(); also in math: math.pow()](../../assets/images/ch16/c16-which-module.png){ width="720" }
+
+*The book's Figure 16.1, larger: the names of the syllabus in their three modules, and the functions that need no `import`. `pow()` is in both: built in, `pow(3, 2)` is 9; `math.pow(3, 2)` is 9.0.*
+
+## Explained: How many? Counted by Python 3.12.0
 
 The book says the standard library has "over 200" modules. Python can count them itself (the program that counted is not shown: it uses things beyond this chapter):
 
@@ -34,7 +38,7 @@ The book says the standard library has "over 200" modules. Python can count them
 
 So the syllabus uses 16 of more than a hundred names in three modules, out of about three hundred modules. Keeping them all in modules is what lets a program start fast and keep its own names apart.
 
-## Module, package, library: on real examples
+## Explained: Module, package, library: on real examples
 
 | Word | What it is | Examples from Python 3.12 |
 |---|---|---|
@@ -50,7 +54,7 @@ A module and a package are both of the type `module` once imported. A package al
 | `hasattr(json, "__path__")` | `True` |
 | `hasattr(random, "__path__")` | `False` |
 
-## Two functions called `sqrt()`, kept apart
+## Explained: Two functions called `sqrt()`, kept apart
 
 The book says that a module keeps its names apart from other modules'. The module `cmath` works with complex numbers (Chapter 7), and it has its own `sqrt()`, which can find the square root of a negative number:
 
@@ -63,7 +67,7 @@ The book says that a module keeps its names apart from other modules'. The modul
 
 Each `sqrt()` is reached through its module's name, so the two never clash. (`1j` is the complex number *i*; complex numbers are not in the syllabus.)
 
-## The three kinds of module
+## Explained: The three kinds of module
 
 | Kind | Where it comes from | Install? | In this book |
 |---|---|:-:|---|
@@ -74,4 +78,4 @@ Each `sqrt()` is reached through its module's name, so the two never clash. (`1j
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

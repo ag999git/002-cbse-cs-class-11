@@ -238,14 +238,14 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1512 | Practice | Program flowcharts | Questions | These questions are for **learning** | unit-2/015-ch15-dictionaries/practice-flowcharts-of-the-programs.md |
 | 1513 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/015-ch15-dictionaries/practise-and-revise.md |
 | 1601 | Index | All online pages | Start | **Python comes with thousands of ready-made functions | unit-2/016-ch16-python-modules/index.md |
-| 1602 | Online | More on 16.1 | 16.1 | **Functions that are always there, and functions that are not.** | unit-2/016-ch16-python-modules/more-16-1-why-modules.md |
-| 1603 | Online | More on 16.2 | 16.2 | **What `import math` does.** | unit-2/016-ch16-python-modules/more-16-2-importing.md |
-| 1604 | Online | More on 16.3 | 16.3 | **A module is just a `.py` file.** | unit-2/016-ch16-python-modules/more-16-3-your-own-module.md |
-| 1605 | Online | More on 16.4 | 16.4 | **The ten names of the syllabus.** | unit-2/016-ch16-python-modules/more-16-4-math.md |
-| 1606 | Online | More on 16.5 | 16.5 | **Can a computer choose by chance?** | unit-2/016-ch16-python-modules/more-16-5-random.md |
-| 1607 | Online | More on 16.6 | 16.6 | **The question the papers ask most about modules.** | unit-2/016-ch16-python-modules/more-16-6-possible-outputs.md |
-| 1608 | Online | More on 16.7 | 16.7 | **Three averages in three calls.** | unit-2/016-ch16-python-modules/more-16-7-statistics.md |
-| 1609 | Practice | Question flowcharts | Questions | These questions are for **learning** | unit-2/016-ch16-python-modules/practice-question-flowcharts.md |
+| 1602 | Online | More on 16.1 | 16.1 | **Online for 16.1.** | unit-2/016-ch16-python-modules/more-16-1-why-modules.md |
+| 1603 | Online | More on 16.2 | 16.2 | **Online for 16.2.** | unit-2/016-ch16-python-modules/more-16-2-importing.md |
+| 1604 | Online | More on 16.3 | 16.3 | **Online for 16.3.** | unit-2/016-ch16-python-modules/more-16-3-your-own-module.md |
+| 1605 | Online | More on 16.4 | 16.4 | **Online for 16.4.** | unit-2/016-ch16-python-modules/more-16-4-math.md |
+| 1606 | Online | More on 16.5 | 16.5 | **Online for 16.5.** | unit-2/016-ch16-python-modules/more-16-5-random.md |
+| 1607 | Online | More on 16.6 | 16.6 | **Online for 16.6.** | unit-2/016-ch16-python-modules/more-16-6-possible-outputs.md |
+| 1608 | Online | More on 16.7 | 16.7 | **Online for 16.7.** | unit-2/016-ch16-python-modules/more-16-7-statistics.md |
+| 1609 | Practice | Program flowcharts | Questions | These questions are for **learning** | unit-2/016-ch16-python-modules/practice-flowcharts-of-the-programs.md |
 | 1610 | Practice | Practise, revise | End | **Practise and revise online:** | unit-2/016-ch16-python-modules/practise-and-revise.md |
 | 1701 | Index | All online pages | Start | **Everything you do online leaves a mark | unit-3/017-ch17-digital-footprints-and-netiquette/index.md |
 | 1702 | Online | More on 17.1 | 17.1 | **Where it is kept.** | unit-3/017-ch17-digital-footprints-and-netiquette/more-17-1-your-footprint.md |

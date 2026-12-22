@@ -1,11 +1,11 @@
 # Answer key to the homework sheets: Chapter 16
 
-*Chapter 16 · Practice. Every value and every screen was made by running Python 3.12.7; every model program was run.*
+*Chapter 16 · Practice. Every value and every screen was made by running Python 3.12.0; every model program was run.*
 
 ## Sheet A
 
-1. A file of Python code (functions and values) that a program can import and use. The syllabus names `math`, `random` and `statistics`.
-2. After `import math`, only the name `math` is added; the call is `math.sqrt(x)`. After `from math import sqrt`, only the name `sqrt` is added; the call is `sqrt(x)`, and `math` itself is not known.
+1. The modules that come with Python, so nothing has to be installed to use them: for example `math` (`sqrt()`), `random` (`randint()`) and `statistics` (`mean()`).
+2. After `import statistics as st`, only the alias `st` is added; the call is `st.mean(data)`, and the name `statistics` is not known. After `from statistics import mean`, only the name `mean` is added; the call is `mean(data)`.
 3. It adds every public name of `math` at once, without listing them: a reader cannot see where a name came from, and a name of the program (such as `e` or `pi`) can be replaced without warning.
 4. Python finds her own file first (the folder of the program is searched before the library), so `import random` imports her program instead of the module, and `random.randint` is not found. Rename the file.
 5. `-2` and `-3`: `ceil()` gives the nearest whole number at or above, `floor()` the nearest at or below, and on the number line −2 is above −2.5, −3 below it.
@@ -49,17 +49,18 @@ Each is one possible program; each was run. A program with random numbers gives 
 
    ```python
    import math
-   r = float(input("Radius: "))
-   print("Area:", round(math.pi * r * r, 2))
-   print("Circumference:", round(2 * math.pi * r, 2))
+   area = float(input("Area: "))
+   side = math.sqrt(area)
+   print("Side:", math.ceil(side))
+   print("Fence:", math.ceil(4 * side))
    ```
 
    *A run:*
 
    ```text
-   Radius: 2.5
-   Area: 19.63
-   Circumference: 15.71
+   Area: 200
+   Side: 15
+   Fence: 57
    ```
 
 2. A program:
@@ -107,25 +108,19 @@ Each is one possible program; each was run. A program with random numbers gives 
 4. A program:
 
    ```python
+   import random
    import statistics
-   marks = []
-   for i in range(5):
-       marks.append(int(input("Marks: ")))
-   print("Mean:", statistics.mean(marks))
-   print("Median:", statistics.median(marks))
-   print("Mode:", statistics.mode(marks))
+   throws = []
+   for i in range(20):
+       throws.append(random.randint(1, 6))
+   print(throws)
+   print("Most often:", statistics.mode(throws))
    ```
 
-   *A run:*
+   *A run (seed 16):*
 
    ```text
-   Marks: 62
-   Marks: 75
-   Marks: 88
-   Marks: 75
-   Marks: 50
-   Mean: 70
-   Median: 75
-   Mode: 75
+   [3, 4, 4, 3, 4, 2, 4, 1, 4, 6, 6, 3, 2, 6, 2, 1, 3, 3, 3, 6]
+   Most often: 3
    ```
 

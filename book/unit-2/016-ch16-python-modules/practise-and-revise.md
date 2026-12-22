@@ -9,7 +9,8 @@
 | [Import visualiser](see-it-import-visualiser.md) | Choose an import line; see the names the program knows, and what each name gives |
 | [Random lab](see-it-random-lab.md) | A dice thrown 600 times with each of three functions, drawn as bars |
 | [Mean, median, mode](see-it-mean-median-mode.md) | Type a list of whole numbers; see the three values and how each was found |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | Every printed question with a program: flowchart, program matched to the boxes, answer |
+| [The flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter, in the sections and in the questions: flowchart, program matched to the boxes, screen |
+| [Exam Bytes](revise-exam-bytes.md) | The 7 exam tips printed in the chapter, in one place |
 | [Every shape of "possible outputs"](more-16-6-possible-outputs.md) | Eight programs with every output listed |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |

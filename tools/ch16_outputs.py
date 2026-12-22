@@ -145,8 +145,8 @@ SHAPES = {
         why={'b': '`"XS"` is at position 0, so it needs `low` = 0; but `low` is at least 1.',
              'd': '`"XXL"` is at position 5, so it needs `high` = 5; but `high` is at most 4.'},
         minmax='`low`: 1 and 3; `high`: 2 and 4.'),
-    'q7': dict(
-        title='Three sizes picked separately (the book\'s Q7)', where='Q7', paper='as SE471',
+    'q10': dict(
+        title='Three sizes picked separately (the book\'s Q10)', where='Q10', paper='as SE471',
         names=[('a', 'v - 1'), ('b', 'v - 2'), ('c', 'v')],
         options=[('a', 'L#S#XS', True), ('b', 'S#XL#M', False), ('c', 'M#M#M', True), ('d', 'XS#S#M', False)],
         why={'b': '`"XL"` is at position 4, so it needs `b` = 4; but `b` is `randint(3, 5) - 2`, at most 3.',
@@ -179,11 +179,11 @@ SHAPES = {
         minmax='`k`: 0 and 3.'),
     'shape-prints': dict(
         title='Three `print()` lines with `randint()`', where='online', paper='as the DoE papers',
-        names=[('first', '100 + v'), ('second', '100 + v'), ('third', '100 + v')],
-        options=[('a', '105 110 107', True), ('b', '104 106 108', False), ('c', '110 110 110', True), ('d', '106 111 105', False)],
-        why={'b': '104 needs `randint(5, 10)` to give 4; the smallest it gives is 5.',
-             'd': '111 needs `randint(5, 10)` to give 11; the largest it gives is 10.'},
-        minmax='each number: 105 and 110.'),
+        names=[('first', '200 + v'), ('second', '200 + v'), ('third', '200 + v')],
+        options=[('a', '203 208 205', True), ('b', '202 204 206', False), ('c', '208 208 208', True), ('d', '204 209 203', False)],
+        why={'b': '202 needs `randint(3, 8)` to give 2; the smallest it gives is 3.',
+             'd': '209 needs `randint(3, 8)` to give 9; the largest it gives is 8.'},
+        minmax='each number: 203 and 208.'),
     'shape-step': dict(
         title='Three `print()` lines with `randrange()` and a step', where='online', paper='as the KVS papers',
         names=[('first', 'v'), ('second', 'v'), ('third', 'v')],
@@ -203,7 +203,7 @@ SHAPES = {
 
 def program_of(key):
     import ch16_flow as F
-    return F.block('sizes.py') if key == 'sizes' else F.block('Q7') if key == 'q7' else F.MORE[key]
+    return F.block('sizes.py') if key == 'sizes' else F.block('Q10') if key == 'q10' else F.MORE[key]
 
 
 def var_values(key, calls):
@@ -239,7 +239,7 @@ if __name__ == '__main__':
     for k in ('shape-loop', 'shape-count', 'shape-while', 'shape-prints', 'shape-step', 'shape-scaled'):
         listed, real = check_against_python(F.MORE[k])
         print(k, len(listed), 'outputs;', len(set(real)), 'seen in 400 seeded runs')
-    for lab in ('sizes.py', 'Q7'):
+    for lab in ('sizes.py', 'Q10'):
         listed, real = check_against_python(F.block(lab))
         print(lab, len(listed), 'outputs;', len(set(real)), 'seen')
     for k in SHAPES:

@@ -141,7 +141,12 @@ def reroute_right(item, head, lane_gap=0.24):
 def walk(item, typed):
     """The box-by-box run, seeded as the real program is."""
     random.seed(SEED)
-    return F12.walk(item, typed)
+    boxes, text, err, stop = F12.walk(item, typed)
+    if err and err.startswith('NameError'):    # Python 3.12 adds "Did you forget to import ...?" when it prints
+        _, perr = run_py(item.program, typed)
+        if perr.startswith(err + '. Did you'):
+            err = perr
+    return boxes, text, err, stop
 
 
 # ------------------------------------------------------------------ programs written for the online pages
@@ -173,8 +178,8 @@ MORE = {
                     'for item in items:\n    for j in range(1, pick):\n        print(item, end=" ")\n    print()\n'),
     'shape-while': ('import random\ntext = "SUMMERSALE"\nk = random.randint(0, 3)\nn = 9\nwhile text[n] != "S":\n'
                     '    print(text[n] + text[k] + "#", end="")\n    k = k + 1\n    n = n - 1\nprint()\n'),
-    'shape-prints': ('import random\nprint(100 + random.randint(5, 10), end=" ")\n'
-                     'print(100 + random.randint(5, 10), end=" ")\nprint(100 + random.randint(5, 10))\n'),
+    'shape-prints': ('import random\nprint(200 + random.randint(3, 8), end=" ")\n'
+                     'print(200 + random.randint(3, 8), end=" ")\nprint(200 + random.randint(3, 8))\n'),
     'shape-step': ('import random\nprint(random.randrange(10, 50, 8), end=" ")\n'
                    'print(random.randrange(10, 50, 8), end=" ")\nprint(random.randrange(10, 50, 8))\n'),
     'shape-scaled': ('import random\nprint(int(20 + random.random() * 5), end=" ")\n'
@@ -186,6 +191,33 @@ MORE = {
                   'print(mean, median, mode)\n'),
 }
 
+# Book v12 (21 Dec 2026): the circle and the three multiples of 5 are printed now, as Q16 and Q18 (rule 6.37), so they
+# are drawn with the questions and no longer among the online pages' own programs.
+for _k in ('circle', 'by-five'):
+    MORE.pop(_k)
+# the short programs of the sections, drawn on the page of the flowcharts of the programs (key, label)
+DEMOS = [('import math', 'd-import-math'), ('from math import', 'd-from-math'), ('Not known', 'd-not-known'),
+         ('A name replaced', 'd-name-replaced'), ('copy.copy', 'd-copy'), ('Degrees or radians', 'd-radians'),
+         ('The same seed', 'd-same-seed'), ('One run', 'd-one-run')]
+DEMOS = [(lab, k) for lab, k in DEMOS]
+DEMO_SECTION = {'import math': '16.2', 'from math import': '16.2', 'Not known': '16.2', 'A name replaced': '16.2',
+                'copy.copy': '16.2', 'Degrees or radians': '16.4', 'The same seed': '16.5', 'One run': '16.5'}
+# the questions with a program (number, title, other inputs)
+QUESTIONS = [(7, '`ceil()`, `sqrt()` and a median', []),
+             (8, '`ceil()`, `sqrt()` and `pow()`, one call inside another', []),
+             (9, 'the mean, median and mode of a tuple', []),
+             (10, 'three sizes picked separately', []),
+             (11, 'a badge printed a random number of times', []),
+             (12, 'the range of two random values', []),
+             (13, 'a dice throw that stops with an error', []),
+             (14, 'a name that was not imported', []),
+             (15, 'the hypotenuse', [['5', '12']]),
+             (16, 'the area and circumference of a circle', [['10.5']]),
+             (17, 'the mean, median and mode of 7 numbers', [['4', '4', '6', '6', '6', '1', '9']]),
+             (18, 'three random 3-digit multiples of 5', []),
+             (19, 'three different winning tokens', []),
+             (20, 'a random discount', [['499']])]
+
 
 def items():
     if ITEMS:
@@ -194,7 +226,6 @@ def items():
     add('roots', 'The roots of a quadratic equation (16.4, `roots.py`)', block('roots.py'),
         [fence_input('roots.py'), ['1', '2', '5'], ['1', '-4', '4']], 'section 16.4', '16.4')
     add('bags', 'Bags for 23 items (16.4, `bags.py`)', block('bags.py'), [[]], 'section 16.4', '16.4')
-    add('circle', 'The area and circumference of a circle', MORE['circle'], [['7'], ['10.5']], 'online (BM6)', '16.4')
     add('sphere', 'The surface area and volume of a sphere', MORE['sphere'], [['7.5'], ['3']], 'online (BM6)', '16.4')
     add('energy', 'Energy from mass: E = mc²', MORE['energy'], [['0.5'], ['2']], 'online (BM6)', '16.4')
     # ---------------- 16.5 (O8)
@@ -202,7 +233,6 @@ def items():
     add('guess', 'Guess the number (16.5, `guess.py`)', block('guess.py'), [fence_input('guess.py'),
         ['47'], ['10', '90', '47']], 'section 16.5', '16.5')
     reroute_right(ITEMS['guess'], 3)
-    add('by-five', 'Three random numbers from 100 to 999 divisible by 5', MORE['by-five'], [[]], 'online (BM6)', '16.5')
     add('six-stats', 'Six random numbers with their mean, median and mode', MORE['six-stats'], [[]], 'online (BM6)', '16.5')
     add('until-six', 'Throw a dice until a 6 comes', MORE['until-six'], [[]], 'online', '16.5')
     add('quiz', 'A quiz with the questions in random order', MORE['quiz'],
@@ -217,13 +247,14 @@ def items():
     # ---------------- 16.7 (O12)
     add('week', 'The mean, median and mode of the week (16.7, `week.py`)', block('week.py'), [[]], 'section 16.7', '16.7')
     add('no-module', 'The same three without the module (16.7\'s table)', MORE['no-module'], [[]], 'section 16.7', '16.7')
-    # ---------------- the questions (O14)
-    for lab, title, more in (('Q7', 'Q7: three sizes picked separately', []),
-                             ('Q10', 'Q10: the hypotenuse', [['5', '12']]),
-                             ('Q11', 'Q11: the mean, median and mode of 7 numbers', []),
-                             ('Q12', 'Q12: three different winning tokens', []),
-                             ('Q13', 'Q13: a random discount', [['499']])):
-        add(lab.lower(), title, block(lab), [fence_input(lab)] + more, lab, 'Q')
+    # ---------------- the short programs of the sections (book v12; plan ch16-online-plan-v11-1.md, O-E)
+    for lab, k in DEMOS:
+        sec = DEMO_SECTION[lab]
+        add(k, f'{lab} ({sec})', block(lab), [fence_input(lab)], f'section {sec}', sec)
+    # ---------------- the questions, under book v12's numbers (O-E)
+    for n, title, more in QUESTIONS:
+        lab = f'Q{n}'
+        add(lab.lower(), f'{lab}: {title}', block(lab), [fence_input(lab)] + more, lab, 'Q')
     return ITEMS
 
 

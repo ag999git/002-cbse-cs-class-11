@@ -4,6 +4,7 @@
 run in orange), the program with a table of which box is which line, the screen, the answer and other runs.
 A program that uses random is run with the seed 16, as in print, so the run shown is the printed one.
 render() is shared with tools/ch16_pages.py. Run from the repository root:  python tools/ch16_qflow.py"""
+import re
 import sys
 from pathlib import Path
 
@@ -107,26 +108,94 @@ Q = [
 ]
 
 
+# Book v12 (21 Dec 2026, plan ch16-online-plan-v11-1.md, O-E): the page becomes practice-flowcharts-of-the-programs.md,
+# every program of the chapter (the sections and the questions, under v12's numbers); the old address forwards. The
+# answers written for the flowcharts are kept under the new numbers (v10's Q7 is Q10, Q10 is Q15, Q11 is Q17, Q12 is Q19,
+# Q13 is Q20); the other questions take the answer printed in the book.
+RENUMBER = {'q7': 'q10', 'q10': 'q15', 'q11': 'q17', 'q12': 'q19', 'q13': 'q20'}
+CHART_ANSWERS = {RENUMBER[k]: a for k, _, _, a in Q}
+LINKED = [('roots', '16.4', 'more-16-4-math.md'), ('bags', '16.4', 'more-16-4-math.md'),
+          ('draw', '16.5', 'more-16-5-random.md'), ('guess', '16.5', 'more-16-5-random.md'),
+          ('sizes', '16.6', 'more-16-6-possible-outputs.md'), ('week', '16.7', 'more-16-7-statistics.md'),
+          ('no-module', '16.7', 'more-16-7-statistics.md')]
+LINKED_LABELS = {'roots.py', 'bags.py', 'draw.py', 'guess.py', 'sizes.py', 'week.py'}
+NOT_DRAWN = {'store_info.py', 'bill.py', 'random.py'}
+
+
+def printed_question(n):
+    """The question Qn as printed in the newest book version (rule 6.31: stated in full), its marks, and its answer."""
+    part = re.split(r'\n\*\*Q\d+\.\*\*', F.MD.split(f'\n**Q{n}.**', 1)[1], 1)[0]
+    first = part.strip().split('\n\n')[0]
+    m = re.match(r'(.*?) \[(\d)\]$', first.strip(), re.S)
+    ok(m, f'Q{n}')
+    ans = re.search(r'\*\*Answer\.\*\* (.*?)(?:\n\n|\n:::|\n\|\|\||$)', part, re.S)
+    ok(ans, f'Q{n} answer')
+    return m.group(1).strip(), m.group(2), ans.group(1).strip()
+
+
+def printed_table(start):
+    """A table of the book (W2, W3), from its caption line to the line after it, with the caption as a bold line."""
+    m = re.search(r'(?m)^Table: (' + re.escape(start) + r'[^\n]*)\n\n((?:\|[^\n]*\n)+)', F.MD)
+    ok(m, start)
+    return f'**{m.group(1)}.**\n\n{m.group(2)}\n'
+
+
 def build():
     items = F.items()
-    t = head('Practice: the flowcharts of the questions', 'Practice, all sections',
-             'Every printed question of Chapter 16 that has a program to draw, with its flowchart, the program matched '
-             'to the boxes, the answer and other runs.')
+    t = head('Practice: the flowcharts of the programs', 'Practice, all sections',
+             'Every program of Chapter 16, in the sections and in the questions, with its flowchart, the program matched '
+             'to the boxes, the screen and what other inputs give.')
     t += ('**How to read each flowchart.** The boxes are numbered. The path of one run is drawn in thick orange; the pale '
           'boxes and arrows are the ones that run did not use. The table under each program says which box is which '
-          'line. Several lines that run one after another without a decision may share one process box.\n\n'
-          '**Questions without a flowchart here.** Q1 to Q6 ask for one value or a few lines run straight down; Q8 asks '
-          'for a range of values, and Q9 for one error (its line is explained in the book). They have no decision or '
-          'loop to draw.\n\n')
-    t += '| Question | Where in the book |\n|---|---|\n' + ''.join(f'| [{items[k].title}](#{k}) | {lab} |\n'
-                                                                    for k, lab, _, _ in Q) + '\n'
-    for key, lab, question, answer in Q:
-        t += render(items[key], lab, question, answer)
-    ok(F.run_py(items['q10'].program, ['6', '8'])[0] == 'Hypotenuse: 10.0\n')
-    ok(F.run_py(items['q11'].program, list('5883984'))[0].endswith('Median: 8\nMode: 8\n'))
-    ok(F.run_py(items['q12'].program, [])[0] == 'Winning tokens: [371, 481, 493]\n')
-    ok(F.run_py(items['q13'].program, ['1299'])[0] == 'Discount: 15 %\nTo pay: 1105\n')
-    write('practice-question-flowcharts.md', t)
+          'line. Several lines that run one after another without a decision may share one process box; an `import` '
+          'line is a process box of its own. A program that uses `random` is run with the seed 16, as in the book, so '
+          'the run shown can be checked. When a program stops with an error, the orange path ends at the box whose line '
+          'Python could not carry out.\n\n')
+    t += ('## The programs of the sections\n\n**Sections 16.4 to 16.7.** Their programs are drawn on the page of their '
+          'section; each link opens the flowchart.\n\n| Program | Where in the book |\n|---|---|\n'
+          + ''.join(f'| [{items[k].title}]({pg}#{k}) | Section {w} |\n' for k, w, pg in LINKED) + '\n')
+    t += ('**Section 16.3.** `store_info.py` and `bill.py` are two files that work together, and the file saved as '
+          '`random.py` imports itself: their runs are shown, by real Python, on the [16.3 page]'
+          '(more-16-3-your-own-module.md); `store_info.py` holds only values, and `bill.py` is one straight column.\n\n')
+    t += ('**The short programs of 16.2, 16.4 and 16.5.** These programs show one idea each, line after line, without a '
+          'loop or a decision, so each flowchart is one straight column; one stops with the error the section is '
+          'about.\n\n| Program | Where in the book |\n|---|---|\n'
+          + ''.join(f'| [{items[k].title}](#{k}) | Section {items[k].section} |\n' for _, k in F.DEMOS) + '\n')
+    for lab, k in F.DEMOS:
+        sec = items[k].section
+        t += render(items[k], f'Section {sec}', f'The program *{lab}*, as printed in section {sec}.', '', level='###')
+    t += ('## The programs of the questions\n\nEvery question with a program, under the numbers of the book. In the book '
+          'their tag line says "flowchart online" where the question asks you to write a program or to find the possible '
+          'outputs. Q1 to Q6 ask for one value, one line or an explanation; they have no program to draw. **Q13** and '
+          '**Q14** print a program that stops with an error: each is drawn as printed, to the box that stops.\n\n')
+    keys = [f'q{n}' for n, _, _ in F.QUESTIONS]
+    t += '| Question | Where in the book |\n|---|---|\n' + ''.join(
+        f'| [{items[k].title}](#{k}) | Questions with answers |\n' for k in keys) + '\n'
+    for n, _, _ in F.QUESTIONS:
+        q, marks, printed = printed_question(n)
+        ans = CHART_ANSWERS.get(f'q{n}', printed)
+        if n == 10:
+            ans += '\n\n' + printed_table('The question above, position by position')
+        if n == 11:
+            ans += '\n\n' + printed_table('Every value of `PICK`')
+        t += render(items[f'q{n}'], f'Q{n} [{marks}]', q, ans, level='###')
+    ok(F.run_py(items['q15'].program, ['6', '8'])[0] == 'First side: Second side: Hypotenuse: 10.0\n'
+       or F.run_py(items['q15'].program, ['6', '8'])[0].endswith('Hypotenuse: 10.0\n'))
+    ok(F.run_py(items['q17'].program, list('5883984'))[0].endswith('Median: 8\nMode: 8\n'))
+    ok(F.run_py(items['q19'].program, [])[0] == 'Winning tokens: [371, 481, 493]\n')
+    ok(F.run_py(items['q20'].program, ['1299'])[0].endswith('Discount: 15 %\nTo pay: 1105\n'))
+    ok(F.run_py(items['q13'].program, [])[1].startswith("NameError: name 'random' is not defined"))
+    ok(F.run_py(items['q14'].program, [])[1] == "NameError: name 'cos' is not defined")
+    labels = re.findall(r'```python \{[^}]*label=([^}]*)\}', F.MD)
+    drawn = {lab for lab, _ in F.DEMOS} | LINKED_LABELS | {f'Q{n}' for n, _, _ in F.QUESTIONS} | NOT_DRAWN
+    ok(set(labels) == drawn, set(labels) ^ drawn)
+    ok((len(F.DEMOS), len(LINKED), len(keys)) == (8, 7, 14), (len(F.DEMOS), len(LINKED), len(keys)))
+    write('practice-flowcharts-of-the-programs.md', t)
+    from ch16_common import D
+    old = D / 'practice-question-flowcharts.md'
+    if old.exists():
+        old.unlink()
+        print('removed practice-question-flowcharts.md (it forwards: qr/moved.md)')
     print(checks[0], 'checks')
 
 

@@ -10,19 +10,20 @@ The online pages of Chapter 16 of *Computer Science with Python, CBSE Class XI*,
 
 | Online page | Tag | In the book |
 |---|---|---|
-| [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Online for 16.1: built in or in a module, counted; module, package, library](more-16-1-why-modules.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.1 |
 | [Online for 16.2: every form run, the names traced, `*` both ways, the errors](more-16-2-importing.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.2 |
 | [Import visualiser](see-it-import-visualiser.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.2 |
 | [Online for 16.3: two programs, runs once, the file-name trap](more-16-3-your-own-module.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.3 |
-| [Online for 16.4: more values, formulas as expressions, five flowcharts](more-16-4-math.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.4 |
-| [Online for 16.5: every range checked, scaling, six flowcharts](more-16-5-random.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.5 |
+| [Online for 16.4: more values, formulas as expressions, four flowcharts, NCERT's table](more-16-4-math.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.4 |
+| [Online for 16.5: every range checked, scaling, five flowcharts](more-16-5-random.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.5 |
 | [Random lab: throw a dice 600 times](see-it-random-lab.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.5 |
 | [Online for 16.6: every shape of the papers, every output](more-16-6-possible-outputs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.6 |
 | [Possible outputs explorer](see-it-possible-outputs-explorer.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.6 |
 | [Online for 16.7: more lists, a tie, the errors, two flowcharts](more-16-7-statistics.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.7 |
 | [Mean, median, mode of any list](see-it-mean-median-mode.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 16.7 |
-| [The flowcharts of the questions](practice-question-flowcharts.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | questions |
+| [The flowcharts of the programs](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | every section and the questions |
+| [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 7 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |

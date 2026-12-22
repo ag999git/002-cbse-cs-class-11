@@ -1,6 +1,6 @@
 # Chapter 16: Python Modules: Assertion and reason (15)
 
-*Chapter 16 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 16 · Questions (online). One mark each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 *Choose: (a) both A and R are true, and R is the correct explanation of A; (b) both are true, but R is not the correct explanation; (c) A is true, R is false; (d) A is false, R is true.*
 
@@ -16,9 +16,9 @@
 
 **Answer.** (a).
 
-**Q4.** **A:** `import math` written twice prints a module's `print()` lines twice. **R:** A module runs once, however often it is imported. *(M · 16.3)*
+**Q4.** **A:** `import store_info` finds the module only in a file named `store_info.py`. **R:** A module of your own is imported by its file name without `.py`. *(M · 16.3)*
 
-**Answer.** (d).
+**Answer.** (a).
 
 **Q5.** **A:** A file named `statistics.py` of your own can break `import statistics`. **R:** Python looks for a module in the program's own folder first. *(M · 16.3)*
 

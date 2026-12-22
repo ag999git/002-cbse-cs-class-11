@@ -55,8 +55,8 @@ def fence(src, lang='python'):
 MCQ = [
     ('Which of these needs no `import`?', None, '', ['`sqrt()`', '`randint()`', '`len()`', '`mean()`'], 2,
      '`len()` is built in; the others are in `math`, `random` and `statistics`.', 'E', '16.1'),
-    ('A module is saved as a file whose name ends in:', None, '', ['`.txt`', '`.py`', '`.mod`', '`.exe`'], 1,
-     'A module is a file of Python code.', 'E', '16.1'),
+    ('Which of these is a module, not a built-in function?', None, '', ['`len`', '`statistics`', '`input`', '`print`'], 1,
+     '`statistics` must be imported; `len()`, `input()` and `print()` are built in.', 'E', '16.1'),
     ('A folder of modules that belong together is a:', None, '', ['function', 'statement', 'package', 'keyword'], 2,
      'A package is a folder of modules; a library is a collection for one kind of work.', 'E', '16.1'),
     ('The modules that come with Python are called the:', None, '', ['standard library', 'built-in functions',
@@ -81,8 +81,8 @@ MCQ = [
     ('`import math` then `math.Pi` stops with:', 'math.Pi', 'import math',
      ['`AttributeError`', '`NameError`', '`ImportError`', '`KeyError`'], None,
      'The module is known, but has no name `Pi`.', 'M', '16.2'),
-    ('`math.pi()` stops with:', 'math.pi()', 'import math', ['`TypeError`', '`NameError`', '`ValueError`', '`AttributeError`'],
-     None, '`pi` is a float, and a float cannot be called.', 'E', '16.4'),
+    ('`math.sqrt("16")` stops with:', 'math.sqrt("16")', 'import math', ['`TypeError`', '`NameError`', '`ValueError`',
+     '`AttributeError`'], None, '`sqrt()` works on numbers; a string is the wrong type.', 'E', '16.4'),
     ('`math.sqrt(81)` gives:', 'math.sqrt(81)', SET, ['`9`', '`9.0`', '`81.0`', '`3.0`'], None,
      '`sqrt()` always gives a float.', 'E', '16.4'),
     ('`math.ceil(-3.2)` gives:', 'math.ceil(-3.2)', SET, ['`-4`', '`-3`', '`-3.0`', '`3`'], None,
@@ -323,8 +323,8 @@ AR = [
      'Only the names the program gets differ.', 'M', '16.2'),
     ('`from math import *` can replace a name of the program without warning.', 'It adds every public name of the module.',
      'a', '', 'M', '16.2'),
-    ('`import math` written twice prints a module\'s `print()` lines twice.', 'A module runs once, however often it is '
-     'imported.', 'd', '', 'M', '16.3'),
+    ('`import store_info` finds the module only in a file named `store_info.py`.', 'A module of your own is imported '
+     'by its file name without `.py`.', 'a', '', 'M', '16.3'),
     ('A file named `statistics.py` of your own can break `import statistics`.', 'Python looks for a module in the '
      'program\'s own folder first.', 'a', '', 'M', '16.3'),
     ('`math.ceil(4.0001)` is 5.', '`ceil()` goes up to the nearest whole number.', 'a', '', 'E', '16.4'),
@@ -724,14 +724,14 @@ def possible():
 ERRORS = [
     ('import Math\nprint(Math.sqrt(36))', 'import math\nprint(math.sqrt(36))', 'Module names are in small letters.', 'E', '16.2'),
     ('import math\nprint(math.squareroot(36))', 'import math\nprint(math.sqrt(36))', 'The function is `sqrt()`.', 'E', '16.4'),
-    ('from math import ceil\nprint(math.ceil(4.2))', 'from math import ceil\nprint(ceil(4.2))',
-     '`from … import` adds `ceil`, not `math`.', 'E', '16.2'),
+    ('import math\nprint(math.sqrt(16, 2))', 'import math\nprint(math.sqrt(16))',
+     '`sqrt()` takes exactly one number.', 'E', '16.4'),
     ('import random as rd\nprint(random.randint(1, 6))', 'import random as rd\nprint(rd.randint(1, 6))',
      'After `as`, only the alias is known.', 'E', '16.2'),
-    ('import math\nr = 7\nprint(math.pi() * r * r)', 'import math\nr = 7\nprint(math.pi * r * r)',
-     '`pi` is a value; brackets would call it.', 'E', '16.4'),
-    ('import math\nprint(math.sqrt(-49))', 'import math\nprint(math.sqrt(49))',
-     'A negative number has no real square root.', 'M', '16.4'),
+    ('import math\nprint(math.ceil("4.5"))', 'import math\nprint(math.ceil(float("4.5")))',
+     '`ceil()` works on numbers, not strings: convert the string first.', 'E', '16.4'),
+    ('import math\nprint(math.pow(0, -2))', 'import math\nprint(math.pow(2, 0))',
+     '0 to a negative power would mean dividing by 0: outside what `pow()` accepts.', 'M', '16.4'),
     ('import math\nn = input("Number: ")\nprint(math.sqrt(n))', 'import math\nn = float(input("Number: "))\nprint(math.sqrt(n))',
      '`input()` gives a string; `sqrt()` needs a number.', 'M', '16.4'),
     ('import random\nprint(random.randint(1))', 'import random\nprint(random.randint(1, 6))',
@@ -865,7 +865,7 @@ def index_page(counts):
             ('11-write-the-program.md', 'Write the program'), ('12-formulas.md', 'Formulas as Python expressions')]
     t = (f'# Chapter 16: Python Modules: questions\n\n*Chapter 16 · Questions (online). {sum(counts)} questions with '
          'answers, by type. None repeats a question printed in the book; the printed ones, with their flowcharts, are on '
-         '[their own page](../practice-question-flowcharts.md). Every value, output and error message was made by '
+         '[their own page](../practice-flowcharts-of-the-programs.md). Every value, output and error message was made by '
          f'running Python {PYV}.*\n\n| Page | Questions |\n|---|:-:|\n'
          + ''.join(f'| [{title}]({f}) | {c} |\n' for (f, title), c in zip(rows, counts))
          + f'| **All** | **{sum(counts)}** |\n')

@@ -4,7 +4,9 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 
 - **Absolute value**: a number without its sign: `math.fabs(-4)` gives 4.0 (16.4).
 - **Alias**: a second, usually shorter name given to a module with `as`: `import statistics as st` (16.2).
+- **Built-in function**: a function that is always there, with no `import`: `len()`, `round()`, `abs()` (16.1).
 - **Ceiling**: the smallest whole number not less than a number: `math.ceil(4.2)` gives 5 (16.4).
+- **Composition**: a function call used as the argument of another; the inner call is worked out first: `math.sqrt(math.ceil(63.01))` gives 8.0 (16.4).
 - **Dot notation**: `module.name`, such as `math.sqrt`: a name inside a module (16.2).
 - **Floor**: the largest whole number not more than a number: `math.floor(4.7)` gives 4 (16.4).
 - **Import statement**: asks Python for a module, so that a program can use what is in it (16.2).

@@ -4,7 +4,7 @@
 
 **See it:** the [Import visualiser](see-it-import-visualiser.md) lets you choose an `import` line and try names after it.
 
-## Every form, on more examples
+## Explained: Every form, on more examples
 
 ### `import random as r`
 
@@ -91,7 +91,7 @@ Two modules in one statement: two names, `math` and `random`, are added.
 
 A name taken out of a module can be given an alias too.
 
-## The names a program knows, traced
+## Explained: The names a program knows, traced
 
 After each line, the table lists the names the program knows (its **namespace**): each `import` line adds only the names it says. The lines were run one after another in one program.
 
@@ -105,7 +105,7 @@ After each line, the table lists the names the program knows (its **namespace**)
 
 After `import random as r`, the program knows `r` and **not** `random`; after `from statistics import mean, median`, it knows `mean` and `median` and **not** `statistics`. Line 5 adds `pi`, although `math` is already known: from then on both `pi` and `math.pi` work.
 
-## `from math import *` both ways round
+## Explained: Importing everything, both ways round: `from math import *`
 
 The book shows our `e` replaced by the module's. The other way round, the module's `e` is replaced by ours. **The later line wins**: a name is tied to whatever the last line that set it gave it.
 
@@ -139,7 +139,7 @@ The book shows our `e` replaced by the module's. The other way round, the module
 
 Either way, one of the two values of `e` is lost without a word: that is the risk of `*`. With `import math`, our `e` and `math.e` live side by side.
 
-## The errors that come with modules, more of them
+## Sometimes asked: More errors that come with modules
 
 Each line was run as a short program on its own (after the `import` line given, if any). Every message is Python's own.
 
@@ -159,7 +159,7 @@ Each line was run as a short program on its own (after the `import` line given, 
 
 Three kinds appear. **`ModuleNotFoundError`** and **`ImportError`**: the `import` line itself fails (no such module; no such name in it). **`NameError`**: the program uses a name it does not know (it was never imported, or a different name was). **`AttributeError`**: the module is known, but has no such name inside it. All are run-time errors (Chapter 11): each line is correct Python, and fails only when it runs.
 
-## Namespaces in assertion and reason
+## Practice: Namespaces in assertion and reason
 
 Choose: (a) both true, and the reason explains the assertion; (b) both true, but the reason does not explain it; (c) the assertion true, the reason false; (d) the assertion false, the reason true.
 
@@ -190,4 +190,4 @@ Choose: (a) both true, and the reason explains the assertion; (b) both true, but
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

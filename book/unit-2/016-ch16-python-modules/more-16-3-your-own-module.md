@@ -2,7 +2,7 @@
 
 *Chapter 16 · section 16.3. `store_info.py` with a second program that uses it; a module runs once in each run, and once in each IDLE shell session; and the file-name trap with `random.py`, `statistics.py` and `copy.py`, each run.*
 
-## The module and the book's program
+## Explained: The module and the book's program
 
 Both files are in the same folder. `store_info.py`:
 
@@ -33,7 +33,7 @@ store_info is loading
 Cap 348
 ```
 
-## A second program using the same module
+## Explained: A second program using the same module
 
 The packing program of section 16.4 can read the bag size from the store's settings instead of writing 5 into the program. If the store changes to bags of 6, only `store_info.py` changes, and every program that imports it follows:
 
@@ -58,7 +58,7 @@ A program may import a module of the standard library and one of its own, in any
 
 With `BAG_SIZE = 6` in `store_info.py`, the same program prints `Bags: 4` (`math.ceil(23 / 6)` is 4), without one change to the program itself.
 
-## A module runs once in each run
+## Explained: A module runs once in each run
 
 However often a program imports a module, the module's code runs only the first time; after that Python finds the module already loaded and only ties the name again:
 
@@ -78,7 +78,7 @@ store_info is loading
 
 **In the IDLE shell, a module runs once in each session.** Suppose you import `store_info` in the shell, then change `DELIVERY_CHARGE` to 59 in the file and save it, then type `import store_info` again: the shell still shows 49. The module was loaded the first time, and the second `import` does nothing. Choose **Shell → Restart Shell** (or press Ctrl+F6): the shell starts again with no modules loaded, and the next import reads the changed file. Running a program with F5 restarts the shell first, so a program run with F5 always reads the file as it is now.
 
-## The file-name trap, three times
+## Explained: The file-name trap, three times
 
 When Python imports a module, it looks **first in the program's own folder**. Each program below was saved under the name shown and run, so each imports itself instead of the real module.
 
@@ -151,4 +151,4 @@ This message is different, but the cause is the same. Inside the file, `import c
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

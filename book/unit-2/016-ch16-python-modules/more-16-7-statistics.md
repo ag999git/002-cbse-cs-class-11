@@ -4,9 +4,15 @@
 
 **See it:** the [Mean, median, mode](see-it-mean-median-mode.md) page works out the three values of any list of whole numbers you type.
 
-## More lists
+## Explained: More lists
 
-Each line was run after `import statistics`.
+![The week's sales 12, 7, 15, 9, 15, 4, 11 as dots on a number line: mean 10.43, median 11. Below, the third day's 15 replaced by 200: the mean moves to 36.86, the median stays 11](../../assets/images/ch16/c16-col-mean-median.png){ width="720" }
+
+*The book's figure in 16.7, in colour: one value far from the others pulls the mean (green) a long way; the median (orange), the middle of the sorted values, does not move.*
+
+![The same figure as printed in the book, in its line style](../../assets/images/ch16/c16-mean-median.png){ width="600" }
+
+Each line below was run after `import statistics`.
 
 | Expression | Python gives |
 |---|---|
@@ -33,11 +39,11 @@ Each line was run after `import statistics`.
 - **A tie in `mode()` gives the value met first**: `[1, 1, 2, 2]` gives 1, but `[2, 2, 1, 1]` gives 2. With no repeat at all (`[5, 6, 7]`), every value is "most common" once, so the first, 5, is given.
 - **`mode()` works on anything that can be counted**: the letters of `"banana"`, sizes. `median()` of strings works for an odd count (the middle string in alphabetical order).
 
-## A tie in `mode()`: the Python version matters
+## Explained: A tie in `mode()`: the Python version matters
 
-Up to Python 3.7, `mode()` stopped with `StatisticsError: no unique mode` when two values were equally common. **From Python 3.8, it gives the first one met** (Python's own documentation, "Changed in version 3.8"). This page was made with Python 3.12.7. An older book or an old answer key may still say "error": in the exam, write the Python 3.8 answer and, if you like, add one line saying that older versions stopped with an error. `multimode()`, on the [Sometimes asked page](sometimes-asked-more-on-modules.md), gives every value of a tie.
+Up to Python 3.7, `mode()` stopped with `StatisticsError: no unique mode` when two values were equally common. **From Python 3.8, it gives the first one met** (Python's own documentation, "Changed in version 3.8"). This page was made with Python 3.12.0. An older book or an old answer key may still say "error": in the exam, write the Python 3.8 answer and, if you like, add one line saying that older versions stopped with an error. `multimode()`, on the [Sometimes asked page](sometimes-asked-more-on-modules.md), gives every value of a tie.
 
-## The errors
+## Explained: The errors
 
 | Expression | Python gives |
 |---|---|
@@ -49,7 +55,7 @@ Up to Python 3.7, `mode()` stopped with `StatisticsError: no unique mode` when t
 
 An empty list has no mean, median or mode: `StatisticsError` is the module's own error. The mean of strings is a `TypeError`: they cannot be added. The median of an **even** count of strings is a `TypeError` too, because the two middle strings would have to be averaged.
 
-## The flowcharts of this section's programs
+## Explained: The flowcharts of `week.py` and of the same three without the module
 
 The section's program, and the same three values found without the module, as the table of section 16.7 describes.
 
@@ -138,4 +144,4 @@ Each program is drawn box by box, with the path of one run in orange, a table of
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

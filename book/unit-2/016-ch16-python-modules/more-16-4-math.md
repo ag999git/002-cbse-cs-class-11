@@ -1,8 +1,8 @@
 # Online for 16.4: the `math` module
 
-*Chapter 16 · section 16.4. The ten syllabus names on more values, with the type of each result; the domain errors; formulas written as Python expressions, a practice set; the flowcharts of `roots.py` and `bags.py`, and three more programs; the ramp at other angles.*
+*Chapter 16 · section 16.4. The ten syllabus names on more values, with the type of each result; the domain errors; formulas written as Python expressions, a practice set; the flowcharts of `roots.py` and `bags.py`, and two more programs; the ramp at other angles; and NCERT's table of `math`, with composition.*
 
-## The ten names on more values
+## Explained: The ten names on more values
 
 Each expression was run after `import math`.
 
@@ -31,7 +31,7 @@ Each expression was run after `import math`.
 
 **Read these with care.** `math.ceil(-0.5)` is `0` (up from −0.5); `floor(-0.5)` is `-1`. `math.ceil(7)` of a whole number is the number itself. `math.sin(math.pi)` should be 0, but `math.pi` is only π to the precision of a float, so the sine is a tiny number, about 1.2 × 10⁻¹⁶, printed with `e-16` (Chapter 7). For the same reason `tan(π/4)` prints 0.9999999999999999: round such results before you print them.
 
-## The domain errors
+## Explained: The domain errors
 
 A function given a value outside its **domain** (the values it accepts) stops the program:
 
@@ -45,21 +45,21 @@ A function given a value outside its **domain** (the values it accepts) stops th
 
 A **`ValueError`** means the type is right but the value is not allowed: a negative number has no real square root, 0 to a negative power would divide by 0, and a negative number to a fractional power has no real value. A **`TypeError`** means the type itself is wrong: `math` works on numbers, not strings, so a value read with `input()` must be converted first.
 
-## Formulas as Python expressions: practice
+## Practice: Formulas as Python expressions
 
 Write each formula as a Python expression using only the ten names of the syllabus (and `radians()` for angles). Try it first; then open the answer, which was run.
 
-**1.** The area of a circle of radius r = 7: πr²
+**1.** The area of a circle of radius r = 5: πr²
 
 ??? success "Answer"
 
     ```python
     import math
-    r = 7
+    r = 5
     print(round(math.pi * r ** 2, 2))
     ```
 
-    Python prints `153.94`.
+    Python prints `78.54`.
 
 **2.** The hypotenuse of a right triangle with sides a = 5 and b = 12: √(a² + b²)
 
@@ -168,7 +168,7 @@ Write each formula as a Python expression using only the ten names of the syllab
 
     Python prints `3.0`.
 
-## The flowcharts of this section's programs
+## Explained: The flowcharts of `roots.py` and `bags.py`
 
 The section's two programs.
 
@@ -252,48 +252,11 @@ Roots: 2.0 1.0
 
 **Answer.** A program without a loop or a decision is one straight column. `ceil(4.6)` is 5 bags needed; `floor(4.6)` and `23 // 5` are both 4 full bags.
 
-## More programs with `math`, with their flowcharts
+## Explained: More programs with `math`, with their flowcharts
 
-Three more programs, each a formula worked out with `math`.
+Two more programs, each a formula worked out with `math`. (The area and circumference of a circle is printed in the book as Q16; its flowchart is on the [page of the flowcharts of the programs](practice-flowcharts-of-the-programs.md#q16).)
 
 Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python, with the same seed.
-
-### The area and circumference of a circle {#circle}
-
-*A program for this page.* Read the radius of a circle and print its area (πr²) and circumference (2πr), each rounded to 2 places.
-
-![Flowchart of The area and circumference of a circle: the path of "7" in orange](../../assets/images/ch16/c16-web-circle-path.png){ width="480" }
-
-*The orange path is the run with the input "7".*
-
-```text
- 1  import math
- 2  r = float(input("Radius: "))
- 3  area = math.pi * r * r
- 4  circum = 2 * math.pi * r
- 5  print("Area:", round(area, 2))
- 6  print("Circumference:", round(circum, 2))
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | import math | 1: `import math` |
-| 3 | Input r | 2: `r = float(input("Radius: "))` |
-| 4 | area = math.pi × r × r circum = 2 × math.pi × r | 3: `area = math.pi * r * r`; 4: `circum = 2 * math.pi * r` |
-| 5 | Print "Area:", round(area, 2) | 5: `print("Area:", round(area, 2))` |
-| 6 | Print "Circumference:", round(circum, 2) | 6: `print("Circumference:", round(circum, 2))` |
-
-*The screen for "7":*
-
-```text
-Radius: 7
-Area: 153.94
-Circumference: 43.98
-```
-
-**Answer.** `math.pi` is a value (no brackets). `round(…, 2)` only changes what is printed; the area itself keeps all its digits.
-
-*Other inputs:* "10.5" → `Area: 346.36` / `Circumference: 65.97`.
 
 ### The surface area and volume of a sphere {#sphere}
 
@@ -366,7 +329,7 @@ Energy in joules: 4.5e+16
 
 *Other inputs:* "2" → `Energy in joules: 1.8e+17`.
 
-## The ramp at other angles
+## Explained: The ramp at other angles
 
 The book's ramp is 3.6 m long at 5°. Its rise is `3.6 * math.sin(math.radians(angle))`; for other angles:
 
@@ -380,7 +343,46 @@ The book's ramp is 3.6 m long at 5°. Its rise is `3.6 * math.sin(math.radians(a
 
 Without `radians()`, `math.sin(5)` would take 5 **radians** (about 286°) and give a negative number.
 
+## In NCERT: Its table of `math`
+
+NCERT's table of the module `math` has four functions that the syllabus does not name. The book gives one value of each; here they are on more values, each run after `import math`.
+
+| Expression | Python gives |
+|---|---|
+| `math.factorial(0)` | `1` |
+| `math.factorial(6)` | `720` |
+| `math.gcd(36, 48)` | `12` |
+| `math.gcd(17, 5)` | `1` |
+| `math.gcd(0, 9)` | `9` |
+| `math.fmod(17, 5)` | `2.0` |
+| `math.fmod(-17, 5)` | `-2.0` |
+| `-17 % 5` | `3` |
+| `math.fmod(7.5, 2)` | `1.5` |
+| `math.trunc(8.99)` | `8` |
+| `math.trunc(-8.99)` | `-8` |
+| `math.floor(-8.99)` | `-9` |
+| `int(-8.99)` | `-8` |
+| `math.factorial(-1)` | error: `ValueError: factorial() not defined for negative values` |
+| `math.factorial(2.5)` | error: `TypeError: 'float' object cannot be interpreted as an integer` |
+
+**What the table shows.**
+
+- **`factorial(n)`** is n × (n − 1) × … × 1, and `factorial(0)` is 1. It takes only a whole number that is not negative: a negative number is a `ValueError`, a float a `TypeError`.
+- **`gcd(a, b)`** is the greatest common divisor, the largest whole number that divides both (Chapter 5's Euclid). Two numbers with no common divisor but 1, such as 17 and 5, give 1.
+- **`fmod(a, b)`** is the remainder of a divided by b, always as a float. With a negative number it keeps the sign of a, so `math.fmod(-17, 5)` is -2.0, while `-17 % 5` (Chapter 8) is 3: the two are not the same.
+- **`trunc(x)`** cuts off the fraction, towards 0, as `int()` does: `trunc(-8.99)` is -8, but `floor(-8.99)` is -9.
+
+### Composition
+
+**Composition** is NCERT's word for using the result of one function call as the argument of another, so that calls are written inside calls. Python works out the innermost call first:
+
+- `math.sqrt(math.pow(3, 2) + math.pow(4, 2))`: `math.pow(3, 2)` is 9.0 and `math.pow(4, 2)` is 16.0; their sum is 25.0; `math.sqrt(25.0)` is `5.0`.
+- `math.ceil(math.sqrt(50))`: `math.sqrt(50)` is 7.0710678118654755; its ceiling is `8`.
+- `math.floor(math.fabs(-7.6))`: `math.fabs(-7.6)` is 7.6; its floor is `7`.
+
+The book's Q8 has two such lines: `math.sqrt(math.ceil(63.01))` and `math.pow(9, math.sqrt(4))`.
+
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

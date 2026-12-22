@@ -1,10 +1,10 @@
 # Online for 16.5: the `random` module
 
-*Chapter 16 · section 16.5. The three functions on more calls, every range checked on 20,000 calls; scaling `random()`; the flowcharts of `draw.py` and `guess.py`, and four more programs, each with a seeded run.*
+*Chapter 16 · section 16.5. The three functions on more calls, every range checked on 20,000 calls; scaling `random()`; the flowcharts of `draw.py` and `guess.py`, and three more programs, each with a seeded run.*
 
 **See it:** the [Random lab](see-it-random-lab.md) throws a dice 600 times with each of three functions, and draws the counts.
 
-## Which values can each call give?
+## Explained: Which values can each call give?
 
 Each call was made **20,000 times**, and every different value seen was kept. The table lists them: exactly the values the rule of the book predicts, none missing and none extra.
 
@@ -23,7 +23,7 @@ Each call was made **20,000 times**, and every different value seen was kept. Th
 
 `randint(a, b)` gives a to b, both ends included; `randrange()` gives the numbers `range()` would (a step may even be negative: `range(10, 0, -3)` is 10, 7, 4, 1). `int(random.random() * 6) + 1` gives the same values as `randint(1, 6)`, in one more step. `randint(1, 6) * 2` gives only even numbers: a random number can be worked on like any other.
 
-## Scaling `random()`
+## Explained: Scaling `random()`
 
 `random()` gives a float from 0.0 up to, not including, 1.0. Multiplying stretches that range, and adding moves it:
 
@@ -36,7 +36,7 @@ Each call was made **20,000 times**, and every different value seen was kept. Th
 
 In 100,000 calls of `random()` (seed 16), the smallest value was 0.000007 and the largest 0.999999; scaled to 15 to 35 they were 15.0001 and 35.0000. The very end of such a range has a surprise, on the [Further study page](beyond-more-about-modules.md#the-end-of-a-scaled-range).
 
-## The flowcharts of this section's programs
+## Explained: The flowcharts of `draw.py` and `guess.py`
 
 The section's two programs, each with the printed run (seed 16).
 
@@ -130,47 +130,11 @@ Right! Tries: 4
 
 *Other inputs:* "47" → `Right! Tries: 1`; "10", "90", "47" → `Too low` / `Too high` / `Right! Tries: 3`.
 
-## More programs with `random`, with their flowcharts
+## Explained: More programs with `random`, with their flowcharts
 
-Four more programs. Each run shown was made with the seed 16, so it can be checked; yours will differ.
+Three more programs. Each run shown was made with the seed 16, so it can be checked; yours will differ. (Three random 3-digit multiples of 5 are printed in the book as Q18; the flowchart is on the [page of the flowcharts of the programs](practice-flowcharts-of-the-programs.md#q18).)
 
 Each program is drawn box by box, with the path of one run in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python, with the same seed.
-
-### Three random numbers from 100 to 999 divisible by 5 {#by-five}
-
-*A program for this page.* Print three random numbers from 100 to 999 that are divisible by 5.
-
-![Flowchart of Three random numbers from 100 to 999 divisible by 5: its path in orange](../../assets/images/ch16/c16-web-by-five-path.png){ width="480" }
-
-*The orange path is the run of the program (it reads nothing).*
-
-```text
- 1  import random
- 2  for i in range(3):
- 3      n = random.randrange(100, 1000, 5)
- 4      print(n)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | import random | 1: `import random` |
-| 3 | i = 0 | 2: `for i in range(3):` |
-| 4 | i ≤ 2? | 2: `for i in range(3):` |
-| 5 | n = random.randrange(100, 1000, 5) | 3: `n = random.randrange(100, 1000, 5)` |
-| 6 | Print n | 4: `print(n)` |
-| 7 | i = i + 1 | 2: `for i in range(3):` |
-
-*The run shown:* this program uses `random`, so every run can differ. The orange path and the screen are one real run, made with a fixed seed (`random.seed(16)`, as the printed runs of the book) so that it can be checked; your own runs will give other numbers.
-
-*The screen:*
-
-```text
-560
-700
-715
-```
-
-**Answer.** `range(100, 1000, 5)` holds 100, 105, …, 995: every number from 100 to 999 divisible by 5, and nothing else, so no test is needed.
 
 ### Six random numbers with their mean, median and mode {#six-stats}
 
@@ -322,4 +286,4 @@ Score: 1 out of 3
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

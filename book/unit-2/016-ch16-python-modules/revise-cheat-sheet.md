@@ -38,6 +38,8 @@ A file `store_info.py` beside the program: `import store_info`, then `store_info
 
 `sqrt()`, `pow()`, `fabs()` give a **float**; `ceil()`, `floor()` an **int**. Angles in **radians**. `math.sqrt(-1)`: `ValueError: math domain error`
 
+*In NCERT:* `math.factorial(5)` 120, `math.gcd(10, 2)` 2, `math.fmod(4, 4.9)` 4.0, `math.trunc(625.7)` 625; a call inside another is **composition**.
+
 ## random (16.5)
 
 | | |

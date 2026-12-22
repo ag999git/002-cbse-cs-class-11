@@ -300,7 +300,7 @@ plugins:
         'q/1606.md': 'unit-2/016-ch16-python-modules/more-16-5-random.md'
         'q/1607.md': 'unit-2/016-ch16-python-modules/more-16-6-possible-outputs.md'
         'q/1608.md': 'unit-2/016-ch16-python-modules/more-16-7-statistics.md'
-        'q/1609.md': 'unit-2/016-ch16-python-modules/practice-question-flowcharts.md'
+        'q/1609.md': 'unit-2/016-ch16-python-modules/practice-flowcharts-of-the-programs.md'
         'q/1610.md': 'unit-2/016-ch16-python-modules/practise-and-revise.md'
         'q/1701.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/index.md'
         'q/1702.md': 'unit-3/017-ch17-digital-footprints-and-netiquette/more-17-1-your-footprint.md'
@@ -356,3 +356,4 @@ plugins:
         'unit-2/013-ch13-lists/practice-question-flowcharts.md': 'unit-2/013-ch13-lists/practice-flowcharts-of-the-programs.md'
         'unit-2/014-ch14-tuples/practice-question-flowcharts.md': 'unit-2/014-ch14-tuples/practice-flowcharts-of-the-programs.md'
         'unit-2/015-ch15-dictionaries/practice-question-flowcharts.md': 'unit-2/015-ch15-dictionaries/practice-flowcharts-of-the-programs.md'
+        'unit-2/016-ch16-python-modules/practice-question-flowcharts.md': 'unit-2/016-ch16-python-modules/practice-flowcharts-of-the-programs.md'

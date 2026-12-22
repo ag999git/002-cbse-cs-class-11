@@ -1,6 +1,6 @@
 # Chapter 16: Python Modules: Find the error (15)
 
-*Chapter 16 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 16 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 Each program stops with an error. Name the error, say why, and correct the program.
 
@@ -48,26 +48,26 @@ print(math.sqrt(36))
 6.0
 ```
 
-**Q3.** *(E · 16.2)*
+**Q3.** *(E · 16.4)*
 
 ```python
-from math import ceil
-print(math.ceil(4.2))
+import math
+print(math.sqrt(16, 2))
 ```
 
-**Answer.** Python stops with `NameError: name 'math' is not defined. Did you forget to import 'math'?`. *Why:* `from … import` adds `ceil`, not `math`.
+**Answer.** Python stops with `TypeError: math.sqrt() takes exactly one argument (2 given)`. *Why:* `sqrt()` takes exactly one number.
 
 *Corrected:*
 
 ```python
-from math import ceil
-print(ceil(4.2))
+import math
+print(math.sqrt(16))
 ```
 
 *It prints:*
 
 ```text
-5
+4.0
 ```
 
 **Q4.** *(E · 16.2)*
@@ -90,46 +90,44 @@ print(rd.randint(1, 6))
 
 ```python
 import math
-r = 7
-print(math.pi() * r * r)
+print(math.ceil("4.5"))
 ```
 
-**Answer.** Python stops with `TypeError: 'float' object is not callable`. *Why:* `pi` is a value; brackets would call it.
+**Answer.** Python stops with `TypeError: must be real number, not str`. *Why:* `ceil()` works on numbers, not strings: convert the string first.
 
 *Corrected:*
 
 ```python
 import math
-r = 7
-print(math.pi * r * r)
+print(math.ceil(float("4.5")))
 ```
 
 *It prints:*
 
 ```text
-153.93804002589985
+5
 ```
 
 **Q6.** *(M · 16.4)*
 
 ```python
 import math
-print(math.sqrt(-49))
+print(math.pow(0, -2))
 ```
 
-**Answer.** Python stops with `ValueError: math domain error`. *Why:* A negative number has no real square root.
+**Answer.** Python stops with `ValueError: math domain error`. *Why:* 0 to a negative power would mean dividing by 0: outside what `pow()` accepts.
 
 *Corrected:*
 
 ```python
 import math
-print(math.sqrt(49))
+print(math.pow(2, 0))
 ```
 
 *It prints:*
 
 ```text
-7.0
+1.0
 ```
 
 **Q7.** *(M · 16.4)*
