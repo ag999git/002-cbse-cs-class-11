@@ -4,14 +4,14 @@
 
 Nothing on this page is asked in the Class XI exam.
 
-## The Copyright Act, 1957: four more sections
+## The Copyright Act, 1957: four more rules
 
-- **Fair dealing (section 52).** Some uses are not infringement: "a fair dealing with any work, not being a computer programme, for the purposes of" "private or personal use, including research", "criticism or review, whether of that work or of any other work", and "the reporting of current events and current affairs". Note the words "not being a computer programme": fair dealing does not cover copying software.
-- **The author's special rights (section 57).** Even after selling the copyright, the author keeps the right "to claim authorship of the work", and to stop a distortion that harms the author's honour or reputation. Passing someone's work off as your own runs against this right.
-- **Infringement is an offence (section 63).** "Any person who knowingly infringes or abets the infringement of" a copyright can be punished with prison from six months to three years and a fine from fifty thousand to two lakh rupees.
-- **Police powers (section 64).** A police officer "not below the rank of a sub-inspector" may seize infringing copies without a warrant.
+- **Fair dealing.** Some uses are not infringement: "a fair dealing with any work, not being a computer programme, for the purposes of" "private or personal use, including research", "criticism or review, whether of that work or of any other work", and "the reporting of current events and current affairs". Note the words "not being a computer programme": fair dealing does not cover copying software.
+- **The author's special rights.** Even after selling the copyright, the author keeps the right "to claim authorship of the work", and to stop a distortion that harms the author's honour or reputation. Passing someone's work off as your own runs against this right.
+- **Infringement is an offence.** "Any person who knowingly infringes or abets the infringement of" a copyright can be punished with prison from six months to three years and a fine from fifty thousand to two lakh rupees.
+- **Police powers.** A police officer "not below the rank of a sub-inspector" may seize infringing copies without a warrant.
 
-**Plagiarism and the law.** The Act punishes knowing **infringement**; it does not name plagiarism as an offence. Plagiarism of a work you were allowed to use is a matter of honesty and of school, university and workplace rules, which treat it seriously; when it also copies a work without permission, it is infringement too. The book's Q9 gives the exam answer in these terms: plagiarism takes away the author's right to be named (section 57), and copying without permission, done knowingly, is the offence of section 63.
+**Plagiarism and the law.** The Act punishes knowing **infringement**; it does not name plagiarism as an offence. Plagiarism of a work you were allowed to use is a matter of honesty and of school, university and workplace rules, which treat it seriously; when it also copies a work without permission, it is infringement too. The book's Q9 gives the exam answer in these terms: plagiarism takes away the author's right to be named, and copying without permission, done knowingly, is an offence under the Act.
 
 ## Three more open-source licences
 
@@ -54,7 +54,7 @@ requests is under the Apache-2.0 licence
 
 **Reading the program.** `sys.copyright` is the copyright text of the Python you are running; its first line names the Python Software Foundation. `metadata(name)` reads the details of an installed library; a library states its licence in one of two fields, `License-Expression` (the newer one) or `License`, so the program tries the first and, if it is empty, the second (`or`). pip is under the permissive MIT licence, requests under Apache 2.0. On your computer the libraries may be other versions, and a library you have not installed gives an error: install it with `pip install requests`.
 
-*The sections are quoted from the Copyright Act, 1957 (IP India's PDF); the licences from opensource.org; checked on 7 December 2026.*
+*The words of the law are quoted from the Copyright Act, 1957 (IP India's PDF); the licences from opensource.org; checked on 7 December 2026.*
 
 
 ---

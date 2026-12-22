@@ -63,12 +63,12 @@ MCQ = [
      'Anyone may use it freely.', 'E', '18.2'),
     ('For a work published in the author\'s lifetime, Indian copyright lasts until', '60 years after the year of the author\'s death',
      ['10 years after publication', '20 years after the year of filing', 'the author\'s death'],
-     'Copyright Act, section 22.', 'M', '18.2'),
+     'The Copyright Act, 1957.', 'M', '18.2'),
     ('A patent is granted for', 'an invention', ['a song', 'a logo', 'a novel'],
      'New products and processes; songs and novels have copyright, logos are trademarks.', 'E', '18.3'),
     ('Which right in India must be renewed to last more than 10 years?', 'a trademark',
      ['a copyright', 'a patent', 'an idea'],
-     'A trademark is registered for 10 years at a time (section 25); copyright needs no renewal, a patent cannot be '
+     'A trademark is registered for 10 years at a time; copyright needs no renewal, a patent cannot be '
      'renewed, and an idea is not protected.', 'E', '18.3'),
     ('To get a patent the inventor must', 'apply and publish how the invention works',
      ['do nothing: it is automatic', 'keep the invention secret', 'sell the invention first'],
@@ -79,7 +79,7 @@ MCQ = [
      '™ claims a mark; ® says it is registered.', 'M', '18.3'),
     ('A trademark registration in India lasts', '10 years at a time, and can be renewed', ['20 years only', 'for ever without renewal',
                                                                                           '60 years after the owner\'s death'],
-     'Trade Marks Act, section 25.', 'E', '18.3'),
+     'The Trade Marks Act, 1999.', 'E', '18.3'),
     ('Presenting someone else\'s work as your own is', 'plagiarism', ['piracy', 'trademark infringement', 'fair use'],
      'It is about credit, even when the work is free.', 'E', '18.4'),
     ('Using a photo with a credit but without permission is', 'copyright infringement', ['plagiarism', 'nothing wrong',
@@ -211,7 +211,7 @@ TF = [
     ('A book in the public domain may still be sold.', True, 'Public domain is about rights, not price.', 'M', '18.2'),
     ('A patent lasts for ever.', False, '20 years from filing.', 'E', '18.3'),
     ('A patent is granted automatically when an invention is made.', False, 'The inventor must apply.', 'E', '18.3'),
-    ('In India a computer program as such cannot be patented.', True, 'Patents Act, section 3(k).', 'H', '18.3'),
+    ('In India a computer program as such cannot be patented.', True, 'The Patents Act, 1970 says so.', 'H', '18.3'),
     ('A trademark registration can be renewed again and again.', True, 'For 10 years at a time.', 'E', '18.3'),
     ('A logo that looks almost like a famous one may be used freely.', False, 'Deceptively similar marks are not allowed.', 'M', '18.3'),
     ('A slogan can be a trademark.', True, 'Names, logos and slogans can be marks.', 'E', '18.3'),
@@ -296,7 +296,7 @@ SHORT = [
     ('How is a trademark beneficial for a business?', 'Buyers recognise its goods; no one else may use the same or a '
      'confusingly similar mark on such goods, so its reputation is protected.', 'E', '18.3', 2),
     ('Why is copyright infringement a punishable offence?', 'It takes the owner\'s work, and the money the work should '
-     'earn, without permission. Done knowingly, it is an offence under the Copyright Act (section 63): prison from six '
+     'earn, without permission. Done knowingly, it is an offence under the Copyright Act: prison from six '
      'months to three years and a fine.', 'M', '18.4', 2),
     ('Why does giving credit not make it legal to use a copyrighted picture?', 'Credit only avoids plagiarism; using '
      'the picture needs the owner\'s permission (a licence).', 'M', '18.4', 2),

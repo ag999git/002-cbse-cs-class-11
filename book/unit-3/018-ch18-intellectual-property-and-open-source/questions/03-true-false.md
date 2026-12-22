@@ -40,7 +40,7 @@
 
 **Q10.** In India a computer program as such cannot be patented. *(H · 18.3)*
 
-**Answer.** True. *Why:* Patents Act, section 3(k).
+**Answer.** True. *Why:* The Patents Act, 1970 says so.
 
 **Q11.** A trademark registration can be renewed again and again. *(E · 18.3)*
 

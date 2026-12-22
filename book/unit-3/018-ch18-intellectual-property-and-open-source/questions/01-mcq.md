@@ -40,7 +40,7 @@
 
 **Q10.** For a work published in the author's lifetime, Indian copyright lasts until (a) 60 years after the year of the author's death (b) 10 years after publication (c) 20 years after the year of filing (d) the author's death *(M · 18.2)*
 
-**Answer.** (a) 60 years after the year of the author's death. *Why:* Copyright Act, section 22.
+**Answer.** (a) 60 years after the year of the author's death. *Why:* The Copyright Act, 1957.
 
 **Q11.** A patent is granted for (a) a song (b) a logo (c) an invention (d) a novel *(E · 18.3)*
 
@@ -48,7 +48,7 @@
 
 **Q12.** Which right in India must be renewed to last more than 10 years? (a) a copyright (b) a patent (c) an idea (d) a trademark *(E · 18.3)*
 
-**Answer.** (d) a trademark. *Why:* A trademark is registered for 10 years at a time (section 25); copyright needs no renewal, a patent cannot be renewed, and an idea is not protected.
+**Answer.** (d) a trademark. *Why:* A trademark is registered for 10 years at a time; copyright needs no renewal, a patent cannot be renewed, and an idea is not protected.
 
 **Q13.** To get a patent the inventor must (a) do nothing: it is automatic (b) keep the invention secret (c) apply and publish how the invention works (d) sell the invention first *(M · 18.3)*
 
@@ -64,7 +64,7 @@
 
 **Q16.** A trademark registration in India lasts (a) 20 years only (b) 10 years at a time, and can be renewed (c) for ever without renewal (d) 60 years after the owner's death *(E · 18.3)*
 
-**Answer.** (b) 10 years at a time, and can be renewed. *Why:* Trade Marks Act, section 25.
+**Answer.** (b) 10 years at a time, and can be renewed. *Why:* The Trade Marks Act, 1999.
 
 **Q17.** Presenting someone else's work as your own is (a) plagiarism (b) piracy (c) trademark infringement (d) fair use *(E · 18.4)*
 

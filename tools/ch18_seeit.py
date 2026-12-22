@@ -46,7 +46,7 @@ CASES = [  # text, answer, why
     ('Kabir downloads a game whose licence check has been removed, so that it runs without paying.', S,
      'Using paid software without a licence is piracy; such copies often carry malware too.'),
     ('A student quotes two lines of a novel in quotation marks in her book review, with the author and title.', N,
-     'Quoting a little, marked and credited, for a review is fair dealing under the Copyright Act (section 52).'),
+     'Quoting a little, marked and credited, for a review is fair dealing under the Copyright Act.'),
     ('In a debate, Kunal presents a published article\'s main argument as his own idea.', P,
      'Even without copying the words, he passed off someone else\'s idea as his.'),
     ('Someone scans a new textbook and puts it on a website for anyone to download free.', C,

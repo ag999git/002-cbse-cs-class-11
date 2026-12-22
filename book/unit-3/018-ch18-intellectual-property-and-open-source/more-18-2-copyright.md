@@ -26,7 +26,7 @@ Copying the code of Riya's program, changing the names of its variables, and han
 ## How long, and registration
 
 - **Automatic.** The office that registers copyrights says so itself: "Acquisition of copyright is automatic and it does not require any formality." A registration certificate is useful as evidence if there is a dispute.
-- **How long.** For a literary, dramatic, musical or artistic work published in the author's lifetime, the Copyright Act, 1957 (section 22) keeps the copyright "until sixty years from the beginning of the calendar year next following the year in which the author dies". So a song by a writer who dies in 2030 stays protected until the end of 2090.
+- **How long.** For a literary, dramatic, musical or artistic work published in the author's lifetime, the Copyright Act, 1957 keeps the copyright "until sixty years from the beginning of the calendar year next following the year in which the author dies". So a song by a writer who dies in 2030 stays protected until the end of 2090.
 
 ## The public domain
 

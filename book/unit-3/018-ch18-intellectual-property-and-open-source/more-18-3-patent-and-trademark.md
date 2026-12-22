@@ -25,11 +25,11 @@
 
 ## Look-alike marks
 
-The law protects a trademark not only from exact copies but from marks that are "identical with, or deceptively similar to the trade mark" (the Trade Marks Act, 1999, section 29(1)): a logo with one detail changed, a name with one letter changed, the same colours on a similar packet. What counts is whether an ordinary buyer could be confused.
+The law protects a trademark not only from exact copies but from marks that are "identical with, or deceptively similar to the trade mark" (the Trade Marks Act, 1999): a logo with one detail changed, a name with one letter changed, the same colours on a similar packet. What counts is whether an ordinary buyer could be confused.
 
 ## The same name on different goods
 
-Trademarks are registered **by class of goods and services**: the Act says the Registrar shall classify them "in accordance with the international classification of goods and services for the purposes of registration of Trade Marks" (section 7). So a name registered for clothes is protected first of all on clothes, and another maker may sometimes register the same word for something quite different. But this has a limit: a mark with "a reputation in India" is infringed even on goods "which are not similar to those for which the trade mark is registered", when the use takes unfair advantage of its name or harms it (section 29(4)). A famous clothing brand's name on a stranger's notebooks would usually be such a case.
+Trademarks are registered **by class of goods and services**: the Act says the Registrar shall classify them "in accordance with the international classification of goods and services for the purposes of registration of Trade Marks". So a name registered for clothes is protected first of all on clothes, and another maker may sometimes register the same word for something quite different. But this has a limit: a mark with "a reputation in India" is infringed even on goods "which are not similar to those for which the trade mark is registered", when the use takes unfair advantage of its name or harms it. A famous clothing brand's name on a stranger's notebooks would usually be such a case.
 
 ## Check yourself
 
@@ -43,7 +43,7 @@ Trademarks are registered **by class of goods and services**: the Act says the R
 
 ??? success "The answer (try first)"
 
-    30 years: the registration of 2026 and two renewals, of 10 years each (the Trade Marks Act, section 25). Yes: it can be renewed again and again, for as long as the brand wants.
+    30 years: the registration of 2026 and two renewals, of 10 years each (the Trade Marks Act, 1999). Yes: it can be renewed again and again, for as long as the brand wants.
 
 
 ---

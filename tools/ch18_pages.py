@@ -6,7 +6,7 @@ online plan ch18-online-plan-v8-1.md, "approved, build the chapter 18 online pag
   more-18-2-copyright.md                     O4  the four rights; idea and expression; how long; registration; public domain
   more-18-3-patent-and-trademark.md          O5  Figure 18.1 in colour; which right?; TM and R; unrelated goods (BM7)
   more-18-4-violations.md                    O6  Figure 18.2 in colour; cases; what piracy does (BM9); citing (BM2)
-  practice-police-files-in-full.md           O7  the raid, step by step, with the sections of the Acts
+  practice-police-files-in-full.md           O7  the raid, step by step, with the words of the Acts
   more-18-5-the-cake-and-its-recipe.md       O9  the cake strip; six kinds in the cake picture; the two groups
   more-18-6-licences.md                      O10 Figure 18.4 in colour; cases; the store's libraries; Try it (BM10)
   sometimes-asked-open-source-words.md       O13 shareware, copyleft, public domain, expansions, the OSD (BM4, BM5),
@@ -93,7 +93,7 @@ def p_18_2():
            + q('facts', 'Acquisition of copyright is automatic and it does not require any formality.') +
            ' A registration certificate is useful as evidence if there is a dispute.\n'
            '- **How long.** For a literary, dramatic, musical or artistic work published in the author\'s lifetime, '
-           'the Copyright Act, 1957 (section 22) keeps the copyright '
+           'the Copyright Act, 1957 keeps the copyright '
            + q('copyright', 'until sixty years from the beginning of the calendar year next following the year in which the author dies') +
            '. So a song by a writer who dies in 2030 stays protected until the end of 2090.\n\n')
     ok(2030 + 1 + 60 - 1 == 2090)
@@ -138,17 +138,17 @@ def p_18_3():
            '**registered**. A brand may use ™ while its application is being decided, and ® only after registration.\n\n')
     md += ('## Look-alike marks\n\nThe law protects a trademark not only from exact copies but from marks that are '
            + q('trademarks', 'identical with, or deceptively similar to the trade mark') +
-           ' (the Trade Marks Act, 1999, section 29(1)): a logo with one detail changed, a name with one letter '
+           ' (the Trade Marks Act, 1999): a logo with one detail changed, a name with one letter '
            'changed, the same colours on a similar packet. What counts is whether an ordinary buyer could be '
            'confused.\n\n')
     md += ('## The same name on different goods\n\nTrademarks are registered **by class of goods and services**: the Act '
            'says the Registrar shall classify them '
            + q('trademarks', 'in accordance with the international classification of goods and services for the purposes of registration of Trade Marks') +
-           ' (section 7). So a name registered for clothes is protected first of all on clothes, and another maker '
+           '. So a name registered for clothes is protected first of all on clothes, and another maker '
            'may sometimes register the same word for something quite different. But this has a limit: a mark with '
            + q('trademarks', 'a reputation in India') + ' is infringed even on goods '
            + q('trademarks', 'which are not similar to those for which the trade mark is registered') +
-           ', when the use takes unfair advantage of its name or harms it (section 29(4)). A famous clothing brand\'s '
+           ', when the use takes unfair advantage of its name or harms it. A famous clothing brand\'s '
            'name on a stranger\'s notebooks would usually be such a case.\n\n')
     md += '## Check yourself\n\n'
     md += ('**1.** A shop sells shoes under the name of a famous brand with its last letter doubled. Which right does '
@@ -156,8 +156,8 @@ def p_18_3():
                                                     'mark, so buyers may think the shoes are the brand\'s.'))
     md += ('**2.** A brand registers its trademark in 2026 and renews it each time on time. For how many years is the '
            'mark protected by 2056, and could it go on after that?\n\n'
-           + answer_box('30 years: the registration of 2026 and two renewals, of 10 years each (the Trade Marks Act, '
-                        'section 25). Yes: it can be renewed again and again, for as long as the brand wants.'))
+           + answer_box('30 years: the registration of 2026 and two renewals, of 10 years each (the Trade Marks '
+                        'Act, 1999). Yes: it can be renewed again and again, for as long as the brand wants.'))
     ok(2026 + 3 * 10 == 2056)
     write('more-18-3-patent-and-trademark.md', md)
 
@@ -171,7 +171,7 @@ def p_18_4():
               'in your project report, Figure 18.3, and three cases of quoting, rewording and copying')
     md += links([('see-it-name-the-violation.md', 'Name the violation', 'Thirty short cases: choose the violation, see '
                   'why'), ('practice-police-files-in-full.md', 'From the Police Files, in full',
-                           'The raid on fake branded clothes, step by step, with the sections of the law')])
+                           'The raid on fake branded clothes, step by step, with the words of the law')])
     md += pic('c18-col-credit.png', 'Credit and permission: the four cases', 760)
     cases = [('Ananya copies a paragraph from a website into her report and lists the website at the end of the report.',
               'Nothing wrong with the credit; but if the paragraph is long and copied word for word, she must also put it in quotation marks, or it still reads as her own writing.'),
@@ -190,7 +190,7 @@ def p_18_4():
            'nothing; small makers can be put out of business.\n'
            '- **To you:** a pirated copy gets no updates or fixes from its maker, and copies passed around on websites '
            'and drives are a common way for malware to get into a computer (Chapter 19).\n'
-           '- **In law:** knowingly infringing a copyright is an offence under the Copyright Act (section 63); the '
+           '- **In law:** knowingly infringing a copyright is an offence under the Copyright Act, 1957; the '
            'penalty is on the Beyond page.\n\n')
     md += ('## Citing your sources in a project report\n\nWrite each source so that a reader could find it again. The book '
            'takes one credit apart into its four parts:\n\n'
@@ -244,25 +244,24 @@ def p_police():
               'names')
     rows = [
         ('1. The complaint', 'A clothing brand finds fake jeans with its logo in a market and complains to the police.',
-         'Selling goods with a false trade mark is an offence: section 104 covers anyone who '
-         + q('trademarks', 'sells, lets for hire or exposes for sale') + ' such goods; section 103 covers falsifying the mark itself.'),
+         'Selling goods with a false trade mark is an offence: the Act covers anyone who '
+         + q('trademarks', 'sells, lets for hire or exposes for sale') + ' such goods, and falsifying the mark itself is an offence too.'),
         ('2. Police may act', 'The police need not wait for a court order.',
-         'The offences under sections 103, 104 and 105 are cognizable: "'
-         + in_source('trademarks', 'The offences under section 103 or section 104 or section 105 shall be')   # a margin note
-         + ' ' + in_source('trademarks', 'cognizable') + '." (section 115(3))'),                       # splits the line
+         'These offences are ' + in_source('trademarks', 'cognizable')
+         + ': the police may register the case and act without waiting for a court.'),
         ('3. The Registrar\'s opinion', 'A senior officer checks with the trade marks registry first.',
          'An officer ' + q('trademarks', 'not below the rank of deputy superintendent of police') + ' may search and seize without warrant, but must first ' + q('trademarks', 'obtain the opinion of the Registrar on facts involved in the offence relating to trade mark') + '.'),
         ('4. The search and seizure', 'The fake jeans, labels, and the blocks and machines used to print the logo are seized and produced before a magistrate.',
-         'Section 115(4): the goods and the instruments '
+         'The goods and the instruments '
          + q('trademarks', 'shall, as soon as practicable, be produced before a Judicial Magistrate of the first class or Metropolitan Magistrate') + '.'),
         ('5. The court', 'The seized labels and bills lead to the workshop; the case goes to court.',
-         'Falsifying a trade mark: ' + q('trademarks', 'imprisonment for a term which shall not be less than six months but which may extend to three years') + ', with a fine from fifty thousand to two lakh rupees (section 103).'),
+         'Falsifying a trade mark: ' + q('trademarks', 'imprisonment for a term which shall not be less than six months but which may extend to three years') + ', with a fine from fifty thousand to two lakh rupees.'),
     ]
     md += '| Step | What happens | The law |\n|---|---|---|\n' + ''.join(f'| **{a}** | {b} | {c} |\n' for a, b, c in rows) + '\n'
     md += ('## Pirated films and software: the same pattern, another Act\n\nFor copies of films, books or software made '
-           'without a licence, the Copyright Act, 1957 works the same way: knowingly infringing is an offence (section '
-           '63), and a police officer ' + q('copyright', 'not below the rank of a sub-inspector') +
-           ' may seize the copies without a warrant (section 64). The punishment is the same range as for falsifying a '
+           'without a licence, the Copyright Act, 1957 works the same way: knowingly infringing is an offence, '
+           'and a police officer ' + q('copyright', 'not below the rank of a sub-inspector') +
+           ' may seize the copies without a warrant. The punishment is the same range as for falsifying a '
            'trade mark: '
            + q('copyright', 'imprisonment for a term which shall not be less than six months but which may extend to three years') +
            ', with a fine from fifty thousand to two lakh rupees.\n\n')
@@ -270,7 +269,7 @@ def p_police():
            '- If you find fakes of a brand, tell the brand: it is the brand that complains.\n'
            '- If you are cheated online (paid for a branded product and got a fake, or nothing), report it on '
            '**cybercrime.gov.in** or call **1930**, as in Chapters 2 and 17.\n\n')
-    md += (f'*The sections are quoted from the Trade Marks Act, 1999 and the Copyright Act, 1957 as published by the '
+    md += (f'*The words of the law are quoted from the Trade Marks Act, 1999 and the Copyright Act, 1957 as published by the '
            f'Office of the Controller General of Patents, Designs and Trade Marks (IP India), read on {CHECKED}.*\n\n')
     write('practice-police-files-in-full.md', md)
 
@@ -409,14 +408,14 @@ def p_sometimes():
     md += ('## Two more intellectual property rights in India\n\n'
            '- **Industrial design.** The Designs Act, 2000 protects the look of a product: a design means '
            + q('designs', 'the features of shape, configuration, pattern, ornament or composition of lines or colours applied to any article') +
-           ' that ' + q('designs', 'appeal to and are judged solely by the eye') + ' (section 2). A registered design is '
+           ' that ' + q('designs', 'appeal to and are judged solely by the eye') + '. A registered design is '
            'protected ' + q('designs', 'during ten years from the date of registration') + ', and can be extended for '
-           + q('designs', 'a second period of five years') + ' (section 11). The shape of a new phone or a bottle is an example.\n'
+           + q('designs', 'a second period of five years') + '. The shape of a new phone or a bottle is an example.\n'
            '- **Geographical indication (GI).** The Geographical Indications of Goods Act, 1999 protects the name of '
            'goods whose quality comes from their place: a GI identifies goods '
            + q('gi', 'where a given quality, reputation or other characteristic of such goods is essentially attributable to its geographical origin') +
-           ' (section 2). Teas, handwoven saris and fruits named after their regions are well-known Indian examples. '
-           'Registration is ' + q('gi', 'for a period of ten years, but may be renewed from time to time') + ' (section 18).\n\n')
+           '. Teas, handwoven saris and fruits named after their regions are well-known Indian examples. '
+           'Registration is ' + q('gi', 'for a period of ten years, but may be renewed from time to time') + '.\n\n')
     md += (f'*Checked on {CHECKED} against the Designs Act, 2000 and the Geographical Indications of Goods Act, 1999 '
            f'(PDFs from IP India), and the Open Source Definition on opensource.org.*\n\n')
     write('sometimes-asked-open-source-words.md', md)
@@ -452,27 +451,27 @@ def p_beyond():
               'For readers who want to know more: what the Copyright Act allows and punishes, the MIT, BSD and LGPL '
               'licences, how makers protect their own software, and a short program in which Python reads licences')
     md += page_note('Nothing on this page is asked in the Class XI exam.')
-    md += ('## The Copyright Act, 1957: four more sections\n\n'
-           '- **Fair dealing (section 52).** Some uses are not infringement: '
+    md += ('## The Copyright Act, 1957: four more rules\n\n'
+           '- **Fair dealing.** Some uses are not infringement: '
            + q('copyright', 'a fair dealing with any work, not being a computer programme, for the purposes of') +
            ' ' + q('copyright', 'private or personal use, including research') + ', '
            + q('copyright', 'criticism or review, whether of that work or of any other work') + ', and '
            + q('copyright', 'the reporting of current events and current affairs') +
            '. Note the words "not being a computer programme": fair dealing does not cover copying software.\n'
-           '- **The author\'s special rights (section 57).** Even after selling the copyright, the author keeps the '
+           '- **The author\'s special rights.** Even after selling the copyright, the author keeps the '
            'right ' + q('copyright', 'to claim authorship of the work') + ', and to stop a distortion that harms the '
            'author\'s honour or reputation. Passing someone\'s work off as your own runs against this right.\n'
-           '- **Infringement is an offence (section 63).** ' + q('copyright', 'Any person who knowingly infringes or abets the infringement of') +
+           '- **Infringement is an offence.** ' + q('copyright', 'Any person who knowingly infringes or abets the infringement of') +
            ' a copyright can be punished with prison from six months to three years and a fine from fifty thousand to '
            'two lakh rupees.\n'
-           '- **Police powers (section 64).** A police officer ' + q('copyright', 'not below the rank of a sub-inspector') +
+           '- **Police powers.** A police officer ' + q('copyright', 'not below the rank of a sub-inspector') +
            ' may seize infringing copies without a warrant.\n\n'
            '**Plagiarism and the law.** The Act punishes knowing **infringement**; it does not name plagiarism as an '
            'offence. Plagiarism of a work you were allowed to use is a matter of honesty and of school, university and '
            'workplace rules, which treat it seriously; when it also copies a work without permission, it is '
            'infringement too. The book\'s Q9 gives the exam answer in these terms: plagiarism takes away the author\'s '
-           'right to be named (section 57), and copying without permission, done knowingly, is the offence of section '
-           '63.\n\n')
+           'right to be named, and copying without permission, done knowingly, is an offence under the '
+           'Act.\n\n')
     md += ('## Three more open-source licences\n\n| Licence | Kind | What it asks |\n|---|---|---|\n'
            '| **MIT** | Permissive | Anyone may use, copy, change and sell the software, ' + q('facts', 'free of charge') +
            '; the copyright notice and the licence text must be kept in all copies |\n'
@@ -501,7 +500,7 @@ def p_beyond():
            'program tries the first and, if it is empty, the second (`or`). pip is under the permissive MIT licence, '
            'requests under Apache 2.0. On your computer the libraries may be other versions, and a library you have '
            'not installed gives an error: install it with `pip install requests`.\n\n')
-    md += (f'*The sections are quoted from the Copyright Act, 1957 (IP India\'s PDF); the licences from opensource.org; '
+    md += (f'*The words of the law are quoted from the Copyright Act, 1957 (IP India\'s PDF); the licences from opensource.org; '
            f'checked on {CHECKED}.*\n\n')
     write('beyond-ipr-law-and-licences.md', md)
 

@@ -36,7 +36,7 @@
 
 **Q9.** Why is copyright infringement a punishable offence? [2] *(M · 18.4)*
 
-**Answer.** It takes the owner's work, and the money the work should earn, without permission. Done knowingly, it is an offence under the Copyright Act (section 63): prison from six months to three years and a fine.
+**Answer.** It takes the owner's work, and the money the work should earn, without permission. Done knowingly, it is an offence under the Copyright Act: prison from six months to three years and a fine.
 
 **Q10.** Why does giving credit not make it legal to use a copyrighted picture? [2] *(M · 18.4)*
 

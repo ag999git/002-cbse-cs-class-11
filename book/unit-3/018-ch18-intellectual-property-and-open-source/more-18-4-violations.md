@@ -5,7 +5,7 @@
 | Online page | What you will find |
 |---|---|
 | [Name the violation](see-it-name-the-violation.md) | Thirty short cases: choose the violation, see why |
-| [From the Police Files, in full](practice-police-files-in-full.md) | The raid on fake branded clothes, step by step, with the sections of the law |
+| [From the Police Files, in full](practice-police-files-in-full.md) | The raid on fake branded clothes, step by step, with the words of the law |
 
 ![Credit and permission: the four cases](../../assets/images/ch18/c18-col-credit.png){ width="760" }
 
@@ -45,7 +45,7 @@
 
 - **To the maker:** the work that should have paid for the next version earns nothing; small makers can be put out of business.
 - **To you:** a pirated copy gets no updates or fixes from its maker, and copies passed around on websites and drives are a common way for malware to get into a computer (Chapter 19).
-- **In law:** knowingly infringing a copyright is an offence under the Copyright Act (section 63); the penalty is on the Beyond page.
+- **In law:** knowingly infringing a copyright is an offence under the Copyright Act, 1957; the penalty is on the Beyond page.
 
 ## Citing your sources in a project report
 
