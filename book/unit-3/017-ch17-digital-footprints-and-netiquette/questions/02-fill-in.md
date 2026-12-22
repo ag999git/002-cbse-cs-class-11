@@ -94,11 +94,11 @@
 
 **Answer.** shouting. *Why:* Be polite.
 
-**Q24.** "Choose your password wisely" and "know who you befriend" are parts of being ______ on social media. *(M · 17.7)*
+**Q24.** A profile with a new photo, no old posts and many friend requests to strangers is likely a ______ profile. *(E · 17.7)*
 
-**Answer.** secure. *Why:* Social media etiquettes.
+**Answer.** fake. *Why:* Accept requests only from people you know (be secure).
 
-**Q25.** "Think before you upload" is part of being ______ on social media. *(M · 17.7)*
+**Q25.** Before forwarding a message, ask who wrote it, when, and whether a ______ source reports it. *(E · 17.7)*
 
-**Answer.** reliable. *Why:* Social media etiquettes.
+**Answer.** reliable. *Why:* The three checks before forwarding.
 

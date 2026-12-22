@@ -10,13 +10,13 @@
 
 **Answer.** Active: data shared on purpose, such as a post, a review, a sign-up form. Passive: data recorded about you as you go, such as the pages you open, your location, your IP address. Every active action also makes passive data, and passive data is made even when you only read or watch, so it grows faster.
 
-**Q3.** What are cookies? Explain first-party, third-party, session and persistent cookies. [4] *(M · 17.2)*
+**Q3.** Explain session and persistent cookies with an example each, and say how they differ from the first-party and third-party kinds. [4] *(M · 17.2)*
 
 **Answer.** A cookie is a small file a website keeps in your browser to recognise it next time. First-party: kept by the site you use (your cart). Third-party: kept by another site whose box is on the page (an advertiser following you). Session: deleted when the browser closes. Persistent: kept until a set date ("remember me").
 
-**Q4.** "Your digital footprint cannot be fully erased." Explain with reasons, and give two habits that follow from it. [3] *(E · 17.3)*
+**Q4.** A college looks up the students who apply to it. Give two ways in which a student's footprint can help, two ways in which it can harm, and one habit that keeps the helpful kind growing. [3] *(M · 17.3)*
 
-**Answer.** Deleting removes only the copies you can reach. Copies may remain on company servers and backups, in screenshots, in the phones of people who received it, and in search results. Habits: think before posting; set privacy yourself; share less in public.
+**Answer.** Help: a science project or a well-made video the student shared; helpful answers in a study forum. Harm: rude or mocking comments from years ago; photos or posts that show careless behaviour. Habit: before posting, ask "would I be happy for a college to see this?", and share good work publicly.
 
 **Q5.** How do investigators follow the footprints of an online fraud back to the people? Give the records used at each step. [4] *(H · 17.3)*
 

@@ -27,6 +27,7 @@ The online pages of Chapter 17 of *Computer Science with Python, CBSE Class XI*,
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Chapter 17 cheat sheet (printable A4)](revise-cheat-sheet.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 8 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Practise and revise](practise-and-revise.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | end of the chapter |
@@ -48,7 +49,7 @@ The online pages of Chapter 17 of *Computer Science with Python, CBSE Class XI*,
 
 ## For teachers: this chapter in NCERT's order
 
-NCERT teaches these lines in its chapter 11 (Societal Impact), sections 11.2 and 11.3. This book follows the same order and adds how a footprint is made (Figure 17.1, with the IP address, the DNS and the server's log), the evening in two lanes, where to see your own footprint, and the Police Files.
+NCERT teaches these lines in its chapter 11 (Societal Impact), sections 11.2 and 11.3. This book follows the same order and adds how a footprint is made (Figure 17.1, with the IP address, the DNS and the server's log), the evening in two lanes, how a third-party cookie follows you (Figure 17.3), where to see your own footprint, and the Police Files.
 
 | NCERT Class XI | This book |
 |---|---|

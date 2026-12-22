@@ -30,6 +30,8 @@ An **IP address** identifies a **connection**, not a person; only the ISP's reco
 
 **Cookie** = a small file a website keeps in your browser to recognise you. **First-party**: the site you use. **Third-party**: an advertiser on many sites, to follow you.
 
+**How websites track you:** the IP address in every log line; cookies; the pages, searches and time spent; the location, device and browser. The same third-party cookie comes back from every site with the advertiser's box, so your visits are joined (Figure 17.3).
+
 ## Why it matters (17.3)
 
 It **cannot be fully erased** (servers, backups, screenshots, others' phones); it is **used** (targeted advertising); **judged** (online reputation); can be **misused** (fraud); can **trace** a person (logs + ISP records).
@@ -58,7 +60,7 @@ A **netizen** (digital citizen) = anyone who uses the internet. A good netizen i
 |---|---|
 | Synchronous | real time: a call, a live chat |
 | Asynchronous | reply later: an email, a comment |
-| Spam | unwanted bulk messages: do not reply or click |
+| Spam | unwanted bulk messages: wastes time and data, often a fraud; do not reply or click, mark as spam |
 | Troll | posts to provoke, for fun: ignore, report, block |
 | Cyber bullying | repeatedly targeting one person online |
 

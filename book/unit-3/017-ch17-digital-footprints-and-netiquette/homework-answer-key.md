@@ -4,14 +4,14 @@
 
 ## Sheet A
 
-1. The trail of data you leave whenever you use the internet, knowingly or not. Like a tattoo it does not wash off: it is copied and kept on servers.
+1. Any two: the app's servers (its record of your searches and its log with the time and your IP address); its backups; the ISP's records of your connection.
 2. It identifies your connection to the internet (not you as a person). The ISP knows, from its records, which customer had the address at a given time.
 3. The destination IP (the server) and the source IP (your device); the source is needed so that the reply can come back to you.
 4. Active: the order you chose, the delivery address you typed, a rating you gave. Passive: your location read by the app, the time of the order, your phone model and IP address.
-5. A small file a website keeps in your browser to recognise it. Helps: keeping you signed in or your cart full. May not want: a third-party cookie that follows you for advertising.
+5. A cookie the store kept in your browser: the browser sent it back, so the store recognised you and found your cart. It was the store's own cookie, a first-party cookie.
 6. Any four: think before you post; set your privacy settings yourself; give apps only the permissions they need; sign out on shared computers; search your own name; share less in public.
 7. A user who behaves safely, ethically and legally online. Safely: never sharing an OTP. Ethically: not copying a classmate's work. Legally: not downloading a pirated film.
-8. Net: be ethical, be respectful, be responsible. Communication: be precise, be polite, be credible.
+8. (a) Be precise (the reader cannot tell what it is about); (b) be polite (capitals read as shouting); (c) be credible (say only what you can stand by).
 
 ## Sheet B
 

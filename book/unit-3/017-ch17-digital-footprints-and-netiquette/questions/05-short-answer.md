@@ -18,21 +18,21 @@
 
 **Answer.** The time, your IP address and what you asked. You typed only the request; the time and address were recorded without your typing them.
 
-**Q5.** Why does a digital footprint grow even when you only read and watch? [2] *(E · 17.1)*
+**Q5.** Your phone and your brother's laptop use the same home Wi-Fi. Why may a website's log show the same IP address for both? [2] *(M · 17.1)*
 
-**Answer.** Every page you open and video you watch is a request; the server records it with the time and your IP address, and sites note how long you stayed.
+**Answer.** The ISP gives the home connection one address on the internet, and every device on that Wi-Fi goes out with it. So the log identifies the connection, not the device or the person; only the ISP's records say which customer had the address.
 
 **Q6.** Give two places on your own phone where you can see part of your footprint. [1] *(E · 17.2)*
 
 **Answer.** Any two: the browser's history; the cookies list in the browser's settings; the location settings; app permissions; advertisement settings; a photo's details.
 
-**Q7.** What information do websites collect about you? (Based on NCERT's exercise, in our words.) [2] *(E · 17.2)*
+**Q7.** A quiz app asks for your name, school, birthday and location before it shows your result. Which of these does it need, and what do the others add? [2] *(M · 17.2)*
 
-**Answer.** What you give: searches, posts, forms, purchases, your email and address. What they record: the pages you open and the time on each, your IP address and rough location, your browser and device, the page you came from, and their cookies in your browser.
+**Answer.** At most a name (a nickname will do). The school, the birthday and the location are not needed: they only add to your active footprint, and together they can be used to guess passwords or to find you. Give only what is needed.
 
-**Q8.** How does a third-party cookie follow you from site to site? [2] *(M · 17.2)*
+**Q8.** Match each habit with its communication etiquette, (a) be precise, (b) be polite, (c) be credible: (i) write a subject that says what the email is about; (ii) say "thank you" even when you disagree; (iii) do not pass on a claim you cannot check; (iv) send a link instead of a very large file. [2] *(E · 17.6)*
 
-**Answer.** An advertiser's box is on many sites. Each time a page with the box opens, your browser sends the advertiser its own cookie with the same id, so the advertiser can join your visits into one list.
+**Answer.** (i) (a); (ii) (b); (iii) (c); (iv) (a). Precise is about the reader's time and data, polite about the words, credible about saying only what you can stand by.
 
 **Q9.** Give two differences between a first-party and a third-party cookie. [2] *(M · 17.2)*
 
@@ -70,9 +70,9 @@
 
 **Answer.** Synchronous: in real time (a video call). Asynchronous: the reply comes later (an email).
 
-**Q18.** What is spam? What should you do with it? [2] *(E · 17.6)*
+**Q18.** "Forward this to ten friends or bad luck will follow you." Why is such a chain message a kind of spam, and why is it a problem? [2] *(M · 17.6)*
 
-**Answer.** Unwanted messages sent in bulk, usually advertisements or frauds. Do not reply or open links or attachments; mark it as spam and delete it.
+**Answer.** It is an unwanted message sent in bulk: each reader is pushed to send it to many more. It wastes everyone's time and data, fills groups so that real messages are missed, and the same trick is used to spread fraud links. Do not forward it; delete it.
 
 **Q19.** Why should you not accept friend requests from strangers? [1] *(E · 17.7)*
 

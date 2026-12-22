@@ -3,6 +3,7 @@ Asynchronous communication,"communication in which the reply comes later, such a
 Client,the device or program that asks a server for something (17.1).
 Cookie,a small file that a website keeps in your browser so that it can recognise you the next time (17.2).
 Cyber bullying,"repeatedly targeting someone online to hurt, frighten or embarrass them (17.5)."
+Data privacy,"a person's right to decide who may collect, keep and use the data about them, and the duty of those who keep it to protect it (Questions, Q11)."
 Digital footprint,"the trail of data you leave whenever you use the internet, whether you know it or not (17.1)."
 Digital society,a society in which everyday tasks are done more and more through digital technology (17.4).
 Digital tattoo,"another name for a digital footprint, because it does not wash away (17.1)."
@@ -39,3 +40,14 @@ Before posting,is it true? is it kind? is it necessary?
 Private browsing hides,the session's history and cookies on your device only; sites and the ISP still see you
 Money lost to a cyber fraud,call 1930 at once; complain on cybercrime.gov.in
 """Digital arrest""",no such thing in Indian law: a fraud; hang up
+First-party or third-party cookie?,first-party: kept by the site you are using (your cart); third-party: kept by another company whose box is on many sites
+How a third-party cookie follows you,"the same cookie goes back to the advertiser from every site with its box, so it joins your visits (Figure 17.3)"
+Spam: what to do,"do not reply, open its links or attachments; mark it as spam and delete it"
+Exam Byte: digital footprint or digital tattoo?,"the same trail of data; in a written answer use ""digital footprint"", the syllabus's word"
+Exam Byte: where most marks come from,"definitions: learn the ten of ""Learn these by heart"""
+Exam Byte: the unique address of a computer on a network,the IP address; it identifies the connection and may change the next time you connect
+Exam Byte: source or destination?,in the request your IP is the source and the server's the destination; in the reply they swap
+Exam Byte: troll or bully?,"a troll provokes anyone, for attention; a bully targets one person again and again"
+Exam Byte: three questions before you post,is it true? is it kind? is it necessary?
+Exam Byte: where is a cookie kept?,"on your own computer or phone, in the browser, although the website sends it"
+Exam Byte: synchronous or asynchronous?,"must both be there at the same time? call, live chat, video meeting: yes; email, voice note, forum post: no"

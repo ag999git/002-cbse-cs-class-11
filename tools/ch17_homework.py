@@ -11,9 +11,10 @@ import ch17_typed_questions as T  # noqa: E402
 from ch17_common import D, checks, norm, not_printed, ok, page_check, printed_questions  # noqa: E402
 
 SHORT = [
-    ('What is a digital footprint? Why is it also called a digital tattoo?',
-     'The trail of data you leave whenever you use the internet, knowingly or not. Like a tattoo it does not wash off: '
-     'it is copied and kept on servers.', '17.1'),
+    ('You search for headphones on a shopping app one night. Name two places, other than your own phone, where a record '
+     'of that search may be kept.',
+     'Any two: the app\'s servers (its record of your searches and its log with the time and your IP address); its '
+     'backups; the ISP\'s records of your connection.', '17.1'),
     ('Your phone shows the IP address 198.51.100.77. What does this number identify, and who knows which customer had it?',
      'It identifies your connection to the internet (not you as a person). The ISP knows, from its records, which '
      'customer had the address at a given time.', '17.1'),
@@ -23,17 +24,20 @@ SHORT = [
     ('Give two examples each of active and passive footprints made while ordering a pizza on an app.',
      'Active: the order you chose, the delivery address you typed, a rating you gave. Passive: your location read by '
      'the app, the time of the order, your phone model and IP address.', '17.2'),
-    ('What is a cookie? Give one use that helps you and one that you may not want.',
-     'A small file a website keeps in your browser to recognise it. Helps: keeping you signed in or your cart full. '
-     'May not want: a third-party cookie that follows you for advertising.', '17.2'),
+    ('Your cart on a store\'s site is still full the next morning. What made this possible, and was it a first-party or a '
+     'third-party cookie?',
+     'A cookie the store kept in your browser: the browser sent it back, so the store recognised you and found your '
+     'cart. It was the store\'s own cookie, a first-party cookie.', '17.2'),
     ('Give four rules for managing your digital footprint.',
      'Any four: think before you post; set your privacy settings yourself; give apps only the permissions they need; '
      'sign out on shared computers; search your own name; share less in public.', '17.3'),
     ('Who is a good netizen? Give one example each of using the internet safely, ethically and legally.',
      'A user who behaves safely, ethically and legally online. Safely: never sharing an OTP. Ethically: not copying a '
      'classmate\'s work. Legally: not downloading a pirated film.', '17.4'),
-    ('Name the three parts each of net etiquettes and communication etiquettes.',
-     'Net: be ethical, be respectful, be responsible. Communication: be precise, be polite, be credible.', '17.5, 17.6'),
+    ('Which communication etiquette does each break: (a) an email whose subject is only "hi"; (b) a message written all '
+     'in capital letters; (c) a rumour passed on as a fact?',
+     '(a) Be precise (the reader cannot tell what it is about); (b) be polite (capitals read as shouting); (c) be '
+     'credible (say only what you can stand by).', '17.6'),
 ]
 SORTS = [
     ('You write a poem on a blog', 'Active'), ('The blog notes your city', 'Passive'),

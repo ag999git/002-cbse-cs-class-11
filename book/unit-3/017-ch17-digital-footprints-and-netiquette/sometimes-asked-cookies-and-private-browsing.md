@@ -4,6 +4,8 @@
 
 Questions on these points appear in some school papers (cookies in nine of the 93 papers searched; private browsing in four older ones). Learn the definitions and one example each.
 
+**In the book now.** The 4-mark question "how do websites track you, and what are cookies?" is answered in full in the book's Exam Corner, with first-party and third-party cookies and Figure 17.3. This page keeps what the book does not print: the four kinds of cookie in a table, super cookies, the referrer, the user agent, clearing your data and private browsing in full.
+
 ## What a cookie is, and what it is for
 
 A **cookie** is a small file that a website keeps in your browser. Each time your browser asks the same site for a page, it sends the site's cookie back with the request. So the site recognises your browser: you stay signed in, your cart keeps its items, your language choice is remembered. A cookie holds only what the site wrote into it, usually an identity number such as `id=7F3A`; the site keeps the rest on its own server, filed under that number.

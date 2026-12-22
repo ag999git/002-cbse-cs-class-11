@@ -34,9 +34,9 @@
 
 **Answer.** (d) ISP. *Why:* ISP: Internet Service Provider.
 
-**Q9.** A digital footprint is also called a digital (a) tattoo (b) shadow (c) diary (d) passport *(E · 17.1)*
+**Q9.** The number that identifies your phone's connection, so that a website's reply can come back to it, is its (a) IP address (b) domain name (c) cookie (d) log *(E · 17.1)*
 
-**Answer.** (a) tattoo. *Why:* Like a tattoo, it does not wash off easily.
+**Answer.** (a) IP address. *Why:* Every request carries it as the source IP; it belongs to the connection and may change next time.
 
 **Q10.** Where is most of your digital footprint kept? (a) only on your phone (b) only in your memory (c) on the servers of the sites and apps you use (d) on paper *(E · 17.1)*
 
@@ -54,9 +54,9 @@
 
 **Answer.** (b) did you mean to share it?. *Why:* Shared on purpose: active; recorded as you went: passive.
 
-**Q14.** A cookie is (a) a virus (b) a kind of password (c) a small file a website keeps in your browser (d) a part of the IP address *(E · 17.2)*
+**Q14.** Clearing your browser's cookies (a) deletes your posts from the sites (b) changes your IP address (c) signs you out of sites and empties their carts in that browser (d) deletes the sites' logs of your visits *(M · 17.2)*
 
-**Answer.** (c) a small file a website keeps in your browser. *Why:* It lets the site recognise your browser next time.
+**Answer.** (c) signs you out of sites and empties their carts in that browser. *Why:* Only the copies in your browser go; the sites keep their own records.
 
 **Q15.** A third-party cookie is kept by (a) the site you are using (b) another site whose box (often an advertisement) is on the page (c) your ISP (d) the DNS *(M · 17.2)*
 
@@ -82,17 +82,17 @@
 
 **Answer.** (b) the picture others form of you from what they find online. *Why:* It is built from your footprint.
 
-**Q21.** Private browsing (a) keeps no history or cookies of the session on your device (b) hides your visits from the websites (c) hides your IP address (d) makes you anonymous *(M · 17.3)*
+**Q21.** You close a private window after visiting a store's site. Which of these is still kept? (a) the store's log of your visit (b) the session's history on your device (c) the session's cookies on your device (d) what you typed into the store's forms, on your device *(M · 17.3)*
 
-**Answer.** (a) keeps no history or cookies of the session on your device. *Why:* Websites and the network still see your visits.
+**Answer.** (a) the store's log of your visit. *Why:* Private browsing deletes only your own device's copies; the site's server keeps its log.
 
 **Q22.** Which is the best way to manage your footprint? (a) set your privacy settings yourself (b) accept every friend request (c) post your birthday publicly (d) use one password everywhere *(E · 17.3)*
 
 **Answer.** (a) set your privacy settings yourself. *Why:* You decide who sees your posts.
 
-**Q23.** A fake profile is not truly anonymous because (a) every post still carries the IP address, device and time (b) fake names are not allowed (c) the photo gives it away (d) it has no friends *(M · 17.3)*
+**Q23.** A company reads a candidate's old public posts before an interview. This shows that a digital footprint is (a) judged by others (b) erased after one year (c) kept only on your own phone (d) seen only by your friends *(E · 17.3)*
 
-**Answer.** (a) every post still carries the IP address, device and time. *Why:* The passive footprint goes with every post.
+**Answer.** (a) judged by others. *Why:* Colleges and employers form a picture of you from what they find (your online reputation).
 
 **Q24.** Which detail is the riskiest to share in a public post? (a) a photo of your debit card (b) your favourite colour (c) a photo of a sunset (d) a book you liked *(E · 17.3)*
 
@@ -158,7 +158,7 @@
 
 **Answer.** (d) deciding whether to post something. *Why:* If any answer is no, do not post.
 
-**Q40.** Which is NOT cyber bullying? (a) a threatening message sent again and again (b) posting an embarrassing edited photo of someone (c) an email apologising for a mistake (d) spreading a rumour about a classmate in a group *(E · 17.5)*
+**Q40.** Under every post of a cricket page, one account writes rude remarks about whichever team is winning, only to start arguments. This account is (a) a cyber bully (b) a netizen keeping net etiquettes (c) a troll (d) a hacker *(M · 17.5)*
 
-**Answer.** (c) an email apologising for a mistake. *Why:* An apology hurts no one; the others target a person. (Based on NCERT's exercise, in our words.)
+**Answer.** (c) a troll. *Why:* It provokes anyone, for attention; a bully targets one person again and again.
 

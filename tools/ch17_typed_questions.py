@@ -59,8 +59,9 @@ MCQ = [
      'It is written for every request, whether you post or not.', 'E', '17.1'),
     ('The company that connects you to the internet is the', 'ISP', ['DNS', 'server', 'cookie'],
      'ISP: Internet Service Provider.', 'E', '17.1'),
-    ('A digital footprint is also called a digital', 'tattoo', ['shadow', 'diary', 'passport'],
-     'Like a tattoo, it does not wash off easily.', 'E', '17.1'),
+    ('The number that identifies your phone\'s connection, so that a website\'s reply can come back to it, is its',
+     'IP address', ['domain name', 'cookie', 'log'],
+     'Every request carries it as the source IP; it belongs to the connection and may change next time.', 'E', '17.1'),
     ('Where is most of your digital footprint kept?', 'on the servers of the sites and apps you use',
      ['only on your phone', 'only in your memory', 'on paper'],
      'You can clear your phone, not the companies\' servers.', 'E', '17.1'),
@@ -73,9 +74,9 @@ MCQ = [
     ('The test for active or passive is:', 'did you mean to share it?', ['was it long?', 'was it at night?',
                                                                          'was it on a phone?'],
      'Shared on purpose: active; recorded as you went: passive.', 'E', '17.2'),
-    ('A cookie is', 'a small file a website keeps in your browser', ['a virus', 'a kind of password',
-                                                                      'a part of the IP address'],
-     'It lets the site recognise your browser next time.', 'E', '17.2'),
+    ('Clearing your browser\'s cookies', 'signs you out of sites and empties their carts in that browser',
+     ['deletes your posts from the sites', 'changes your IP address', 'deletes the sites\' logs of your visits'],
+     'Only the copies in your browser go; the sites keep their own records.', 'M', '17.2'),
     ('A third-party cookie is kept by', 'another site whose box (often an advertisement) is on the page',
      ['the site you are using', 'your ISP', 'the DNS'],
      'It can follow you from site to site.', 'M', '17.2'),
@@ -91,15 +92,16 @@ MCQ = [
     ('Your online reputation is', 'the picture others form of you from what they find online',
      ['the number of your followers', 'your internet speed', 'your password strength'],
      'It is built from your footprint.', 'E', '17.3'),
-    ('Private browsing', 'keeps no history or cookies of the session on your device',
-     ['hides your visits from the websites', 'hides your IP address', 'makes you anonymous'],
-     'Websites and the network still see your visits.', 'M', '17.3'),
+    ('You close a private window after visiting a store\'s site. Which of these is still kept?',
+     'the store\'s log of your visit', ['the session\'s history on your device', 'the session\'s cookies on your device',
+                                        'what you typed into the store\'s forms, on your device'],
+     'Private browsing deletes only your own device\'s copies; the site\'s server keeps its log.', 'M', '17.3'),
     ('Which is the best way to manage your footprint?', 'set your privacy settings yourself',
      ['accept every friend request', 'post your birthday publicly', 'use one password everywhere'],
      'You decide who sees your posts.', 'E', '17.3'),
-    ('A fake profile is not truly anonymous because', 'every post still carries the IP address, device and time',
-     ['fake names are not allowed', 'the photo gives it away', 'it has no friends'],
-     'The passive footprint goes with every post.', 'M', '17.3'),
+    ('A company reads a candidate\'s old public posts before an interview. This shows that a digital footprint is',
+     'judged by others', ['erased after one year', 'kept only on your own phone', 'seen only by your friends'],
+     'Colleges and employers form a picture of you from what they find (your online reputation).', 'E', '17.3'),
     ('Which detail is the riskiest to share in a public post?', 'a photo of your debit card',
      ['your favourite colour', 'a photo of a sunset', 'a book you liked'],
      'It gives criminals the card number.', 'E', '17.3'),
@@ -145,10 +147,10 @@ MCQ = [
     ('"Is it true? Is it kind? Is it necessary?" is a test for', 'deciding whether to post something',
      ['choosing a password', 'finding an IP address', 'clearing cookies'],
      'If any answer is no, do not post.', 'E', '17.7'),
-    ('Which is NOT cyber bullying?', 'an email apologising for a mistake',
-     ['a threatening message sent again and again', 'posting an embarrassing edited photo of someone',
-      'spreading a rumour about a classmate in a group'],
-     'An apology hurts no one; the others target a person. (Based on NCERT\'s exercise, in our words.)', 'E', '17.5'),
+    ('Under every post of a cricket page, one account writes rude remarks about whichever team is winning, only to start '
+     'arguments. This account is',
+     'a troll', ['a cyber bully', 'a netizen keeping net etiquettes', 'a hacker'],
+     'It provokes anyone, for attention; a bully targets one person again and again.', 'M', '17.5'),
 ]
 
 
@@ -211,10 +213,10 @@ FILL = [
      'E', '17.5'),
     ('A live chat is ______ communication.', 'synchronous', 'Real time.', 'E', '17.6'),
     ('Online, a message in ALL CAPS reads as ______.', 'shouting', 'Be polite.', 'E', '17.6'),
-    ('"Choose your password wisely" and "know who you befriend" are parts of being ______ on social media.', 'secure',
-     'Social media etiquettes.', 'M', '17.7'),
-    ('"Think before you upload" is part of being ______ on social media.', 'reliable', 'Social media etiquettes.', 'M',
-     '17.7'),
+    ('A profile with a new photo, no old posts and many friend requests to strangers is likely a ______ profile.', 'fake',
+     'Accept requests only from people you know (be secure).', 'E', '17.7'),
+    ('Before forwarding a message, ask who wrote it, when, and whether a ______ source reports it.', 'reliable',
+     'The three checks before forwarding.', 'E', '17.7'),
 ]
 
 
@@ -345,19 +347,24 @@ SHORT = [
     ('What does a server write in its log? Why is that part of your passive footprint?',
      'The time, your IP address and what you asked. You typed only the request; the time and address were recorded '
      'without your typing them.', 'M', '17.1', 2),
-    ('Why does a digital footprint grow even when you only read and watch?',
-     'Every page you open and video you watch is a request; the server records it with the time and your IP address, '
-     'and sites note how long you stayed.', 'E', '17.1', 2),
+    ('Your phone and your brother\'s laptop use the same home Wi-Fi. Why may a website\'s log show the same IP address '
+     'for both?',
+     'The ISP gives the home connection one address on the internet, and every device on that Wi-Fi goes out with it. '
+     'So the log identifies the connection, not the device or the person; only the ISP\'s records say which customer '
+     'had the address.', 'M', '17.1', 2),
     ('Give two places on your own phone where you can see part of your footprint.',
      'Any two: the browser\'s history; the cookies list in the browser\'s settings; the location settings; app '
      'permissions; advertisement settings; a photo\'s details.', 'E', '17.2', 1),
-    ('What information do websites collect about you? (Based on NCERT\'s exercise, in our words.)',
-     'What you give: searches, posts, forms, purchases, your email and address. What they record: the pages you open '
-     'and the time on each, your IP address and rough location, your browser and device, the page you came from, and '
-     'their cookies in your browser.', 'E', '17.2', 2),
-    ('How does a third-party cookie follow you from site to site?',
-     'An advertiser\'s box is on many sites. Each time a page with the box opens, your browser sends the advertiser '
-     'its own cookie with the same id, so the advertiser can join your visits into one list.', 'M', '17.2', 2),
+    ('A quiz app asks for your name, school, birthday and location before it shows your result. Which of these does it '
+     'need, and what do the others add?',
+     'At most a name (a nickname will do). The school, the birthday and the location are not needed: they only add to '
+     'your active footprint, and together they can be used to guess passwords or to find you. Give only what is '
+     'needed.', 'M', '17.2', 2),
+    ('Match each habit with its communication etiquette, (a) be precise, (b) be polite, (c) be credible: (i) write a '
+     'subject that says what the email is about; (ii) say "thank you" even when you disagree; (iii) do not pass on a '
+     'claim you cannot check; (iv) send a link instead of a very large file.',
+     '(i) (a); (ii) (b); (iii) (c); (iv) (a). Precise is about the reader\'s time and data, polite about the words, '
+     'credible about saying only what you can stand by.', 'E', '17.6', 2),
     ('Give two differences between a first-party and a third-party cookie.',
      'A first-party cookie is kept by the site you are using; a third-party cookie by another site whose box is on the '
      'page. A first-party cookie keeps your login or cart; a third-party cookie is mostly used to follow you for '
@@ -385,9 +392,11 @@ SHORT = [
      'one person again and again to hurt, frighten or embarrass them.', 'M', '17.5', 2),
     ('Differentiate between synchronous and asynchronous communication with one example each.',
      'Synchronous: in real time (a video call). Asynchronous: the reply comes later (an email).', 'E', '17.6', 2),
-    ('What is spam? What should you do with it?',
-     'Unwanted messages sent in bulk, usually advertisements or frauds. Do not reply or open links or attachments; '
-     'mark it as spam and delete it.', 'E', '17.6', 2),
+    ('"Forward this to ten friends or bad luck will follow you." Why is such a chain message a kind of spam, and why is '
+     'it a problem?',
+     'It is an unwanted message sent in bulk: each reader is pushed to send it to many more. It wastes everyone\'s '
+     'time and data, fills groups so that real messages are missed, and the same trick is used to spread fraud links. '
+     'Do not forward it; delete it.', 'M', '17.6', 2),
     ('Why should you not accept friend requests from strangers?',
      'The person may not be who the profile says; a fake profile may be used to cheat, bully or collect your '
      'details.', 'E', '17.7', 1),
@@ -419,15 +428,17 @@ LONG = [
      'Active: data shared on purpose, such as a post, a review, a sign-up form. Passive: data recorded about you as you '
      'go, such as the pages you open, your location, your IP address. Every active action also makes passive data, and '
      'passive data is made even when you only read or watch, so it grows faster.', 'E', '17.2', 3),
-    ('What are cookies? Explain first-party, third-party, session and persistent cookies.',
+    ('Explain session and persistent cookies with an example each, and say how they differ from the first-party and '
+     'third-party kinds.',
      'A cookie is a small file a website keeps in your browser to recognise it next time. First-party: kept by the '
      'site you use (your cart). Third-party: kept by another site whose box is on the page (an advertiser following '
      'you). Session: deleted when the browser closes. Persistent: kept until a set date ("remember me").', 'M', '17.2',
      4),
-    ('"Your digital footprint cannot be fully erased." Explain with reasons, and give two habits that follow from it.',
-     'Deleting removes only the copies you can reach. Copies may remain on company servers and backups, in screenshots, '
-     'in the phones of people who received it, and in search results. Habits: think before posting; set privacy '
-     'yourself; share less in public.', 'E', '17.3', 3),
+    ('A college looks up the students who apply to it. Give two ways in which a student\'s footprint can help, two ways '
+     'in which it can harm, and one habit that keeps the helpful kind growing.',
+     'Help: a science project or a well-made video the student shared; helpful answers in a study forum. Harm: rude or '
+     'mocking comments from years ago; photos or posts that show careless behaviour. Habit: before posting, ask '
+     '"would I be happy for a college to see this?", and share good work publicly.', 'M', '17.3', 3),
     ('How do investigators follow the footprints of an online fraud back to the people? Give the records used at each '
      'step.',
      'The complaint (1930, cybercrime.gov.in); the money trail through the banks\' records of every transfer and the '
@@ -463,11 +474,11 @@ CASES = [
      'number. (i) What risk does this create? (ii) What should she have done?',
      '(i) Anyone who sees it has her name, address and the serial number: material for fraud or for pretending to be '
      'her. (ii) Cover or crop the bill, post only the phone, and post to friends only.', 'E', '17.3'),
-    ('Arjun deleted an embarrassing photo he had posted. A week later it appeared in another group. (i) How could this '
-     'happen? (ii) What should Arjun do now? (Based on NCERT\'s exercise, in our words.)',
-     '(i) Someone saved, screenshotted or forwarded it before he deleted it. (ii) Ask the people who have it to delete '
-     'it, report the copies to the platform, and tell a parent or teacher; next time, think before posting.', 'E',
-     '17.3'),
+    ('Meher shares her live location in a public story every evening on her way to coaching. (i) What risk does this '
+     'create? (ii) Which reason why a footprint matters does it show? (iii) Which settings should she change?',
+     '(i) Anyone can learn where she will be, at what time, every day. (ii) A footprint can be misused (and it can '
+     'trace a person). (iii) Turn location off in posts, share stories with close friends only, and give the app '
+     'location only while using it, if at all.', 'M', '17.3'),
     ('After looking at running shoes on a store\'s site, Dev sees running-shoe advertisements on a news site and in a '
      'game. (i) What made this possible? (ii) Name the kind of advertising. (iii) How can he reduce it?',
      '(i) A third-party cookie (and his footprint on the store\'s site). (ii) Targeted advertising. (iii) Block '

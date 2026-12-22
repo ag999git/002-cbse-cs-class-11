@@ -7,6 +7,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **Client**: the device or program that asks a server for something (17.1).
 - **Cookie**: a small file that a website keeps in your browser so that it can recognise you the next time (17.2).
 - **Cyber bullying**: repeatedly targeting someone online to hurt, frighten or embarrass them (17.5).
+- **Data privacy**: a person's right to decide who may collect, keep and use the data about them, and the duty of those who keep it to protect it (Questions, Q11).
 - **Digital footprint**: the trail of data you leave whenever you use the internet, whether you know it or not (17.1).
 - **Digital society**: a society in which everyday tasks are done more and more through digital technology (17.4).
 - **Digital tattoo**: another name for a digital footprint, because it does not wash away (17.1).

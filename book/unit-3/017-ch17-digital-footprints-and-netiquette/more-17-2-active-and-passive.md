@@ -1,6 +1,6 @@
 # Online for 17.2: active and passive footprints
 
-*Chapter 17 · section 17.2. The book gives twelve examples and one test. This page gives eight more, a note on how other books sort a search, and the interactive pages for this section*
+*Chapter 17 · section 17.2. The book gives twelve examples and one test, Figure 17.3 (how a third-party cookie follows you) and, in the Exam Corner, the 4-mark answer on how websites track you. This page gives eight more examples, a note on how other books sort a search, Figure 17.3 again with a link to it in colour, and the interactive pages for this section*
 
 | Online page | What you will find |
 |---|---|
@@ -35,6 +35,14 @@ The book's table gives six. Two more, on most phones:
 
 - **Your account's activity page** (in the account settings of a search engine or a shopping site): the searches, the views and the orders it has kept, often with the date and the device.
 - **Download your data**: many large sites let you download a copy of everything they keep about you. People are often surprised by its size.
+
+## How a third-party cookie follows you
+
+The book's Figure 17.3, larger. The same story is drawn in colour, with a third site, on [Cookies and private browsing](sometimes-asked-cookies-and-private-browsing.md).
+
+![How a third-party cookie follows you: the advertiser's box on the store's page leaves cookie no. 4417 at 8 pm; the next morning a news site shows a box from the same company, the cookie goes back, and the company shows black jeans](../../assets/images/ch17/c17-third-party-line.png){ width="760" }
+
+**Reading the figure.** Follow cookie no. 4417. (1) At 8 pm the store's page shows a box of advertisements that comes from another company, ads.example; that box, not the store, leaves the cookie in your browser. (2) The next morning a news site shows a box from the same company, and your browser sends the same cookie back to it. (3) The company now has one cookie with two visits, so it shows you black jeans on the news site. The store's own cookie, the one that keeps your cart, is a **first-party** cookie: only the store reads it. Clearing your cookies breaks the chain, and the next visit gets a new number.
 
 ## Check yourself
 

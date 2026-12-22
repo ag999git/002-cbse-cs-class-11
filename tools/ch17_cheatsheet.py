@@ -35,6 +35,9 @@ BOXES = [
                   'cookies, a photo\'s place')]),
         ('t', '<b>Cookie</b> = a small file a website keeps in your browser to recognise you. <b>First-party</b>: the '
               'site you use. <b>Third-party</b>: an advertiser on many sites, to follow you.'),
+        ('t', '<b>How websites track you:</b> the IP address in every log line; cookies; the pages, searches and time '
+              'spent; the location, device and browser. The same third-party cookie comes back from every site with the '
+              'advertiser\'s box, so your visits are joined (Figure 17.3).'),
     ]),
     ('Why it matters (17.3)', [
         ('t', 'It <b>cannot be fully erased</b> (servers, backups, screenshots, others\' phones); it is <b>used</b> '
@@ -64,7 +67,8 @@ BOXES = [
     ]),
     ('Words to know', [
         ('tab', [('Synchronous', 'real time: a call, a live chat'), ('Asynchronous', 'reply later: an email, a comment'),
-                 ('Spam', 'unwanted bulk messages: do not reply or click'),
+                 ('Spam', 'unwanted bulk messages: wastes time and data, often a fraud; do not reply or click, mark '
+                  'as spam'),
                  ('Troll', 'posts to provoke, for fun: ignore, report, block'),
                  ('Cyber bullying', 'repeatedly targeting one person online')]),
         ('t', '<b>Before forwarding:</b> who wrote it? when? does anyone reliable report it? <b>Before posting:</b> is '
@@ -115,7 +119,7 @@ def build_page():
 
 # the sheet's key words must be the printed chapter's
 CH = chapter_md()
-for w in ['digital tattoo', 'third-party cookies', 'first-party cookies', 'Be ethical', 'Be credible', 'Be reliable',
+for w in ['digital tattoo', 'third-party cookies', 'first-party cookies', 'How websites track you', 'Spam', 'Be ethical', 'Be credible', 'Be reliable',
           'Chakshu', '1930', 'cybercrime.gov.in', 'Is it true? Is it kind? Is it necessary?']:
     ok(w in CH, f'not in the printed chapter: {w}')
 

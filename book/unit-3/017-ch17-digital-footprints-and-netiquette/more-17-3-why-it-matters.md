@@ -1,6 +1,6 @@
 # Online for 17.3: why your footprint matters
 
-*Chapter 17 · section 17.3. The book gives five reasons (it cannot be erased, it is used, judged, misused, and it traces a person) and six rules for managing it. This page takes each reason through one more case, gives privacy settings step by step, and works through a case from NCERT's exercises in our own words*
+*Chapter 17 · section 17.3. The book gives five reasons (it cannot be erased, it is used, judged, misused, and it traces a person) and six rules for managing it, Figure 17.4 (where a deleted photo may remain) and NCERT's case of a deleted photo as Q12. This page shows Figure 17.4 in colour, takes each reason through one more case, gives privacy settings step by step, and works through one more case of a deleted post*
 
 | Online page | What you will find |
 |---|---|
@@ -10,7 +10,7 @@
 
 ![Your review photo after you delete your post: the copy on the store's page is gone; the store's backup, a screenshot on a shopper's phone and a copy in a search engine may remain](../../assets/images/ch17/c17-col-deleted.png){ width="760" }
 
-*The book's Figure 17.3. Deleting your post removes the one copy that is yours (orange). The other three belong to other people: you cannot reach them, so they may remain. The first case below is the same idea in a class group.*
+*The book's Figure 17.4. Deleting your post removes the one copy that is yours (orange). The other three belong to other people: you cannot reach them, so they may remain. The first case below is the same idea in a class group.*
 
 ## The five reasons, one case each
 
@@ -36,13 +36,13 @@ The words differ from app to app, but the places are nearly always the same: you
 
 Do this once on every account, and again after a big app update: an update can bring new settings with open defaults.
 
-## A case from NCERT's exercises, in our words
+## One more case: a deleted review
 
-*Priya posted a photo of herself at a party on a social site. An hour later she felt it was not right and deleted it. A week later a classmate showed her the same photo on his phone; he had received it from a friend.* (i) How did the photo survive? (ii) What part of Priya's footprint was it? (iii) What should she have done?
+*Ishaan was angry about a late delivery and wrote a rude review on the store's page, with a photo of the delivery slip showing the delivery person's name and phone number. The next morning he felt sorry and deleted the review. A month later he found the same review, photo and all, as a screenshot on another shop's page about "customers who shout".* (i) Where did the copy come from? (ii) Which parts of the slip should never have been in the photo, and why? (iii) What can Ishaan do now?
 
 ??? success "The answer (try first)"
 
-    (i) In the hour it was online, someone saved or screenshotted it and forwarded it; deleting removed only Priya's copy, not the copies on other phones or on the site's servers. (ii) It was her **active** footprint (she posted it on purpose); the details recorded with it, the time, the place and her account, were passive. (iii) Think before posting (is it true, kind, necessary, and would she be happy for anyone to see it?); post to close friends only; and now, ask the classmate and the friend to delete it and report the copy to the site.
+    (i) While the review was up, another shopper (or the other shop) took a screenshot of it; deleting the review removed only Ishaan's copy on the store's page (the orange copy in Figure 17.4), not the screenshot. (ii) The delivery person's name and phone number: they are someone else's personal data, and posting them breaks that person's privacy (be respectful, 17.5). (iii) Ask the other shop to remove the screenshot, report it to the site if it does not, and write a short, polite review about the late delivery instead: precise, polite and credible (17.6).
 
 ## Check yourself
 

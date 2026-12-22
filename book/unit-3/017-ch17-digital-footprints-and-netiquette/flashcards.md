@@ -10,6 +10,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Client</div><div class="b">the device or program that asks a server for something (17.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cookie</div><div class="b">a small file that a website keeps in your browser so that it can recognise you the next time (17.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Cyber bullying</div><div class="b">repeatedly targeting someone online to hurt, frighten or embarrass them (17.5).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Data privacy</div><div class="b">a person&#x27;s right to decide who may collect, keep and use the data about them, and the duty of those who keep it to protect it (Questions, Q11).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Digital footprint</div><div class="b">the trail of data you leave whenever you use the internet, whether you know it or not (17.1).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Digital society</div><div class="b">a society in which everyday tasks are done more and more through digital technology (17.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Digital tattoo</div><div class="b">another name for a digital footprint, because it does not wash away (17.1).</div></div>
@@ -46,4 +47,15 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Private browsing hides</div><div class="b">the session&#x27;s history and cookies on your device only; sites and the ISP still see you</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Money lost to a cyber fraud</div><div class="b">call 1930 at once; complain on cybercrime.gov.in</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">&quot;Digital arrest&quot;</div><div class="b">no such thing in Indian law: a fraud; hang up</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">First-party or third-party cookie?</div><div class="b">first-party: kept by the site you are using (your cart); third-party: kept by another company whose box is on many sites</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">How a third-party cookie follows you</div><div class="b">the same cookie goes back to the advertiser from every site with its box, so it joins your visits (Figure 17.3)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Spam: what to do</div><div class="b">do not reply, open its links or attachments; mark it as spam and delete it</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: digital footprint or digital tattoo?</div><div class="b">the same trail of data; in a written answer use &quot;digital footprint&quot;, the syllabus&#x27;s word</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: where most marks come from</div><div class="b">definitions: learn the ten of &quot;Learn these by heart&quot;</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the unique address of a computer on a network</div><div class="b">the IP address; it identifies the connection and may change the next time you connect</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: source or destination?</div><div class="b">in the request your IP is the source and the server&#x27;s the destination; in the reply they swap</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: troll or bully?</div><div class="b">a troll provokes anyone, for attention; a bully targets one person again and again</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: three questions before you post</div><div class="b">is it true? is it kind? is it necessary?</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: where is a cookie kept?</div><div class="b">on your own computer or phone, in the browser, although the website sends it</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: synchronous or asynchronous?</div><div class="b">must both be there at the same time? call, live chat, video meeting: yes; email, voice note, forum post: no</div></div>
 </div>

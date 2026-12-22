@@ -1,6 +1,6 @@
 # Online for 17.6: communication etiquettes
 
-*Chapter 17 · section 17.6. The book gives the three parts (be precise, polite, credible), a good email and two replies to a review. This page gives emails and messages to correct, more examples of synchronous and asynchronous communication, spam, and three more reviews to answer*
+*Chapter 17 · section 17.6. The book gives the three parts (be precise, polite, credible), a good email, two replies to a review and, as Q10, what spam is and why it is a problem. This page gives emails and messages to correct, more examples of synchronous and asynchronous communication, spam, and three more reviews to answer*
 
 ## Correct these
 

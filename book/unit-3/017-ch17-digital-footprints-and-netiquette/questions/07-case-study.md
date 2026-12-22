@@ -6,9 +6,9 @@
 
 **Answer.** (i) Anyone who sees it has her name, address and the serial number: material for fraud or for pretending to be her. (ii) Cover or crop the bill, post only the phone, and post to friends only.
 
-**Q2.** Arjun deleted an embarrassing photo he had posted. A week later it appeared in another group. (i) How could this happen? (ii) What should Arjun do now? (Based on NCERT's exercise, in our words.) [3] *(E · 17.3)*
+**Q2.** Meher shares her live location in a public story every evening on her way to coaching. (i) What risk does this create? (ii) Which reason why a footprint matters does it show? (iii) Which settings should she change? [3] *(M · 17.3)*
 
-**Answer.** (i) Someone saved, screenshotted or forwarded it before he deleted it. (ii) Ask the people who have it to delete it, report the copies to the platform, and tell a parent or teacher; next time, think before posting.
+**Answer.** (i) Anyone can learn where she will be, at what time, every day. (ii) A footprint can be misused (and it can trace a person). (iii) Turn location off in posts, share stories with close friends only, and give the app location only while using it, if at all.
 
 **Q3.** After looking at running shoes on a store's site, Dev sees running-shoe advertisements on a news site and in a game. (i) What made this possible? (ii) Name the kind of advertising. (iii) How can he reduce it? [3] *(M · 17.2)*
 

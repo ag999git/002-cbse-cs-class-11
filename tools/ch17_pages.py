@@ -22,6 +22,7 @@ online pages").
 The Data Protection Act page (O17), beyond-data-protection-law.md, is written by tools/ch17_law.py from the Act's
 official text (saved by Anurag on 6 Dec 2026); run it first, as this script's index links it.
 Run from the repository root (after ch17_pictures.py and ch17_law.py):  python tools/ch17_pages.py"""
+import re
 import subprocess
 import sys
 import tempfile
@@ -138,8 +139,10 @@ ACTIONS_MORE = [
 
 def p_17_2():
     md = head('Online for 17.2: active and passive footprints', 'section 17.2',
-              'The book gives twelve examples and one test. This page gives eight more, a note on how other books sort a '
-              'search, and the interactive pages for this section')
+              'The book gives twelve examples and one test, Figure 17.3 (how a third-party cookie follows you) and, in '
+              'the Exam Corner, the 4-mark answer on how websites track you. This page gives eight more examples, a note '
+              'on how other books sort a search, Figure 17.3 again with a link to it in colour, and the interactive pages '
+              'for this section')
     md += links([('see-it-active-or-passive.md', 'Active or passive?', 'Forty everyday actions to sort, each answer with its reason'),
                  ('see-it-what-a-website-can-see.md', 'What a website can see about you',
                   'What your own browser tells every site you open, read in your own browser'),
@@ -155,6 +158,7 @@ def p_17_2():
     for a, k, w in ACTIONS_MORE:
         md += f'| {a} | {k} | {w[0].upper() + w[1:]} |\n'
     ok(sum(1 for _, k, _ in ACTIONS_MORE if k == 'Active') == 4)
+    ok(len(ACTIONS_MORE) == 8, 'the book promises eight more actions')
     md += '\n'
     md += ('## A note: some books sort a search differently\n\nThe book (17.2, Check yourself) says a search you type is '
            '**active**: you typed it on purpose. One well-known book lists "your searches" among **passive** footprints, '
@@ -167,6 +171,17 @@ def p_17_2():
            'searches, the views and the orders it has kept, often with the date and the device.\n'
            '- **Download your data**: many large sites let you download a copy of everything they keep about you. '
            'People are often surprised by its size.\n\n')
+    md += ('## How a third-party cookie follows you\n\nThe book\'s Figure 17.3, larger. The same story is drawn in colour, '
+           'with a third site, on [Cookies and private browsing](sometimes-asked-cookies-and-private-browsing.md).\n\n')
+    md += pic('c17-third-party-line.png', 'How a third-party cookie follows you: the advertiser\'s box on the store\'s '
+              'page leaves cookie no. 4417 at 8 pm; the next morning a news site shows a box from the same company, the '
+              'cookie goes back, and the company shows black jeans', 760)
+    md += ('**Reading the figure.** Follow cookie no. 4417. (1) At 8 pm the store\'s page shows a box of advertisements '
+           'that comes from another company, ads.example; that box, not the store, leaves the cookie in your browser. '
+           '(2) The next morning a news site shows a box from the same company, and your browser sends the same cookie '
+           'back to it. (3) The company now has one cookie with two visits, so it shows you black jeans on the news '
+           'site. The store\'s own cookie, the one that keeps your cart, is a **first-party** cookie: only the store '
+           'reads it. Clearing your cookies breaks the chain, and the next visit gets a new number.\n\n')
     md += ('## Check yourself\n\n**(1)** Sort these: (a) you like a photo; (b) the app records that you liked it at 10:42 '
            'pm from your phone; (c) you fill in a quiz form; (d) the quiz site notes your IP address.\n\n')
     md += answer_box('(a) active (you pressed like); (b) passive (the time and the device were recorded); (c) active '
@@ -182,6 +197,10 @@ def p_cookies():
               'from, and "why is private browsing a better way?"')
     md += page_note('Questions on these points appear in some school papers (cookies in nine of the 93 papers '
                         'searched; private browsing in four older ones). Learn the definitions and one example each.')
+    md += ('**In the book now.** The 4-mark question "how do websites track you, and what are cookies?" is answered in '
+           'full in the book\'s Exam Corner, with first-party and third-party cookies and Figure 17.3. This page keeps '
+           'what the book does not print: the four kinds of cookie in a table, super cookies, the referrer, the user '
+           'agent, clearing your data and private browsing in full.\n\n')
     md += ('## What a cookie is, and what it is for\n\nA **cookie** is a small file that a website keeps in your browser. '
            'Each time your browser asks the same site for a page, it sends the site\'s cookie back with the request. '
            'So the site recognises your browser: you stay signed in, your cart keeps its items, your language choice is '
@@ -240,8 +259,9 @@ def p_cookies():
 def p_17_3():
     md = head('Online for 17.3: why your footprint matters', 'section 17.3',
               'The book gives five reasons (it cannot be erased, it is used, judged, misused, and it traces a person) and '
-              'six rules for managing it. This page takes each reason through one more case, gives privacy settings step '
-              'by step, and works through a case from NCERT\'s exercises in our own words')
+              'six rules for managing it, Figure 17.4 (where a deleted photo may remain) and NCERT\'s case of a deleted '
+              'photo as Q12. This page shows Figure 17.4 in colour, takes each reason through one more case, gives '
+              'privacy settings step by step, and works through one more case of a deleted post')
     md += links([('practice-police-files-in-full.md', 'From the Police Files, in full',
                   'How investigators follow the footprints back, step by step, and where to report')])
     cases = [
@@ -261,7 +281,7 @@ def p_17_3():
     md += ('## Why deleting is not enough\n\n')
     md += pic('c17-col-deleted.png', 'Your review photo after you delete your post: the copy on the store\'s page is '
               'gone; the store\'s backup, a screenshot on a shopper\'s phone and a copy in a search engine may remain', 760)
-    md += ('*The book\'s Figure 17.3. Deleting your post removes the one copy that is yours (orange). The other three '
+    md += ('*The book\'s Figure 17.4. Deleting your post removes the one copy that is yours (orange). The other three '
            'belong to other people: you cannot reach them, so they may remain. The first case below is the same idea in a '
            'class group.*\n\n')
     md += '## The five reasons, one case each\n\n| Reason | The case | What happened |\n|---|---|---|\n'
@@ -280,16 +300,18 @@ def p_17_3():
            '7. **Apps and sites connected to the account:** remove the ones you do not use.\n\n'
            'Do this once on every account, and again after a big app update: an update can bring new settings with '
            'open defaults.\n\n')
-    md += ('## A case from NCERT\'s exercises, in our words\n\n*Priya posted a photo of herself at a party on a social '
-           'site. An hour later she felt it was not right and deleted it. A week later a classmate showed her the same '
-           'photo on his phone; he had received it from a friend.* (i) How did the photo survive? (ii) What part of '
-           'Priya\'s footprint was it? (iii) What should she have done?\n\n')
-    md += answer_box('(i) In the hour it was online, someone saved or screenshotted it and forwarded it; deleting removed '
-                     'only Priya\'s copy, not the copies on other phones or on the site\'s servers. (ii) It was her '
-                     '**active** footprint (she posted it on purpose); the details recorded with it, the time, the place '
-                     'and her account, were passive. (iii) Think before posting (is it true, kind, necessary, and would '
-                     'she be happy for anyone to see it?); post to close friends only; and now, ask the classmate and the '
-                     'friend to delete it and report the copy to the site.')
+    ok(len(re.findall(r'^\d\. \*\*', md, re.M)) == 7, 'the book promises seven settings')
+    md += ('## One more case: a deleted review\n\n*Ishaan was angry about a late delivery and wrote a rude review on the '
+           'store\'s page, with a photo of the delivery slip showing the delivery person\'s name and phone number. The '
+           'next morning he felt sorry and deleted the review. A month later he found the same review, photo and all, '
+           'as a screenshot on another shop\'s page about "customers who shout".* (i) Where did the copy come from? '
+           '(ii) Which parts of the slip should never have been in the photo, and why? (iii) What can Ishaan do now?\n\n')
+    md += answer_box('(i) While the review was up, another shopper (or the other shop) took a screenshot of it; deleting '
+                     'the review removed only Ishaan\'s copy on the store\'s page (the orange copy in Figure 17.4), not the '
+                     'screenshot. (ii) The delivery person\'s name and phone number: they are someone else\'s personal '
+                     'data, and posting them breaks that person\'s privacy (be respectful, 17.5). (iii) Ask the other shop '
+                     'to remove the screenshot, report it to the site if it does not, and write a short, polite review '
+                     'about the late delivery instead: precise, polite and credible (17.6).')
     md += ('## Check yourself\n\n**(1)** Give one way in which a digital footprint can help you, not harm you.\n\n')
     md += answer_box('A good footprint speaks for you: a project you shared, a helpful answer in a forum, or a well-made '
                      'video can be found by a college or an employer.')
@@ -430,8 +452,8 @@ def p_17_5():
 # ============================================================== O14 17.6
 def p_17_6():
     md = head('Online for 17.6: communication etiquettes', 'section 17.6',
-              'The book gives the three parts (be precise, polite, credible), a good email and two replies to a review. '
-              'This page gives emails and messages to correct, more examples of synchronous and asynchronous '
+              'The book gives the three parts (be precise, polite, credible), a good email, two replies to a review and, '
+              'as Q10, what spam is and why it is a problem. This page gives emails and messages to correct, more examples of synchronous and asynchronous '
               'communication, spam, and three more reviews to answer')
     md += '## Correct these\n\n'
     items = [
@@ -449,6 +471,7 @@ def p_17_6():
          'Not credible: say only what you can stand by. "I heard the test may be postponed; let us wait for the '
          'teacher\'s notice."'),
     ]
+    ok(len(items) == 5, 'the book promises five emails and messages')
     for k, (a, b) in enumerate(items, 1):
         md += f'**({k})** {a}\n\n' + answer_box(b, 'What is wrong, and a better version')
     md += ('## Synchronous or asynchronous?\n\n| Communication | Kind | Why |\n|---|---|---|\n'
@@ -478,6 +501,9 @@ def p_17_6():
          '"Thank you for the kind words and the suggestion! We are adding measurements in centimetres to the size chart '
          'this week."'),
     ]
+    ok(len(reviews) == 3, 'the book promises three reviews')
+    ok(md.split('## Synchronous or asynchronous?')[1].split('**Why the difference')[0].count('\n|') - 2 == 7,
+       'the book promises seven kinds of communication')
     for r, a in reviews:
         md += f'**Review:** {r}\n\n' + answer_box(a + ' *Polite, precise (what will be done) and credible (only what the '
                                                  'store can do).*', 'A good reply')
@@ -518,6 +544,7 @@ def p_17_7():
         ('The board\'s date sheet as a PDF, with the board\'s official address in the message',
          'A named, reliable source with a date: still, open the board\'s own website to confirm before sharing.'),
     ]
+    ok(len(fw) == 5, 'the book promises five forwards')
     for k, (a, b) in enumerate(fw, 1):
         md += f'**({k})** {a}\n\n' + answer_box(b, 'The checks')
     md += ('## Be secure and be reliable: more cases\n\n| What happened | The etiquette | What to do |\n|---|---|---|\n'
@@ -700,6 +727,7 @@ EXAM = [
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 17 cheat sheet (printable A4)', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 8 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'end of the chapter'),
@@ -740,7 +768,8 @@ def p_index():
            + table(FURTHER, 'further', 'Not in syllabus'))
     md += ('## For teachers: this chapter in NCERT\'s order\n\nNCERT teaches these lines in its chapter 11 (Societal '
            'Impact), sections 11.2 and 11.3. This book follows the same order and adds how a footprint is made (Figure '
-           '17.1, with the IP address, the DNS and the server\'s log), the evening in two lanes, where to see your own '
+           '17.1, with the IP address, the DNS and the server\'s log), the evening in two lanes, how a third-party cookie '
+           'follows you (Figure 17.3), where to see your own '
            'footprint, and the Police Files.\n\n'
            '| NCERT Class XI | This book |\n|---|---|\n'
            '| 11.2 Digital footprints (active and passive; Figure 11.2) | 17.1, 17.2, 17.3 |\n'
@@ -755,7 +784,8 @@ def p_index():
 
 GENERATED_LATER = {'revise-chapter-map.md', 'see-it-follow-a-packet.md', 'see-it-active-or-passive.md',
                    'see-it-what-a-website-can-see.md', 'see-it-etiquette-check.md', 'homework-sheets.md',
-                   'homework-answer-key.md', 'revise-cheat-sheet.md', 'practise-and-revise.md'}
+                   'homework-answer-key.md', 'revise-cheat-sheet.md', 'practise-and-revise.md',
+                   'revise-exam-bytes.md'}
 
 
 def p_end():
@@ -774,6 +804,7 @@ def p_end():
         ('see-it-etiquette-check.md', 'Etiquette check', 'Thirty messages and posts: which etiquette is kept or broken?'),
         ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 8 exam tips printed in the chapter, in one place'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
         ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common '
@@ -905,9 +936,85 @@ def deleted_picture():
     shutil.copy(src, IMG / 'c17-col-deleted.png')
 
 
+def third_party_picture():
+    """The book's Figure 17.3 (v8, W1: how a third-party cookie follows you), copied for the 17.2 page."""
+    import shutil
+    from ch17_common import CH
+    src = CH / 'images' / 'c17-third-party-v7-2.png'
+    ok(src.exists(), 'run the chapter\'s tools/figures_v7_2.py first')
+    shutil.copy(src, IMG / 'c17-third-party-line.png')
+
+
+# ============================================================== book v8 (online plan ch17-online-plan-v8-1.md)
+def book_v8():
+    from ch17_common import CH
+    return (CH / 'ch17-digital-footprints-and-netiquette-v8.md').read_text(encoding='utf-8')
+
+
+def exam_bytes():
+    """O-H of plan v8-1: the 8 Exam Bytes of book v8, in the order of the book, with their sections."""
+    md8 = book_v8()
+    t = ('# Revise: Exam Bytes of Chapter 17\n\n*Chapter 17 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all 8 of them, with their places in the book.*\n\n')
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', md8, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            blocks.append((sec, m.group(2)))
+    ok(len(blocks) == 8, len(blocks))
+    rows = md8.split('Table: Question map')[1].split('\n\n')[1]
+    ok(len([r for r in rows.splitlines() if r.startswith('|')]) - 2 == 9, 'the question map has nine rows')
+    for sec, b in blocks:
+        mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
+        ok(mt, b[:40])
+        where = (f'Section {sec.split()[0]}' if re.match(r'17\.\d+ ', sec) else
+                 'Questions' if sec.startswith(('Exam Corner', 'Questions', 'Quick practice')) else
+                 'Start of the chapter')
+        title, body = mt.group(1).rstrip('.:,?'), mt.group(2).strip()
+        if 'Seven of the nine rows above' in body:
+            body = body.replace('Seven of the nine rows above', 'Seven of the nine rows of the book\'s table *What the '
+                                'exam asks from this chapter*')
+        t += f'## {where}: {title}\n\n{body}\n\n'
+    ok([w.split(':')[0] for w in re.findall(r'(?m)^## (.*)$', t)][:2] == ['Start of the chapter'] * 2)
+    t += 'Each Exam Byte is also a card on the [flashcards page](flashcards.md).\n\n'
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-A and O-J of plan v8-1): every "Online for 17.x" paragraph of book v8 names the headings of its page
+    in italics after "has:", in the printed order; the pages it says it opens are linked from the page."""
+    md8 = book_v8()
+    pages = {'17.1': 'more-17-1-your-footprint.md', '17.2': 'more-17-2-active-and-passive.md',
+             '17.3': 'more-17-3-why-it-matters.md', '17.4': 'more-17-4-netizen.md', '17.5': 'more-17-5-net-etiquettes.md',
+             '17.6': 'more-17-6-communication.md', '17.7': 'more-17-7-social-media.md'}
+    n = 0
+    for sec, f in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(sec) + r'\.\*\* The page \*More on ' + re.escape(sec)
+                      + r'\* has: (.*)', md8)
+        ok(m, sec)
+        par = m.group(1)
+        has = re.split(r'\. (?:It also opens|Scan it)', par)[0]
+        named = [x.rstrip(':., ') for x in re.findall(r'\*([^*]+)\*', has)]
+        page = (D / f).read_text(encoding='utf-8')
+        heads = re.findall(r'(?m)^## (.*?)\s*$', page)
+        pos = [heads.index(x) if x in heads else -1 for x in named]
+        ok(-1 not in pos, f'{sec}: {[x for x, q in zip(named, pos) if q == -1]} not headings of {f}')
+        ok(pos == sorted(pos), f'{sec}: headings not in the printed order')
+        opens = re.search(r'It also opens (.*?)(?:\. Scan|$)', par)
+        if opens:
+            for title in ('Follow a packet', 'Active or passive?', 'What a website can see about you',
+                          'Cookies and private browsing', 'From the Police Files, in full', 'Etiquette check'):
+                if title in opens.group(1):
+                    ok(f'[{title}' in page, f'{sec}: the page does not link {title}')
+        n += len(named)
+    print(f'promises: {len(pages)} paragraphs, {n} headings, all on their pages')
+
+
 flow_picture()
 forward_picture()
 deleted_picture()
+third_party_picture()
 p_17_1()
 p_17_2()
 p_cookies()
@@ -921,4 +1028,6 @@ p_beyond()
 p_bridge()
 p_index()
 p_end()
+exam_bytes()
+promises()
 print('pages:', checks[0], 'checks, 0 wrong')

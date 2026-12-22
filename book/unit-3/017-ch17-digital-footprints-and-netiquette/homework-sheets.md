@@ -4,14 +4,14 @@
 
 ## Sheet A: short answers (2 marks each)
 
-1. What is a digital footprint? Why is it also called a digital tattoo? *(17.1)*
+1. You search for headphones on a shopping app one night. Name two places, other than your own phone, where a record of that search may be kept. *(17.1)*
 2. Your phone shows the IP address 198.51.100.77. What does this number identify, and who knows which customer had it? *(17.1)*
 3. Name the two addresses on a request packet, and say why the second is needed. *(17.1)*
 4. Give two examples each of active and passive footprints made while ordering a pizza on an app. *(17.2)*
-5. What is a cookie? Give one use that helps you and one that you may not want. *(17.2)*
+5. Your cart on a store's site is still full the next morning. What made this possible, and was it a first-party or a third-party cookie? *(17.2)*
 6. Give four rules for managing your digital footprint. *(17.3)*
 7. Who is a good netizen? Give one example each of using the internet safely, ethically and legally. *(17.4)*
-8. Name the three parts each of net etiquettes and communication etiquettes. *(17.5, 17.6)*
+8. Which communication etiquette does each break: (a) an email whose subject is only "hi"; (b) a message written all in capital letters; (c) a rumour passed on as a fact? *(17.6)*
 
 ## Sheet B: sort and name (1 mark each)
 
