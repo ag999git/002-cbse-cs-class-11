@@ -36,9 +36,9 @@
 
 **Answer.** (d). *Why:* A is false: only permission avoids infringement; R is true.
 
-**Q9.** **A:** Pirated software is risky to use. **R:** Pirated copies are a common way in for malware. *(E · 18.4)*
+**Q9.** **A:** Copying songs from a paid music app to share with friends is legal if you do not sell them. **R:** Sharing copies of a work without its owner's permission breaks its copyright. *(M · 18.4)*
 
-**Answer.** (a). *Why:* R explains A.
+**Answer.** (d). *Why:* A is false: not selling does not make a copy legal; R is true.
 
 **Q10.** **A:** Freeware is not open source. **R:** Freeware keeps its source code closed. *(E · 18.5)*
 

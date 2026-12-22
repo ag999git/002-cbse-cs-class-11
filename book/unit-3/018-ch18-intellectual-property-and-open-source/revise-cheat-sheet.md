@@ -6,7 +6,7 @@
 
 ## Data and intellectual property (18.1)
 
-**Data protection** = keeping data, above all personal data, safe from misuse. **Sensitive data**: biometric, health, financial, identity documents, private photos.
+**Data protection** = keeping data, above all personal data, safe from misuse. **Sensitive data**: biometric, health, financial, identity documents, private photos. **Two ways** to protect it online: strong passwords, two-factor **authentication**, **encryption**, a backup (Chapter 19).
 
 **Intellectual property** = a creation of the mind. **IPR** = the rights the law gives its owner, for a time: the creator is rewarded; the work reaches everyone.
 
@@ -29,7 +29,7 @@ Copyright protects the **expression**, not the idea. Owner alone may copy, adapt
 | **Trademark infringement** | another's mark, or a confusingly similar one |
 | **Software piracy** | copying or using software without a licence |
 
-**Credit** avoids plagiarism; only **permission** avoids infringement. Cite: author or site, title, address, date seen; quotation marks for copied words.
+**Credit** avoids plagiarism; only **permission** avoids infringement. Cite: author or site, title, address, date seen; quotation marks for copied words. **May I use it?** Made it yourself? Public domain or CC0? A CC licence that allows your use? All No: ask, buy a licence, or leave it.
 
 ## Kinds of software (18.5)
 

@@ -6,9 +6,9 @@
 
 **Answer.** A–2, B–4, C–1, D–3.
 
-**Q2.** Isha takes three photos from a photographer's website for her project, writes "Photos: photographer's website" under them, and does not ask. (i) What has she done wrong? (ii) What should she have done? [3] *(E · 18.4)*
+**Q2.** Read the two cases. (i) Neel sells caps with a logo almost like a famous shoe brand's. (ii) Rhea hands in her cousin's old project report as her own. (a) Identify the IPR violation in each case. (b) Explain why each act is a violation. [3] *(M · 18.4)*
 
-**Answer.** (i) Copyright infringement: credit is not permission. (ii) Ask the photographer, or use photos under a Creative Commons licence that allows it, or in the public domain, and credit them.
+**Answer.** (a) (i) Trademark infringement; (ii) plagiarism. (b) Neel uses a mark confusingly like the brand's, so buyers may think the caps are the brand's. Rhea presents another's work as her own, without credit, even if her cousin agreed.
 
 **Q3.** A small bakery names itself with a name one letter different from a famous bakery chain, and copies its colours. (i) Which right is broken? (ii) Why does the law forbid this? [3] *(E · 18.3)*
 

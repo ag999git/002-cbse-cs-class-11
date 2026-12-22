@@ -11,7 +11,7 @@ Nothing on this page is asked in the Class XI exam.
 - **Infringement is an offence (section 63).** "Any person who knowingly infringes or abets the infringement of" a copyright can be punished with prison from six months to three years and a fine from fifty thousand to two lakh rupees.
 - **Police powers (section 64).** A police officer "not below the rank of a sub-inspector" may seize infringing copies without a warrant.
 
-**Plagiarism and the law.** The Act punishes knowing **infringement**; it does not name plagiarism as an offence. Plagiarism of a work you were allowed to use is a matter of honesty and of school, university and workplace rules, which treat it seriously; when it also copies a work without permission, it is infringement too.
+**Plagiarism and the law.** The Act punishes knowing **infringement**; it does not name plagiarism as an offence. Plagiarism of a work you were allowed to use is a matter of honesty and of school, university and workplace rules, which treat it seriously; when it also copies a work without permission, it is infringement too. The book's Q9 gives the exam answer in these terms: plagiarism takes away the author's right to be named (section 57), and copying without permission, done knowingly, is the offence of section 63.
 
 ## Three more open-source licences
 
@@ -44,7 +44,7 @@ for name in ["pip", "requests"]:               # box 4: each library in the list
     print(name, "is under the", lic, "licence")             # box 7
 ```
 
-*Run by Python 3.12.7 on the computer where this page was made:*
+*Run by Python 3.12.0 on the computer where this page was made:*
 
 ```text
 Copyright (c) 2001-2023 Python Software Foundation.

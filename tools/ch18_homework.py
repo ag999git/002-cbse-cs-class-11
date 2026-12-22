@@ -21,9 +21,10 @@ SHORT = [
     ('What is the bargain a patent makes between an inventor and the public?',
      'The inventor gets 20 years in which no one else may make, use or sell the invention; the public gets the invention '
      'described, and free to use after that.', '18.3'),
-    ('What is the difference between plagiarism and copyright infringement? Give one example of each.',
-     'Plagiarism is not giving credit (a copied essay handed in as yours); infringement is using without permission (a '
-     'song in your video, even with credit).', '18.4'),
+    ('A classmate prints a new poem from a poet\'s website in the school newsletter, with the poet\'s name under it. Which violation has she '
+     'avoided, and which has she not? Why?',
+     'She has avoided plagiarism, because she gave credit; she has not avoided copyright infringement, because she did '
+     'not have the poet\'s permission to copy the poem.', '18.4'),
     ('In the cake picture, what are freeware and open source software?',
      'Freeware: a free cake without its recipe. Open source: the recipe, with permission to change and share it, free or '
      'paid.', '18.5'),

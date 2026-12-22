@@ -6,9 +6,9 @@
 
 **Answer.** (b) sensitive data. *Why:* Biometric, health and financial data are examples.
 
-**Q2.** Which of these is sensitive data? (a) a bank card number (b) a favourite film (c) the colour of a school bag (d) the name of a city's river *(E · 18.1)*
+**Q2.** Data-protection laws tell organisations how to (a) collect, store and share personal data (b) price their products (c) design their logos (d) write their programs *(E · 18.1)*
 
-**Answer.** (a) a bank card number. *Why:* A card number can be used to steal money.
+**Answer.** (a) collect, store and share personal data. *Why:* They are about personal data: what may be collected, how it is kept and with whom it is shared.
 
 **Q3.** Intellectual property is (a) a house or a plot of land (b) a library's collection of books (c) a company's furniture (d) a creation of the mind *(E · 18.1)*
 
@@ -46,9 +46,9 @@
 
 **Answer.** (c) an invention. *Why:* New products and processes; songs and novels have copyright, logos are trademarks.
 
-**Q12.** In India a patent lasts (a) for ever (b) 60 years (c) 10 years, renewable (d) 20 years from the date of filing *(E · 18.3)*
+**Q12.** Which right in India must be renewed to last more than 10 years? (a) a copyright (b) a patent (c) an idea (d) a trademark *(E · 18.3)*
 
-**Answer.** (d) 20 years from the date of filing. *Why:* Patents Act, section 53; then anyone may use the invention.
+**Answer.** (d) a trademark. *Why:* A trademark is registered for 10 years at a time (section 25); copyright needs no renewal, a patent cannot be renewed, and an idea is not protected.
 
 **Q13.** To get a patent the inventor must (a) do nothing: it is automatic (b) keep the invention secret (c) apply and publish how the invention works (d) sell the invention first *(M · 18.3)*
 
@@ -102,9 +102,9 @@
 
 **Answer.** (a) freedom. *Why:* Free as in free speech, not as in a free cake.
 
-**Q26.** Which of these is open source? (a) an office suite you buy (b) a free PDF reader with closed code (c) Linux (d) a game with a 30-day trial *(E · 18.5)*
+**Q26.** Software that anyone may use, study, change and share, because its source code is open to all, is called (a) shareware (b) freeware (c) open source software (d) proprietary software *(E · 18.5)*
 
-**Answer.** (c) Linux. *Why:* Its source code is open to all, under the GPL.
+**Answer.** (c) open source software. *Why:* Shareware and freeware keep their code closed, whatever they cost; proprietary software is closed too.
 
 **Q27.** FOSS stands for (a) Free Online Software Service (b) File Open Source System (c) Fast Open Software Store (d) Free and Open Source Software *(E · 18.5)*
 

@@ -1,6 +1,6 @@
 # Online for 18.3: patent and trademark
 
-*Chapter 18 · section 18.3. The book compares copyright, patent and trademark in Table 18.2. This page has Figure 18.1 in colour, ten things to sort, the two trademark symbols, and what happens when another maker uses a brand's name on different goods*
+*Chapter 18 · section 18.3. The book compares copyright, patent and trademark in Table 18.2, and prints NCERT's one program with three rights and the same name on other goods. This page has Figure 18.1 in colour, ten things to sort, the two trademark symbols, look-alike marks, and the same name on different goods in the Act's own words*
 
 ![One product page, three rights: the photo, the description and the app's code (copyright, the store's), the stretch fabric (patent, the mill's), the logo and name (trademark, the store's)](../../assets/images/ch18/c18-col-three-rights.png){ width="760" }
 
@@ -39,11 +39,11 @@ Trademarks are registered **by class of goods and services**: the Act says the R
 
     A trademark: the name is deceptively similar to the registered mark, so buyers may think the shoes are the brand's.
 
-**2.** Why must a patent's inventor publish how the invention works?
+**2.** A brand registers its trademark in 2026 and renews it each time on time. For how many years is the mark protected by 2056, and could it go on after that?
 
 ??? success "The answer (try first)"
 
-    It is the bargain of a patent: 20 years of protection in return for the knowledge becoming public, and free for everyone afterwards.
+    30 years: the registration of 2026 and two renewals, of 10 years each (the Trade Marks Act, section 25). Yes: it can be renewed again and again, for as long as the brand wants.
 
 
 ---

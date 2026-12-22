@@ -1,6 +1,6 @@
 # Online for 18.4: violation of IPR
 
-*Chapter 18 · section 18.4. The book defines plagiarism, copyright infringement, trademark infringement and software piracy, with Figure 18.2. This page has the figure in colour, more cases, what piracy does, and how to cite sources in your project report*
+*Chapter 18 · section 18.4. The book defines plagiarism, copyright infringement, trademark infringement and software piracy, with Figure 18.2 (credit and permission) and Figure 18.3 (may I use this picture or song?), and shows the four parts of a credit. This page has Figure 18.2 in colour, more cases, what piracy does, how to cite sources in your project report, Figure 18.3, and three cases of quoting, rewording and copying*
 
 | Online page | What you will find |
 |---|---|
@@ -49,7 +49,11 @@
 
 ## Citing your sources in a project report
 
-Write each source so that a reader could find it again:
+Write each source so that a reader could find it again. The book takes one credit apart into its four parts:
+
+![A credit line taken apart: author, title of the page, web address, date you saw it](../../assets/images/ch18/c18-credit-line.png){ width="760" }
+
+The same parts, for three kinds of source:
 
 | Kind of source | What to write | Example |
 |---|---|---|
@@ -59,19 +63,33 @@ Write each source so that a reader could find it again:
 
 **Three rules:** put words you copy in quotation marks; credit ideas and pictures too, not only words; and keep a list of sources while you work, not at the end.
 
-## Two questions from the textbook, answered
+## May I use this picture (or song)?
 
-**(1) You plan to use a short text from an article on the web. What steps must you take to credit it?**
+The book's Figure 18.3 asks three questions in order and stops at the first Yes. (The flowchart on the [Remember it](revise-remember-it.md) page asks another question: *which* violation a case is.)
 
-??? success "The answer (try first)"
+![May I use this picture (or song)? Did you make it yourself? Is it in the public domain or CC0? Does a CC licence allow your use? If every answer is No: ask the owner's permission or buy a licence, or leave it](../../assets/images/ch18/c18-may-i-use.png){ width="760" }
 
-    Put the words in quotation marks; write who wrote it (or the site), the title of the page, its address and the date you saw it; and use only as much as you need. For a long passage, ask the owner's permission.
+**Reading the figure.** A work you made is yours (5); a public-domain or CC0 work may be used freely (6); a CC work may be used as its licence allows, with the credit it asks for (7). If every answer is No, the work is someone else's and all rights are reserved: ask the owner's permission or buy a licence, or leave it (8). Giving credit is never one of the ways out.
 
-**(2) How can pictures be used in your project without breaking copyright?**
+## Quote, reword or copy? Three cases
 
-??? success "The answer (try first)"
+**(1)** For the store's blog, Farah copies one line from a fashion magazine's article, in quotation marks, and names the magazine, the article and the date.
 
-    Use your own photos and drawings, pictures in the public domain, or pictures under a Creative Commons licence that allows your use, and credit them as the licence asks.
+??? success "Right or wrong?"
+
+    Nothing wrong: a short quotation, marked and credited, is the usual way to use another's words in a review or a report (the Copyright Act allows fair dealing for "criticism or review"). A long passage would need the owner's permission.
+
+**(2)** Kabir rewrites a whole paragraph of a travel website in his own words for his project, and names no source.
+
+??? success "Right or wrong?"
+
+    Plagiarism: the words are his, but the ideas and their order are the website's. Naming the website cures it.
+
+**(3)** Tara copies a chart from a market report into her project and writes "Source: the report" under it.
+
+??? success "Right or wrong?"
+
+    No plagiarism, because of the credit; but the chart is the report maker's work, so copying it needs the owner's permission unless the report's licence allows it. Better: take the few figures she needs and draw her own chart, with the credit (facts themselves are not protected, the drawing is).
 
 !!! warning "Common mistake: thinking that rewording a paragraph makes it your own"
 

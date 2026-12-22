@@ -18,7 +18,8 @@ CS = C6.CS
 BOXES = [
     ('Data and intellectual property (18.1)', [
         ('t', '<b>Data protection</b> = keeping data, above all personal data, safe from misuse. <b>Sensitive data</b>: '
-              'biometric, health, financial, identity documents, private photos.'),
+              'biometric, health, financial, identity documents, private photos. <b>Two ways</b> to protect it online: '
+              'strong passwords, two-factor <b>authentication</b>, <b>encryption</b>, a backup (Chapter 19).'),
         ('t', '<b>Intellectual property</b> = a creation of the mind. <b>IPR</b> = the rights the law gives its owner, '
               'for a time: the creator is rewarded; the work reaches everyone.'),
     ]),
@@ -38,7 +39,8 @@ BOXES = [
                  ('<b>Trademark infringement</b>', 'another\'s mark, or a confusingly similar one'),
                  ('<b>Software piracy</b>', 'copying or using software without a licence')]),
         ('t', '<b>Credit</b> avoids plagiarism; only <b>permission</b> avoids infringement. Cite: author or site, '
-              'title, address, date seen; quotation marks for copied words.'),
+              'title, address, date seen; quotation marks for copied words. <b>May I use it?</b> Made it yourself? '
+              'Public domain or CC0? A CC licence that allows your use? All No: ask, buy a licence, or leave it.'),
     ]),
     ('Kinds of software (18.5)', [
         ('tab', [('Proprietary', 'code closed; used under the maker\'s licence'),

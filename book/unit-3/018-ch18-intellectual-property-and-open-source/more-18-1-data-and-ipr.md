@@ -1,6 +1,6 @@
 # Online for 18.1: data protection and intellectual property
 
-*Chapter 18 · section 18.1. The book defines data protection, sensitive data, intellectual property and IPR. This page shows them on more examples, and why the law gives creators their rights*
+*Chapter 18 · section 18.1. The book defines data protection, sensitive data, intellectual property and IPR, names authentication and encryption, and gives the ways to protect data in its Q8. This page shows them on more examples, and why the law gives creators their rights*
 
 | Online page | What you will find |
 |---|---|

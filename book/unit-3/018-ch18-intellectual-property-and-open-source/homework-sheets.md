@@ -9,7 +9,7 @@
 3. A poet published a book and died in 1980. Until when is the book protected in India? *(18.2)*
 4. Why can two people each hold a copyright in a photo of the same monument? *(18.2)*
 5. What is the bargain a patent makes between an inventor and the public? *(18.3)*
-6. What is the difference between plagiarism and copyright infringement? Give one example of each. *(18.4)*
+6. A classmate prints a new poem from a poet's website in the school newsletter, with the poet's name under it. Which violation has she avoided, and which has she not? Why? *(18.4)*
 7. In the cake picture, what are freeware and open source software? *(18.5)*
 8. What does the Apache licence allow that the GPL does not? *(18.6)*
 

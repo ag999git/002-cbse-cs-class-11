@@ -258,12 +258,12 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 1709 | Practice | Questions by type | Questions | These questions are for **learning** | unit-3/017-ch17-digital-footprints-and-netiquette/questions/index.md |
 | 1710 | Practice | Practise, revise | End | **Revise online:** | unit-3/017-ch17-digital-footprints-and-netiquette/practise-and-revise.md |
 | 1801 | Index | All online pages | Start | The grey line under every question | unit-3/018-ch18-intellectual-property-and-open-source/index.md |
-| 1802 | Online | More on 18.1 | 18.1 | **Why the law protects it.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-1-data-and-ipr.md |
-| 1803 | Online | More on 18.2 | 18.2 | **What copyright protects.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-2-copyright.md |
-| 1804 | Online | More on 18.3 | 18.3 | **Trademark.** A | unit-3/018-ch18-intellectual-property-and-open-source/more-18-3-patent-and-trademark.md |
-| 1805 | Online | More on 18.4 | 18.4 | **Plagiarism.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-4-violations.md |
-| 1806 | Online | More on 18.5 | 18.5 | **Free software.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-5-the-cake-and-its-recipe.md |
-| 1807 | Online | More on 18.6 | 18.6 | **Creative Commons (CC).** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-6-licences.md |
+| 1802 | Online | More on 18.1 | 18.1 | **Online for 18.1.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-1-data-and-ipr.md |
+| 1803 | Online | More on 18.2 | 18.2 | **Online for 18.2.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-2-copyright.md |
+| 1804 | Online | More on 18.3 | 18.3 | **Online for 18.3.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-3-patent-and-trademark.md |
+| 1805 | Online | More on 18.4 | 18.4 | **Online for 18.4.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-4-violations.md |
+| 1806 | Online | More on 18.5 | 18.5 | **Online for 18.5.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-5-the-cake-and-its-recipe.md |
+| 1807 | Online | More on 18.6 | 18.6 | **Online for 18.6.** | unit-3/018-ch18-intellectual-property-and-open-source/more-18-6-licences.md |
 | 1808 | Practice | Questions by type | Questions | These questions are for **learning** | unit-3/018-ch18-intellectual-property-and-open-source/questions/index.md |
 | 1809 | Practice | Practise, revise | End | **Revise online:** | unit-3/018-ch18-intellectual-property-and-open-source/practise-and-revise.md |
 | 1901 | Index | All online pages | Start | The grey line under every question | unit-3/019-ch19-cyber-crime-safety-and-it-act/index.md |

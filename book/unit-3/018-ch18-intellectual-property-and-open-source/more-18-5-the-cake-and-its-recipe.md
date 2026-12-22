@@ -1,6 +1,6 @@
 # Online for 18.5: the cake and its recipe
 
-*Chapter 18 · section 18.5. The book compares a program with a cake and its source code with the recipe, in Figure 18.3. Here are the three cases in full colour, every kind of software in the same picture, and the two groups behind free and open-source software*
+*Chapter 18 · section 18.5. The book compares a program with a cake and its source code with the recipe, in Figure 18.4. Here are the three cases in full colour, every kind of software in the same picture, and the two groups behind free and open-source software*
 
 ![The cake and its recipe: (a) paid software, the girl pays and the recipe stays locked; (b) freeware, the cake is free and the recipe stays locked; (c) open source, she gets the recipe and writes her own change on it](../../assets/images/ch18/c18-col-cake.png){ width="900" }
 

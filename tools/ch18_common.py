@@ -81,7 +81,7 @@ def page_check(name, text):
         ok(not re.search(pat, body), f'{name}: banned name {b!r}')
     for addr in re.findall(r'\bwww\.[a-z0-9.-]+\.[a-z]+\b', body):
         ok(addr.endswith('.example'), f'{name}: web address {addr} is not an example name')
-    ok(not re.search(r'\b(BM\d|O-[A-H]\b|D1\d\b|A2[0-9]\b)', body), f'{name}: internal code')
+    ok(not re.search(r'\b(BM\d|O-[A-J]\b|D1\d\b|A[23][0-9]\b|J1?\d\b|N-[a-g]\b|W[1-4]\b)', body), f'{name}: internal code')
     ok(not re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', text), f'{name}: control character')
 
 
@@ -144,7 +144,7 @@ def printed_questions():
     t = t[t.index('## Exam Corner'):]
     qs = []
     for ln in t.split('\n'):
-        m = re.match(r'\*\*(?:Q?\d+\.|Define\.|Differentiate\.|Explain\.|Expand\.)\*\*\s*(.*)', ln)
+        m = re.match(r'\*\*(?:Q?\d+\.|Define\.|Differentiate\.|Explain\.|Expand\.|Short note\.)\*\*\s*(.*)', ln)
         if m:
             qs.append(re.sub(r'\s*\[\d\]$', '', m.group(1)).strip())
     t = chapter_md()

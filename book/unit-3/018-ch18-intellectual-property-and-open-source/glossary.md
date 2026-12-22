@@ -3,11 +3,13 @@
 Every word explained in the chapter, in alphabetical order, with the section of the book where it is explained.
 
 - **Apache licence**: a permissive licence that lets others use and change a program, even in closed products (18.6).
+- **Authentication**: checking who you are before you may use an account or data, as a password or a fingerprint does (18.1; Chapter 19).
 - **Copyleft**: using copyright to keep a work free: shared changed versions must carry the same freedoms (18.6).
 - **Copyright**: the right of the creator of an original work to decide who may copy, change, share or show it; automatic (18.2).
 - **Copyright infringement**: using a work without the owner's permission, or without paying for it when it is sold (18.4).
 - **Creative Commons (CC)**: a set of licences that let creators share creative works on conditions they choose (18.6).
 - **Data protection**: keeping digital data, above all personal data, safe from misuse (18.1).
+- **Encryption**: scrambling data so that only the right person can read it (18.1; Chapter 19).
 - **FOSS (free and open source software)**: software that is both free and open source; also FLOSS (18.5).
 - **Free software**: software that gives every user the freedom to run, study, change and share it (18.5).
 - **Freeware**: software you may use free of cost, but whose source code is closed (18.5).

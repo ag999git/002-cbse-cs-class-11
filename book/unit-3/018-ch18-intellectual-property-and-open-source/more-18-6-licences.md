@@ -1,6 +1,6 @@
 # Online for 18.6: licences
 
-*Chapter 18 · section 18.6. The book explains Creative Commons, the GPL and Apache, with Figure 18.4 and Table 18.6. This page has the figure in colour, more cases, the store's two libraries in detail, and a Try it*
+*Chapter 18 · section 18.6. The book explains Creative Commons, the GPL and Apache, with Figure 18.5 and Table 18.6. This page has the figure in colour, more cases, the store's two libraries in detail, and a Try it*
 
 | Online page | What you will find |
 |---|---|
@@ -59,11 +59,11 @@ This is why companies read a library's licence before they use it: it decides wh
 
 ## Check yourself
 
-**1.** Which licence would you choose for a program if you want every shared version, changed or not, to stay open?
+**1.** CC BY-SA and the GNU GPL both ask that shared changed versions keep the same terms. What are the two differences between them?
 
 ??? success "The answer (try first)"
 
-    The GNU GPL: its copyleft keeps shared versions open.
+    CC BY-SA is made for creative works (pictures, music, text), the GPL for software; and the GPL asks for the source code to go with every shared changed version, which a picture or a song does not have.
 
 **2.** What does an Apache licence ask of a company that sells a closed product built on Apache code?
 

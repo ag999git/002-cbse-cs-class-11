@@ -9,7 +9,7 @@
 3. Until the end of 2040: 60 years from the beginning of the year after the year of death (1981).
 4. Copyright protects each photo, the expression; the monument and the idea of photographing it are not owned.
 5. The inventor gets 20 years in which no one else may make, use or sell the invention; the public gets the invention described, and free to use after that.
-6. Plagiarism is not giving credit (a copied essay handed in as yours); infringement is using without permission (a song in your video, even with credit).
+6. She has avoided plagiarism, because she gave credit; she has not avoided copyright infringement, because she did not have the poet's permission to copy the poem.
 7. Freeware: a free cake without its recipe. Open source: the recipe, with permission to change and share it, free or paid.
 8. A changed version may be shared as closed, proprietary software, if the licence and notices are kept and changes marked.
 

@@ -4,6 +4,8 @@ Every question has its answer with the reason. MCQ answers are placed by a seede
 option set is checked for repeats; true/false about half true. None repeats a printed question (rule 6.37). No
 company, brand or app names (checked by ch18_common.page_check). The Indian terms used are the ones checked against the
 Acts (20 years from filing; 10 years, renewable; 60 years after the year of the author's death).
+22 Dec 2026 (book v8, online plan ch18-online-plan-v8-1.md, O-E and O-I): 11 items that repeated v8's printed questions
+replaced in our words, four of them in the new printed shapes (SP4, SE383, YTF, SP2) on other data; still 195.
 Run from the repository root:  python tools/ch18_typed_questions.py"""
 import random
 import sys
@@ -37,9 +39,9 @@ def tag(d, s):
 MCQ = [
     ('Data that can harm a person if it leaks is called', 'sensitive data', ['open data', 'public data', 'backup data'],
      'Biometric, health and financial data are examples.', 'E', '18.1'),
-    ('Which of these is sensitive data?', 'a bank card number', ['a favourite film', 'the colour of a school bag',
-                                                                 'the name of a city\'s river'],
-     'A card number can be used to steal money.', 'E', '18.1'),
+    ('Data-protection laws tell organisations how to', 'collect, store and share personal data',
+     ['price their products', 'design their logos', 'write their programs'],
+     'They are about personal data: what may be collected, how it is kept and with whom it is shared.', 'E', '18.1'),
     ('Intellectual property is', 'a creation of the mind', ['a house or a plot of land', 'a library\'s collection of books',
                                                             'a company\'s furniture'],
      'A work, an invention or a brand: something made by a mind, not an object.', 'E', '18.1'),
@@ -64,8 +66,10 @@ MCQ = [
      'Copyright Act, section 22.', 'M', '18.2'),
     ('A patent is granted for', 'an invention', ['a song', 'a logo', 'a novel'],
      'New products and processes; songs and novels have copyright, logos are trademarks.', 'E', '18.3'),
-    ('In India a patent lasts', '20 years from the date of filing', ['for ever', '60 years', '10 years, renewable'],
-     'Patents Act, section 53; then anyone may use the invention.', 'E', '18.3'),
+    ('Which right in India must be renewed to last more than 10 years?', 'a trademark',
+     ['a copyright', 'a patent', 'an idea'],
+     'A trademark is registered for 10 years at a time (section 25); copyright needs no renewal, a patent cannot be '
+     'renewed, and an idea is not protected.', 'E', '18.3'),
     ('To get a patent the inventor must', 'apply and publish how the invention works',
      ['do nothing: it is automatic', 'keep the invention secret', 'sell the invention first'],
      'Protection is given in return for the invention becoming known.', 'M', '18.3'),
@@ -99,9 +103,9 @@ MCQ = [
      'Free of cost, not free to change.', 'E', '18.5'),
     ('In "free software", free means', 'freedom', ['no price', 'no licence', 'no source code'],
      'Free as in free speech, not as in a free cake.', 'M', '18.5'),
-    ('Which of these is open source?', 'Linux', ['an office suite you buy', 'a free PDF reader with closed code',
-                                                 'a game with a 30-day trial'],
-     'Its source code is open to all, under the GPL.', 'E', '18.5'),
+    ('Software that anyone may use, study, change and share, because its source code is open to all, is called',
+     'open source software', ['shareware', 'freeware', 'proprietary software'],
+     'Shareware and freeware keep their code closed, whatever they cost; proprietary software is closed too.', 'E', '18.5'),
     ('FOSS stands for', 'Free and Open Source Software', ['Free Online Software Service', 'File Open Source System',
                                                           'Fast Open Software Store'],
      'Software that is both free and open source.', 'E', '18.5'),
@@ -250,7 +254,7 @@ AR = [
     ('A trademark helps buyers.', 'It tells them whose goods they are buying.', 'a', 'R explains A.', 'E', '18.3'),
     ('A trademark lasts only 10 years.', 'A trademark can be renewed every 10 years.', 'd', 'A is false; R is true.', 'M', '18.3'),
     ('Giving credit avoids copyright infringement.', 'Credit avoids plagiarism.', 'd', 'A is false: only permission avoids infringement; R is true.', 'M', '18.4'),
-    ('Pirated software is risky to use.', 'Pirated copies are a common way in for malware.', 'a', 'R explains A.', 'E', '18.4'),
+    ('Copying songs from a paid music app to share with friends is legal if you do not sell them.', 'Sharing copies of a work without its owner\'s permission breaks its copyright.', 'd', 'A is false: not selling does not make a copy legal; R is true.', 'M', '18.4'),
     ('Freeware is not open source.', 'Freeware keeps its source code closed.', 'a', 'R explains A.', 'E', '18.5'),
     ('Open source software can be sold.', 'Open source is about the source code, not the price.', 'a', 'R explains A.', 'M', '18.5'),
     ('Free software must be given away at no cost.', 'Free software gives users four freedoms.', 'd', 'A is false: it may be sold; R is true.', 'M', '18.5'),
@@ -291,15 +295,16 @@ SHORT = [
      'E', '18.3', 1),
     ('How is a trademark beneficial for a business?', 'Buyers recognise its goods; no one else may use the same or a '
      'confusingly similar mark on such goods, so its reputation is protected.', 'E', '18.3', 2),
-    ('Give two ways to avoid plagiarism in a project report.', 'Write in your own words and name every source; put '
-     'words you copy in quotation marks.', 'E', '18.4', 2),
+    ('Why is copyright infringement a punishable offence?', 'It takes the owner\'s work, and the money the work should '
+     'earn, without permission. Done knowingly, it is an offence under the Copyright Act (section 63): prison from six '
+     'months to three years and a fine.', 'M', '18.4', 2),
     ('Why does giving credit not make it legal to use a copyrighted picture?', 'Credit only avoids plagiarism; using '
      'the picture needs the owner\'s permission (a licence).', 'M', '18.4', 2),
-    ('What is software piracy? Why should you avoid it?', 'Copying, sharing or using software without a licence. It '
-     'breaks the maker\'s copyright, harms the makers, and pirated copies often carry malware and get no updates.', 'E',
-     '18.4', 2),
-    ('Name two places where you can find pictures you may use in a project.', 'Pictures in the public domain, and '
-     'pictures under a Creative Commons licence that allows your use (or your own photos).', 'E', '18.4', 1),
+    ('What is the difference between plagiarism and software piracy?', 'Plagiarism presents another\'s work or ideas as '
+     'your own: it is about credit. Piracy copies or uses software without a licence: it is about permission, and it is '
+     'piracy even when the maker is named.', 'E', '18.4', 2),
+    ('Why should a credit for a web page give the date you saw it?', 'Web pages change or disappear; the date tells '
+     'the reader which version you used.', 'E', '18.4', 1),
     ('Differentiate between proprietary software and open source software.', 'Proprietary: source code secret, used '
      'only under the maker\'s licence, no changes or sharing. Open source: source code open, under a licence that lets '
      'anyone use, change and share it.', 'E', '18.5', 2),
@@ -338,14 +343,16 @@ LONG = [
      '(automatic; for a work published in the author\'s lifetime, until 60 years after the year of the author\'s '
      'death); a new stretch fabric by a **patent** (applied for; 20 years from filing); the brand\'s name and logo by a '
      '**trademark** (registered; 10 years, renewable).', 'M', '18.3', 4),
-    ('Explain the three violations of IPR with an example of each, and how to avoid each.',
-     '**Plagiarism**: an essay with copied ideas and no source; avoid by naming sources. **Copyright infringement**: a '
-     'song used in a video without permission; avoid by getting a licence or using suitably licensed works. '
-     '**Trademark infringement**: fake goods with a brand\'s logo; avoid by using only your own marks.', 'E', '18.4', 3),
-    ('How should a student use other people\'s work in a project? Write four rules.',
-     'Name every source (author or site, title, address, date seen); put copied words in quotation marks; use pictures '
-     'only if their licence allows, and credit them as asked; never present another\'s work or idea as your own.',
-     'E', '18.4', 3),
+    ('How does trademark infringement harm (i) the brand and (ii) the buyer? Give an example.',
+     '(i) The brand loses sales and its good name: buyers blame it for the fakes\' poor quality. (ii) The buyer pays for '
+     'a brand and gets a copy that may wear out fast or be unsafe. For example, fake chargers sold under a near-copy of '
+     'a brand\'s logo can overheat.', 'E', '18.4', 3),
+    ('Ankit\'s project video has a song, three photos from websites and a paragraph from a web page. For each, say what '
+     'he must do to use it legally and honestly.',
+     '**The song:** use his own music, music in the public domain or under a CC licence that allows it, or buy a '
+     'licence; credit it. **The photos:** the same: his own, public-domain or suitably licensed photos, or the '
+     'owners\' permission; credit each. **The paragraph:** quote only a short part, in quotation marks, or put it in his '
+     'own words; either way, credit the page.', 'M', '18.4', 3),
     ('Compare proprietary software, freeware, shareware and open source software under cost, source code and the '
      'right to change.',
      'Proprietary: usually bought; code closed; no changes. Freeware: free; code closed; no changes. Shareware: free to '
@@ -363,10 +370,11 @@ LONG = [
      'Both allow use, change, sharing and sale. The GPL is copyleft: shared changed versions must stay under the GPL '
      'with source code. Apache is permissive: changed versions may be closed if the licence and notices are kept and '
      'changes marked; contributors also grant their patents. A company with a closed app prefers Apache.', 'H', '18.6', 4),
-    ('What is data protection? Why does sensitive data need more care? Give examples.',
-     'Keeping digital data, especially personal data, safe from being read, changed, leaked or misused. Sensitive data '
-     '(biometric, health, financial, identity documents, private photos) can cause harm, embarrassment or loss if it '
-     'leaks, and some of it, like a fingerprint, cannot be changed.', 'E', '18.1', 3),
+    ('Explain what can go wrong if each of these leaks: (i) a face scan, (ii) a card number with its OTP, (iii) a photo '
+     'of an identity card.',
+     '(i) It can be used to pretend to be you, and unlike a password it cannot be changed. (ii) Money can be taken from '
+     'your account. (iii) Accounts or SIM cards can be opened in your name. All three are sensitive data, which is why '
+     'they need the most care.', 'E', '18.1', 3),
 ]
 
 
@@ -386,10 +394,12 @@ CASES = [
      'into your report as if you wrote it. (3) Selling bags with a brand\'s logo that you have no right to. (4) Putting a '
      'singer\'s song in your video without permission. (Based on NCERT\'s exercise, in our words.)',
      'A–2, B–4, C–1, D–3.', 'E', '18.4'),
-    ('Isha takes three photos from a photographer\'s website for her project, writes "Photos: photographer\'s website" '
-     'under them, and does not ask. (i) What has she done wrong? (ii) What should she have done?',
-     '(i) Copyright infringement: credit is not permission. (ii) Ask the photographer, or use photos under a Creative '
-     'Commons licence that allows it, or in the public domain, and credit them.', 'E', '18.4'),
+    ('Read the two cases. (i) Neel sells caps with a logo almost like a famous shoe brand\'s. (ii) Rhea hands in her '
+     'cousin\'s old project report as her own. (a) Identify the IPR violation in each case. (b) Explain why each act is a '
+     'violation.',
+     '(a) (i) Trademark infringement; (ii) plagiarism. (b) Neel uses a mark confusingly like the brand\'s, so buyers may '
+     'think the caps are the brand\'s. Rhea presents another\'s work as her own, without credit, even if her cousin '
+     'agreed.', 'M', '18.4'),
     ('A small bakery names itself with a name one letter different from a famous bakery chain, and copies its colours. '
      '(i) Which right is broken? (ii) Why does the law forbid this?',
      '(i) Trademark (a deceptively similar mark). (ii) Buyers may think they are buying from the chain; the chain\'s '

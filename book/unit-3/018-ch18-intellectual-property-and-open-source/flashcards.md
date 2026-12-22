@@ -6,11 +6,13 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 
 <div markdown="0">
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Apache licence</div><div class="b">a permissive licence that lets others use and change a program, even in closed products (18.6).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Authentication</div><div class="b">checking who you are before you may use an account or data, as a password or a fingerprint does (18.1; Chapter 19).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Copyleft</div><div class="b">using copyright to keep a work free: shared changed versions must carry the same freedoms (18.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Copyright</div><div class="b">the right of the creator of an original work to decide who may copy, change, share or show it; automatic (18.2).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Copyright infringement</div><div class="b">using a work without the owner&#x27;s permission, or without paying for it when it is sold (18.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Creative Commons (CC)</div><div class="b">a set of licences that let creators share creative works on conditions they choose (18.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Data protection</div><div class="b">keeping digital data, above all personal data, safe from misuse (18.1).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Encryption</div><div class="b">scrambling data so that only the right person can read it (18.1; Chapter 19).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">FOSS (free and open source software)</div><div class="b">software that is both free and open source; also FLOSS (18.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Free software</div><div class="b">software that gives every user the freedom to run, study, change and share it (18.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Freeware</div><div class="b">software you may use free of cost, but whose source code is closed (18.5).</div></div>
@@ -49,4 +51,10 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Build the six CC licences</div><div class="b">BY always; add SA or ND (never both); NC or not: 3 x 2 = 6; CC0 outside</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">GPL gives, Apache allows</div><div class="b">GPL: give the source with every changed copy; Apache: allows a closed changed version</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Sensitive data in five words</div><div class="b">body (biometric), health, money, papers, photos</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Two ways to protect your data online</div><div class="b">any two: a strong password, two-factor authentication, encryption, a backup kept apart, sharing details only with sites you trust</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">May I use this picture (or song)?</div><div class="b">did you make it? public domain or CC0? a CC licence that allows your use? if every answer is No: ask permission, buy a licence, or leave it (Figure 18.3)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: automatic, or applied for?</div><div class="b">copyright is automatic; a patent must be applied for, a trademark registered</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: two questions for every case</div><div class="b">was credit given? was permission given? no credit: plagiarism; no permission: copyright infringement; neither: both</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: piracy without selling</div><div class="b">still piracy: &quot;I did not sell it&quot; never makes a copy legal</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: Python&#x27;s kind, in one word</div><div class="b">free and open source software (FOSS), not freeware</div></div>
 </div>

@@ -6,13 +6,13 @@
 
 **Answer.** On a pair of jeans sold through an app: the product photo and the app's code are protected by **copyright** (automatic; for a work published in the author's lifetime, until 60 years after the year of the author's death); a new stretch fabric by a **patent** (applied for; 20 years from filing); the brand's name and logo by a **trademark** (registered; 10 years, renewable).
 
-**Q2.** Explain the three violations of IPR with an example of each, and how to avoid each. [3] *(E · 18.4)*
+**Q2.** How does trademark infringement harm (i) the brand and (ii) the buyer? Give an example. [3] *(E · 18.4)*
 
-**Answer.** **Plagiarism**: an essay with copied ideas and no source; avoid by naming sources. **Copyright infringement**: a song used in a video without permission; avoid by getting a licence or using suitably licensed works. **Trademark infringement**: fake goods with a brand's logo; avoid by using only your own marks.
+**Answer.** (i) The brand loses sales and its good name: buyers blame it for the fakes' poor quality. (ii) The buyer pays for a brand and gets a copy that may wear out fast or be unsafe. For example, fake chargers sold under a near-copy of a brand's logo can overheat.
 
-**Q3.** How should a student use other people's work in a project? Write four rules. [3] *(E · 18.4)*
+**Q3.** Ankit's project video has a song, three photos from websites and a paragraph from a web page. For each, say what he must do to use it legally and honestly. [3] *(M · 18.4)*
 
-**Answer.** Name every source (author or site, title, address, date seen); put copied words in quotation marks; use pictures only if their licence allows, and credit them as asked; never present another's work or idea as your own.
+**Answer.** **The song:** use his own music, music in the public domain or under a CC licence that allows it, or buy a licence; credit it. **The photos:** the same: his own, public-domain or suitably licensed photos, or the owners' permission; credit each. **The paragraph:** quote only a short part, in quotation marks, or put it in his own words; either way, credit the page.
 
 **Q4.** Compare proprietary software, freeware, shareware and open source software under cost, source code and the right to change. [4] *(M · 18.5)*
 
@@ -30,7 +30,7 @@
 
 **Answer.** Both allow use, change, sharing and sale. The GPL is copyleft: shared changed versions must stay under the GPL with source code. Apache is permissive: changed versions may be closed if the licence and notices are kept and changes marked; contributors also grant their patents. A company with a closed app prefers Apache.
 
-**Q8.** What is data protection? Why does sensitive data need more care? Give examples. [3] *(E · 18.1)*
+**Q8.** Explain what can go wrong if each of these leaks: (i) a face scan, (ii) a card number with its OTP, (iii) a photo of an identity card. [3] *(E · 18.1)*
 
-**Answer.** Keeping digital data, especially personal data, safe from being read, changed, leaked or misused. Sensitive data (biometric, health, financial, identity documents, private photos) can cause harm, embarrassment or loss if it leaks, and some of it, like a fingerprint, cannot be changed.
+**Answer.** (i) It can be used to pretend to be you, and unlike a password it cannot be changed. (ii) Money can be taken from your account. (iii) Accounts or SIM cards can be opened in your name. All three are sensitive data, which is why they need the most care.
 

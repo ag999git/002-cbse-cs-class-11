@@ -34,21 +34,21 @@
 
 **Answer.** Buyers recognise its goods; no one else may use the same or a confusingly similar mark on such goods, so its reputation is protected.
 
-**Q9.** Give two ways to avoid plagiarism in a project report. [2] *(E · 18.4)*
+**Q9.** Why is copyright infringement a punishable offence? [2] *(M · 18.4)*
 
-**Answer.** Write in your own words and name every source; put words you copy in quotation marks.
+**Answer.** It takes the owner's work, and the money the work should earn, without permission. Done knowingly, it is an offence under the Copyright Act (section 63): prison from six months to three years and a fine.
 
 **Q10.** Why does giving credit not make it legal to use a copyrighted picture? [2] *(M · 18.4)*
 
 **Answer.** Credit only avoids plagiarism; using the picture needs the owner's permission (a licence).
 
-**Q11.** What is software piracy? Why should you avoid it? [2] *(E · 18.4)*
+**Q11.** What is the difference between plagiarism and software piracy? [2] *(E · 18.4)*
 
-**Answer.** Copying, sharing or using software without a licence. It breaks the maker's copyright, harms the makers, and pirated copies often carry malware and get no updates.
+**Answer.** Plagiarism presents another's work or ideas as your own: it is about credit. Piracy copies or uses software without a licence: it is about permission, and it is piracy even when the maker is named.
 
-**Q12.** Name two places where you can find pictures you may use in a project. [1] *(E · 18.4)*
+**Q12.** Why should a credit for a web page give the date you saw it? [1] *(E · 18.4)*
 
-**Answer.** Pictures in the public domain, and pictures under a Creative Commons licence that allows your use (or your own photos).
+**Answer.** Web pages change or disappear; the date tells the reader which version you used.
 
 **Q13.** Differentiate between proprietary software and open source software. [2] *(E · 18.5)*
 

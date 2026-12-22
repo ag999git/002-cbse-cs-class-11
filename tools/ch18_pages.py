@@ -1,4 +1,6 @@
-"""Chapter 18 online pages (7 Dec 2026; online plan ch18-online-plan-v4-1.md, "O-A to O-H approved").
+"""Chapter 18 online pages (7 Dec 2026; online plan ch18-online-plan-v4-1.md, "O-A to O-H approved"; 22 Dec 2026: book v8,
+online plan ch18-online-plan-v8-1.md, "approved, build the chapter 18 online pages": intros, W1 and W2 on the 18.4 page,
+"Quote, reword or copy?", figure numbers 18.4 and 18.5, two Check yourself items, the Exam Bytes page, the promises).
   index.md                                   O1  every page in three groups; NCERT's order; the cake strip in colour
   more-18-1-data-and-ipr.md                  O3  sensitive data on more examples; why IPR, three cases; the store's property
   more-18-2-copyright.md                     O4  the four rights; idea and expression; how long; registration; public domain
@@ -33,8 +35,9 @@ def q(key, phrase):
 # ============================================================== O3 18.1
 def p_18_1():
     md = head('Online for 18.1: data protection and intellectual property', 'section 18.1',
-              'The book defines data protection, sensitive data, intellectual property and IPR. This page shows them on '
-              'more examples, and why the law gives creators their rights')
+              'The book defines data protection, sensitive data, intellectual property and IPR, names authentication and '
+              'encryption, and gives the ways to protect data in its Q8. This page shows them on more examples, and why '
+              'the law gives creators their rights')
     md += links([(f'{CH17}/beyond-data-protection-law.md', 'India\'s data protection law',
                   'The Digital Personal Data Protection Act, 2023: consent, your rights, what a company must do '
                   '(Chapter 17\'s online page)')])
@@ -112,9 +115,9 @@ def p_18_2():
 # ============================================================== O5 18.3
 def p_18_3():
     md = head('Online for 18.3: patent and trademark', 'section 18.3',
-              'The book compares copyright, patent and trademark in Table 18.2. This page has Figure 18.1 in colour, '
-              'ten things to sort, the two trademark symbols, and what happens when another maker uses a brand\'s name '
-              'on different goods')
+              'The book compares copyright, patent and trademark in Table 18.2, and prints NCERT\'s one program with three '
+              'rights and the same name on other goods. This page has Figure 18.1 in colour, ten things to sort, the two '
+              'trademark symbols, look-alike marks, and the same name on different goods in the Act\'s own words')
     md += pic('c18-col-three-rights.png', 'One product page, three rights: the photo, the description and the app\'s '
               'code (copyright, the store\'s), the stretch fabric (patent, the mill\'s), the logo and name (trademark, the '
               'store\'s)', 760)
@@ -151,9 +154,11 @@ def p_18_3():
     md += ('**1.** A shop sells shoes under the name of a famous brand with its last letter doubled. Which right does '
            'this break, and why?\n\n' + answer_box('A trademark: the name is deceptively similar to the registered '
                                                     'mark, so buyers may think the shoes are the brand\'s.'))
-    md += ('**2.** Why must a patent\'s inventor publish how the invention works?\n\n'
-           + answer_box('It is the bargain of a patent: 20 years of protection in return for the knowledge becoming '
-                        'public, and free for everyone afterwards.'))
+    md += ('**2.** A brand registers its trademark in 2026 and renews it each time on time. For how many years is the '
+           'mark protected by 2056, and could it go on after that?\n\n'
+           + answer_box('30 years: the registration of 2026 and two renewals, of 10 years each (the Trade Marks Act, '
+                        'section 25). Yes: it can be renewed again and again, for as long as the brand wants.'))
+    ok(2026 + 3 * 10 == 2056)
     write('more-18-3-patent-and-trademark.md', md)
 
 
@@ -161,8 +166,9 @@ def p_18_3():
 def p_18_4():
     md = head('Online for 18.4: violation of IPR', 'section 18.4',
               'The book defines plagiarism, copyright infringement, trademark infringement and software piracy, with '
-              'Figure 18.2. This page has the figure in colour, more cases, what piracy does, and how to cite sources '
-              'in your project report')
+              'Figure 18.2 (credit and permission) and Figure 18.3 (may I use this picture or song?), and shows the four '
+              'parts of a credit. This page has Figure 18.2 in colour, more cases, what piracy does, how to cite sources '
+              'in your project report, Figure 18.3, and three cases of quoting, rewording and copying')
     md += links([('see-it-name-the-violation.md', 'Name the violation', 'Thirty short cases: choose the violation, see '
                   'why'), ('practice-police-files-in-full.md', 'From the Police Files, in full',
                            'The raid on fake branded clothes, step by step, with the sections of the law')])
@@ -186,21 +192,43 @@ def p_18_4():
            'and drives are a common way for malware to get into a computer (Chapter 19).\n'
            '- **In law:** knowingly infringing a copyright is an offence under the Copyright Act (section 63); the '
            'penalty is on the Beyond page.\n\n')
-    md += ('## Citing your sources in a project report\n\nWrite each source so that a reader could find it again:\n\n'
+    md += ('## Citing your sources in a project report\n\nWrite each source so that a reader could find it again. The book '
+           'takes one credit apart into its four parts:\n\n'
+           + pic('c18-credit-line.png', 'A credit line taken apart: author, title of the page, web address, date you saw '
+                 'it', 760) +
+           'The same parts, for three kinds of source:\n\n'
            '| Kind of source | What to write | Example |\n|---|---|---|\n'
            '| A web page | Author or organisation, "title of the page", web address, date you saw it | S. Rao, "Saving water at home", www.water.example/home-tips, seen on 6 December 2026 |\n'
            '| A book | Author, *title*, publisher, year, page | A. Kumar, *Water for All*, Example Press, 2024, p. 37 |\n'
            '| A picture under a CC licence | "title" by creator, licence | "Rain on a window" by P. Das, CC BY 4.0 |\n\n'
            '**Three rules:** put words you copy in quotation marks; credit ideas and pictures too, not only words; and '
            'keep a list of sources while you work, not at the end.\n\n')
-    md += ('## Two questions from the textbook, answered\n\n'
-           '**(1) You plan to use a short text from an article on the web. What steps must you take to credit it?**\n\n'
-           + answer_box('Put the words in quotation marks; write who wrote it (or the site), the title of the page, its '
-                        'address and the date you saw it; and use only as much as you need. For a long passage, ask the '
-                        'owner\'s permission.'))
-    md += ('**(2) How can pictures be used in your project without breaking copyright?**\n\n'
-           + answer_box('Use your own photos and drawings, pictures in the public domain, or pictures under a Creative '
-                        'Commons licence that allows your use, and credit them as the licence asks.'))
+    md += ('## May I use this picture (or song)?\n\nThe book\'s Figure 18.3 asks three questions in order and stops at the '
+           'first Yes. (The flowchart on the [Remember it](revise-remember-it.md) page asks another question: *which* '
+           'violation a case is.)\n\n'
+           + pic('c18-may-i-use.png', 'May I use this picture (or song)? Did you make it yourself? Is it in the public '
+                 'domain or CC0? Does a CC licence allow your use? If every answer is No: ask the owner\'s permission or '
+                 'buy a licence, or leave it', 760) +
+           '**Reading the figure.** A work you made is yours (5); a public-domain or CC0 work may be used freely (6); a '
+           'CC work may be used as its licence allows, with the credit it asks for (7). If every answer is No, the work '
+           'is someone else\'s and all rights are reserved: ask the owner\'s permission or buy a licence, or leave it '
+           '(8). Giving credit is never one of the ways out.\n\n')
+    quote = [('For the store\'s blog, Farah copies one line from a fashion magazine\'s article, in quotation marks, and '
+              'names the magazine, the article and the date.',
+              'Nothing wrong: a short quotation, marked and credited, is the usual way to use another\'s words in a '
+              'review or a report (the Copyright Act allows fair dealing for ' + q('copyright', 'criticism or review') +
+              '). A long passage would need the owner\'s permission.'),
+             ('Kabir rewrites a whole paragraph of a travel website in his own words for his project, and names no '
+              'source.',
+              'Plagiarism: the words are his, but the ideas and their order are the website\'s. Naming the website '
+              'cures it.'),
+             ('Tara copies a chart from a market report into her project and writes "Source: the report" under it.',
+              'No plagiarism, because of the credit; but the chart is the report maker\'s work, so copying it needs the '
+              'owner\'s permission unless the report\'s licence allows it. Better: take the few figures she needs and '
+              'draw her own chart, with the credit (facts themselves are not protected, the drawing is).')]
+    md += '## Quote, reword or copy? Three cases\n\n'
+    for i, (a, b) in enumerate(quote, 1):
+        md += f'**({i})** {a}\n\n' + answer_box(b, 'Right or wrong?')
     md += three_parts('thinking that rewording a paragraph makes it your own',
                       'if I change the words, I need not say where it came from.',
                       'the ideas are still someone else\'s; presenting them as yours is plagiarism.',
@@ -250,7 +278,7 @@ def p_police():
 # ============================================================== O9 the cake and its recipe
 def p_cake():
     md = head('Online for 18.5: the cake and its recipe', 'section 18.5',
-              'The book compares a program with a cake and its source code with the recipe, in Figure 18.3. Here are '
+              'The book compares a program with a cake and its source code with the recipe, in Figure 18.4. Here are '
               'the three cases in full colour, every kind of software in the same picture, and the two groups behind '
               'free and open-source software')
     md += pic('c18-col-cake.png', 'The cake and its recipe: (a) paid software, the girl pays and the recipe stays '
@@ -294,7 +322,7 @@ def p_cake():
 # ============================================================== O10 18.6
 def p_18_6():
     md = head('Online for 18.6: licences', 'section 18.6',
-              'The book explains Creative Commons, the GPL and Apache, with Figure 18.4 and Table 18.6. This page has the '
+              'The book explains Creative Commons, the GPL and Apache, with Figure 18.5 and Table 18.6. This page has the '
               'figure in colour, more cases, the store\'s two libraries in detail, and a Try it')
     md += links([('see-it-build-a-cc-licence.md', 'Build a Creative Commons licence', 'Tick BY, SA, NC, ND and see the '
                   'licence, and which combinations do not exist'),
@@ -328,8 +356,11 @@ def p_18_6():
                  'version?\n\n*Answers:* (1) CC BY. (2) NC (NonCommercial). (3) To share it under the GPL, with its '
                  'source code.')
     md += '## Check yourself\n\n'
-    md += ('**1.** Which licence would you choose for a program if you want every shared version, changed or not, to '
-           'stay open?\n\n' + answer_box('The GNU GPL: its copyleft keeps shared versions open.'))
+    md += ('**1.** CC BY-SA and the GNU GPL both ask that shared changed versions keep the same terms. What are the two '
+           'differences between them?\n\n'
+           + answer_box('CC BY-SA is made for creative works (pictures, music, text), the GPL for software; and the GPL '
+                        'asks for the source code to go with every shared changed version, which a picture or a song '
+                        'does not have.'))
     md += ('**2.** What does an Apache licence ask of a company that sells a closed product built on Apache code?\n\n'
            + answer_box('To give the licence, keep the original notices and mark the files it changed.'))
     write('more-18-6-licences.md', md)
@@ -439,7 +470,9 @@ def p_beyond():
            '**Plagiarism and the law.** The Act punishes knowing **infringement**; it does not name plagiarism as an '
            'offence. Plagiarism of a work you were allowed to use is a matter of honesty and of school, university and '
            'workplace rules, which treat it seriously; when it also copies a work without permission, it is '
-           'infringement too.\n\n')
+           'infringement too. The book\'s Q9 gives the exam answer in these terms: plagiarism takes away the author\'s '
+           'right to be named (section 57), and copying without permission, done knowingly, is the offence of section '
+           '63.\n\n')
     md += ('## Three more open-source licences\n\n| Licence | Kind | What it asks |\n|---|---|---|\n'
            '| **MIT** | Permissive | Anyone may use, copy, change and sell the software, ' + q('facts', 'free of charge') +
            '; the copyright notice and the licence text must be kept in all copies |\n'
@@ -480,7 +513,7 @@ EXAM = [
     ('more-18-1-data-and-ipr.md', 'Online for 18.1: sensitive data, why IPR exists, the store\'s property', '18.1'),
     ('more-18-2-copyright.md', 'Online for 18.2: the four rights, idea and expression, the public domain', '18.2'),
     ('more-18-3-patent-and-trademark.md', 'Online for 18.3: ten things to sort, look-alike marks, the same name on other goods', '18.3'),
-    ('more-18-4-violations.md', 'Online for 18.4: more cases, what piracy does, citing your sources', '18.4'),
+    ('more-18-4-violations.md', 'Online for 18.4: more cases, what piracy does, citing your sources, may I use it?', '18.4'),
     ('see-it-name-the-violation.md', 'Name the violation: thirty cases', '18.4'),
     ('practice-police-files-in-full.md', 'From the Police Files, in full', '18.4'),
     ('more-18-5-the-cake-and-its-recipe.md', 'Online for 18.5: the cake and its recipe, in colour', '18.5'),
@@ -491,6 +524,7 @@ EXAM = [
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 18 cheat sheet (printable A4)', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 4 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'end of the chapter'),
@@ -501,7 +535,7 @@ FURTHER = [('beyond-ipr-law-and-licences.md', 'The Acts in more detail, MIT, BSD
             'reads licences', '18.2–18.6')]
 GENERATED_LATER = {'revise-chapter-map.md', 'revise-remember-it.md', 'see-it-name-the-violation.md', 'see-it-build-a-cc-licence.md',
                    'see-it-which-licence.md', 'homework-sheets.md', 'homework-answer-key.md', 'revise-cheat-sheet.md',
-                   'practise-and-revise.md'}
+                   'practise-and-revise.md', 'revise-exam-bytes.md'}
 
 
 def p_index():
@@ -514,7 +548,7 @@ def p_index():
     md = ('# Chapter 18: Intellectual Property and Open Source\n\nThe online pages of Chapter 18 of *Computer Science '
           'with Python, CBSE Class XI*, in three groups. The tag says whether a page is for the exam.\n\n')
     md += pic('c18-col-cake.png', 'The cake and its recipe: paid software, freeware and open source', 900)
-    md += ('*The book\'s Figure 18.3 in colour. In all three the girl gets a cake; only in (c) does she get the recipe, '
+    md += ('*The book\'s Figure 18.4 in colour. In all three the girl gets a cake; only in (c) does she get the recipe, '
            'with permission to change it.*\n\n')
     md += '## <span class="syl-head syl-head--syllabus"></span>For the exam\n\n' + table(EXAM, 'syllabus', 'In syllabus')
     md += ('## <span class="syl-head syl-head--sometimes"></span>Sometimes asked\n\n'
@@ -531,7 +565,9 @@ def p_index():
            '| 11.4.2 Violation of IPR: plagiarism, copyright infringement, trademark infringement | 18.4 |\n'
            '| 1.7.5 Proprietary or free and open source software | 18.5 |\n'
            '| 11.4.3 Public access and open source software (CC, GPL; piracy) | 18.5, 18.6 (and Apache) |\n'
-           '| Activity 11.4 (creativecommons.org, gnu.org) | Try it on the 18.6 page |\n\n')
+           '| Activity 11.4 (creativecommons.org, gnu.org) | Try it on the 18.6 page |\n'
+           '| Exercises 9, 13 and 14 | Q12, Q13 and Q14 of the book |\n'
+           '| Exercise 6 (match plagiarism, hacking, credit card fraud and digital footprint) | Chapter 19 of the book |\n\n')
     write('index.md', md, foot=False)
 
 
@@ -547,6 +583,7 @@ def p_end():
         ('see-it-which-licence.md', 'Which licence?', 'Three questions about your own work'),
         ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 4 exam tips printed in the chapter, in one place'),
         ('revise-remember-it.md', 'Remember it', 'Nine memory aids: 60-20-10, the software grid, the six CC licences …'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
@@ -609,6 +646,63 @@ def flow_picture():
     ok((IMG / 'c18-col-licence-flow.png').stat().st_size > 10000)
 
 
+
+def book_v8():
+    from ch18_common import CH
+    return (CH / 'ch18-intellectual-property-and-open-source-v8.md').read_text(encoding='utf-8')
+
+
+def exam_bytes():
+    """O-H of plan v8-1: the 4 Exam Bytes of book v8, in the order of the book, with their sections."""
+    import re
+    md8 = book_v8()
+    t = ('# Revise: Exam Bytes of Chapter 18\n\n*Chapter 18 · Revise. The book prints short exam tips in boxes marked '
+         '**Exam Byte**: where marks are won or lost. Here are all 4 of them, with their places in the book.*\n\n')
+    sec, blocks = '', []
+    for m in re.finditer(r'(?m)^## ([^\n]+)$|^::: byte\n(.*?)\n:::', md8, re.S):
+        if m.group(1):
+            sec = m.group(1)
+        else:
+            blocks.append((sec, m.group(2)))
+    ok(len(blocks) == 4, len(blocks))
+    for sec, b in blocks:
+        mt = re.match(r'\*\*(.+?)\*\* ?(.*)', b, re.S)
+        ok(mt and re.match(r'18\.\d ', sec), b[:40])
+        t += f'## Section {sec.split()[0]}: {mt.group(1).rstrip(".:,?")}\n\n{mt.group(2).strip()}\n\n'
+    t += 'Each Exam Byte is also a card on the [flashcards page](flashcards.md).\n\n'
+    write('revise-exam-bytes.md', t)
+
+
+def promises():
+    """Rule 6.43 (O-A, O-J of plan v8-1): every "Online for 18.x" paragraph of book v8 names the headings of its page in
+    italics after "has:", in the printed order; the pages it says it opens are linked from the page."""
+    import re
+    md8 = book_v8()
+    pages = {'18.1': 'more-18-1-data-and-ipr.md', '18.2': 'more-18-2-copyright.md',
+             '18.3': 'more-18-3-patent-and-trademark.md', '18.4': 'more-18-4-violations.md',
+             '18.5': 'more-18-5-the-cake-and-its-recipe.md', '18.6': 'more-18-6-licences.md'}
+    opens = {'18.1': [('India\'s data protection law', f'{CH17}/beyond-data-protection-law.md')],
+             '18.4': [('Name the violation', 'see-it-name-the-violation.md'),
+                      ('From the Police Files, in full', 'practice-police-files-in-full.md')],
+             '18.6': [('Build a Creative Commons licence', 'see-it-build-a-cc-licence.md'),
+                      ('Which licence?', 'see-it-which-licence.md')]}
+    for n, page in pages.items():
+        m = re.search(r'\*\*Online for ' + re.escape(n) + r'\.\*\* (.*)', md8)
+        ok(m, n)
+        par = m.group(1)
+        text = (D / page).read_text(encoding='utf-8')
+        heads = [h.strip() for h in re.findall(r'(?m)^## (.+)$', text)]
+        items = re.findall(r'\*([^*]+)\*', par.split('has:')[1].split('It also opens')[0])
+        pos = [heads.index(i) if i in heads else -1 for i in items]
+        ok(-1 not in pos and pos == sorted(pos), f'{n}: {items} against {heads}')
+        for name, link in opens.get(n, []):
+            ok(name in par and f']({link})' in text, f'{n}: {name}')
+        fig = re.findall(r'Figure (18\.\d)', par)
+        for f in fig:
+            ok(f'Figure {f}' in text, f'{n}: {f} not on the page')
+    print('promises of the six "Online for 18.x" paragraphs: kept')
+
+
 flow_picture()
 p_18_1()
 p_18_2()
@@ -621,4 +715,6 @@ p_sometimes()
 p_beyond()
 p_index()
 p_end()
+exam_bytes()
+promises()
 print('pages:', checks[0], 'checks, 0 wrong')
