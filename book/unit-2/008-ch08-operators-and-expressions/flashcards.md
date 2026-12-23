@@ -44,8 +44,9 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">s = &quot;ab&quot;; s = 3</div><div class="b">s is &quot;ababab&quot;: = with a string repeats it</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">An operator alone, such as +</div><div class="b">not an expression: a SyntaxError</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">++x in Python</div><div class="b">runs and changes nothing: two unary pluses</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: not is weaker than ==</div><div class="b">not 3 == 4 is not (3 == 4), True; 3 == not 4 is a SyntaxError</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: and before or, always</div><div class="b">True or False and False is True or (False and False): True</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;&quot; in &quot;Riya&quot;</div><div class="b">True: the empty string is in every string (but not in [&quot;S&quot;, &quot;M&quot;])</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: convert before you calculate</div><div class="b">input() gives a str: &quot;5&quot;  2 is &quot;55&quot;, not 10</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: not 3 == 4, and 3 == not 4</div><div class="b">True (not (3 == 4)); a SyntaxError: write 3 == (not 4)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: True or False and False</div><div class="b">True: and before or, always</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;&quot; in &quot;Riya&quot;, and &quot;&quot; in [&quot;S&quot;, &quot;M&quot;]</div><div class="b">True (the empty string is in every string); False for a list</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: input() + 1 without int()</div><div class="b">input() gives a str: convert before you calculate</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: under every program you write</div><div class="b">a run: the prompt with the value typed, then the result</div></div>
 </div>

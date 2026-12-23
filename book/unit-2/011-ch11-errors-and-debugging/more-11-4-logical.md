@@ -434,7 +434,7 @@ The book's warning: a program that works out the price of one item as `items / t
 | 4 items for ₹100 | 25.0 | 0.04 | Yes |
 | 3 items for ₹750 | 250.0 | 0.004 | Yes |
 
-## Flowcharts: the three test marks and "meant to add 1 to n", before and after the correction, with their trace tables
+## Flowcharts: the three test marks and "meant to add 1 + 2 + … + n", before and after the correction, with their trace tables
 
 Each program of the book is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. When the program stops with a run-time error, the path ends at the box where Python stops.
 
@@ -514,11 +514,11 @@ Total: 133
 
 **Answer.** int() round every input(): the total is 133.
 
-### Meant to add 1 to n (11.4): one short {#sum1n}
+### Meant to add 1 + 2 + … + n (11.4): one short {#sum1n}
 
 *In the book: section 11.4.* Read n and print 1 + 2 + … + n (as printed in the book: with the error).
 
-![Flowchart of Meant to add 1 to n (11.4): one short: the path of 4 in orange](../../assets/images/ch11/c11-web-sum1n-path.png){ width="480" }
+![Flowchart of Meant to add 1 + 2 + … + n (11.4): one short: the path of 4 in orange](../../assets/images/ch11/c11-web-sum1n-path.png){ width="480" }
 
 *The orange path is the run with the input 4.*
 
@@ -570,11 +570,11 @@ Total: 6
 
 *Other inputs:* 1 → `Total: 0`; 5 → `Total: 10`.
 
-### Meant to add 1 to n, corrected (11.4) {#sum1n-fixed}
+### Meant to add 1 + 2 + … + n, corrected (11.4) {#sum1n-fixed}
 
 *In the book: section 11.4.* The same, corrected.
 
-![Flowchart of Meant to add 1 to n, corrected (11.4): the path of 4 in orange](../../assets/images/ch11/c11-web-sum1n-fixed-path.png){ width="480" }
+![Flowchart of Meant to add 1 + 2 + … + n, corrected (11.4): the path of 4 in orange](../../assets/images/ch11/c11-web-sum1n-fixed-path.png){ width="480" }
 
 *The orange path is the run with the input 4.*
 

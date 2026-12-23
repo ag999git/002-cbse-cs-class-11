@@ -1,6 +1,6 @@
 # Revise: Exam Bytes of Chapter 10
 
-*Chapter 10 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 24 of them, with their sections.*
+*Chapter 10 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 30 of them, with their sections.*
 
 ## Section 10.2: A `while` line ends with a colon
 
@@ -8,7 +8,7 @@
 
 ## Section 10.2: A `while` test is asked once more than its body runs
 
-In the book's program (`spam = 0`, `while spam < 3:`, `spam = spam + 1`), `spam < 3` is asked four times: three times the answer is Yes and the body runs, and the fourth time it is No and the loop ends. A "how many times" question means the body, unless it says the test.
+In the program below, `spam < 3` is asked four times: three times the answer is Yes and the body runs, and the fourth time it is No and the loop ends. A "how many times" question means the body, unless it says the test.
 
 ## Section 10.2: One run of the body is one iteration
 
@@ -28,7 +28,11 @@ Python works out the sum and throws it away; only `total = total + price` puts t
 
 ## Section 10.3: `count = count + 1` can also be written `count += 1`
 
-**`count = count + 1` can also be written `count += 1`** (augmented assignment, section 8.5): both add 1 to the counter. Either is right in an answer; this book writes the longer form, so the four parts of a loop are easy to see.
+(augmented assignment, section 8.5): both add 1 to the counter. Either is right in an answer; this book writes the longer form, so the four parts of a loop are easy to see.
+
+## Section 10.4: How many values has a range
+
+With a positive step, divide stop − start by the step and round up: `range(1, 20, 4)` has 19 ÷ 4 = 4.75, so 5 values (1, 5, 9, 13, 17). When stop − start is 0 or less, it has none.
 
 ## Section 10.5: `range()` takes whole numbers only
 
@@ -62,23 +66,35 @@ Its test is always true, so only a `break` that can run ends it; without one, it
 
 An outer loop of 3 iterations with an inner loop of 4 runs the inner body 3 × 4 = 12 times. When the inner range depends on the outer variable, as `range(i)` does, add instead: 0 + 1 + 2 = 3.
 
+## Section 10.8: Indentation decides which loop a line belongs to
+
+With 3 outer and 4 inner iterations, a `print()` indented under the inner loop runs 12 times; one level less, under the outer loop, it runs 3 times.
+
 ## Section 10.8: `end=" "` keeps the next value on the same line
 
 A pattern row is printed by the inner loop with `print(x, end=" ")`; after the inner loop, an empty `print()` ends the row. Forget it, and every row runs on into the next one.
 
-## Section 10.8: Indentation decides which loop a line belongs to
+## Section 10.8: Look for the spaces in the pattern
 
-With 3 outer and 4 inner iterations, a `print()` indented under the inner loop runs 12 times; one level less, under the outer loop, it runs 3 times.
+`end=" "` puts a space after each value, so a row prints `1 2 3`; `end=""` prints `123`. Read the pattern in the question before you choose.
+
+## Section 10.8: An inner `while` must start again by itself
+
+A `for` inner loop takes its range from the start at every outer iteration, but a `while` does not: write its `j = 0` inside the outer loop, just above the inner `while`. Written before the outer loop, the inner loop runs only in the first outer iteration.
+
+## Section 10.9: A trace table checks a loop program before the examiner does
+
+Under a program you wrote, a short table with one row for each iteration and one column for each name (as Table 10.12 below does) shows the values going round. It catches a wrong start value or a missing last iteration, and it shows the examiner how the loop works.
 
 ## Section 10.9: A prime number has exactly two factors: 1 and itself
 
 So 1 is not prime (it has only one factor), and 2 is the only even prime. A prime program must give the right answer for 0, 1 and 2 as well.
 
-## Section 10.9: A negative number gives 0 in digits.py
+## Section 10.9: A negative number gives 0 here
 
 For −4721 the test `m > 0` is false at once: the loop runs 0 times, and the sum and the reversed number are both 0. Make the number positive first (`if n < 0: n = -n`).
 
-## End of the chapter: Write-code answers: try n = 0 and n = 1 in your head
+## Questions: Write-code answers: try n = 0 and n = 1 in your head
 
 The body should run 0 times and once; most wrong loop answers fail on one of these two.
 
@@ -90,15 +106,20 @@ The body should run 0 times and once; most wrong loop answers fail on one of the
 
 A loop that reads until a negative number (or 0) is typed uses that value only as a stop signal: test it first, and do not count it or add it.
 
+## Questions: Name variables for what they hold
+
+`count`, `total` and `term` say what they hold; `x`, `y` and `z` do not. In the practical exam 20% of a program's marks are for code quality (section 6.5).
+
 ## Questions: Pattern answers: write row r as a formula first
 
-**Pattern answers: write row r as a formula first** (stars `2r − 1`, spaces `n − r`), and check it on row 1 and on row n before you write the loops.
+(stars `2r − 1`, spaces `n − r`), and check it on row 1 and on row n before you write the loops.
+
+## Questions: A loop variable need not be used
+
+`for i in range(3): print("Hi")` prints Hi three times: `i` only counts the iterations, and the body never reads it.
 
 ## End of the chapter: Predict-the-output questions: count the iterations first
 
 Then write one output line for each iteration, or all on one line when `end=` keeps the values together.
 
-
----
-
-*Every output on this page was made by running Python 3.12.0.*
+Each Exam Byte is also a card on the [flashcards page](flashcards.md).

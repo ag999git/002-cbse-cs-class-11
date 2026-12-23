@@ -24,7 +24,7 @@ The online pages of Chapter 13 of *Computer Science with Python, CBSE Class XI*,
 | [Online for 13.9: the flowcharts, `split()` and `join()`, no `eval()`](more-13-9-string-to-list.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 13.9 |
 | [Online for 13.10: the flowcharts, NCERT's menu in full, more programs, arrays](more-13-10-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 13.10 |
 | [Flowcharts of the programs: the sections' and the questions'](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
-| [Exam Bytes: the twelve exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 15 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [About 250 questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |

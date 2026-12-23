@@ -43,10 +43,14 @@ What possible outputs?,smallest and largest value of each random call; every par
 statistics.mean([]),StatisticsError: mean requires at least one data point
 Your own module,a .py file in the same folder; import it without .py
 A file named random.py,is imported instead of the real module: never name a file after a module
-Exam Byte: math.ceil(4.2) against math.sqrt(16),"the int 5, and the float 4.0: write the .0 when a float is printed"
-"Exam Byte: statistics.median([12, 7, 15])","12, not 7: median() sorts first (7, 12, 15)"
-Exam Byte: round(2.5) and round(3.5),2 and 4: exactly halfway goes to the even number; ceil() and floor() never do this
-"Exam Byte: random.randint(5, 3)",ValueError: empty range: the smaller end comes first
-Exam Byte: math.sqrt(-1),"ValueError: math domain error: test the number first, as roots.py does"
-"Exam Byte: statistics.mode([1, 1, 2, 2])","1: in a tie, the value met first (Python 3.8 and later)"
-Exam Byte: math.sqrt(4) after from math import sqrt,"NameError: from adds only sqrt, not math; write sqrt(4)"
+Exam Byte: import store_info.py,"ModuleNotFoundError: write import store_info, without .py"
+Exam Byte: math.ceil(5.0) and math.floor(5),the int 5 both: nothing to go up or down to
+Exam Byte: math.sin(math.pi),"1.2246467991473532e-16, not 0.0: pi is only close to π"
+"Exam Byte: ceil(4.2), sqrt(16), fabs(-4)",5 (int); 4.0 and 4.0 (floats)
+"Exam Byte: print(x, end=""#"") in a loop",S#M#L#: the items side by side
+"Exam Byte: math.randint(1, 6)","AttributeError: randint() is in random, not math"
+"Exam Byte: statistics.mean(4, 8)","TypeError: give one list, mean([4, 8])"
+"Exam Byte: random.randint(5, 3)",ValueError: empty range: the smaller end first
+Exam Byte: math.sqrt(-1),ValueError: math domain error: test the number first
+"Exam Byte: statistics.mode([1, 1, 2, 2])",1: in a tie the value met first wins (Python 3.8+)
+Exam Byte: math.sqrt(4) after from math import sqrt,NameError: write sqrt(4)

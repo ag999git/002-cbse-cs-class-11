@@ -631,9 +631,9 @@ def page_148():
     out, err = screen(src)
     ok(err == 'ValueError: not enough values to unpack (expected 2, got 1)')
     t += ('With `split()` the number of pieces depends on the string, so unpacking it can fail:\n\n' + prog(src))
-    t += flows(['email'], 'The book prints this problem as **Q23**: the program reads the count, then each ID. NCERT\'s '
+    t += flows(['email'], 'The book prints this problem as **Q24**: the program reads the count, then each ID. NCERT\'s '
                'hint is `split()`; `partition("@")` does the job in one line for each ID and never fails. ',
-               heading="## Flowcharts: NCERT's programming problem 1, user names and domains (Q23)")
+               heading="## Flowcharts: NCERT's programming problem 1, user names and domains (Q24)")
     write('more-14-8-partition.md', t)
 
 
@@ -806,7 +806,7 @@ def page_sometimes():
           '**dictionary** (Chapter 15) when each value is looked up by a name or a code: the price of each item by its '
           'code, the phone number of each friend by name.\n\n')
     t += ('The programming problems are answered with flowcharts: problem 1 on the [14.8 page]'
-          '(more-14-8-partition.md#flowcharts-ncerts-programming-problem-1-user-names-and-domains-q23), problem 2 on the '
+          '(more-14-8-partition.md#flowcharts-ncerts-programming-problem-1-user-names-and-domains-q24), problem 2 on the '
           '[14.9 page](more-14-9-programs.md#in-ncert-programming-problem-2).\n\n')
     write('sometimes-asked-more-on-tuples.md', t)
 
@@ -875,6 +875,10 @@ def page_beyond():
 def exam_bytes():
     """O-I of plan v6-1: the nine Exam Bytes of book v8, in the order of the book, each fact checked by Python (Chapter
     13's page is the model). Each byte is found by its first words, not by its position."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(14)
     t = ('# Revise: Exam Bytes of Chapter 14\n\n*Chapter 14 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all nine of them, with their sections.*\n\n')
     sec, blocks = '', []
@@ -971,7 +975,7 @@ PAGES = [  # file, title, group, section
     ('more-14-9-programs.md', 'Online for 14.9: the flowcharts, nine more programs, NCERT\'s problem 2', 'syllabus', '14.9'),
     ('more-14-10-list-or-tuple.md', 'Online for 14.10: the table run, memory and speed measured', 'syllabus', '14.10'),
     ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs: the sections and the questions', 'syllabus', 'every section, the questions'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the nine short facts of the book', 'syllabus', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 11 exam tips of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', '254 questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -1026,7 +1030,7 @@ def index():
                 ('see-it-pack-and-unpack.md', 'Pack and unpack', 'Choose a left side and a right side: see what each name gets, or Python\'s error'),
                 ('see-it-row-and-column.md', 'Choose a row and a column', 'A nested tuple drawn as a grid: choose a row and a column'),
                 ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Every program of the chapter, of the sections and of the questions: flowchart, program matched to the boxes, screen, other inputs'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The nine Exam Bytes of the book, each checked by Python'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 11 exam tips printed in the chapter, in one place'),
                 ('more-14-9-programs.md', 'More programs on tuples', 'The four programs and nine more, with their flowcharts, and NCERT\'s problem 2'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),

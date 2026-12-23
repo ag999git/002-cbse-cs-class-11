@@ -64,6 +64,14 @@ Is Python weakly typed?,"no: dynamically but strongly typed (""5"" + 3 is a Type
 "x, y = y, x",swaps: the whole right side is worked out first
 "After b = a; a = 6, does b change?",no: only the tag a moves
 Two ways to write a note over several lines,"# on each line, or triple quotes"
+Exam Byte: Python's one weak point,"speed: slower than C and C++, because it translates each statement while the program runs"
+Exam Byte: your Python may word it differently,the outputs are from Python 3.12; the name of the error stays the same
+Exam Byte: F5 on a changed file,IDLE asks you to save first: the shell runs only what is saved
+Exam Byte: >>> in a script,never type it: >>> print(1) in a script is a SyntaxError
+Exam Byte: an unexpected indent,"IndentationError, a kind of SyntaxError: not even line 1 prints"
+"Exam Byte: how many tokens is ""Pass""?","one literal, quotes included; each bracket is a token of its own"
 "Exam Byte: ""identify the valid identifiers""",write the reason beside every invalid name; _ and NONE are valid
+"Exam Byte: type(x) after x = 5, then x = ""5""","<class 'int'>, then <class 'str'>: type() asks the object, not the name"
 Exam Byte: which error comes first?,"a SyntaxError, before anything runs; NameError or TypeError only when the line runs"
+Exam Byte: # before a line,switches it off: the program runs as if the line were not there
 "Exam Byte: print(""#5"")  # 5 prints","#5: a # inside quotes is text, not a comment"

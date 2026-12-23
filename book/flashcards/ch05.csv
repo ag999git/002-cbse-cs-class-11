@@ -66,3 +66,21 @@ Halving needs,a list in order
 Prime tests for 997,"995, 497, 30, 25 divisions"
 Method (iv) limits,"never divide n by itself; only below 10,201"
 Computational thinking,"decomposition, pattern recognition, abstraction, algorithms"
+Exam Byte: input in an algorithm,"the data (marks, the PIN), not the device; output is the result, not the screen"
+Exam Byte: finite means …,"every path reaches Stop; ""keep asking for the PIN"" with no limit is not an algorithm"
+Exam Byte: before the steps,"name the input, the process and the output"
+Exam Byte: Euclid in one rule,"divide the larger by the smaller, then each divisor by its remainder until 0; the last divisor is the GCD"
+Exam Byte: Start and Stop shape,an oval or a rounded rectangle: the same shape in both places
+"Exam Byte: the three blocks, other names","sequence (sequential), selection (decision, branching), repetition (iterative, loop)"
+Exam Byte: arrows in a flowchart,"a head on every flow line, or the next box is not shown"
+Exam Byte: even or odd,even when the remainder after dividing by 2 is 0: n % 2 == 0
+Exam Byte: exits of each box,"a rectangle or parallelogram has one; a diamond has two, Yes and No"
+Exam Byte: walk-through or trace table?,"a walk-through lists every step; a trace table keeps only the values, a row per round"
+Exam Byte: GCD × LCM,"a × b: for 30 and 21, 3 × 210 = 630"
+Exam Byte: Euclid's method keeps …,the remainder of each division; the quotient is never used
+Exam Byte: counted or conditional loop?,rounds known before (n terms): counted; stops on a value typed in: conditional
+Exam Byte: before dividing by a count,test that it is not 0
+Exam Byte: pseudocode keywords,"in capitals (INPUT, IF … THEN, PRINT), the rest in plain words"
+Exam Byte: loop or decision in a flowchart?,a path back up to an earlier box: a loop; both paths go down and meet: a decision
+Exam Byte: say what each name holds,"""Input n (the number of terms)"", ""total = 0 (the sum so far)"""
+"Exam Byte: algorithm, pseudocode, flowchart","numbered steps in English; keywords (INPUT, IF … THEN … ELSE); boxes and arrows"

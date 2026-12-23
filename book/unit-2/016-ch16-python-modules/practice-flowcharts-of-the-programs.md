@@ -11,7 +11,7 @@
 | Program | Where in the book |
 |---|---|
 | [The roots of a quadratic equation (16.4, `roots.py`)](more-16-4-math.md#roots) | Section 16.4 |
-| [Bags for 23 items (16.4, `bags.py`)](more-16-4-math.md#bags) | Section 16.4 |
+| [Bags for 27 items (16.4, `bags.py`)](more-16-4-math.md#bags) | Section 16.4 |
 | [The lucky draw and the OTP (16.5, `draw.py`)](more-16-5-random.md#draw) | Section 16.5 |
 | [Guess the number (16.5, `guess.py`)](more-16-5-random.md#guess) | Section 16.5 |
 | [A range of sizes (16.6, `sizes.py`)](more-16-6-possible-outputs.md#sizes) | Section 16.6 |

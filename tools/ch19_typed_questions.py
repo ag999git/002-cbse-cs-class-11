@@ -253,7 +253,7 @@ TF = [
      '19.5'),
     ('Updates close weaknesses that hackers use.', True, 'That is why the book says update.', 'E', '19.5'),
     ('The IT Act applies only to offences committed inside India.', False,
-     'It also applies to such offences committed outside India.', 'M', '19.6'),
+     'It also applies to such an offence committed outside India, if it involves a computer or network in India.', 'M', '19.6'),
     ('The IT Act recognises digital signatures.', True, 'Electronic records are signed with a key pair.', 'E', '19.6'),
     ('A cyber crime can be reported only at a police station.', False,
      'Also on cybercrime.gov.in or at a cyber cell.', 'E', '19.6'),
@@ -661,7 +661,7 @@ V7 = {
           'Length matters more than symbols.', 'd',
           'A is false: its length makes it strong; R is true.', 'M', '19.5')),
         ('The IT Act gives legal recognition to electronic records.',
-         ('The IT Act recognises digital signatures.', 'The IT Act applies also to offences committed outside India.',
+         ('The IT Act recognises digital signatures.', 'The IT Act applies also to an offence committed outside India that involves a computer or network in India.',
           'b', 'Both are true, but where the Act applies does not explain what it recognises.', 'E', '19.6')),
     ],
     'SHORT': [

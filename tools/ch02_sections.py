@@ -264,7 +264,8 @@ def index():
         t += '\n'
     end = [('questions/index.md', 'Questions with answers, by type'), ('revise-remember-it.md', 'Remember it: every '
            'memory aid, in colour'), ('flashcards.md', 'Flashcards'), ('glossary.md', 'Glossary'),
-           ('revise-chapter-map.md', 'The whole chapter map')]
+           ('revise-chapter-map.md', 'The whole chapter map'),
+           ('revise-exam-bytes.md', 'Exam Bytes: the 3 exam tips of the chapter')]
     t += '## The whole chapter\n\n| Online page | Tag |\n|---|---|\n'
     for p, name in end:
         ok((CH / p).exists(), p)

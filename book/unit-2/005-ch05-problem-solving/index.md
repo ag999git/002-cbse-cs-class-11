@@ -79,6 +79,7 @@ The online pages of Chapter 5 of *Computer Science with Python, CBSE Class XI*, 
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Exam Bytes: the 18 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 
 The Python programs of this chapter can be run in Google Colab with Chapter 6, when you start Python.
 

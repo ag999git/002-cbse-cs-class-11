@@ -24,7 +24,7 @@ The online pages of Chapter 20 of *Computer Science with Python, CBSE Class XI*,
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Chapter 20 cheat sheet (printable A4)](revise-cheat-sheet.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Remember it: every memory aid of the chapter, in colour](revise-remember-it.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
-| [Exam Bytes: the 2 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 6 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |

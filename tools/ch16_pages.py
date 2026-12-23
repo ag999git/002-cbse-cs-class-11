@@ -88,7 +88,7 @@ PROBLEMS = {
     'roots': 'Read a, b and c of the quadratic equation ax² + bx + c = 0 (a is not 0) and print its real roots, '
              '(−b + √d) / (2a) and (−b − √d) / (2a), where d = b² − 4ac; if d is negative, print that there are no real '
              'roots.',
-    'bags': '23 items are packed in bags that hold 5 each. Print the number of bags needed, the number of full bags, and '
+    'bags': '27 items are packed in bags that hold 6 each. Print the number of bags needed, the number of full bags, and '
             'the same number of full bags with `//`.',
     'circle': 'Read the radius of a circle and print its area (πr²) and circumference (2πr), each rounded to 2 places.',
     'sphere': 'Read the radius of a sphere and print its surface area (4πr²) and volume (4⁄3 πr³), each rounded to 2 '
@@ -112,8 +112,8 @@ PROBLEMS = {
 ANSWERS = {
     'roots': 'The decision in box 5 comes before any square root, because `math.sqrt()` of a negative d would stop the '
              'program with `ValueError: math domain error`.',
-    'bags': 'A program without a loop or a decision is one straight column. `ceil(4.6)` is 5 bags needed; `floor(4.6)` '
-            'and `23 // 5` are both 4 full bags.',
+    'bags': 'A program without a loop or a decision is one straight column. `ceil(4.5)` is 5 bags needed; `floor(4.5)` '
+            'and `27 // 6` are both 4 full bags.',
     'circle': '`math.pi` is a value (no brackets). `round(…, 2)` only changes what is printed; the area itself keeps all '
               'its digits.',
     'sphere': '`4 / 3` is 1.333…, a float (Chapter 8), and `math.pow(r, 3)` is r³ as a float; `r ** 3` gives the same '
@@ -200,7 +200,7 @@ def page_161():
           '| **Module** | One file of Python code (or a part of Python built in C that behaves the same) | `math`, `random`, '
           '`statistics`, `copy`, and your own `store_info.py` |\n'
           '| **Package** | A folder of modules that belong together, imported with the folder\'s name | `json` (reading and '
-          'writing JSON text), `email`, `os` with its module `os.path` |\n'
+          'writing JSON text), `email` |\n'
           '| **Library** | A collection of modules and packages for one kind of work | The **standard library** (everything '
           'that comes with Python); data libraries installed later (Class XII) |\n\n')
     tb, rs = table('import math, random, json', ['type(math)', 'hasattr(json, "__path__")', 'hasattr(random, "__path__")'],
@@ -345,23 +345,23 @@ def page_163():
     ok(out == 'store_info is loading\nCap 348\n' and err == '')
     t += ('## Explained: The module and the book\'s program\n\nBoth files are in the same folder. `store_info.py`:\n\n'
           + code(numbered(STORE_INFO), 'text') + '\n`bill.py`, which imports it:\n\n' + prog(BILL, extra=extra))
-    deliv = ('import math\nimport store_info\nitems = 23\nbags = math.ceil(items / store_info.BAG_SIZE)\n'
+    deliv = ('import math\nimport store_info\nitems = 27\nbags = math.ceil(items / store_info.BAG_SIZE)\n'
              'print("Bags:", bags)\nprint("Delivery:", store_info.DELIVERY_CHARGE)\n')
     out, err = screen(deliv, extra=extra)
     ok(out == 'store_info is loading\nBags: 5\nDelivery: 49\n', out)
     t += ('## Explained: A second program using the same module\n\nThe packing program of section 16.4 can read the bag size from '
-          'the store\'s settings instead of writing 5 into the program. If the store changes to bags of 6, only '
+          'the store\'s settings instead of writing 6 into the program. If the store changes to bags of 9, only '
           '`store_info.py` changes, and every program that imports it follows:\n\n' + prog(deliv, extra=extra)
           + 'A program may import a module of the standard library and one of its own, in any order.\n\n')
-    extra6 = {'store_info.py': STORE_INFO.replace('BAG_SIZE = 5', 'BAG_SIZE = 6')}
+    extra6 = {'store_info.py': STORE_INFO.replace('BAG_SIZE = 6', 'BAG_SIZE = 9')}
     out6, _ = screen(deliv, extra=extra6)
-    ok(out6 == 'store_info is loading\nBags: 4\nDelivery: 49\n', out6)
-    t += (f'With `BAG_SIZE = 6` in `store_info.py`, the same program prints `Bags: 4` ({c("math.ceil(23 / 6)")} is 4), '
+    ok(out6 == 'store_info is loading\nBags: 3\nDelivery: 49\n', out6)
+    t += (f'With `BAG_SIZE = 9` in `store_info.py`, the same program prints `Bags: 3` ({c("math.ceil(27 / 9)")} is 3), '
           'without one change to the program itself.\n\n')
     # runs once
     thrice = 'import store_info\nimport store_info\nimport store_info\nprint(store_info.BAG_SIZE)\n'
     out, _ = screen(thrice, extra=extra)
-    ok(out == 'store_info is loading\n5\n')
+    ok(out == 'store_info is loading\n6\n')   # v50: BAG_SIZE = 6 (Anurag, 23 Dec)
     t += ('## Explained: A module runs once in each run\n\nHowever often a program imports a module, the module\'s code runs only the '
           'first time; after that Python finds the module already loaded and only ties the name again:\n\n'
           + prog(thrice, extra=extra) +
@@ -818,8 +818,8 @@ def page_beyond():
           'beside your program is found before the real `random`: the file-name trap of section 16.3. A module that is '
           'found nowhere gives `ModuleNotFoundError`.\n\n')
     t += ('## Packages, libraries and `pip`\n\nA **package** is a folder of modules; a module inside it is named with a '
-          'dot, the folder first: `os.path` is the module `path` of the package `os`, and `import os.path` is correct '
-          'because `os` is a package. A **library** is a collection of modules and packages for one kind of work. '
+          'dot, the folder first: `json.decoder` is the module `decoder` of the package `json`. (`os.path` looks the same, '
+          'but `os` is a module, not a package: `os` itself sets up the name `os.path`.) A **library** is a collection of modules and packages for one kind of work. '
           'Thousands of libraries written by others are kept on PyPI, the Python Package Index; the program **`pip`** '
           'installs one into site-packages with one command typed in the terminal (not in Python): `pip install '
           '<name>`. Class XII uses libraries installed this way (for data and graphs).\n\n')
@@ -872,10 +872,10 @@ def page_bridge():
     t = head('Bridge to Class XII: a module of your own with functions', 'section 16.3',
              'Not in the Class XI syllabus: the store\'s `store_info.py` grown into a module with functions, as Class XII '
              'writes it; and two modules Class XII uses for files.')
-    mod = ('# The store\'s settings and its rules\nimport math\nBAG_SIZE = 5\nDELIVERY_CHARGE = 49\n'
+    mod = ('# The store\'s settings and its rules\nimport math\nBAG_SIZE = 6\nDELIVERY_CHARGE = 49\n'
            'prices = {"T-shirt": 499, "Jeans": 1299, "Cap": 299}\n\ndef bags_needed(items):\n'
            '    return math.ceil(items / BAG_SIZE)\n\ndef bill(item, qty):\n    return prices[item] * qty + DELIVERY_CHARGE\n')
-    use = 'import store_info\nprint(store_info.bags_needed(23))\nprint(store_info.bill("Cap", 2))\n'
+    use = 'import store_info\nprint(store_info.bags_needed(27))\nprint(store_info.bill("Cap", 2))\n'
     out, err = screen(use, extra={'store_info.py': mod})
     ok(out == '5\n647\n' and err == '', (out, err))
     t += ('## The module with two functions\n\nIn Class XI, `store_info.py` holds **values**. In Class XII, a module also '
@@ -887,7 +887,7 @@ def page_bridge():
           '- **Lines 10 and 11.** A second function, with two parameters: the bill for `qty` items of one kind, with '
           'the delivery charge.\n\nA program in the same folder imports the module and calls its functions with the dot, '
           'exactly as it calls `math.ceil()`:\n\n' + prog(use, extra={'store_info.py': mod}) +
-          '`bags_needed(23)` gives 5, as `bags.py` did; `bill("Cap", 2)` gives 299 × 2 + 49 = 647.\n\n')
+          '`bags_needed(27)` gives 5, as `bags.py` did; `bill("Cap", 2)` gives 299 × 2 + 49 = 647.\n\n')
     t += ('## Two modules Class XII uses for files\n\n| Module | What Class XII uses it for |\n|---|---|\n'
           '| `pickle` | Saving Python values (lists, dictionaries) in a **binary file** and reading them back |\n'
           '| `csv` | Reading and writing **CSV files**, the comma-separated tables a spreadsheet opens |\n\n'
@@ -899,6 +899,10 @@ def page_bridge():
 def exam_bytes():
     """O-I of plan v11-1: the 7 Exam Bytes of book v12, in the order of the book, each fact checked by Python (Chapter
     15's page is the model). Each byte is found by its first words, not by its position."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(16)
     t = ('# Revise: Exam Bytes of Chapter 16\n\n*Chapter 16 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all 7 of them, with their sections.*\n\n')
     sec, blocks = '', []
@@ -983,7 +987,7 @@ PAGES = [  # file, title, group, section
     ('see-it-mean-median-mode.md', 'Mean, median, mode of any list', 'syllabus', '16.7'),
     ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'syllabus', 'every section and the questions'),
     ('revise-chapter-map.md', 'The whole chapter map', 'syllabus', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the 7 exam tips of the chapter', 'syllabus', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 11 exam tips of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'Questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -1038,7 +1042,7 @@ def index():
                 ('see-it-random-lab.md', 'Random lab', 'A dice thrown 600 times with each of three functions, drawn as bars'),
                 ('see-it-mean-median-mode.md', 'Mean, median, mode', 'Type a list of whole numbers; see the three values and how each was found'),
                 ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'Every program of the chapter, in the sections and in the questions: flowchart, program matched to the boxes, screen'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The 7 exam tips printed in the chapter, in one place'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 11 exam tips printed in the chapter, in one place'),
                 ('more-16-6-possible-outputs.md', 'Every shape of "possible outputs"', 'Eight programs with every output listed'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),

@@ -11,6 +11,8 @@
 
 ![The same log-in as an eavesdropper on the café's Wi-Fi sees it, over http and over https (Figure 19.5)](../../assets/images/ch19/c19-col-eavesdrop.png){ width="900" }
 
+**No lock in your browser?** Some browsers now show a small settings icon where the lock used to be. It means the same: the line is encrypted (scrambled), not that the site is genuine. In an exam answer, write "https and the lock".
+
 ## The proxy, and now a VPN
 
 Figure 19.6 of the book followed one request without a proxy and with one. Here a third lane adds a **VPN** (V). Look at packets 1 and 4: the café's Wi-Fi and your internet provider still see that your phone A talks to V, but the data inside is scrambled. V unscrambles it and sends packet 2 to the website on your behalf, so the website's log keeps V, as it kept the proxy B.

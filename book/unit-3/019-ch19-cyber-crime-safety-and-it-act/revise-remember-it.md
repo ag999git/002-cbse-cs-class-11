@@ -66,7 +66,7 @@
 
 ## 6. The lock, and the proxy (section 19.5)
 
-**The hooks:** the lock means the line is private, not that the person on the other end is genuine; and a proxy hides you **from the website**, not **from the proxy**. A fake site can have the lock too. A VPN does what a proxy does and also scrambles the traffic on the way, so the café's Wi-Fi sees only scrambled data.
+**The hooks:** the lock means the line is private, not that the person on the other end is genuine; and a proxy hides you **from the website**, not **from the proxy**. A fake site can have the lock too (and some browsers now show a small settings icon in place of the lock: it means the same). A VPN does what a proxy does and also scrambles the traffic on the way, so the café's Wi-Fi sees only scrambled data.
 
 ![Three lanes: direct, through a proxy, through a VPN; the website sees the proxy's or the VPN server's address; on the VPN lane the packets on the café's Wi-Fi are scrambled](../../assets/images/ch19/c19-col-proxy-vpn.png){ width="620" }
 

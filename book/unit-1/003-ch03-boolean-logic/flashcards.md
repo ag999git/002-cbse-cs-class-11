@@ -46,4 +46,21 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Venn diagram</div><div class="b">a picture of circles in which shaded regions show NOT, AND and OR (3.2, online).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">XNOR gate</div><div class="b">gives 1 when its inputs are the same; XOR followed by NOT (3.4).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">XOR gate</div><div class="b">gives 1 when its inputs differ; with more inputs, when an odd number are 1 (3.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: gate or circuit?</div><div class="b">a gate is one tiny circuit with one rule; a logic circuit is several gates joined</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: rows of a truth table</div><div class="b">1 input 2, 2 → 4, 3 → 8, 4 → 16, 5 → 32; write the power: 2³ = 8</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: other names of 1 and 0</div><div class="b">true and false, on and off, high and low, yes and no</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: truth table, the exam definition</div><div class="b">the output of a circuit (or expression) for every combination of its inputs</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: read Y = A · B, Y = A + B, Y = A&#x27; aloud</div><div class="b">Y is A AND B; Y is A OR B; Y is NOT A</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the three basic gates</div><div class="b">NOT, AND and OR: every other gate can be built from them</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a bubble means …</div><div class="b">NOT: at the tip of NOT, and at the output of NAND, NOR and XNOR</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: NOT in a sentence</div><div class="b">&quot;the light is NOT on&quot; is true exactly when &quot;the light is on&quot; is false</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: AND in a sentence</div><div class="b">&quot;sunny and homework done&quot;: both must be true</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: OR in a sentence</div><div class="b">&quot;pay by card or by UPI&quot;: either is enough, both is fine</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: NAND and NOR, one line each</div><div class="b">NAND is 0 only when all inputs are 1; NOR is 1 only when all inputs are 0</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: XNOR</div><div class="b">XOR followed by NOT: 1 when the inputs are the same; 00, 01, 10, 11 give 1, 0, 0, 1</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: how many gates in Y = A&#x27;·B&#x27; + C?</div><div class="b">four: one per NOT, AND and OR (two NOT, one AND, one OR)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the order inside an expression</div><div class="b">brackets, NOT, AND, OR (B-N-A-O): A + B·C is A + (B·C)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: columns earn marks</div><div class="b">give every step its own column: method marks even if one cell goes wrong</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: check one row</div><div class="b">test one row (every input 1) against the expression in your head</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;unless&quot; and &quot;but not both&quot;</div><div class="b">&quot;unless&quot; is AND NOT (Y = D·K&#x27;); &quot;but not both&quot; turns OR into XOR</div></div>
 </div>

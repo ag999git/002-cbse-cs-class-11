@@ -43,7 +43,7 @@ So the syllabus uses 16 of more than a hundred names in three modules, out of ab
 | Word | What it is | Examples from Python 3.12 |
 |---|---|---|
 | **Module** | One file of Python code (or a part of Python built in C that behaves the same) | `math`, `random`, `statistics`, `copy`, and your own `store_info.py` |
-| **Package** | A folder of modules that belong together, imported with the folder's name | `json` (reading and writing JSON text), `email`, `os` with its module `os.path` |
+| **Package** | A folder of modules that belong together, imported with the folder's name | `json` (reading and writing JSON text), `email` |
 | **Library** | A collection of modules and packages for one kind of work | The **standard library** (everything that comes with Python); data libraries installed later (Class XII) |
 
 A module and a package are both of the type `module` once imported. A package also has a `__path__`, the folder its modules come from; a plain module has none:

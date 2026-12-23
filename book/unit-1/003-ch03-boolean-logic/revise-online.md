@@ -7,6 +7,7 @@
 | [Flashcards](flashcards.md) | Every term of the chapter on a card: say the meaning aloud, then turn it over |
 | [Glossary](glossary.md) | Every term of the chapter, in alphabetical order, with its section |
 | [The whole map](revise-chapter-map.md) | The whole chapter map, section by section, with the key fact of every concept |
+| [Exam Bytes of Chapter 3](revise-exam-bytes.md) | The 17 exam tips printed in the chapter, in one place |
 | [Questions](questions/index.md) | About 290 questions with answers, by type |
 
 ## Cover and recall: the one-page revision card

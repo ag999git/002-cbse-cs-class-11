@@ -1,6 +1,6 @@
 # Chapter 16: Python Modules: Short-answer questions (20)
 
-*Chapter 16 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.7.*
+*Chapter 16 · Questions (online). Two marks each. The difficulty (E easy, M medium, H hard) and the section of the book are given in brackets. Every value, output and error message on this page was made by running Python 3.12.0.*
 
 **Q1.** Give two reasons why Python keeps most functions in modules instead of making them all built in. [2] *(E · 16.1)*
 
@@ -26,9 +26,9 @@
 
 **Answer.** `NameError: name 'math' is not defined. Did you forget to import 'math'?`: only the alias `m` is known. Write `m.floor(7.5)`, or change the first line to `import math`.
 
-**Q7.** A student saves a practice program as `math.py` and writes `import math` in it. What may go wrong, and how is it cured? [2] *(M · 16.3)*
+**Q7.** A student saves a practice program as `statistics.py` and writes `import statistics` in it. What may go wrong, and how is it cured? [2] *(M · 16.3)*
 
-**Answer.** Python finds the student's own `math.py` first (the program's folder is searched first), so the program imports itself and has no real `sqrt()`. Rename the file, for example to `practice.py`.
+**Answer.** Python finds the student's own `statistics.py` first (the program's folder is searched first), so the program imports itself and has no real `mean()`. Rename the file, for example to `practice.py`. (A file named `math.py` does not do this on Windows: there `math` is built into Python and is found before any file.)
 
 **Q8.** Differentiate `math.ceil()` and `math.floor()` with the values for 6.2 and −6.2. [2] *(E · 16.4)*
 

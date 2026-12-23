@@ -25,7 +25,7 @@ CHAPTER = ['abs', 'evenodd', 'first', 'grade', 'wrong', 'right', 'twoifs', 'chai
            'largest', 'leap', 'quadratic', 'triangle']
 
 
-NEW_V9 = ['q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20', 'q21']
+NEW_V9 = ['q13', 'q21', 'q15', 'q16', 'q17', 'q18', 'q20', 'q19', 'q14']   # in v50's order: Q14 vowel ... Q21 difference
 
 
 def all_items():

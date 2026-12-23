@@ -38,15 +38,18 @@ sorted(L) and L.sort(),sorted() gives a new list; sort() changes L
 """S-M-L"".split(""-"")","['S', 'M', 'L']"
 """-"".join([1, 2])",TypeError: join() needs strings
 "T = [[""Riya"", 78], [""Aman"", 85]]; T[1][0]",'Aman'
-Exam Byte: L[len(L)],always IndexError: the last position is len(L) - 1; L[-len(L)] is the first item
-Exam Byte: a list of five zeros,"[0]  5; [0, 1]  2 has four items"
-Exam Byte: a while loop over L,"needs i = i + 1 inside, or it never ends; for moves by itself"
-Exam Byte: L.len(),AttributeError: len() is a function: write len(L)
-Exam Byte: find() on a list,"no such method: use index(), and test with in first"
-Exam Byte: x = del L[0],"SyntaxError: del is a statement; to keep the item, x = L.pop(0)"
-Exam Byte: len(marks) and len(marks[0]),"the rows, and the items of row 0; marks[1][2] is row 1, item 2"
-Exam Byte: a search with break,"stops at the first match, as index() does; without break it sees every item"
-"Exam Byte: max([""S"", ""M"", ""L""]), sum([""S"", ""M""])",'S' (by codes); sum() of strings is TypeError
-Exam Byte: the even positions of L,"range(0, len(L), 2), or the slice L[::2]; odd: range(1, len(L), 2), L[1::2]"
-Exam Byte: positions from last to first,"range(len(L) - 1, -1, -1): the stop -1 is never reached"
+Exam Byte: four list programs to know,"max, min and mean; linear search; frequency of each item"
+Exam Byte: L[len(L)],always an IndexError: the last position is len(L) - 1
+Exam Byte: while i < len(L): without i = i + 1,never ends: a while loop moves only if you move it
+Exam Byte: L.len(),AttributeError: 'list' object has no attribute 'len'; write len(L)
+Exam Byte: find() on a list,no such method: use index() (test with in first)
+"Exam Byte: [[1, 2], 1].count(1)",1: count() counts whole items
+Exam Byte: x = del L[0],SyntaxError: del is a statement; write x = L.pop(0)
+Exam Byte: marks[1].append(70) or marks.append([...]),adds to row 1; adds a whole new row
+Exam Byte: len(marks) and len(marks[0]),the rows; the items of row 0: rows first
+Exam Byte: a linear search with break,"stops at the first match, as index() does"
+Exam Byte: a mean with //,73 // 7 is 10: it loses the decimal part; use /
+Exam Byte: even positions,"range(0, len(L), 2), or the slice L[::2]"
+Exam Byte: positions backwards,"range(len(L) - 1, -1, -1): the stop is -1"
+Exam Byte: a printed list,"[1, 2], ['S', 'M']: brackets, comma and space, single quotes"
 "Exam Byte: ""a  b"".split() and .split("" "")","['a', 'b'] and ['a', '', 'b']: to read words, split()"

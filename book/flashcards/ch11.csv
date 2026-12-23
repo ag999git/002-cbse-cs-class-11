@@ -40,10 +40,12 @@ Python reports errors,one at a time
 Stop a program that never ends,Ctrl+C
 IDLE debugger,"Debug → Debugger; Step, Over, Out, Go, Quit"
 Test a limit such as 33,"with 32, 33 and 34"
-Exam Byte: how many kinds of error?,"three: syntax, run-time, logical (logical = semantic); no ""FloatingError"""
-"Exam Byte: ""an illegal operation during execution""",the papers' phrase for a run-time error
-"Exam Byte: int(""17.5"")","ValueError; float(""17.5"") is 17.5, int(17.5) is 17"
-Exam Byte: when are logical errors detected?,"during testing, when the output is compared with the right answer"
-Exam Byte: a syntax error hides every other error,no line runs while one is left: correct syntax errors first
-"Exam Byte: a ""rewrite"" answer",write every line; underline only what you changed
-Exam Byte: Python's own debugger,pdb (python -m pdb program.py); in IDLE: Debug → Debugger
+Exam Byte: how many kinds of error?,"three: syntax, run-time, logical (semantic), in the order Python meets them"
+"Exam Byte: ""an illegal operation during execution""",a run-time error
+"Exam Byte: int(""17.5"")","ValueError; float(""17.5"") is 17.5 and int(17.5) is 17"
+Exam Byte: when are logical errors found?,"in testing, when the output is compared with the right answer"
+Exam Byte: a syntax error hides …,"every other error: no line runs, so correct the syntax first"
+Exam Byte: testing or debugging?,"testing shows that something is wrong; debugging finds where and why, and corrects it"
+"Exam Byte: a ""rewrite"" answer","write every line, and underline only what you changed"
+Exam Byte: Python's own debugger,"pdb (python -m pdb program.py); in IDLE, Debug → Debugger"
+Exam Byte: IndentationError is …,a syntax error: found before any line runs

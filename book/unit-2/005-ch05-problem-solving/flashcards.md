@@ -73,4 +73,22 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Prime tests for 997</div><div class="b">995, 497, 30, 25 divisions</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Method (iv) limits</div><div class="b">never divide n by itself; only below 10,201</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Computational thinking</div><div class="b">decomposition, pattern recognition, abstraction, algorithms</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: input in an algorithm</div><div class="b">the data (marks, the PIN), not the device; output is the result, not the screen</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: finite means …</div><div class="b">every path reaches Stop; &quot;keep asking for the PIN&quot; with no limit is not an algorithm</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: before the steps</div><div class="b">name the input, the process and the output</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: Euclid in one rule</div><div class="b">divide the larger by the smaller, then each divisor by its remainder until 0; the last divisor is the GCD</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: Start and Stop shape</div><div class="b">an oval or a rounded rectangle: the same shape in both places</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the three blocks, other names</div><div class="b">sequence (sequential), selection (decision, branching), repetition (iterative, loop)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: arrows in a flowchart</div><div class="b">a head on every flow line, or the next box is not shown</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: even or odd</div><div class="b">even when the remainder after dividing by 2 is 0: n % 2 == 0</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: exits of each box</div><div class="b">a rectangle or parallelogram has one; a diamond has two, Yes and No</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: walk-through or trace table?</div><div class="b">a walk-through lists every step; a trace table keeps only the values, a row per round</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: GCD × LCM</div><div class="b">a × b: for 30 and 21, 3 × 210 = 630</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: Euclid&#x27;s method keeps …</div><div class="b">the remainder of each division; the quotient is never used</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: counted or conditional loop?</div><div class="b">rounds known before (n terms): counted; stops on a value typed in: conditional</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: before dividing by a count</div><div class="b">test that it is not 0</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: pseudocode keywords</div><div class="b">in capitals (INPUT, IF … THEN, PRINT), the rest in plain words</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: loop or decision in a flowchart?</div><div class="b">a path back up to an earlier box: a loop; both paths go down and meet: a decision</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: say what each name holds</div><div class="b">&quot;Input n (the number of terms)&quot;, &quot;total = 0 (the sum so far)&quot;</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: algorithm, pseudocode, flowchart</div><div class="b">numbered steps in English; keywords (INPUT, IF … THEN … ELSE); boxes and arrows</div></div>
 </div>

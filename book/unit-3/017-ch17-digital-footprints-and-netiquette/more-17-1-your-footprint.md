@@ -12,7 +12,7 @@
 
 ![Figure 17.1 with step 1 lit: you connect](../../assets/images/ch17/c17-col-step-1.png){ width="620" }
 
-Your phone joins the mobile network or the home Wi-Fi. The **ISP** (Internet Service Provider) gives the connection an **IP address**, here `198.51.100.23`: four numbers, each from 0 to 255, joined by dots. Nothing has been asked yet, but the ISP has already noted which customer got which address, and when.
+Your phone joins the mobile network or the home Wi-Fi. The **ISP** (Internet Service Provider) gives the connection an **IP address**, here `198.51.100.23`: four numbers, each from 0 to 255, joined by dots (the older form, IPv4; the newer IPv6 addresses are longer). Nothing has been asked yet, but the ISP has already noted which customer got which address, and when.
 
 *What this step adds to your footprint:* The ISP's record: this customer, this address, from this time.
 

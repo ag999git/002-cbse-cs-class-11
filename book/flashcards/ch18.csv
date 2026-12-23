@@ -9,7 +9,7 @@ Encryption,scrambling data so that only the right person can read it (18.1; Chap
 FOSS (free and open source software),software that is both free and open source; also FLOSS (18.5).
 Free software,"software that gives every user the freedom to run, study, change and share it (18.5)."
 Freeware,"software you may use free of cost, but whose source code is closed (18.5)."
-"GNU (""GNU's Not Unix"")","a project, begun in 1983, to build a completely free, Unix-like operating system; its licence is the GNU GPL (18.6)."
+"GNU (""GNU's Not Unix"")","a project, announced in 1983, to build a completely free, Unix-like operating system; its licence is the GNU GPL (18.6)."
 GPL (GNU General Public License),"a free-software licence whose changed versions, when shared, must stay under the GPL (18.6)."
 Intellectual property,"a creation of the mind, such as a work, an invention or a brand (18.1)."
 IPR (intellectual property rights),the rights the law gives the owner of intellectual property (18.1).
@@ -36,7 +36,7 @@ The cake and its recipe,the program is the cake; its source code is the recipe
 The four freedoms,run; study and change; share copies; share changed versions
 The four CC elements,BY credit; SA share alike; NC non-commercial; ND no changes
 GPL or Apache,GPL: shared changes stay open (copyleft); Apache: changes may be closed (permissive)
-GNU,"GNU's Not Unix: a project, begun in 1983, for a completely free operating system"
+GNU,"GNU's Not Unix: a project, announced in 1983, for a completely free operating system"
 Remember it: 60 – 20 – 10,"copyright 60 years after the author's death, patent 20 from filing, trademark 10 (renewable); automatic, apply, register"
 The letter tells you the symbol,"© Copyright; ® Registered; ™ Trade Mark (claimed, not yet registered)"
 The software grid,"what does it cost? is the code open? freeware: free, closed; FOSS: free, open; proprietary: paid, closed; free software may be sold, code open"
@@ -46,7 +46,8 @@ Build the six CC licences,BY always; add SA or ND (never both); NC or not: 3 x 2
 Sensitive data in five words,"body (biometric), health, money, papers, photos"
 Two ways to protect your data online,"any two: a strong password, two-factor authentication, encryption, a backup kept apart, sharing details only with sites you trust"
 May I use this picture (or song)?,"did you make it? public domain or CC0? a CC licence that allows your use? if every answer is No: ask permission, buy a licence, or leave it (Figure 18.3)"
-"Exam Byte: automatic, or applied for?","copyright is automatic; a patent must be applied for, a trademark registered"
-Exam Byte: two questions for every case,was credit given? was permission given? no credit: plagiarism; no permission: copyright infringement; neither: both
-Exam Byte: piracy without selling,"still piracy: ""I did not sell it"" never makes a copy legal"
-"Exam Byte: Python's kind, in one word","free and open source software (FOSS), not freeware"
+"Exam Byte: automatic, or applied for?",copyright automatic; a patent applied for; a trademark registered
+Exam Byte: two questions for every case,credit given? permission given? no credit: plagiarism; no permission: infringement
+"Exam Byte: copying a program for a friend, free",still piracy: it breaks the licence
+"Exam Byte: Python's kind, in one word","FOSS (free and open source), not freeware"
+Exam Byte: CC BY or public domain?,"CC BY still has an owner; only CC0, or the end of copyright, is public domain"

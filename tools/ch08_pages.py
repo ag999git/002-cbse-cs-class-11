@@ -522,6 +522,10 @@ def page_85():
 
 # ================================================================ v11 O-G: the Exam Bytes of the book
 def exam_bytes():
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(8)
     t = ('# Revise: Exam Bytes of Chapter 8\n\n*Chapter 8 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all of them, with their sections.*\n\n')
     sec, blocks = '', []
@@ -672,7 +676,7 @@ def index():
     p = head('Practise and revise: Chapter 8', 'the end of the chapter', 'Questions, homework, revision sheets and flashcards for the whole chapter.')
     p += links([('questions/index.md', 'About 300 questions with answers', 'By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, evaluate, predict the output, find the error, write the program'),
                 ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'Every program of the chapter and its questions as a flowchart, with its line numbers, and what Python does line by line'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The four Exam Bytes of the chapter: short tips on where marks are won or lost'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 5 exam tips printed in the chapter, in one place'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page, every example run in Python'),
                 ('see-it-expression-stepper.md', 'Expression stepper', 'Type any expression and watch it worked out, one operator at a time'),

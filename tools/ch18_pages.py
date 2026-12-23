@@ -296,7 +296,7 @@ def p_cake():
            + ''.join(f'| **{a}** | {b} | {c} |\n' for a, b, c in rows) + '\n')
     md += ('## Two groups, one kind of software\n\n'
            '- The **Free Software Foundation** (FSF), started in 1985, speaks of **freedom**: the four freedoms of the '
-           'book (run, study and change, share, share your changes). Its GNU project, begun in 1983, set out to build a '
+           'book (run, study and change, share, share your changes). Its GNU project, announced in 1983, set out to build a '
            'completely free operating system.\n'
            '- The **Open Source Initiative** (OSI), formed in 1998, the year the term "open source" was created, speaks '
            'of **better software made together** in the open, and checks which licences meet its Open Source Definition '
@@ -384,7 +384,7 @@ def p_sometimes():
            '| OSS | Open Source Software | Software with open source code under an open licence |\n'
            '| FOSS | Free and Open Source Software | Software that is both free and open source |\n'
            '| FLOSS | Free/Libre and Open Source Software | The same, with "libre" (freedom) |\n'
-           '| GNU | GNU\'s Not Unix | A project, begun in 1983, to build a completely free, Unix-like operating system |\n'
+           '| GNU | GNU\'s Not Unix | A project, announced in 1983, to build a completely free, Unix-like operating system |\n'
            '| GPL | (GNU) General Public License | The free-software licence of the GNU project |\n'
            '| FSF | Free Software Foundation | Started in 1985; speaks for free software |\n'
            '| OSI | Open Source Initiative | Formed in 1998; checks licences against the Open Source Definition |\n'
@@ -523,7 +523,7 @@ EXAM = [
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 18 cheat sheet (printable A4)', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the 4 exam tips of the chapter', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 5 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'end of the chapter'),
@@ -582,7 +582,7 @@ def p_end():
         ('see-it-which-licence.md', 'Which licence?', 'Three questions about your own work'),
         ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
-        ('revise-exam-bytes.md', 'Exam Bytes', 'The 4 exam tips printed in the chapter, in one place'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 5 exam tips printed in the chapter, in one place'),
         ('revise-remember-it.md', 'Remember it', 'Nine memory aids: 60-20-10, the software grid, the six CC licences …'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
@@ -653,6 +653,10 @@ def book_v8():
 
 def exam_bytes():
     """O-H of plan v8-1: the 4 Exam Bytes of book v8, in the order of the book, with their sections."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(18)
     import re
     md8 = book_v8()
     t = ('# Revise: Exam Bytes of Chapter 18\n\n*Chapter 18 · Revise. The book prints short exam tips in boxes marked '

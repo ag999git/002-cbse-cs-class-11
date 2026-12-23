@@ -50,11 +50,15 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">statistics.mean([])</div><div class="b">StatisticsError: mean requires at least one data point</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Your own module</div><div class="b">a .py file in the same folder; import it without .py</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">A file named random.py</div><div class="b">is imported instead of the real module: never name a file after a module</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.ceil(4.2) against math.sqrt(16)</div><div class="b">the int 5, and the float 4.0: write the .0 when a float is printed</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: statistics.median([12, 7, 15])</div><div class="b">12, not 7: median() sorts first (7, 12, 15)</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: round(2.5) and round(3.5)</div><div class="b">2 and 4: exactly halfway goes to the even number; ceil() and floor() never do this</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: random.randint(5, 3)</div><div class="b">ValueError: empty range: the smaller end comes first</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.sqrt(-1)</div><div class="b">ValueError: math domain error: test the number first, as roots.py does</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: statistics.mode([1, 1, 2, 2])</div><div class="b">1: in a tie, the value met first (Python 3.8 and later)</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.sqrt(4) after from math import sqrt</div><div class="b">NameError: from adds only sqrt, not math; write sqrt(4)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: import store_info.py</div><div class="b">ModuleNotFoundError: write import store_info, without .py</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.ceil(5.0) and math.floor(5)</div><div class="b">the int 5 both: nothing to go up or down to</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.sin(math.pi)</div><div class="b">1.2246467991473532e-16, not 0.0: pi is only close to π</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: ceil(4.2), sqrt(16), fabs(-4)</div><div class="b">5 (int); 4.0 and 4.0 (floats)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: print(x, end=&quot;#&quot;) in a loop</div><div class="b">S#M#L#: the items side by side</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.randint(1, 6)</div><div class="b">AttributeError: randint() is in random, not math</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: statistics.mean(4, 8)</div><div class="b">TypeError: give one list, mean([4, 8])</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: random.randint(5, 3)</div><div class="b">ValueError: empty range: the smaller end first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.sqrt(-1)</div><div class="b">ValueError: math domain error: test the number first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: statistics.mode([1, 1, 2, 2])</div><div class="b">1: in a tie the value met first wins (Python 3.8+)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: math.sqrt(4) after from math import sqrt</div><div class="b">NameError: write sqrt(4)</div></div>
 </div>

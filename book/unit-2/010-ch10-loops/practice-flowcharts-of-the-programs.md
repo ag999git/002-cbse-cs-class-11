@@ -1126,11 +1126,61 @@ Sum: 1.162037037037037
 
 *Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Q24: the sum 1 + 1/8 + 1/27 + … + 1/n³".*
 
-### Q25: the pattern A / BC / CDE / DEFG {#q25}
+### Q25: the pattern 1 / 2 1 2 / 3 2 1 2 3 {#q25}
 
-*Q25 [3].* Write a program to print this pattern for n rows: A / BC / CDE / DEFG (one row per line).
+*Q25 [3].* Write a program to print this pattern for n rows: 1 / 2 1 2 / 3 2 1 2 3 / 4 3 2 1 2 3 4.
 
-![Flowchart of Q25: the pattern A / BC / CDE / DEFG: the path of 4 in orange](../../assets/images/ch10/c10-web-q25-path.png){ width="480" }
+![Flowchart of Q25: the pattern 1 / 2 1 2 / 3 2 1 2 3: the path of 4 in orange](../../assets/images/ch10/c10-web-q25-path.png){ width="480" }
+
+*The orange path is the run with the input 4.*
+
+```text
+ 1  n = int(input("Rows: "))
+ 2  for r in range(1, n + 1):
+ 3      for c in range(r, 0, -1):
+ 4          print(c, end=" ")
+ 5      for c in range(2, r + 1):
+ 6          print(c, end=" ")
+ 7      print()
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | Input n | 1: `n = int(input("Rows: "))` |
+| 3 | r = 1 | 2: `for r in range(1, n + 1):` |
+| 4 | r ≤ n? | 2: `for r in range(1, n + 1):` |
+| 5 | c = r | 3: `for c in range(r, 0, -1):` |
+| 6 | c > 0? | 3: `for c in range(r, 0, -1):` |
+| 7 | Print c, then a space | 4: `print(c, end=" ")` |
+| 8 | c = c − 1 | 3: `for c in range(r, 0, -1):` |
+| 9 | c = 2 | 5: `for c in range(2, r + 1):` |
+| 10 | c ≤ r? | 5: `for c in range(2, r + 1):` |
+| 11 | Print c, then a space | 6: `print(c, end=" ")` |
+| 12 | c = c + 1 | 5: `for c in range(2, r + 1):` |
+| 13 | Print: end the line | 7: `print()` |
+| 14 | r = r + 1 | 2: `for r in range(1, n + 1):` |
+
+*The screen for 4:*
+
+```text
+Rows: 4
+1 
+2 1 2 
+3 2 1 2 3 
+4 3 2 1 2 3 4
+```
+
+**Answer.** Each row has two halves. The first inner loop counts down from `r` to 1; the second counts up from 2 to `r`, so the 1 in the middle is printed only once.
+
+*Other inputs:* 1 → `1 `.
+
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Q25: the pattern 1 / 2 1 2 / 3 2 1 2 3".*
+
+### Q26: the pattern A / BC / CDE / DEFG {#q26}
+
+*Q26 [3].* Write a program to print this pattern for n rows: A / BC / CDE / DEFG (one row per line).
+
+![Flowchart of Q26: the pattern A / BC / CDE / DEFG: the path of 4 in orange](../../assets/images/ch10/c10-web-q26-path.png){ width="480" }
 
 *The orange path is the run with the input 4.*
 
@@ -1178,57 +1228,7 @@ DEFG
 
 *Other inputs:* 1 → `A`.
 
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Q25: the pattern A / BC / CDE / DEFG".*
-
-### Q26: the pattern 1 / 2 1 2 / 3 2 1 2 3 {#q26}
-
-*Q26 [3].* Write a program to print this pattern for n rows: 1 / 2 1 2 / 3 2 1 2 3 / 4 3 2 1 2 3 4.
-
-![Flowchart of Q26: the pattern 1 / 2 1 2 / 3 2 1 2 3: the path of 4 in orange](../../assets/images/ch10/c10-web-q26-path.png){ width="480" }
-
-*The orange path is the run with the input 4.*
-
-```text
- 1  n = int(input("Rows: "))
- 2  for r in range(1, n + 1):
- 3      for c in range(r, 0, -1):
- 4          print(c, end=" ")
- 5      for c in range(2, r + 1):
- 6          print(c, end=" ")
- 7      print()
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input n | 1: `n = int(input("Rows: "))` |
-| 3 | r = 1 | 2: `for r in range(1, n + 1):` |
-| 4 | r ≤ n? | 2: `for r in range(1, n + 1):` |
-| 5 | c = r | 3: `for c in range(r, 0, -1):` |
-| 6 | c > 0? | 3: `for c in range(r, 0, -1):` |
-| 7 | Print c, then a space | 4: `print(c, end=" ")` |
-| 8 | c = c − 1 | 3: `for c in range(r, 0, -1):` |
-| 9 | c = 2 | 5: `for c in range(2, r + 1):` |
-| 10 | c ≤ r? | 5: `for c in range(2, r + 1):` |
-| 11 | Print c, then a space | 6: `print(c, end=" ")` |
-| 12 | c = c + 1 | 5: `for c in range(2, r + 1):` |
-| 13 | Print: end the line | 7: `print()` |
-| 14 | r = r + 1 | 2: `for r in range(1, n + 1):` |
-
-*The screen for 4:*
-
-```text
-Rows: 4
-1 
-2 1 2 
-3 2 1 2 3 
-4 3 2 1 2 3 4
-```
-
-**Answer.** Each row has two halves. The first inner loop counts down from `r` to 1; the second counts up from 2 to `r`, so the 1 in the middle is printed only once.
-
-*Other inputs:* 1 → `1 `.
-
-*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Q26: the pattern 1 / 2 1 2 / 3 2 1 2 3".*
+*Watch it run box by box: [Watch the loop](see-it-watch-the-loop.md), "Q26: the pattern A / BC / CDE / DEFG".*
 
 ### Q27: the primes between two numbers {#q27}
 

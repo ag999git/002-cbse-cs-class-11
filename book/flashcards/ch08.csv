@@ -37,7 +37,8 @@ Type promotion,bool → int → float → complex: 3 + 2.5 is 5.5
 "s = ""ab""; s = 3","s is ""ababab"": = with a string repeats it"
 "An operator alone, such as +",not an expression: a SyntaxError
 ++x in Python,runs and changes nothing: two unary pluses
-Exam Byte: not is weaker than ==,"not 3 == 4 is not (3 == 4), True; 3 == not 4 is a SyntaxError"
-"Exam Byte: and before or, always",True or False and False is True or (False and False): True
-"Exam Byte: """" in ""Riya""","True: the empty string is in every string (but not in [""S"", ""M""])"
-Exam Byte: convert before you calculate,"input() gives a str: ""5""  2 is ""55"", not 10"
+"Exam Byte: not 3 == 4, and 3 == not 4",True (not (3 == 4)); a SyntaxError: write 3 == (not 4)
+Exam Byte: True or False and False,"True: and before or, always"
+"Exam Byte: """" in ""Riya"", and """" in [""S"", ""M""]",True (the empty string is in every string); False for a list
+Exam Byte: input() + 1 without int(),input() gives a str: convert before you calculate
+Exam Byte: under every program you write,"a run: the prompt with the value typed, then the result"

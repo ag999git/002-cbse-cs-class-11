@@ -137,9 +137,9 @@ def items():
                    'print("Total:", t1 + t2 + t3)\n')
     add('marks3-fixed', 'Three test marks added, corrected (11.4)', marks_fixed, [['45', '38', '50']], 'section 11.4', '11.4',
         'int() round every input(): the total is 133.')
-    add('sum1n', 'Meant to add 1 to n (11.4): one short', blocks('Meant to add 1 to n')[0], [['4'], ['1'], ['5']],
+    add('sum1n', 'Meant to add 1 + 2 + … + n (11.4): one short', blocks('Meant to add 1 + 2 + … + n')[0], [['4'], ['1'], ['5']],
         'section 11.4', '11.4', 'range(1, n) stops before n: 4 is never added.')
-    add('sum1n-fixed', 'Meant to add 1 to n, corrected (11.4)', blocks('Meant to add 1 to n')[0].replace('range(1, n)', 'range(1, n + 1)'),
+    add('sum1n-fixed', 'Meant to add 1 + 2 + … + n, corrected (11.4)', blocks('Meant to add 1 + 2 + … + n')[0].replace('range(1, n)', 'range(1, n + 1)'),
         [['4'], ['1'], ['5']], 'section 11.4', '11.4', 'range(1, n + 1): 10 for n = 4.')
     # ---------------- 11.5
     three = blocks('One program, three mistakes')[0]

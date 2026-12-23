@@ -15,7 +15,7 @@ The list is `sys.path` (module `sys`). Because the program's own folder comes fi
 
 ## Packages, libraries and `pip`
 
-A **package** is a folder of modules; a module inside it is named with a dot, the folder first: `os.path` is the module `path` of the package `os`, and `import os.path` is correct because `os` is a package. A **library** is a collection of modules and packages for one kind of work. Thousands of libraries written by others are kept on PyPI, the Python Package Index; the program **`pip`** installs one into site-packages with one command typed in the terminal (not in Python): `pip install <name>`. Class XII uses libraries installed this way (for data and graphs).
+A **package** is a folder of modules; a module inside it is named with a dot, the folder first: `json.decoder` is the module `decoder` of the package `json`. (`os.path` looks the same, but `os` is a module, not a package: `os` itself sets up the name `os.path`.) A **library** is a collection of modules and packages for one kind of work. Thousands of libraries written by others are kept on PyPI, the Python Package Index; the program **`pip`** installs one into site-packages with one command typed in the terminal (not in Python): `pip install <name>`. Class XII uses libraries installed this way (for data and graphs).
 
 ## `datetime`: dates and times
 
@@ -107,4 +107,4 @@ So, very rarely (about once in 10¹⁶ calls), `int(random.random() * 20 + 15)` 
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

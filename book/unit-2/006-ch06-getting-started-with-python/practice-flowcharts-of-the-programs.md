@@ -947,7 +947,7 @@ NameError: name 'left' is not defined
 | 2 | `sold = stock - left` | **Python stops here:** `NameError: name 'left' is not defined` |
 | 3 | `print(sold)` | Never runs: Python stopped at an earlier line. |
 
-### Q20 { #p30 }
+### Q22 { #p30 }
 
 <div class="grid2" markdown>
 <div markdown>
@@ -971,7 +971,7 @@ Perimeter: 60
 </div>
 <div markdown>
 
-![The flowchart of Q20](../../assets/images/ch06/flow/c06-prog-30.png){ width="452" }
+![The flowchart of Q22](../../assets/images/ch06/flow/c06-prog-30.png){ width="452" }
 
 </div>
 </div>
@@ -1092,14 +1092,14 @@ SyntaxError: invalid syntax. Perhaps you forgot a comma?
 ```python linenums="1"
 # GST on one shirt
 price = 1200
-gst = price * 12 / 100     # 12 per cent
+gst = price * 5 / 100      # 5 per cent
 print("GST:", gst)
 ```
 
 **Output:**
 
 ```text
-GST: 144.0
+GST: 60.0
 ```
 
 *Line 1: comment, so no box: Python skips it.*
@@ -1115,8 +1115,8 @@ GST: 144.0
 | Line | The box | What Python does |
 |:-:|---|---|
 | 2 | `price = 1200` | `price` is tied to `1200` (int) |
-| 3 | `gst = price * 12 / 100` | `gst` is tied to `144.0` (float) |
-| 4 | `print("GST:", gst)` | Prints `GST: 144.0` |
+| 3 | `gst = price * 5 / 100` | `gst` is tied to `60.0` (float) |
+| 4 | `print("GST:", gst)` | Prints `GST: 60.0` |
 
 ### Q34 (b) { #p35 }
 

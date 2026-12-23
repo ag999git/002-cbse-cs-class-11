@@ -71,7 +71,15 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">x, y = y, x</div><div class="b">swaps: the whole right side is worked out first</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">After b = a; a = 6, does b change?</div><div class="b">no: only the tag a moves</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Two ways to write a note over several lines</div><div class="b"># on each line, or triple quotes</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: Python&#x27;s one weak point</div><div class="b">speed: slower than C and C++, because it translates each statement while the program runs</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: your Python may word it differently</div><div class="b">the outputs are from Python 3.12; the name of the error stays the same</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: F5 on a changed file</div><div class="b">IDLE asks you to save first: the shell runs only what is saved</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &gt;&gt;&gt; in a script</div><div class="b">never type it: &gt;&gt;&gt; print(1) in a script is a SyntaxError</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: an unexpected indent</div><div class="b">IndentationError, a kind of SyntaxError: not even line 1 prints</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: how many tokens is &quot;Pass&quot;?</div><div class="b">one literal, quotes included; each bracket is a token of its own</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;identify the valid identifiers&quot;</div><div class="b">write the reason beside every invalid name; _ and NONE are valid</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: type(x) after x = 5, then x = &quot;5&quot;</div><div class="b">&lt;class &#x27;int&#x27;&gt;, then &lt;class &#x27;str&#x27;&gt;: type() asks the object, not the name</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: which error comes first?</div><div class="b">a SyntaxError, before anything runs; NameError or TypeError only when the line runs</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: # before a line</div><div class="b">switches it off: the program runs as if the line were not there</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: print(&quot;#5&quot;)  # 5 prints</div><div class="b">#5: a # inside quotes is text, not a comment</div></div>
 </div>

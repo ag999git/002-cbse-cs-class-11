@@ -55,9 +55,9 @@ P = [
      {'price': 'float', 'qty': 'int', 'gst': 'float'},
      'price = float(input("Price of one item (Rs): "))\nqty = int(input("How many: "))\n'
      'gst = float(input("GST (%): "))\ntotal = price * qty * (1 + gst / 100)\nprint("Total: Rs", round(total, 2))',
-     ['499', '2', '18'],
+     ['499', '2', '5'],
      'The price and the GST rate may have a point, so `float()`; a number of items is whole, so `int()`. '
-     '1 + gst ÷ 100 turns 18% into 1.18.'),
+     '1 + gst ÷ 100 turns 5% into 1.05.'),
     ('data-pack', 'A mobile data pack',
      'A data pack gives a fixed amount of data every day. Read the data per day (GB) and the number of days; show the '
      'total data of the pack.',

@@ -23,7 +23,7 @@ The online pages of Chapter 7 of *Computer Science with Python, CBSE Class XI*. 
 | [Online for 7.9: type conversion](more-7-9-conversion.md) | More | 7.9 |
 | [Practise and revise](practise-and-revise.md) | Practice | end of the chapter |
 | [Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Practice | the whole chapter |
-| [Exam Bytes](revise-exam-bytes.md) | Revise | 7.3, 7.4, 7.6, 7.9 |
+| [Exam Bytes](revise-exam-bytes.md) | Revise | the whole chapter |
 | [The whole chapter map (online only)](revise-chapter-map.md) | Revise | the whole chapter |
 | [Why 0.1 + 0.2 is not 0.3](helps-why-0-1-plus-0-2.md) | Helps you understand | 7.3 |
 | [Big ints and big floats](sometimes-asked-big-ints-big-floats.md) | Sometimes asked | 7.3 |

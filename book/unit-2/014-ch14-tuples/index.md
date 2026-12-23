@@ -25,7 +25,7 @@ The online pages of Chapter 14 of *Computer Science with Python, CBSE Class XI*,
 | [Online for 14.9: the flowcharts, nine more programs, NCERT's problem 2](more-14-9-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.9 |
 | [Online for 14.10: the table run, memory and speed measured](more-14-10-list-or-tuple.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 14.10 |
 | [Flowcharts of the programs: the sections and the questions](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | every section, the questions |
-| [Exam Bytes: the nine short facts of the book](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 11 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [254 questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |

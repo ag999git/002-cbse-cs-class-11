@@ -67,3 +67,4 @@ The online pages of Chapter 2 of *Computer Science with Python, CBSE Class XI*, 
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Exam Bytes: the 3 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |

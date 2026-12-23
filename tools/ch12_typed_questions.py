@@ -645,9 +645,9 @@ WRITE = [
      's = input("Text: ")\nbig = ""\nfor ch in s:\n    if ch.isdigit() and ch > big:\n        big = ch\n'
      'if big == "":\n    print("No digits")\nelse:\n    print("Largest digit:", big)\n', ('Flat 27, Pin 560034',)),
     ('Read a product code such as `KUR-GRN-L-0899` (item, colour, size, price) and print each part, with the price as '
-     'a number plus 18% GST.', 'M', '12.6',
+     'a number plus 5% GST.', 'M', '12.6',
      'c = input("Code: ").strip()\nprice = int(c[-4:])\nprint("Item:", c[:3])\nprint("Colour:", c[4:7])\n'
-     'print("Size:", c[8])\nprint("Price with GST:", price * 118 / 100)\n', ('KUR-GRN-L-0899',)),
+     'print("Size:", c[8])\nprint("Price with GST:", price * 105 / 100)\n', ('KUR-GRN-L-0899',)),
 ]
 
 

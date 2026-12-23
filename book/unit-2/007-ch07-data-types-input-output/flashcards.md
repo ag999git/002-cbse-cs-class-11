@@ -68,8 +68,13 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">input() returns</div><div class="b">a str, always</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">int(7.9)</div><div class="b">7: int() cuts off (explicit conversion can lose information)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Implicit conversion is also called</div><div class="b">coercion: 3 + 2.5 gives 5.5</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &lt;class &#x27;float&#x27;&gt; in an answer</div><div class="b">write that, or simply float</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int or float? Three signs</div><div class="b">a point (7.0), an e (1e3) or a / (10 / 5) makes a float, even when the value is whole</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: true, false, none in find the error</div><div class="b">names, not values: NameError; correct them with the capital letter</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: len(&quot;&quot;) and len(None)</div><div class="b">0, and TypeError: object of type &#x27;NoneType&#x27; has no len()</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: len([&quot;Riya&quot;, &quot;Arjun&quot;])</div><div class="b">2: it counts the items, not their letters</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: [1] == [1], made separately</div><div class="b">True, but two objects with two identity numbers</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: alice_list[3] = False or alice_list = [...]?</div><div class="b">brackets on the left change one item in place (same id); a bare name moves to a new object</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: differentiate mutable and immutable</div><div class="b">basis first (changed in place, same identity?), then list, dict | int, str, tuple</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int(&quot;abc&quot;) and int(None)</div><div class="b">ValueError (right type, wrong characters) and TypeError (type cannot be converted)</div></div>
 </div>

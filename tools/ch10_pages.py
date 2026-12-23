@@ -419,7 +419,7 @@ def page_108():
     t = head('Online for 10.8: nested loops, patterns, sep and end', 'section 10.8',
              'A nested loop as a digital clock; how to plan any pattern; seven more patterns, each with its row rule; the '
              'print() playground for sep and end; the flowcharts of the section\'s programs. NCERT\'s two exercise '
-             'patterns are printed in the book (Q26 and Q29), and so is the pyramid with its row table (10.8).')
+             'patterns are printed in the book (Q25 and Q29), and so is the pyramid with its row table (10.8).')
     t += ('## Explained: How to plan any pattern\n\n1. Count the **rows**: that is the outer loop.\n2. For row `r`, write down what it '
           'holds: how many spaces, how many symbols, which numbers. Find the rule in terms of `r`.\n3. The inner loop (or a '
           'string repeated with `*`) prints one row; `print()` ends the row.\n\n'
@@ -590,8 +590,8 @@ def page_ncert():
         t += f'**{q}**\n\n' + bl + '\n'
     ok(out_of('n=6\nsign=-1\nfor i in range(1,n+1):\n    print(sign*5*i, end=" ")\n    sign=-sign\n').split() == ['-5', '10', '-15', '20', '-25', '30'])
     t += ('**9. The four patterns.** Two are NCERT\'s own shapes, the number pyramid 1 / 2 1 2 / 3 2 1 2 3 and the hollow '
-          'diamond: both are printed in the book, with their answers (Chapter 10, Q26 and Q29), and their flowcharts are '
-          'on [the flowcharts page](practice-flowcharts-of-the-programs.md#q26). The star and number triangles are on '
+          'diamond: both are printed in the book, with their answers (Chapter 10, Q25 and Q29), and their flowcharts are '
+          'on [the flowcharts page](practice-flowcharts-of-the-programs.md#q25). The star and number triangles are on '
           '[the patterns page](more-10-8-patterns.md).\n\n'
           'Exercises 1, 4 and 10 of the same list (driving licence, leap year, grades) use `if`, not loops: they are on '
           "Chapter 9's pages.\n")
@@ -622,7 +622,7 @@ PAGES = [
     ('revise-cheat-sheet.md', 'Chapter 10 cheat sheet (printable A4)', 'Revise', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'Revise', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'Revise', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes of Chapter 10', 'Revise', '10.2–10.9, questions'),
+    ('revise-exam-bytes.md', 'Exam Bytes of Chapter 10', 'Revise', 'the whole chapter'),
     ('revise-chapter-map.md', 'The whole chapter map', 'Revise', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'Practice', 'end of the chapter'),
 ]
@@ -637,6 +637,10 @@ BUILT_LATER = {'practice-flowcharts-of-the-programs.md', 'revise-exam-bytes.md',
 def exam_bytes():
     """O-G (20 Dec 2026): all the Exam Bytes of the book (24 in v9: the 17 of v7 and seven more), in the order of the
     book, each fact checked by Python. Each byte is found by its first words, not by its position."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(10)
     t = ('# Revise: Exam Bytes of Chapter 10\n\n*Chapter 10 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all 24 of them, with their sections.*\n\n')
     sec, blocks = '', []
@@ -782,7 +786,7 @@ def index():
                 ('practice-colab-notebook.md', 'Loops notebook', 'Predict the number of iterations, then run; self-checks'),
                 ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
                 ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The 24 Exam Bytes of the chapter: short tips on where marks are won or lost'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 30 exam tips printed in the chapter, in one place'),
                 ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common mistakes')])
     (D / 'practise-and-revise.md').write_text(p, encoding='utf-8')
     print('wrote practise-and-revise.md')

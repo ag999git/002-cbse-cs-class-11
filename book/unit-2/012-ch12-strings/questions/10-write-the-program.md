@@ -236,7 +236,7 @@ Text: Flat 27, Pin 560034
 Largest digit: 7
 ```
 
-**Q12.** Read a product code such as `KUR-GRN-L-0899` (item, colour, size, price) and print each part, with the price as a number plus 18% GST. [3] *(M · 12.6)*
+**Q12.** Read a product code such as `KUR-GRN-L-0899` (item, colour, size, price) and print each part, with the price as a number plus 5% GST. [3] *(M · 12.6)*
 
 **Answer.**
 
@@ -246,7 +246,7 @@ price = int(c[-4:])
 print("Item:", c[:3])
 print("Colour:", c[4:7])
 print("Size:", c[8])
-print("Price with GST:", price * 118 / 100)
+print("Price with GST:", price * 105 / 100)
 ```
 
 *A run:*
@@ -256,6 +256,6 @@ Code: KUR-GRN-L-0899
 Item: KUR
 Colour: GRN
 Size: L
-Price with GST: 1060.82
+Price with GST: 943.95
 ```
 

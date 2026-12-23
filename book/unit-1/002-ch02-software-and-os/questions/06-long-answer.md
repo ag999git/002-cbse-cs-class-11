@@ -22,7 +22,7 @@
 
 **Q5.** [5] Differentiate between a compiler and an interpreter (five points). *(M · 2.1–2.6)*
 
-**Answer.** Whole program vs one statement; all errors listed vs stops at the first; object file vs none; faster vs slower; needed once vs every run. Google Translate's whole-document mode works like a compiler, its conversation mode like an interpreter.
+**Answer.** Whole program vs one statement; all errors listed vs stops at the first; object file vs none; faster vs slower; needed once vs every run. A translation app's whole-document mode works like a compiler, its conversation mode like an interpreter.
 
 **Q6.** [4] A program has an error in line 3 and a division by 0 in line 6. What happens with a compiler and with an interpreter? *(M · 2.1–2.6)*
 

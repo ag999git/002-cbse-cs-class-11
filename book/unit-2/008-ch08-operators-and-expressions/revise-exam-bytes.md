@@ -1,6 +1,6 @@
 # Revise: Exam Bytes of Chapter 8
 
-*Chapter 8 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all of them, with their sections.*
+*Chapter 8 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 5 of them, with their sections.*
 
 ## Section 8.4: `not` is weaker than `==`
 
@@ -18,7 +18,8 @@
 
 `input()` always gives a `str` (section 7.8), so without `int()` or `float()` the arithmetic goes wrong without any error: if the user types 5, `input() * 2` is `"55"`, not 10. In a "write a program" answer, the conversion is often worth a mark of its own.
 
+## Questions: Write a run under every program you write
 
----
+Under the program, copy what the screen shows for one input: the prompt with the value you typed, then the result. A run shows that the program works and that you know its output; many papers ask for one, and it costs only two lines.
 
-*Every output on this page was made by running Python 3.12.0.*
+Each Exam Byte is also a card on the [flashcards page](flashcards.md).

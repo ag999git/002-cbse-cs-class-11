@@ -42,25 +42,28 @@ Adding a key inside for k in d:,RuntimeError: dictionary changed size during ite
 b = a for a dictionary,a second name for the same dictionary
 a.copy() or dict(a),a new dictionary; a list inside is still shared
 The counting line,"counts[x] = counts.get(x, 0) + 1"
-"Exam Byte: {1: ""a"", 1.0: ""b"", True: ""c""}","{1: 'c'}: equal keys are one key; the first form, the last value"
-"Exam Byte: d[""Hat""] = 199 against x = d[""Hat""] + 1","the first adds the pair; the second is a KeyError if ""Hat"" is missing"
-"Exam Byte: d.setdefault(""Hat"") with no value","adds ""Hat"": None and gives back None"
-"Exam Byte: prices[""Cap""] = 249 for a key that is there",the value changes and keeps its place; only a new key goes last
+"Exam Byte: prices[299] for {""Cap"": 299}",KeyError: 299: the key comes before the colon
+"Exam Byte: {1: ""a"", 1.0: ""b"", True: ""c""}","{1: 'c'}: 1, 1.0 and True are one key"
+Exam Byte: a missing key on the left or the right,"d[""Hat""] = 199 adds it; reading d[""Hat""] is a KeyError"
+"Exam Byte: d.setdefault(""Hat"")","adds ""Hat"": None and gives back None"
+Exam Byte: a changed value,keeps its place; only a new key goes to the end
 "Exam Byte: k, v = prices.popitem()","unpacks the last pair added: the key in k, the value in v"
-Exam Byte: 149 in prices and 149 in prices.values(),False and True: in looks at the keys unless you ask the values view
-Exam Byte: the first pair of d,"list(d.items())[0], for example ('Cap', 299): a view cannot be indexed"
-"Exam Byte: marks[""103""] when the key is the number 103",KeyError: '103'; convert input() with int() first
-Exam Byte: len(counts) and sum(counts.values()),"the number of different characters, and of all the characters"
-"Exam Byte: counts["" ""] in a character count","the number of spaces; test if ch != "" "": to leave them out"
-"Exam Byte: counts = dict.fromkeys(review, 0)","every count starts at 0, so counts[ch] = counts[ch] + 1 needs no test"
-"Exam Byte: counting words, not characters","loop over review.split(): ""good fit good price"" gives {'good': 2, 'fit': 1, 'price': 1}"
+"Exam Byte: ""Cap"" in prices.keys()","the same as ""Cap"" in prices; for a value ask prices.values()"
+Exam Byte: the first pair of d,list(d.items())[0]: a view cannot be indexed
+"Exam Byte: marks[""103""] when the key is 103",KeyError: '103': convert keys read with input()
+Exam Byte: len(counts) and sum(counts.values()),the different characters; all the characters
+"Exam Byte: counts["" ""]","a space is a character too: test if ch != "" "": to leave it out"
+"Exam Byte: dict.fromkeys(review, 0)",starts every count at 0: no test needed
+Exam Byte: count each word,loop over review.split() instead of review
+Exam Byte: type({}),"<class 'dict'>: an empty dictionary, the same as dict()"
 Exam Byte: {} == dict(),True; len({}) is 0
-"Exam Byte: dict(a=1, b=2)","{'a': 1, 'b': 2}: each name before = becomes a string key"
-"Exam Byte: sorted({""b"": 2, ""a"": 1})","['a', 'b']: a list, never a dictionary; sorted(d.items()) for the pairs"
-"Exam Byte: list({""Cap"": 299, ""Belt"": 349}.values())","[299, 349]: in the order the keys were added"
-"Exam Byte: d[0] on {""Cap"": 299}",KeyError: 0: no positions; the first key is list(d)[0]
-"Exam Byte: d.get(""Hat"", 0) against d.setdefault(""Hat"", 0)","both give 0; only setdefault() adds ""Hat"": 0 to d"
-"Exam Byte: d.copy(), dict(d) and e = d",the first two make a new dictionary; e = d only a second name
-"Exam Byte: for k in d: print(k, d[k])","prints the same lines as for k, v in d.items(): print(k, v)"
-"Exam Byte: contacts.pop(name, None)","removes the name if it is there, gives None if not: no KeyError, no if"
-Exam Byte: for name in sorted(contacts):,goes from A to Z; the dictionary keeps the order of adding
+"Exam Byte: sorted({""b"": 2, ""a"": 1})","['a', 'b']: a list, never a dictionary"
+Exam Byte: list(d.values()),the values in the order their keys were added
+"Exam Byte: d[0] on {""Cap"": 299}",KeyError: 0; the first key is list(d)[0]
+Exam Byte: get() or setdefault()?,get() only reads; setdefault() may add the pair
+Exam Byte: two ways to copy,d.copy() and dict(d); e = d makes only a second name
+"Exam Byte: for k in d / for k, v in d.items()",the same lines: NCERT shows both
+"Exam Byte: contacts.pop(name, None)","removes it if there, None if not: no KeyError"
+Exam Byte: for pair in d.items(): print(pair),"('Cap', 299): a tuple; unpack with for k, v in"
+"Exam Byte: len(d) for {""a"": [1, 2, 3]}",1: a list as a value is one value
+Exam Byte: in on the keys or on the values,quick on the keys; on values() it looks at each one

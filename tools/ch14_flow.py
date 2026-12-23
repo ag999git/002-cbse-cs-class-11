@@ -82,8 +82,8 @@ QUESTIONS = [(6, 'slices, len(), max() and min(), repetition', None), (7, 'a tup
              (16, 't = (5) and len()', None), (18, 'expressions on the right, then a swap', None),
              (19, 'positions and slices with a step', None), (20, 'the mean and the grade', None),
              (21, 'descending order, "update" the last item, count', ['5 3 9']),
-             (22, 'positive and negative numbers', None), (23, 'user names and domains of e-mail IDs', ['1', 'admin']),
-             (24, 'the sizes without repeats', None), (25, 'a nested tuple of marks, read from input', ['1', '40 50 60'])]
+             (22, 'positive and negative numbers', None), (23, 'the sizes without repeats', None),
+             (24, 'user names and domains of e-mail IDs', ['1', 'admin']), (25, 'a nested tuple of marks, read from input', ['1', '40 50 60'])]
 
 
 class Builder(F13.Builder):
@@ -225,9 +225,9 @@ def items():
     add('circle', "NCERT's circle program: a function that gives back a tuple", CIRCLE, [['5'], ['2.5']],
         "NCERT's Program 10-3, our words", '14.6')
     # ---------------- 14.8 (O13; book v8, O-D: drawn from the printed Q23, a count and then each ID)
-    q23, typed = qblock(23)
-    add('email', "NCERT's problem 1: user names and domains of e-mail IDs (Q23)", q23,
-        [typed, ['2', 'admin', 'meera@cs.org']], "NCERT's programming problem 1, printed as Q23", '14.8')
+    q23, typed = qblock(24)   # Q24 in v50 (Q23 in v8)
+    add('email', "NCERT's problem 1: user names and domains of e-mail IDs (Q24)", q23,
+        [typed, ['2', 'admin', 'meera@cs.org']], "NCERT's programming problem 1, printed as Q24", '14.8')
     # ---------------- 14.9 (O14)
     for lab, key, title, more in (
             ('stats.py', 'stats', 'Maximum, minimum and mean (14.9, `stats.py`)', []),

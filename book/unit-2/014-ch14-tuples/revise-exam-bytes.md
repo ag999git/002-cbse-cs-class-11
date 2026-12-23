@@ -1,6 +1,10 @@
 # Revise: Exam Bytes of Chapter 14
 
-*Chapter 14 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all nine of them, with their sections.*
+*Chapter 14 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 11 of them, with their sections.*
+
+## Start of the chapter: Four programs to know well
+
+The syllabus asks for four tuple programs: the largest, smallest and mean; a linear search; the frequency of each item; and reading values into a tuple. All four are in section 14.9.
 
 ## Section 14.3: A tuple is never equal to a list
 
@@ -14,9 +18,17 @@ After `t = (1, 2, 3, [8, 9])`, the line `t[3][1] = 10` works: `t[3]` is the list
 
 In `x, y = y, x + 2` the right side is worked out first, with the old `x`: after `x, y = 4, 2` it gives `x` the value 2 and `y` the value 6, not 4.
 
+## Section 14.9: The mean of a tuple in one line
+
+`sum(t) / len(t)`. For an empty tuple it stops with `ZeroDivisionError: division by zero`, because `len(())` is 0.
+
 ## Section 14.9: `index()` searches too
 
 `orders.index(k)` gives the position of the first match in one call, but for an order number that is not there it stops with `ValueError: tuple.index(x): x not in tuple`. Test `k in orders` first, or write the loop of Program 2, which can say "not in the tuple".
+
+## Questions: Write `t[0]`, not `t(0)`
+
+Round brackets make a tuple, but its items are still read with square brackets: `t(0)` stops with `TypeError: 'tuple' object is not callable`.
 
 ## Questions: Three names too
 
@@ -30,17 +42,8 @@ After `a, b, c = 1, 2, 3`, the line `c, b, a = a, b, c` makes `a` 3 and `c` 1.
 
 **The separator may be a word,** and the spaces round it stay in the first and third strings: `"Delhi is a big city".partition("is")` is `('Delhi ', 'is', ' a big city')`.
 
-## Questions: An inner tuple is one item
+## End of the chapter: An inner tuple is one item
 
 For the two students of Q25, `len(marks)` is 2, not 6, and `sum(marks[0])` is 225, the first student's total; `sum(marks)` would be a `TypeError`.
 
-## End of the chapter: `sorted()` of names
-
-`sorted(("Riya", "Dev", "Alice"))` is `['Alice', 'Dev', 'Riya']`: a list, in alphabetical order.
-
-Each Exam Byte is also a card on the [flashcards page](flashcards.md). Every value on this page was checked by running Python.
-
-
----
-
-*Every output and every error message on this page was made by running Python 3.12.0.*
+Each Exam Byte is also a card on the [flashcards page](flashcards.md).

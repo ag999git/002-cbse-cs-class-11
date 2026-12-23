@@ -814,6 +814,7 @@ def revise():
                 ('glossary.md', 'Every term of the chapter, in alphabetical order, with its section'),
                 ('revise-chapter-map.md', 'The whole chapter map, section by section, with the key fact of every '
                  'concept'),
+                ('revise-exam-bytes.md', 'The 17 exam tips printed in the chapter, in one place'),
                 ('questions/index.md', 'About 290 questions with answers, by type')])
     t += ('\n## Cover and recall: the one-page revision card\n\nCover the right-hand column, say the answer aloud, '
           'then uncover it.\n\n| Ask yourself | Answer |\n|---|---|\n'
@@ -869,7 +870,8 @@ def index(n_q):
     end = [('questions/index.md', f'Questions with answers, by type ({n_q})'),
            ('revise-online.md', 'Revise online: flashcards, glossary, the whole map, cover and recall, traps'),
            ('flashcards.md', 'Flashcards'), ('glossary.md', 'Glossary'),
-           ('revise-chapter-map.md', 'The whole chapter map')]
+           ('revise-chapter-map.md', 'The whole chapter map'),
+           ('revise-exam-bytes.md', 'Exam Bytes: the 17 exam tips of the chapter')]
     t += '## The whole chapter\n\n| Online page | Tag |\n|---|---|\n'
     for p, name in end:
         ok((CH / p).exists(), p)

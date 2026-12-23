@@ -24,7 +24,7 @@ The online pages of Chapter 15 of *Computer Science with Python, CBSE Class XI*,
 | [Count as you go](see-it-count-as-you-go.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 15.9 |
 | [Online for 15.10: the table run, `==` on more pairs](more-15-10-dictionary-or-list.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 15.10 |
 | [Flowcharts of the programs: the sections and the questions](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | every section, the questions |
-| [Exam Bytes: the 22 short facts of the book](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 25 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
@@ -61,6 +61,6 @@ NCERT teaches dictionaries in sections 10.7 to 10.12 of its chapter 10 (the firs
 | 10.9 Dictionary operations: membership | 15.3 |
 | 10.10 Traversing a dictionary | 15.5 |
 | 10.11 Dictionary methods and built-in functions | 15.2 to 15.7 |
-| 10.12 Manipulating dictionaries (programs) | 15.9 (Program 5 is NCERT's Program 10-8) |
+| 10.12 Manipulating dictionaries (programs) | 15.9 (Program 4 is NCERT's Program 10-8) |
 | Case study SMIS (students' records) | 15.9 (*In NCERT*; online without functions) |
 | Copying, records as values, dictionary or list (not sections of NCERT) | 15.7, 15.8, 15.10 |

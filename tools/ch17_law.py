@@ -127,8 +127,7 @@ def page():
     md += page_note('The Digital Personal Data Protection Act is not in the Class XI syllabus and is not asked in the '
                       'exam. Chapter 19 teaches the law that is: the IT Act.')
     md += ('**Where this page comes from.** Every point below is taken from the text of the **Digital Personal Data '
-           'Protection Act, 2023** (Act No. 22 of 2023, published in the Gazette of India on 11 August 2023), and the '
-           'section number is given with each point so that you can find it yourself. Two points about the Rules made '
+           'Protection Act, 2023** (Act No. 22 of 2023, published in the Gazette of India on 11 August 2023). Two points about the Rules made '
            'under the Act come from the government\'s own note *DPDP Rules, 2025 Notified* (Press Information Bureau, '
            f'17 November 2025). Checked on {CHECKED}. This page explains the law for a student; it is not legal advice.\n\n')
 
@@ -140,143 +139,142 @@ def page():
            'erase.\n\n')
 
     md += ('## The words of the Act, on the store\'s app\n\n'
-           '| The Act\'s word | What it means (the Act\'s section) | On the store\'s app |\n|---|---|---|\n'
+           '| The Act\'s word | What it means | On the store\'s app |\n|---|---|---|\n'
            '| **Personal data** | ' + q('any data about an individual who is identifiable by or in relation to such data')
-           + ' (2(t)); the Act covers it in **digital** form (2(n)) | Your name, phone number, address, orders, and the '
+           + '; the Act covers it in **digital** form | Your name, phone number, address, orders, and the '
            'IP address and cookie that point to you |\n'
-           '| **Data Principal** | ' + q('the individual to whom the personal data relates') + ' (2(j)); for a child, '
+           '| **Data Principal** | ' + q('the individual to whom the personal data relates') + '; for a child, '
            'the parents too | You |\n'
-           '| **Data Fiduciary** | The one who decides why and how the data is used (2(i)) | The store |\n'
+           '| **Data Fiduciary** | The one who decides why and how the data is used | The store |\n'
            '| **Data Processor** | ' + q('any person who processes personal data on behalf of a Data Fiduciary')
-           + ' (2(k)) | A company that sends the store\'s emails or keeps its servers |\n'
+           + ' | A company that sends the store\'s emails or keeps its servers |\n'
            '| **Processing** | Almost anything done to the data: ' + q('collection, recording, organisation, structuring, '
-           'storage') + ' … ' + q('restriction, erasure or destruction') + ' (2(x)) | Saving your order, reading your log '
+           'storage') + ' … ' + q('restriction, erasure or destruction') + ' | Saving your order, reading your log '
            'line, deleting your account |\n'
-           '| **Child** | ' + q('an individual who has not completed the age of eighteen years') + ' (2(f)) | Almost '
+           '| **Child** | ' + q('an individual who has not completed the age of eighteen years') + ' | Almost '
            'every Class XI student |\n\n'
            '*"Fiduciary"* means someone you trust to look after something of yours, as a bank looks after your money: '
-           'the name says that a company holding your data holds it **in trust**. The Act also says, in 2(y), that '
+           'the name says that a company holding your data holds it **in trust**. The Act also says that '
            '"she" in it means a person of any gender.\n\n')
 
-    md += ('## When may a company use your data?\n\nOnly for a lawful purpose, and only in one of two ways (section '
-           '4): ' + q('(a) for which the Data Principal has given her consent; or (b) for certain legitimate uses.') +
+    md += ('## When may a company use your data?\n\nOnly for a lawful purpose, and only in one of two ways: ' + q('(a) for which the Data Principal has given her consent; or (b) for certain legitimate uses.') +
            '\n\n'
-           '- **Notice first** (section 5). Before asking for your consent the company must tell you what data it wants '
+           '- **Notice first.** Before asking for your consent the company must tell you what data it wants '
            'and why, how you can use your rights, and how you can complain to the Data Protection Board; and it must '
            'offer the notice ' + q('in English or any language specified in the Eighth Schedule to the Constitution') +
            ', so you can read it in your own language.\n'
-           '- **Consent that means something** (section 6(1)): free, specific, informed, unconditional and unambiguous, '
+           '- **Consent that means something:** free, specific, informed, unconditional and unambiguous, '
            'given by a clear action of yours (a box you tick, not one ticked for you), and only for the data the purpose '
            'needs. The Act\'s own example: a health app that asks for your phone\'s contact list. ' +
            q('Since phone contact list is not necessary for making available telemedicine services, her consent shall '
              'be limited to the processing of her personal data for making available telemedicine services.') +
            ' This is the same question as Chapter 2\'s app permissions: does the app need it?\n'
-           '- **Taking it back** (section 6(4)): you may withdraw consent at any time, and withdrawing must be as easy '
+           '- **Taking it back:** you may withdraw consent at any time, and withdrawing must be as easy '
            'as giving it was.\n'
-           '- **Legitimate uses** (section 7): a few uses need no separate consent, for example the purpose you yourself '
+           '- **Legitimate uses:** a few uses need no separate consent, for example the purpose you yourself '
            'gave the data for (your phone number for the receipt you asked for), a medical emergency, a disaster, or a '
            'duty under another law.\n\n')
 
     md += ('## What the company must do\n\n'
-           '| Duty | Section |\n|---|---|\n'
-           '| Keep the data complete and accurate when it is used to decide something about you | 8(3) |\n'
-           '| Protect it ' + q('by taking reasonable security safeguards to prevent personal data breach') + ' | 8(5) |\n'
+           '| Duty |\n|---|\n'
+           '| Keep the data complete and accurate when it is used to decide something about you |\n'
+           '| Protect it ' + q('by taking reasonable security safeguards to prevent personal data breach') + ' |\n'
            '| If data leaks or is misused (a **personal data breach**), tell the Data Protection Board **and each '
-           'affected person** | 8(6) |\n'
+           'affected person** |\n'
            '| **Erase** your data when you withdraw consent, or when the purpose is clearly over, unless another law '
-           'says it must be kept | 8(7) |\n'
-           '| Give a contact who answers questions about your data, and a way to settle complaints | 8(9), 8(10) |\n\n'
+           'says it must be kept |\n'
+           '| Give a contact who answers questions about your data, and a way to settle complaints |\n\n'
            'The Act\'s two examples of erasing show both sides. A marketplace that helped sell someone\'s used car must '
            'not keep her data once the sale is done. But a bank whose customer closes her account must keep her '
            'identity records, because ' + q('Y is required by law applicable to banks to maintain the record of the '
                                              'identity of its clients for a period of ten years beyond closing of '
                                              'accounts') + '.\n\n')
 
-    md += ('## Children: you\n\nUnder the Act everyone under 18 is a child, so this part is about you (section 9):\n\n'
+    md += ('## Children: you\n\nUnder the Act everyone under 18 is a child, so this part is about you:\n\n'
            '- before using a child\'s personal data, the company must ' + q('obtain verifiable consent of the parent of '
-                                                                             'such child') + ' (9(1));\n'
+                                                                             'such child') + ';\n'
            '- it must not use the data in a way ' + q('likely to cause any detrimental effect on the well-being of a '
-                                                     'child') + ' (9(2));\n'
+                                                     'child') + ';\n'
            '- and ' + q('shall not undertake tracking or behavioural monitoring of children or targeted advertising '
-                       'directed at children') + ' (9(3)).\n\n'
-           'Section 9(3) is the black-jeans advertisement of section 17.3: for a reader under 18, the law forbids it. '
-           'The Act lets the government allow exceptions to 9(1) and 9(3) for some purposes (9(4)); the government\'s '
+                       'directed at children') + '.\n\n'
+           'This last rule is the black-jeans advertisement of section 17.3: for a reader under 18, the law forbids it. '
+           'The Act lets the government allow exceptions to the parent\'s consent and to the ban on tracking for some purposes; the government\'s '
            'note says parental consent is needed ' + '"unless the processing relates to essential services such as '
            'healthcare, education or real-time safety".\n\n')
 
     md += ('## Your rights, and your duties\n\n'
-           '| You may ask the company … | Section |\n|---|---|\n'
+           '| You may ask the company … |\n|---|\n'
            '| for ' + q('a summary of personal data which is being processed by such Data Fiduciary') + ', and the '
-           'names of the other companies it has shared your data with | 11 |\n'
+           'names of the other companies it has shared your data with |\n'
            '| to correct, complete, update or **erase** your data (erasing ' + q('unless retention of the same is '
                                                                                  'necessary for the specified purpose or '
-                                                                                 'for compliance with any law') + ') | 12 |\n'
-           '| to settle your complaint; you must try the company first, and only then go to the Board | 13 |\n'
+                                                                                 'for compliance with any law') + ') |\n'
+           '| to settle your complaint; you must try the company first, and only then go to the Board |\n'
            '| to let a person you name use these rights ' + q('in the event of death or incapacity of the Data '
-                                                               'Principal') + ' | 14 |\n\n'
+                                                               'Principal') + ' |\n\n'
            'The government\'s note adds, from the Rules: ' + '"Data Fiduciaries must respond to such requests within '
            'ninety days".\n\n'
-           '**Your duties** (section 15) are the netizen\'s duties of section 17.4, written into law: follow the law '
+           '**Your duties** are the netizen\'s duties of section 17.4, written into law: follow the law '
            'when you use your rights; ' + q('not to impersonate another person') + ' when you give your data; hide '
            'nothing material when you apply for a government document; ' + q('not to register a false or frivolous '
                                                                              'grievance or complaint') + '; and give '
            'only true information when you ask for a correction.\n\n')
 
-    md += ('## The Board and the penalties\n\nThe Act sets up the **Data Protection Board of India** (section 18) to '
+    md += ('## The Board and the penalties\n\nThe Act sets up the **Data Protection Board of India** to '
            'hear complaints and decide them. The government\'s note says the Board ' + '"will consist of four members"'
            + ' and that ' + '"Citizens will be able to file complaints online"' + '. If the Board finds a significant '
-           'breach of the Act, it may ' + q('impose such monetary penalty specified in the Schedule') + ' (section 33). '
+           'breach of the Act, it may ' + q('impose such monetary penalty specified in the Schedule') + '. '
            'The Schedule at the end of the Act gives the largest amounts:\n\n'
            '| Breach | Penalty may extend to |\n|---|---|\n'
-           '| No reasonable security safeguards to prevent a data breach (8(5)) | ₹250 crore |\n'
-           '| Not telling the Board and the people affected about a breach (8(6)) | ₹200 crore |\n'
-           '| Breaking the duties about children (9) | ₹200 crore |\n'
-           '| Breaking the extra duties of a "Significant Data Fiduciary", a large company the government names (10) '
+           '| No reasonable security safeguards to prevent a data breach | ₹250 crore |\n'
+           '| Not telling the Board and the people affected about a breach | ₹200 crore |\n'
+           '| Breaking the duties about children | ₹200 crore |\n'
+           '| Breaking the extra duties of a "Significant Data Fiduciary", a large company the government names '
            '| ₹150 crore |\n'
-           '| **A person breaking their own duties (15)** | **₹10,000** |\n'
+           '| **A person breaking their own duties** | **₹10,000** |\n'
            '| Any other breach of the Act or its rules | ₹50 crore |\n\n'
            '(₹1 crore is ₹1,00,00,000, so ₹250 crore is 250 times that.)\n\n')
 
     md += ('## What the Act does not do\n\n'
-           '- **It does not cover what you make public yourself.** Section 3(c) leaves out data that the person '
+           '- **It does not cover what you make public yourself.** The Act leaves out data that the person '
            'concerned has made publicly available, and gives this example: ' +
            q('X, an individual, while blogging her views, has publicly made available her personal data on social media. '
              'In such case, the provisions of this Act shall not apply.') + ' A public post is outside the law\'s '
            'protection: the rule of section 17.3, think before you post, still comes first.\n'
            '- **It does not cover personal use.** Data kept by a person ' + q('for any personal or domestic purpose') +
-           ' is outside it (3(c)): your own phone\'s contact list, for example.\n'
+           ' is outside it: your own phone\'s contact list, for example.\n'
            '- **It does not erase your footprint.** The right to erasure reaches the copies a company keeps for you, and '
            'not those it must keep by law; it does not reach the screenshot another person took or the copy in a friend\'s '
            'phone. Section 17.3 still holds: a footprint cannot be fully erased.\n\n')
 
     md += ('## When it applies, and the IT Act\n\n'
-           '- The Act comes into force in parts, on dates the government notifies (section 1(2)). The government\'s note '
+           '- The Act comes into force in parts, on dates the government notifies. The government\'s note '
            'says the Rules were notified on **14 November 2025** and give organisations **an eighteen-month period** for '
            'phased compliance: the companies\' duties begin in stages within that period.\n'
-           '- The Act also changes the **IT Act, 2000**, the law that Chapter 19 teaches: section 44(2) says '
+           '- The Act also changes the **IT Act, 2000**, the law that Chapter 19 teaches: it says '
            + q('The Information Technology Act, 2000 shall be amended in the following manner') + ', and the first '
-           'change is that ' + q('section 43A shall be omitted') + '. Protecting personal data in digital form is now the work of this Act.\n\n')
+           'change removes the IT Act\'s old rule on compensation when a company fails to protect personal data. Protecting personal data in digital form is now the work of this Act.\n\n')
 
     md += '## Think about it\n\n'
     cases = [
         ('A fitness app asks for your location while you run, your contact list and your photos. Which of these can the '
          'Act allow it to ask for, and why?',
-         'The location while you run: the app needs it for its purpose. Not the contact list or the photos: section 6(1) '
+         'The location while you run: the app needs it for its purpose. Not the contact list or the photos: the Act '
          'limits consent to the data the purpose needs, as in the Act\'s own example of the health app and the contact '
          'list. (Even if you tick "allow", your consent does not cover what the purpose does not need.)'),
         ('You are 16 and you signed up on the store\'s app. The next morning another site shows you an advertisement for '
          'the jeans you looked at. What does the Act say?',
-         'You are a child under the Act (2(f)), so section 9(3) applies: a company "shall not undertake tracking or '
+         'You are a child under the Act, so the rule on children applies: a company "shall not undertake tracking or '
          'behavioural monitoring of children or targeted advertising directed at children". The store also needed your '
-         'parent\'s verifiable consent before using your data (9(1)).'),
+         'parent\'s verifiable consent before using your data.'),
         ('You close your account on the store\'s app and ask the store to erase your data. It erases your wishlist and '
          'your address but keeps the bills of what you bought, saying a tax law makes it keep them. Is that allowed?',
-         'Yes. Section 12(3) gives you the right to erasure "unless retention of the same is necessary for the specified '
+         'Yes. The Act gives you the right to erasure "unless retention of the same is necessary for the specified '
          'purpose or for compliance with any law"; the Act\'s own example is the bank that must keep its records for '
          'ten years.'),
         ('A classmate posts your photo in a public group without asking you. Can you use the Data Protection Act '
          'against the classmate?',
-         'Probably not: a person sharing data for personal purposes is outside the Act (3(c)). It is a breach of the '
+         'Probably not: a person sharing data for personal purposes is outside the Act. It is a breach of the '
          'etiquette "respect privacy" (17.5); ask the classmate to remove it, and report the post on the platform. If it '
          'is meant to hurt, it is cyber bullying (Chapter 19).'),
     ]
@@ -286,6 +284,8 @@ def page():
     for _, a in cases:
         for quoted in re.findall(r'"([^"]{20,})"', a):
             in_act(quoted)
+    left = re.findall(r'[Ss]ections? \d+(?![.\d])|\(\d+(?:\([a-z0-9]+\))?\)|\| \d+(?:\(\d+\))? \|', md)
+    ok(not left, ('Act clause numbers left on the page', left))
     write('beyond-data-protection-law.md', md)
 
 

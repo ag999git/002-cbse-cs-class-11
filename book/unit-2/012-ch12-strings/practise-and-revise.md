@@ -8,7 +8,7 @@
 | [Slice explorer](see-it-slice-explorer.md) | Choose a string, a start, a stop and a step: see the characters taken |
 | [Method lab](see-it-method-lab.md) | Choose a string and a method: see what Python gives, and why |
 | [Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter, the sections' and the questions': flowchart, program matched to the boxes, answer |
-| [Exam Bytes](revise-exam-bytes.md) | The eight short facts of the chapter, section by section |
+| [Exam Bytes](revise-exam-bytes.md) | The 10 exam tips printed in the chapter, in one place |
 | [Nine more programs](more-12-9-programs.md) | With their flowcharts, and NCERT's five problems |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |

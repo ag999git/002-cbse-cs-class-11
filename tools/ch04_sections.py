@@ -331,6 +331,7 @@ def revise():
                 ('glossary.md', 'Every term of the chapter, in alphabetical order, with its section'),
                 ('revise-chapter-map.md', 'The whole chapter map, section by section, with the key fact of every '
                  'concept'),
+                ('revise-exam-bytes.md', 'The 18 exam tips printed in the chapter, in one place'),
                 ('questions/index.md', 'More than 300 questions with answers, by type')])
     t += ('\n## Cover and recall: the one-page revision card\n\nCover the right-hand column, say the answer aloud, '
           'then uncover it.\n\n| Ask yourself | Answer |\n|---|---|\n')
@@ -383,7 +384,8 @@ def index():
     ok((REPO / 'notebooks' / 'ch04-number-systems.ipynb').exists())
     end = [('questions/index.md', 'Questions with answers, by type'), ('revise-online.md', 'Revise online: '
            'flashcards, glossary, the whole map, cover and recall'), ('flashcards.md', 'Flashcards'),
-           ('glossary.md', 'Glossary'), ('revise-chapter-map.md', 'The whole chapter map')]
+           ('glossary.md', 'Glossary'), ('revise-chapter-map.md', 'The whole chapter map'),
+           ('revise-exam-bytes.md', 'Exam Bytes: the 18 exam tips of the chapter')]
     t += '## The whole chapter\n\n| Online page | Tag |\n|---|---|\n'
     for p, name in end:
         ok((CH / p).exists(), p)

@@ -184,7 +184,7 @@ The number 2 ** 1000 has 302 digits; Python prints all of them if you ask. In C 
 and its largest value is:
 
 ''' + shell(['2 ** 31 - 1']) + '''
-One more, and a 32-bit counter rolls over to −2 147 483 648 (section 7.3, the *Gangnam Style* counter).
+One more, and a 32-bit counter rolls over to −2 147 483 648 (section 7.3: YouTube widened its 32-bit view counter before *Gangnam Style* passed that number).
 
 ## A float has a largest value
 

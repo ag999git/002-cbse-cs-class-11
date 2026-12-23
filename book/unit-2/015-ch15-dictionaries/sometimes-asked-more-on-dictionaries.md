@@ -53,7 +53,7 @@ The book now prints NCERT's exercises on dictionaries as questions of its own, e
 - **The capitals of the states** (`stateCapital`, predict the output): **Q12**, the store's main branch in each state.
 - **The highest two values**: **Q20** with `sorted()`, and in one loop with its flowchart on the [section 15.6 page](more-15-6-functions.md#highest-two).
 - **A phone book with a menu** (friends' numbers: add, show, delete, change, search, sort): **Q25**, the customers' phone numbers, with its flowchart on the [Flowcharts of the programs page](practice-flowcharts-of-the-programs.md#q25).
-- **The number in words** (Program 10-8): the book's **Program 5**, with its flowchart on the [section 15.9 page](more-15-9-programs.md#words).
+- **The number in words** (Program 10-8): the book's **Program 4**, with its flowchart on the [section 15.9 page](more-15-9-programs.md#words).
 - **The case study SMIS** (the records of the students): written without functions, with its flowchart, on the [section 15.9 page](more-15-9-programs.md#smis).
 
 

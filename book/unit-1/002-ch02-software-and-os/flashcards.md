@@ -61,4 +61,7 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Digital arrest</div><div class="b">no such thing in law: hang up and report</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Report cyber fraud</div><div class="b">1930 (money lost) · cybercrime.gov.in · Chakshu on sancharsaathi.gov.in</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">8-core phone</div><div class="b">8 programs at the same instant, one on each core</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: which translator?</div><div class="b">assembly → assembler; C and C++ → compiler; Python → interpreter</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: system or application software?</div><div class="b">runs or looks after the computer → system; does your task → application</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: can a computer work without it?</div><div class="b">without an OS, no; without application software, yes (it does no job for you)</div></div>
 </div>

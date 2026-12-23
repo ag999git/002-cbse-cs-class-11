@@ -41,17 +41,16 @@ Phishing in one line,hurry + link + OTP = fraud
 A suspicious message,Stop. Check. Go to the app yourself.
 Ransomware and the backup,"ransomware locks; a disconnected backup unlocks nothing, it simply survives"
 Troll or bully?,a troll wants an audience; a bully wants a target
-The lock in the address bar,"the line is private, not that the person on the other end is genuine"
+The lock in the address bar,"the line is private, not that the person on the other end is genuine (some browsers now show a small settings icon in its place)"
 A proxy hides you,"from the website, not from the proxy"
 The three factors,"something you know (PIN), have (phone), are (fingerprint); 2FA needs two different kinds"
 A strong password,"long first: three unrelated words with a number and a symbol, then your own swaps"
 The three parts of cyber safety,"safely browsing the web, identity protection, confidentiality"
 When something goes wrong,"Stop, screenshot, 1930, portal (cybercrime.gov.in), passwords"
-"Exam Byte: phishing, smishing, vishing","the same trick by email, by SMS and by a phone call; in a case the crime is phishing in each; name the channel only if asked"
-"Exam Byte: OTP, PIN, password","never: no bank, store, delivery person or officer ever asks; answer ""it is phishing"" and ""do not share it; check in the official app yourself"""
-Exam Byte: the IT Act's two jobs,"legal recognition of electronic records and digital signatures; and the punishment of cyber crime; a 2-mark ""primary objective"" wants the first"
-Exam Byte: 1930 or the portal?,money lost: call 1930 and the bank at once; any other cyber crime: report on cybercrime.gov.in
-"Exam Byte: virus, worm, trojan","a virus needs a host file and a person to open it; a worm needs neither and crawls over the network; a trojan is installed by you, fooled by its disguise"
-"Exam Byte: white, grey, black","permission decides: with written permission it is ethical hacking; without it a crime, even if the weakness is reported afterwards (grey hat)"
-Exam Byte: troll or bully?,"a troll provokes anyone, for attention; a bully targets one person, again and again"
-Exam Byte: 2FA is two different kinds,"know (password, PIN), have (phone, OTP), are (face, fingerprint); a password and a PIN are both ""know"": still one factor"
+Exam Byte: spam and malware,"spam is not malware, but its links and attachments carry it"
+"Exam Byte: phishing, smishing, vishing","email, SMS, phone call: the crime is phishing in each"
+Exam Byte: the IT Act's two jobs,legal recognition of electronic records and signatures; punishing cyber crime
+Exam Byte: 1930 or the portal?,money lost: 1930 and the bank at once; any other: cybercrime.gov.in
+"Exam Byte: virus, worm, trojan",a virus needs a host and a person; a worm crawls the network; a trojan you install
+"Exam Byte: white, grey, black hat","permission decides: without it, a crime, even if reported afterwards"
+Exam Byte: troll or bully?,a troll provokes anyone; a bully targets one person again and again

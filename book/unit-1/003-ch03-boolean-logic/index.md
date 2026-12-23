@@ -70,4 +70,5 @@ The online pages of Chapter 3 of *Computer Science with Python, CBSE Class XI*, 
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Exam Bytes: the 17 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [Boolean playground (opens in Google Colab)](https://colab.research.google.com/github/ag999git/002-cbse-cs-class-11/blob/main/notebooks/ch03-boolean-playground.ipynb) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |

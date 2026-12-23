@@ -584,7 +584,7 @@ ISCII). So "a" is always the 6th place (…05), and ka is always …15:
 ## How to look up any character
 
 - **On the web:** the Unicode Consortium publishes a code chart for every block (search "Unicode code charts").
-- **In Python** (Chapter 6 onward): `ord('क')` gives 2325 and `hex(ord('क'))` gives '0x915'; `chr(0x20B9)` gives '₹'.
+- **In Python** (`ord()` and `chr()` are in Chapter 12, section 12.5): `ord('क')` gives 2325 and `hex(ord('क'))` gives '0x915'; `chr(0x20B9)` gives '₹'.
 - **In a word processor:** type the hex code point and press Alt+X (in Microsoft Word): 20b9 then Alt+X gives ₹.
 
 ## A few facts

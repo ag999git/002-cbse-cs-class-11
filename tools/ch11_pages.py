@@ -345,7 +345,7 @@ def page_114():
         right, wrong = total / items_, items_ / total
         t += f'| {items_} items for ₹{total} | {right} | {wrong} | {"No" if right == wrong else "Yes"} |\n'
     t += '\n'
-    t += flows(['marks3', 'marks3-fixed', 'sum1n', 'sum1n-fixed'], 'the three test marks and "meant to add 1 to n", before '
+    t += flows(['marks3', 'marks3-fixed', 'sum1n', 'sum1n-fixed'], 'the three test marks and "meant to add 1 + 2 + … + n", before '
                'and after the correction, with their trace tables', trace=('marks3', 'marks3-fixed', 'sum1n', 'sum1n-fixed'))
     write('more-11-4-logical.md', t)
 
@@ -496,7 +496,7 @@ NAME_THE_KIND = [  # (what it should do, the program, the corrected program); th
     ('Share ₹1200 of sales among the staff on duty', 'staff = 0\nprint(1200 / staff)\n', 'staff = 3\nprint(1200 / staff)\n'),
     ('Print the third colour', 'colours = ["red", "blue"]\nprint(colours[2])\n', 'colours = ["red", "blue", "green"]\nprint(colours[2])\n'),
     ('Turn a price into a whole number', 'price = int("499.50")\nprint(price)\n', 'price = int(float("499.50"))\nprint(price)\n'),
-    ('Look up the price of jeans', 'prices = {"shirt": 1200, "cap": 300}\nprint(prices["jeans"])\n', 'prices = {"shirt": 1200, "cap": 300, "jeans": 1800}\nprint(prices["jeans"])\n'),
+    ('Look up the stock of size XL', 'stock = {"S": 4, "M": 2}\nprint(stock["XL"])\n', 'stock = {"S": 4, "M": 2, "XL": 1}\nprint(stock["XL"])\n'),   # as published (561bc72)
     ('Print the cost of 3 shirts at ₹1200', 'price = 1200\nqty = 3\nprint("Total:", price + qty)\n', 'price = 1200\nqty = 3\nprint("Total:", price * qty)\n'),
     ('Print 10% of ₹2500', 'print("10% of 2500 is", 2500 * 10)\n', 'print("10% of 2500 is", 2500 * 10 / 100)\n'),
     ('Print the seven days of a sale', 'for day in range(1, 7):\n    print("Day", day)\n', 'for day in range(1, 8):\n    print("Day", day)\n'),
@@ -722,7 +722,7 @@ def page_117():
     p20 = probe(20, 'to_pay')
     ok(p13 == 'bill = 3823.2' and p18 == 'to_pay = 3723.2' and p20 == 'to_pay = 3773.2', (p13, p18, p20))
     ok(1200 * 3 * 0.9 * 1.18 == 3823.2 or abs(1200 * 3 * 0.9 * 1.18 - 3823.2) < 1e-9)
-    t += ('## Program: Halving the search\n\nThis 29-line program works out a bill: 3 shirts at ₹1200, 10% off, 18% GST, delivery '
+    t += ('## Program: Halving the search\n\nThis 29-line program works out a bill: 3 phone covers at ₹1200, 10% off, 18% GST, delivery '
           '₹49 below ₹500, ₹100 from the wallet, then a coupon of ₹50 **off**. Its output:\n\n'
           + code(numbered(HALVE), 'text') + '\n' + code(full_out, 'text') +
           '\nWorked out by hand: 3600 less 10% is 3240; with 18% GST, 3823.20; less ₹100 and ₹50, **3673.20**. The program '
@@ -1223,7 +1223,7 @@ PAGES = [  # file, title, group, section
     ('see-it-which-kind-of-error.md', 'Which kind of error?', 'syllabus', '11.1–11.5'),
     ('practice-break-it-on-purpose.md', 'Break it on purpose', 'syllabus', '11.1–11.6'),
     ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'syllabus', 'every section, the questions'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the seven short facts of the chapter', 'syllabus', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 9 exam tips of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'About 250 questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -1245,6 +1245,10 @@ NCERT = [('5.13 Debugging', '11.1'), ('5.13.1 Syntax errors', '11.2'), ('5.13.2 
 def exam_bytes():
     """O-G of plan v6-1 (20 Dec 2026): the seven Exam Bytes of book v6, in the order of the book, each fact checked by
     Python. Each byte is found by its first words, not by its position (Chapter 10's page is the model)."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(11)
     t = ('# Revise: Exam Bytes of Chapter 11\n\n*Chapter 11 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all seven of them, with their sections.*\n\n')
     sec, blocks = '', []
@@ -1357,7 +1361,7 @@ def index():
                 ('practice-break-it-on-purpose.md', 'Break it on purpose', 'Working programs broken one way at a time'),
                 ('more-11-8-correcting-code.md', 'Thirty more "rewrite after removing the errors"', 'The exam\'s favourite question, with answers underlined'),
                 ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'Every program of the chapter: flowchart, program matched to the boxes, answer'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The seven short facts of the chapter, section by section'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 9 exam tips printed in the chapter, in one place'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
                 ('practice-colab-notebook.md', 'Find-the-bug notebook', 'Correct the bug, run the self-check'),

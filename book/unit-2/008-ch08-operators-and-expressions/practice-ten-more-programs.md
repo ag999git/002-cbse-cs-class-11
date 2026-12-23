@@ -44,11 +44,11 @@ print("Total: Rs", round(total, 2))
 ```text
 Price of one item (Rs): 499
 How many: 2
-GST (%): 18
-Total: Rs 1177.64
+GST (%): 5
+Total: Rs 1047.9
 ```
 
-The price and the GST rate may have a point, so `float()`; a number of items is whole, so `int()`. 1 + gst ÷ 100 turns 18% into 1.18.
+The price and the GST rate may have a point, so `float()`; a number of items is whole, so `int()`. 1 + gst ÷ 100 turns 5% into 1.05.
 
 ## 2. A mobile data pack
 

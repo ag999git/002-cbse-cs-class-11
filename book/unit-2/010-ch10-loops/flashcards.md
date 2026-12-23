@@ -51,28 +51,34 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">print(1, 2, sep=&quot;-&quot;, end=&quot;!&quot;)</div><div class="b">1-2!</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">while x != 1.0 adding 0.1</div><div class="b">never stops: use x &lt; 1.0</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Rewrite for → while</div><div class="b">start = first assignment, stop = test, step = update</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while i &lt;= 5 without its colon</div><div class="b">SyntaxError: expected &#x27;:&#x27; (nothing runs)</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: how often is the while test asked?</div><div class="b">once more than the body runs: the last answer is No</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;5 iterations&quot; and &quot;runs 5 times&quot;</div><div class="b">the same: the body ran 5 times</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while n: with n = 3, n = n - 1</div><div class="b">prints 3, 2, 1: the loop stops when n is 0</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: total = 0 inside the loop</div><div class="b">wrong: only the last value is left; start it before the loop</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while i &lt;= 5 without the colon</div><div class="b">SyntaxError: expected &#x27;:&#x27;, before anything runs</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: how often is a while test asked?</div><div class="b">once more than its body runs</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: 5 iterations</div><div class="b">the same as &quot;runs 5 times&quot;: the body ran 5 times</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while n:</div><div class="b">runs while n is not 0</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: total = 0 inside the loop</div><div class="b">resets the total in every iteration: start it before the loop</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: total + price on its own line</div><div class="b">changes nothing: write total = total + price</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: count += 1</div><div class="b">the same as count = count + 1</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: how many values has range(1, 20, 4)?</div><div class="b">5: (stop − start) ÷ step, rounded up (1, 5, 9, 13, 17)</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: range(1, 5.0)</div><div class="b">TypeError: &#x27;float&#x27; object cannot be interpreted as an integer</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: i after for i in range(5) / after while i &lt; 5</div><div class="b">4 / 5</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: i after the loop</div><div class="b">for i in range(5): 4; the matching while i &lt; 5: 5</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while i &lt;= 9 as a range</div><div class="b">range(1, 10): the stop is never reached</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: break()</div><div class="b">SyntaxError: break and continue take no brackets</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: break() and continue()</div><div class="b">SyntaxError: they are keywords, not functions</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: break outside a loop</div><div class="b">SyntaxError: &#x27;break&#x27; outside loop</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while true:</div><div class="b">NameError: name &#x27;true&#x27; is not defined (write True)</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while True: without a break</div><div class="b">an infinite loop: only a break ends it</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: inner runs, 3 outer × range(4) / range(i) for i in range(3)</div><div class="b">12 / 0 + 1 + 2 = 3</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: end=&quot; &quot; in a pattern row</div><div class="b">keeps the row on one line; an empty print() ends it</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: print() under the inner / the outer loop (3 × 4)</div><div class="b">runs 12 times / 3 times</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: is 1 prime? which even prime?</div><div class="b">1 is not prime; 2 is the only even prime</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: digit sum of -4721 with while m &gt; 0</div><div class="b">0: the loop runs 0 times</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: test a write-code answer with</div><div class="b">n = 0 (body runs 0 times) and n = 1 (once)</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: range(input(&quot;n: &quot;))</div><div class="b">TypeError: convert with int() first</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a sentinel (the negative number that ends input)</div><div class="b">a stop signal only: test it first, do not count or add it</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: pattern row r</div><div class="b">a formula first: stars 2r - 1, spaces n - r</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: predict the output</div><div class="b">count the iterations first, then one line each</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while true:</div><div class="b">NameError: name &#x27;true&#x27; is not defined</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: while True:</div><div class="b">not an error, but only a break can end it</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: outer 3, inner 4 iterations</div><div class="b">the inner body runs 3 × 4 = 12 times</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a print() under the inner or the outer loop</div><div class="b">12 times or 3 times: the indentation decides</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: end=&quot; &quot; in a pattern</div><div class="b">keeps a row on one line; an empty print() ends the row</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: end=&quot; &quot; or end=&quot;&quot;?</div><div class="b">1 2 3 or 123: look for the spaces in the pattern</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: an inner while</div><div class="b">its j = 0 goes inside the outer loop, just above it</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: under a loop program you write</div><div class="b">a trace table: a row per iteration, a column per name</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a prime number</div><div class="b">exactly two factors: 1 is not prime, 2 is the only even prime</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: −4721 in a digits loop</div><div class="b">m &gt; 0 is false at once: 0 iterations; make it positive first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: try n = 0 and n = 1</div><div class="b">the body should run 0 times and once</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: range(input(&quot;n: &quot;))</div><div class="b">TypeError: &#x27;str&#x27; object cannot be interpreted as an integer; convert first</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a sentinel</div><div class="b">only a stop signal: test it first; do not count it or add it</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: names in the practical</div><div class="b">count, total, term: 20% of the marks are for code quality</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: pattern answers</div><div class="b">write row r as a formula first (stars 2r − 1, spaces n − r)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: for i in range(3): print(&quot;Hi&quot;)</div><div class="b">Hi three times: the loop variable need not be used</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: predict-the-output loops</div><div class="b">count the iterations first</div></div>
 </div>

@@ -59,7 +59,7 @@ Following a program line by line, to see what each line does to the variables, i
 
 ## Program: Halving the search
 
-This 29-line program works out a bill: 3 shirts at ₹1200, 10% off, 18% GST, delivery ₹49 below ₹500, ₹100 from the wallet, then a coupon of ₹50 **off**. Its output:
+This 29-line program works out a bill: 3 phone covers at ₹1200, 10% off, 18% GST, delivery ₹49 below ₹500, ₹100 from the wallet, then a coupon of ₹50 **off**. Its output:
 
 ```text
  1  price = 1200.0

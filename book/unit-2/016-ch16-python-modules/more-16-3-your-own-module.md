@@ -9,7 +9,7 @@ Both files are in the same folder. `store_info.py`:
 ```text
  1  # The store's settings
  2  print("store_info is loading")
- 3  BAG_SIZE = 5
+ 3  BAG_SIZE = 6
  4  DELIVERY_CHARGE = 49
  5  prices = {"T-shirt": 499,
  6            "Jeans": 1299, "Cap": 299}
@@ -35,12 +35,12 @@ Cap 348
 
 ## Explained: A second program using the same module
 
-The packing program of section 16.4 can read the bag size from the store's settings instead of writing 5 into the program. If the store changes to bags of 6, only `store_info.py` changes, and every program that imports it follows:
+The packing program of section 16.4 can read the bag size from the store's settings instead of writing 6 into the program. If the store changes to bags of 9, only `store_info.py` changes, and every program that imports it follows:
 
 ```text
  1  import math
  2  import store_info
- 3  items = 23
+ 3  items = 27
  4  bags = math.ceil(items / store_info.BAG_SIZE)
  5  print("Bags:", bags)
  6  print("Delivery:", store_info.DELIVERY_CHARGE)
@@ -56,7 +56,7 @@ Delivery: 49
 
 A program may import a module of the standard library and one of its own, in any order.
 
-With `BAG_SIZE = 6` in `store_info.py`, the same program prints `Bags: 4` (`math.ceil(23 / 6)` is 4), without one change to the program itself.
+With `BAG_SIZE = 9` in `store_info.py`, the same program prints `Bags: 3` (`math.ceil(27 / 9)` is 3), without one change to the program itself.
 
 ## Explained: A module runs once in each run
 
@@ -73,7 +73,7 @@ However often a program imports a module, the module's code runs only the first 
 
 ```text
 store_info is loading
-5
+6
 ```
 
 **In the IDLE shell, a module runs once in each session.** Suppose you import `store_info` in the shell, then change `DELIVERY_CHARGE` to 59 in the file and save it, then type `import store_info` again: the shell still shows 49. The module was loaded the first time, and the second `import` does nothing. Choose **Shell → Restart Shell** (or press Ctrl+F6): the shell starts again with no modules loaded, and the next import reads the changed file. Running a program with F5 restarts the shell first, so a program run with F5 always reads the file as it is now.

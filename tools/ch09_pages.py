@@ -686,7 +686,7 @@ PAGES = [
     ('questions/index.md', 'About 300 questions with answers, by type', 'Practice', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'Practice', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'Practice', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes of Chapter 9', 'Revise', '9.5, 9.8'),
+    ('revise-exam-bytes.md', 'Exam Bytes of Chapter 9', 'Revise', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 9 cheat sheet (printable A4)', 'Revise', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'Revise', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'Revise', 'the whole chapter'),
@@ -716,7 +716,7 @@ def index():
     p = head('Practise and revise: Chapter 9', 'the end of the chapter', 'Questions, flowcharts, homework, revision sheets and flashcards for the whole chapter.')
     p += links([('questions/index.md', 'About 300 questions with answers', 'By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, predict the output, find the error, write the program, draw the flowchart'),
                 ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'Every program of the chapter, in the sections and in the questions: flowchart, program matched to the boxes, answer'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The three Exam Bytes of the chapter: short tips on where marks are won or lost'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 8 exam tips printed in the chapter, in one place'),
                 ('see-it-which-branch-runs.md', 'Which branch runs?', 'Choose a program, type the inputs, watch the path light up on the flowchart and in the code'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page, every example run in Python'),
@@ -737,6 +737,10 @@ V9 = (F.CH / 'ch09-conditional-statements-v9.md').read_text(encoding='utf-8')
 
 
 def exam_bytes():
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(9)
     t = ('# Revise: Exam Bytes of Chapter 9\n\n*Chapter 9 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all of them, with their sections.*\n\n')
     sec, blocks = '', []

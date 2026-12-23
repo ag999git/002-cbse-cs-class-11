@@ -10,7 +10,7 @@
 | [Which licence?](see-it-which-licence.md) | Three questions about your own work |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |
-| [Exam Bytes](revise-exam-bytes.md) | The 4 exam tips printed in the chapter, in one place |
+| [Exam Bytes](revise-exam-bytes.md) | The 5 exam tips printed in the chapter, in one place |
 | [Remember it](revise-remember-it.md) | Nine memory aids: 60-20-10, the software grid, the six CC licences … |
 | [Flashcards](flashcards.md) | Cards that turn over when you click them |
 | [Glossary](glossary.md) | Every word of the chapter, with its section |

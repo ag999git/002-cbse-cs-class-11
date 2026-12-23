@@ -287,6 +287,9 @@ def p_19_5_browsing():
                   'What your own browser tells every site you open')])
     md += pic('c19-col-eavesdrop.png', 'The same log-in as an eavesdropper on the café\'s Wi-Fi sees it, over http and '
               'over https (Figure 19.5)', 900)
+    md += ('**No lock in your browser?** Some browsers now show a small settings icon where the lock used to be. It '
+           'means the same: the line is encrypted (scrambled), not that the site is genuine. In an exam answer, write '
+           '"https and the lock".\n\n')   # book v50 (23 Dec 2026), the lock note
     md += ('## The proxy, and now a VPN\n\nFigure 19.6 of the book followed one request without a proxy and with one. '
            'Here a third lane adds a **VPN** (V). Look at packets 1 and 4: the café\'s Wi-Fi and your internet provider '
            'still see that your phone A talks to V, but the data inside is scrambled. V unscrambles it and sends '
@@ -411,7 +414,7 @@ def p_19_6():
                'interchange and other means of electronic communication, commonly referred to as electronic commerce') +
            '. That is the **first job**: a contract signed online, a bill sent by email, a form filed online with a '
            'government office count in law. The **second job** is to name cyber offences and punish them. It applies '
-           + q('itact', 'to the whole of India') + ', and also to offences committed outside India by any person.\n\n')
+           + q('itact', 'to the whole of India') + ', and also to an offence committed outside India, by any person, if it involves a computer or network in India.\n\n')
     md += ('## Digital signatures and the Certifying Authority\n\nA digital signature is made with a **private key** '
            'that only the signer has, and checked with the matching **public key**. But how does anyone know that a '
            'public key really belongs to the person it claims? A trusted body vouches for it by issuing an **electronic '
@@ -830,7 +833,7 @@ EXAM = [
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 19 cheat sheet (printable A4)', 'the whole chapter'),
     ('revise-remember-it.md', 'Remember it: every memory aid of the chapter', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the 8 exam tips of the chapter', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 7 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'end of the chapter'),
@@ -896,7 +899,7 @@ def p_end():
         ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
         ('revise-remember-it.md', 'Remember it', 'Every memory aid: the malware verbs, know-have-are, Stop-screenshot-1930 …'),
-        ('revise-exam-bytes.md', 'Exam Bytes', 'The 8 exam tips printed in the chapter, in one place'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 7 exam tips printed in the chapter, in one place'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
         ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common mistakes'),
@@ -916,6 +919,10 @@ END_BYTES = {'Virus, worm, trojan.': '19.2', 'White, grey, black.': '19.1', 'Tro
 
 def exam_bytes():
     """O-H of plan v7-1: the 8 Exam Bytes of book v7, in section order."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(19)
     import re
     md7 = book_v7()
     sec, blocks = '', []

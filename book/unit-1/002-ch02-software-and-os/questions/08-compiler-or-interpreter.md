@@ -88,11 +88,11 @@
 
 **Answer.** **Interpreter**. *Why:* an interpreter translates and runs one statement at a time.
 
-**Q22.** Compiler, interpreter, assembler, or more than one? "like Google Translate's whole-document mode." *(M · 2.4)*
+**Q22.** Compiler, interpreter, assembler, or more than one? "like a translation app's whole-document mode." *(M · 2.4)*
 
 **Answer.** **Compiler**. *Why:* a compiler translates the whole program first and makes an object file.
 
-**Q23.** Compiler, interpreter, assembler, or more than one? "like Google Translate's conversation mode." *(M · 2.4)*
+**Q23.** Compiler, interpreter, assembler, or more than one? "like a translation app's conversation mode." *(M · 2.4)*
 
 **Answer.** **Interpreter**. *Why:* an interpreter translates and runs one statement at a time.
 

@@ -20,7 +20,7 @@ The online pages of Chapter 9 of *Computer Science with Python, CBSE Class XI*. 
 | [About 300 questions with answers, by type](questions/index.md) | Practice | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | Practice | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | Practice | the whole chapter |
-| [Exam Bytes of Chapter 9](revise-exam-bytes.md) | Revise | 9.5, 9.8 |
+| [Exam Bytes of Chapter 9](revise-exam-bytes.md) | Revise | the whole chapter |
 | [Chapter 9 cheat sheet (printable A4)](revise-cheat-sheet.md) | Revise | the whole chapter |
 | [Flashcards](flashcards.md) | Revise | the whole chapter |
 | [Glossary](glossary.md) | Revise | the whole chapter |

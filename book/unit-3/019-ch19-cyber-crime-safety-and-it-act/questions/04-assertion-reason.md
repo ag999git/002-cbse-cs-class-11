@@ -60,7 +60,7 @@
 
 **Answer.** (d). *Why:* A is false: its length makes it strong; R is true.
 
-**Q15.** **A:** The IT Act recognises digital signatures. **R:** The IT Act applies also to offences committed outside India. *(E · 19.6)*
+**Q15.** **A:** The IT Act recognises digital signatures. **R:** The IT Act applies also to an offence committed outside India that involves a computer or network in India. *(E · 19.6)*
 
 **Answer.** (b). *Why:* Both are true, but where the Act applies does not explain what it recognises.
 

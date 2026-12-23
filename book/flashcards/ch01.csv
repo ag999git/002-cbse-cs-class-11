@@ -53,3 +53,9 @@ SRAM,"static RAM, fast and not refreshed; used for cache (1.6)."
 Volatile,loses its contents when the power goes off (1.6).
 Von Neumann architecture,the plan of a computer whose one memory holds both the program and its data (1.5).
 Word size,"the number of bits a processor works on at a time, such as 64 bits (1.4)."
+Exam Byte: a comparison such as 7 > 5: ALU or control unit?,"the ALU (logic, like every sum); the control unit calculates nothing"
+Exam Byte: a touchscreen is …,both an input and an output device (so is a headset with a microphone)
+"Exam Byte: memory, fastest to slowest",registers → cache → RAM → secondary storage; faster is smaller and costlier
+Exam Byte: BIOS,"Basic Input/Output System: the start-up program, kept in ROM (today flash)"
+Exam Byte: volatile or non-volatile?,"RAM and cache lose their contents: volatile; ROM, hard disk, SSD, pen drive: non-volatile"
+Exam Byte: show the working,"2 GB = 2 × 1024 MB = 2048 MB: each step, and the unit"

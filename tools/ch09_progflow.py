@@ -7,7 +7,7 @@ answers included), has its flowchart online: the boxes numbered, the path of one
 lines matched to the boxes, the answer and other inputs." So the page has
   * the programs of sections 9.2-9.8: the hand-drawn charts of tools/ch09_flow.py where they exist (they are the
     printed figures), the others made from the program by tools/ch09_astflow.py;
-  * the Exam Corner, MCQ 7, Q1-Q21 in v9's numbering (Q7 is the even-odd chart of 9.4; the delivery charge is Q9);
+  * the Exam Corner, MCQ 7, Q1-Q21 in v50's numbering (v9 had Q14 and Q21, Q19 and Q20 the other way round) (Q7 is the even-odd chart of 9.4; the delivery charge is Q9);
   * the Check yourself programs.
 Every chart is run on every example and compared with its program run by a fresh Python.
 Run from the repository root:  python tools/ch09_progflow.py"""
@@ -21,7 +21,7 @@ import ch09_flow as F  # noqa: E402
 import ch09_qflow as QF  # noqa: E402
 from ch09_common import checks, code, head, ok, write  # noqa: E402
 
-V9 = (F.CH / 'ch09-conditional-statements-v9.md').read_text(encoding='utf-8')
+V9 = (F.CH / 'ch09-conditional-statements-v50.md').read_text(encoding='utf-8')
 QTEXT = {k: (lab, q, a) for k, lab, q, a in QF.Q}
 
 
@@ -98,11 +98,10 @@ QUESTIONS = [
      '`print(x + 3)` (the third and fifth lines indented).',
      'The keywords are small letters (`if`, `else`) and the comparison needs `==`. The flowchart is of the corrected '
      'program: one decision, two outputs. For 8, `8 % 4 == 0` is true, so box 4 prints 32.'),
-    ('q14', 'ast', ('Q14: the positive difference', 'label', 'difference.py', [['5', '7'], ['9', '4'], ['3', '3']]),
-     'Q14 [3]. Write a program that reads two whole numbers and prints their positive difference: the larger minus the '
-     'smaller. Draw its flowchart.',
-     'One decision, two ways, and the print once after them: line 3 is box 3, line 4 box 4 (Yes), line 6 box 5 (No), '
-     'line 7 box 6. It is the flowchart printed beside Q14 in the book. For 5 and 7, `5 > 7` is `False`, so box 5 gives 2.'),
+    ('q21', 'ast', ('Q14: a vowel or not', 'label', 'vowel.py', [['e'], ['K'], ['U']]),
+     'Q14 [2]. Write a program that reads a letter and says whether it is a vowel.',
+     'One decision with the membership operator `in`. For `e` it says Yes. (The empty string is in every string, so '
+     'pressing Enter alone also says "vowel": the book\'s trap.)'),
     ('q15', 'ast', ('Q15: the traffic signal typed as Red', 'label', 'signal.py', [['Red'], ['red'], ['GREEN'], ['orange']]),
      'Q15 [2]. (a) What does this program print when the user types `Red`? Why? (b) Change it so that it also tells the '
      'user when the colour is not one of the three.',
@@ -124,19 +123,20 @@ QUESTIONS = [
      'prints the larger of the two.',
      'The first decision joins two tests with `and`; the second is asked only when the first said No. For 12 and 30 both '
      'are above 10, so box 4 prints the average.'),
-    ('q19', 'ast', ('Q19: socks in a slab', 'label', 'socks.py', [['120'], ['99'], ['100']]),
-     'Q19 [2]. The store sells socks at ₹100 a pair, but at ₹70 a pair for an order of 100 pairs or more. Write a program '
-     'that reads the number of pairs and prints the cost.',
-     'The decision chooses the price (box 4 or 5); the cost is worked out once, in box 6. For 120 pairs: 120 × 70 = 8400.'),
-    ('q20', 'ast', ('Q20: the kind of triangle', 'label', 'kind.py', [['5', '5', '8'], ['6', '6', '6'], ['4', '5', '6']]),
-     'Q20 [3]. Three sides a, b and c make a triangle. Write a program that says whether it is equilateral (all sides '
+    ('q20', 'ast', ('Q19: the kind of triangle', 'label', 'kind.py', [['5', '5', '8'], ['6', '6', '6'], ['4', '5', '6']]),
+     'Q19 [3]. Three sides a, b and c make a triangle. Write a program that says whether it is equilateral (all sides '
      'equal), isosceles (two sides equal) or scalene (no two equal).',
      'The equilateral test comes first: three equal sides also have two equal sides. For 5, 5, 8 the second decision '
      'says Yes.'),
-    ('q21', 'ast', ('Q21: a vowel or not', 'label', 'vowel.py', [['e'], ['K'], ['U']]),
-     'Q21 [2]. Write a program that reads a letter and says whether it is a vowel.',
-     'One decision with the membership operator `in`. For `e` it says Yes. (The empty string is in every string, so '
-     'pressing Enter alone also says "vowel": the book\'s trap.)'),
+    ('q19', 'ast', ('Q20: socks in a slab', 'label', 'socks.py', [['120'], ['99'], ['100']]),
+     'Q20 [2]. The store sells socks at ₹100 a pair, but at ₹70 a pair for an order of 100 pairs or more. Write a program '
+     'that reads the number of pairs and prints the cost.',
+     'The decision chooses the price (box 4 or 5); the cost is worked out once, in box 6. For 120 pairs: 120 × 70 = 8400.'),
+    ('q14', 'ast', ('Q21: the positive difference', 'label', 'difference.py', [['5', '7'], ['9', '4'], ['3', '3']]),
+     'Q21 [3]. Write a program that reads two whole numbers and prints their positive difference: the larger minus the '
+     'smaller. Draw its flowchart.',
+     'One decision, two ways, and the print once after them: line 3 is box 3, line 4 box 4 (Yes), line 6 box 5 (No), '
+     'line 7 box 6. It is the flowchart printed beside Q21 in the book. For 5 and 7, `5 > 7` is `False`, so box 5 gives 2.'),
     ('cy-free', 'hand', None, None, None), ('cy-stock', 'hand', None, None, None), ('cy-heater', 'hand', None, None, None),
     ('cy-pass', 'hand', None, None, None), ('cy-and', 'hand', None, None, None),
 ]

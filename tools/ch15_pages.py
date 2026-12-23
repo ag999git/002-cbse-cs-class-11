@@ -130,7 +130,7 @@ PROBLEMS = {
                '(name, marks) as the value). Display the names of the students with marks above 75.',
     'mode': 'The sizes of the T-shirts sold today are `["M", "L", "M", "S", "M", "XL", "L", "M"]`. Find the size sold '
             'most often.',
-    'words': 'Read a number and print it in words, digit by digit: 876 is "Eight Seven Six" (Program 5).',
+    'words': 'Read a number and print it in words, digit by digit: 876 is "Eight Seven Six" (Program 4).',
     'smis': 'NCERT\'s student-management case study, without functions: read the roll number, name and percentage of n '
             'students into a dictionary (the roll number as the key, the record (name, percentage) as the value); then '
             'read a roll number and show that student\'s record, or say there is none; then show the topper.',
@@ -603,6 +603,9 @@ def page_1510():
     ok(rs[2] == ('error', 'KeyError: 0') and rs[4][0] == 'error' and rs[5][1] == "{'a': 2}")
     ok(rs[10][1] == 'True' and rs[11][1] == 'False')
     t += '## Explained: The table, run\n\n' + tb
+    ok(rs[4][1] == 'KeyError: slice(0, 1, None)', rs[4])
+    t += ('\nThe table was run by Python 3.12. Before Python 3.12, `d[0:1]` stops with `TypeError: unhashable type: '
+          "'slice'` instead: older school computers and answer keys may show that form, and either is accepted.\n")
     src = ('d1 = {"alice": 32000, "bob": 28000}\nd2 = {"bob": 28000, "alice": 32000}\nd3 = {"alice": 32000}\n'
            'print("alice" in d1, 32000 in d1)\nprint(d1 == d2, d1 != d3)\nprint(d1 == d3)\n')
     out = run(src)
@@ -679,7 +682,7 @@ def page_sometimes():
           '- **A phone book with a menu** (friends\' numbers: add, show, delete, change, search, sort): **Q25**, the '
           'customers\' phone numbers, with its flowchart on the [Flowcharts of the programs page]'
           '(practice-flowcharts-of-the-programs.md#q25).\n'
-          '- **The number in words** (Program 10-8): the book\'s **Program 5**, with its flowchart on the '
+          '- **The number in words** (Program 10-8): the book\'s **Program 4**, with its flowchart on the '
           '[section 15.9 page](more-15-9-programs.md#words).\n'
           '- **The case study SMIS** (the records of the students): written without functions, with its flowchart, on the '
           '[section 15.9 page](more-15-9-programs.md#smis).\n\n')
@@ -774,6 +777,10 @@ def page_bridge():
 def exam_bytes():
     """O-I of plan v6-1: the 22 Exam Bytes of book v7, in the order of the book, each fact checked by Python (Chapter
     14's page is the model). Each byte is found by its first words, not by its position."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(15)
     t = ('# Revise: Exam Bytes of Chapter 15\n\n*Chapter 15 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all 22 of them, with their sections.*\n\n')
     sec, blocks = '', []
@@ -884,7 +891,7 @@ PAGES = [  # file, title, group, section
     ('see-it-count-as-you-go.md', 'Count as you go', 'syllabus', '15.9'),
     ('more-15-10-dictionary-or-list.md', 'Online for 15.10: the table run, `==` on more pairs', 'syllabus', '15.10'),
     ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs: the sections and the questions', 'syllabus', 'every section, the questions'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the 22 short facts of the book', 'syllabus', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 25 exam tips of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'Questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -904,7 +911,7 @@ NCERT = [('10.7 Introduction to dictionaries', '15.1'), ('10.7.1 Creating a dict
          ('10.7.2 Accessing items in a dictionary', '15.3'), ('10.8 Dictionaries are mutable: adding, modifying', '15.4'),
          ('10.9 Dictionary operations: membership', '15.3'), ('10.10 Traversing a dictionary', '15.5'),
          ('10.11 Dictionary methods and built-in functions', '15.2 to 15.7'),
-         ('10.12 Manipulating dictionaries (programs)', '15.9 (Program 5 is NCERT\'s Program 10-8)'),
+         ('10.12 Manipulating dictionaries (programs)', '15.9 (Program 4 is NCERT\'s Program 10-8)'),
          ('Case study SMIS (students\' records)', '15.9 (*In NCERT*; online without functions)'),
          ('Copying, records as values, dictionary or list (not sections of NCERT)', '15.7, 15.8, 15.10')]
 
@@ -938,7 +945,7 @@ def index():
                 ('see-it-mapping-explorer.md', 'Dictionary lab: the mapping explorer', 'Choose a dictionary and an operation: see the value it gives back, the dictionary afterwards, or Python\'s error'),
                 ('see-it-count-as-you-go.md', 'Count as you go', 'The counting dictionary drawn after each character of a word'),
                 ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Every program of the chapter, of the sections and of the questions: flowchart, program matched to the boxes, screen, other inputs'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The 22 Exam Bytes of the book, each checked by Python'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 25 exam tips printed in the chapter, in one place'),
                 ('more-15-9-programs.md', 'More programs on dictionaries', 'The five programs of section 15.9 and four more, NCERT\'s case study SMIS among them, with their flowcharts'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),

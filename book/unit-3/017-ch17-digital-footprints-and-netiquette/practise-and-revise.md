@@ -11,7 +11,7 @@
 | [Etiquette check](see-it-etiquette-check.md) | Thirty messages and posts: which etiquette is kept or broken? |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |
-| [Exam Bytes](revise-exam-bytes.md) | The 8 exam tips printed in the chapter, in one place |
+| [Exam Bytes](revise-exam-bytes.md) | The 7 exam tips printed in the chapter, in one place |
 | [Flashcards](flashcards.md) | Cards that turn over when you click them |
 | [Glossary](glossary.md) | Every word of the chapter, with its section |
 | [The whole chapter map](revise-chapter-map.md) | Concept by concept, with the key points and the common mistakes |

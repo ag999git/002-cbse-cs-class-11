@@ -9,7 +9,7 @@
 | [Break it on purpose](practice-break-it-on-purpose.md) | Working programs broken one way at a time |
 | [Thirty more "rewrite after removing the errors"](more-11-8-correcting-code.md) | The exam's favourite question, with answers underlined |
 | [The flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter: flowchart, program matched to the boxes, answer |
-| [Exam Bytes](revise-exam-bytes.md) | The seven short facts of the chapter, section by section |
+| [Exam Bytes](revise-exam-bytes.md) | The 9 exam tips printed in the chapter, in one place |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |
 | [Find-the-bug notebook](practice-colab-notebook.md) | Correct the bug, run the self-check |

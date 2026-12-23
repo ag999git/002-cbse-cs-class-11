@@ -225,7 +225,7 @@ def items():
     # ---------------- 16.4 (O7)
     add('roots', 'The roots of a quadratic equation (16.4, `roots.py`)', block('roots.py'),
         [fence_input('roots.py'), ['1', '2', '5'], ['1', '-4', '4']], 'section 16.4', '16.4')
-    add('bags', 'Bags for 23 items (16.4, `bags.py`)', block('bags.py'), [[]], 'section 16.4', '16.4')
+    add('bags', 'Bags for 27 items (16.4, `bags.py`)', block('bags.py'), [[]], 'section 16.4', '16.4')
     add('sphere', 'The surface area and volume of a sphere', MORE['sphere'], [['7.5'], ['3']], 'online (BM6)', '16.4')
     add('energy', 'Energy from mass: E = mc²', MORE['energy'], [['0.5'], ['2']], 'online (BM6)', '16.4')
     # ---------------- 16.5 (O8)

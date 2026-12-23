@@ -128,7 +128,7 @@ MCQ = [
      'It is how the GPL keeps software free.', 'M', '18.6'),
     ('The GNU in GNU GPL stands for', 'GNU\'s Not Unix', ['General Network Utility', 'Global New Unix',
                                                           'Government Network of Users'],
-     'A project, begun in 1983, to build a completely free operating system.', 'M', '18.6'),
+     'A project, announced in 1983, to build a completely free operating system.', 'M', '18.6'),
     ('A permissive licence lets a changed version be shared', 'on any terms, even closed', ['only under the same licence',
                                                                                            'only free of cost', 'never'],
      'Apache is permissive.', 'M', '18.6'),

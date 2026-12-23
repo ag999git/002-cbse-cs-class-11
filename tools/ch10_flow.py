@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent.parent
 CH = PROJECT / '01-all-chapters-of-cbse-11' / 'ch10-loops'
-MD = (CH / 'ch10-loops-v9.md').read_text(encoding='utf-8')   # 20 Dec 2026: book v9 (v8, v7, v4 before)
+MD = (CH / 'ch10-loops-v50.md').read_text(encoding='utf-8')   # 23 Dec 2026: book v50 (Q25 and Q26 swapped; v9, v8, v7, v4 before)
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch10'
 IMG.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(PROJECT / '50-tools'))
@@ -772,12 +772,12 @@ def question_items():
         '    print(sign * 5 * i, end=" ")\n    sign = -sign\nprint()\n', [['6'], ['1']], 'Q23', 'Q', '')
     add('q24', 'Q24: the sum 1 + 1/8 + 1/27 + … + 1/n³', 'n = int(input("n: "))\ntotal = 0\nfor i in range(1, n + 1):\n'
         '    total = total + 1 / i ** 3\nprint("Sum:", total)\n', [['3'], ['1'], ['2']], 'Q24', 'Q', '')
-    add('q25', 'Q25: the pattern A / BC / CDE / DEFG', 'n = int(input("Rows: "))\nfor r in range(1, n + 1):\n    i = 0\n'
-        '    for ch in "ABCDEFGHIJKL":\n        i = i + 1\n        if i < r:\n            continue\n        if i >= 2 * r:\n'
-        '            break\n        print(ch, end="")\n    print()\n', [['4'], ['1']], 'Q25', 'Q', '')
-    add('q26', 'Q26: the pattern 1 / 2 1 2 / 3 2 1 2 3', 'n = int(input("Rows: "))\nfor r in range(1, n + 1):\n'
+    add('q25', 'Q25: the pattern 1 / 2 1 2 / 3 2 1 2 3', 'n = int(input("Rows: "))\nfor r in range(1, n + 1):\n'
         '    for c in range(r, 0, -1):\n        print(c, end=" ")\n    for c in range(2, r + 1):\n        print(c, end=" ")\n'
-        '    print()\n', [['4'], ['1']], 'Q26', 'Q', 'Two inner loops, one after the other.')
+        '    print()\n', [['4'], ['1']], 'Q25', 'Q', 'Two inner loops, one after the other.')
+    add('q26', 'Q26: the pattern A / BC / CDE / DEFG', 'n = int(input("Rows: "))\nfor r in range(1, n + 1):\n    i = 0\n'
+        '    for ch in "ABCDEFGHIJKL":\n        i = i + 1\n        if i < r:\n            continue\n        if i >= 2 * r:\n'
+        '            break\n        print(ch, end="")\n    print()\n', [['4'], ['1']], 'Q26', 'Q', '')
     add('q27', 'Q27: the primes between two numbers', 'a = int(input("From: "))\nb = int(input("To: "))\nfor n in range(a, b + 1):\n'
         '    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            break\n        d = d + 1\n'
         '    if d * d > n and n > 1:\n        print(n, end=" ")\n', [['10', '30'], ['1', '10'], ['24', '28']], 'Q27', 'Q',

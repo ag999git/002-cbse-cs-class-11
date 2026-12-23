@@ -1,14 +1,14 @@
 # Revise: Exam Bytes of Chapter 13
 
-*Chapter 13 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all twelve of them, with their sections.*
+*Chapter 13 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 15 of them, with their sections.*
+
+## Start of the chapter: Four programs to know well
+
+The syllabus names them: the maximum, minimum and mean of a list, linear search, and the frequency of each item. They are Programs 1 to 3 of section 13.10, and the papers ask them for 3 or 4 marks.
 
 ## Section 13.2: `L[len(L)]` is always an `IndexError`
 
 The last position is `len(L) - 1`, one less than the count, and `L[-len(L)]` is the first item: for `cart`, `cart[2]` and `cart[-3]`.
-
-## Section 13.5: A list of zeros in one step
-
-`[0] * 5` is `[0, 0, 0, 0, 0]`: repetition is a quick way to start a list of counters or totals, one for each day or each item, before a loop adds to them. The item inside the brackets is repeated, so `[0] * 5` has five items, and `[0, 1] * 2` has four.
 
 ## Section 13.6: A `while` loop moves only if you move it
 
@@ -22,9 +22,17 @@ Write `len(L)`; `L.len()` stops the program with `AttributeError: 'list' object 
 
 `find()` is a string method; for a list use `index()`, and test with `in` first: `[1, 2].index(5)` is `ValueError: 5 is not in list`.
 
+## Section 13.7: `count()` counts whole items
+
+`[[1, 2], 1].count(1)` is 1: the 1 inside the inner list is not an item of the outer list, as with `in` in section 13.5.
+
 ## Section 13.7: `del` is a statement, not a function
 
 It gives nothing back, so `x = del L[0]` stops the program with `SyntaxError: invalid syntax`. To keep the item as you remove it, write `x = L.pop(0)`.
+
+## Section 13.8: A row is a list too
+
+`marks[1].append(70)` adds an item to row 1 only; `marks.append(["Dev", 70, 81])` adds a whole new row, a fourth inner list.
 
 ## Section 13.8: Rows first
 
@@ -34,9 +42,9 @@ For a table `marks`, `len(marks)` counts the **rows** and `len(marks[0])` the it
 
 With `break`, a linear search ends at the **first** match, as `index()` does: 15 is found at position 2 of `[12, 7, 15, 9, 15, 4, 11]`. Without `break`, every item is looked at, and a program can print every position where the value appears (2 and 4), as Q27 does.
 
-## Section 13.10: `max()`, `min()` and `sum()` need the right items
+## Section 13.10: A mean needs `/`, not `//`
 
-`max()` and `min()` compare the items with one another: `max(["S", "M", "L"])` is `'S'` (letters compare by their codes), but `max([3, "a"])` is a `TypeError`. `sum()` adds numbers only: `sum(["S", "M"])` is a `TypeError`; `"".join()` joins strings.
+`73 / 7` is 10.428…, but `73 // 7` is 10: a mean worked out with `//` loses its decimal part.
 
 ## Questions: Even and odd positions
 
@@ -46,11 +54,12 @@ With `break`, a linear search ends at the **first** match, as `index()` does: 15
 
 `range(len(L) - 1, -1, -1)` gives the positions from the last down to 0: for a list of 4 items, 3, 2, 1, 0. The stop is -1 because the stop itself is never reached; `range(3, 0, -1)` stops at 1.
 
-## Questions: `split()` or `split(" ")`?
+## Questions: Write a printed list exactly
+
+Python prints a list in square brackets, with a comma and a space between items and strings in single quotes: `[1, 2]`, `['S', 'M']`. A "predict the output" answer is written the same way.
+
+## Questions: `split()` or `split(" ")`
 
 With nothing in the brackets, `split()` treats any run of spaces as one cut: `"a  b".split()` is `['a', 'b']`. With `" "` it cuts at every single space, so two spaces leave an empty piece: `"a  b".split(" ")` is `['a', '', 'b']`. To read words, write `split()`.
 
-
----
-
-*Every output and every error message on this page was made by running Python 3.12.0.*
+Each Exam Byte is also a card on the [flashcards page](flashcards.md).

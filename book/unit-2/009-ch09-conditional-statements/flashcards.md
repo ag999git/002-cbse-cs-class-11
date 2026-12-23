@@ -43,7 +43,12 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Leap year order</div><div class="b">% 400, then % 100, then % 4</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Divisible: test first</div><div class="b">d == 0, before n % d</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Largest of three: start with</div><div class="b">big = a (not 0)</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: else if is not elif</div><div class="b">Python has no else if on one line: write elif</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int(&quot;4.5&quot;)</div><div class="b">ValueError: int() refuses a decimal point; use float()</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: if member == True:</div><div class="b">works, but if member: is the form to write</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: int(input()) and 12.5</div><div class="b">ValueError: read a price or percentage with float(input())</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a name set only in the if block</div><div class="b">when the condition is false, print(pay) is NameError: give it a value in every branch</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: else if</div><div class="b">C and Java; in Python it is SyntaxError: expected &#x27;:&#x27; (write elif)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: if member == True:</div><div class="b">the same as if member: when member is True or False; both correct</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: flowchart to program</div><div class="b">each diamond an if or elif line with a colon; its Yes boxes the indented block</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: indent on paper</div><div class="b">each block clearly to the right, the same distance for every line</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: before you hand in</div><div class="b">check every colon: each if, elif and else line ends with :</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the exits of a diamond</div><div class="b">label both, Yes and No: an unlabelled arrow can lose a mark</div></div>
 </div>

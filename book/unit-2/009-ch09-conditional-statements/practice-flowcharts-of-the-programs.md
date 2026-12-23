@@ -45,14 +45,14 @@
 | [Q11: what kind of character?](#q11) | Q11 |
 | [Q12: the menu-driven calculator](#q12) | Q12 |
 | [Q13: the corrected program](#q13) | Q13 |
-| [Q14: the positive difference](#q14) | Q14 |
+| [Q14: a vowel or not](#q21) | Q14 |
 | [Q15: the traffic signal typed as Red](#q15) | Q15 |
 | [Q16: the grade table with gaps, fixed](#q16) | Q16 |
 | [Q17: the driving licence](#q17) | Q17 |
 | [Q18: average or the larger](#q18) | Q18 |
-| [Q19: socks in a slab](#q19) | Q19 |
-| [Q20: the kind of triangle](#q20) | Q20 |
-| [Q21: a vowel or not](#q21) | Q21 |
+| [Q19: the kind of triangle](#q20) | Q19 |
+| [Q20: socks in a slab](#q19) | Q20 |
+| [Q21: the positive difference](#q14) | Q21 |
 | [Check yourself 9.3 (1): free delivery for 999?](#cy-free) | Check yourself, section 9.3 |
 | [Check yourself 9.3 (2): out of stock](#cy-stock) | Check yourself, section 9.3 |
 | [Check yourself 9.3 (3): the smart heater](#cy-heater) | Check yourself, section 9.3 |
@@ -1245,37 +1245,34 @@
 
 *Other inputs:* 5 → `8`; 0 → `0`.
 
-### Q14: the positive difference {#q14}
+### Q14: a vowel or not {#q21}
 
-*Q14 [3].* Write a program that reads two whole numbers and prints their positive difference: the larger minus the smaller. Draw its flowchart.
+*Q14 [2].* Write a program that reads a letter and says whether it is a vowel.
 
-![Flowchart of Q14: the positive difference](../../assets/images/ch09/c09-ast-q14-path.png){ width="480" }
+![Flowchart of Q14: a vowel or not](../../assets/images/ch09/c09-ast-q21-path.png){ width="480" }
 
-*The orange path is the input 5, 7.*
+*The orange path is the input e.*
 
 ```text
- 1  a = int(input("a: "))
- 2  b = int(input("b: "))
- 3  if a > b:
- 4      d = a - b
- 5  else:
- 6      d = b - a
- 7  print("Positive difference:", d)
+ 1  ch = input("One letter: ")
+ 2  if ch in "aeiouAEIOU":
+ 3      print(ch, "is a vowel")
+ 4  else:
+ 5      print(ch, "is not a vowel")
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | Input a, b | 1: `a = int(input("a: "))`; 2: `b = int(input("b: "))` |
-| 3 | a > b? | 3: `if a > b:` |
-| 4 | d = a - b | 4: `d = a - b` |
-| 5 | d = b - a | 6: `d = b - a` |
-| 6 | Print "Positive difference:", d | 7: `print("Positive difference:", d)` |
+| 2 | Input ch | 1: `ch = input("One letter: ")` |
+| 3 | ch in "aeiouAEIOU"? | 2: `if ch in "aeiouAEIOU":` |
+| 4 | Print ch, "is a vowel" | 3: `print(ch, "is a vowel")` |
+| 5 | Print ch, "is not a vowel" | 5: `print(ch, "is not a vowel")` |
 
-**Answer.** One decision, two ways, and the print once after them: line 3 is box 3, line 4 box 4 (Yes), line 6 box 5 (No), line 7 box 6. It is the flowchart printed beside Q14 in the book. For 5 and 7, `5 > 7` is `False`, so box 5 gives 2.
+**Answer.** One decision with the membership operator `in`. For `e` it says Yes. (The empty string is in every string, so pressing Enter alone also says "vowel": the book's trap.)
 
-*It prints:* `Positive difference: 2`.
+*It prints:* `e is a vowel`.
 
-*Other inputs:* 9, 4 → `Positive difference: 5`; 3, 3 → `Positive difference: 0`.
+*Other inputs:* K → `K is not a vowel`; U → `U is a vowel`.
 
 ### Q15: the traffic signal typed as Red {#q15}
 
@@ -1414,42 +1411,11 @@
 
 *Other inputs:* 4, 30 → `Larger: 30.0`; 9, 5 → `Larger: 9.0`; 7, 7 → `Larger: 7.0`.
 
-### Q19: socks in a slab {#q19}
+### Q19: the kind of triangle {#q20}
 
-*Q19 [2].* The store sells socks at ₹100 a pair, but at ₹70 a pair for an order of 100 pairs or more. Write a program that reads the number of pairs and prints the cost.
+*Q19 [3].* Three sides a, b and c make a triangle. Write a program that says whether it is equilateral (all sides equal), isosceles (two sides equal) or scalene (no two equal).
 
-![Flowchart of Q19: socks in a slab](../../assets/images/ch09/c09-ast-q19-path.png){ width="480" }
-
-*The orange path is the input 120.*
-
-```text
- 1  n = int(input("Pairs: "))
- 2  if n >= 100:
- 3      price = 70
- 4  else:
- 5      price = 100
- 6  print("Cost:", n * price)
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | Input n | 1: `n = int(input("Pairs: "))` |
-| 3 | n ≥ 100? | 2: `if n >= 100:` |
-| 4 | price = 70 | 3: `price = 70` |
-| 5 | price = 100 | 5: `price = 100` |
-| 6 | Print "Cost:", n × price | 6: `print("Cost:", n * price)` |
-
-**Answer.** The decision chooses the price (box 4 or 5); the cost is worked out once, in box 6. For 120 pairs: 120 × 70 = 8400.
-
-*It prints:* `Cost: 8400`.
-
-*Other inputs:* 99 → `Cost: 9900`; 100 → `Cost: 7000`.
-
-### Q20: the kind of triangle {#q20}
-
-*Q20 [3].* Three sides a, b and c make a triangle. Write a program that says whether it is equilateral (all sides equal), isosceles (two sides equal) or scalene (no two equal).
-
-![Flowchart of Q20: the kind of triangle](../../assets/images/ch09/c09-ast-q20-path.png){ width="480" }
+![Flowchart of Q19: the kind of triangle](../../assets/images/ch09/c09-ast-q20-path.png){ width="480" }
 
 *The orange path is the input 5, 5, 8.*
 
@@ -1480,34 +1446,68 @@
 
 *Other inputs:* 6, 6, 6 → `Equilateral`; 4, 5, 6 → `Scalene`.
 
-### Q21: a vowel or not {#q21}
+### Q20: socks in a slab {#q19}
 
-*Q21 [2].* Write a program that reads a letter and says whether it is a vowel.
+*Q20 [2].* The store sells socks at ₹100 a pair, but at ₹70 a pair for an order of 100 pairs or more. Write a program that reads the number of pairs and prints the cost.
 
-![Flowchart of Q21: a vowel or not](../../assets/images/ch09/c09-ast-q21-path.png){ width="480" }
+![Flowchart of Q20: socks in a slab](../../assets/images/ch09/c09-ast-q19-path.png){ width="480" }
 
-*The orange path is the input e.*
+*The orange path is the input 120.*
 
 ```text
- 1  ch = input("One letter: ")
- 2  if ch in "aeiouAEIOU":
- 3      print(ch, "is a vowel")
+ 1  n = int(input("Pairs: "))
+ 2  if n >= 100:
+ 3      price = 70
  4  else:
- 5      print(ch, "is not a vowel")
+ 5      price = 100
+ 6  print("Cost:", n * price)
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | Input ch | 1: `ch = input("One letter: ")` |
-| 3 | ch in "aeiouAEIOU"? | 2: `if ch in "aeiouAEIOU":` |
-| 4 | Print ch, "is a vowel" | 3: `print(ch, "is a vowel")` |
-| 5 | Print ch, "is not a vowel" | 5: `print(ch, "is not a vowel")` |
+| 2 | Input n | 1: `n = int(input("Pairs: "))` |
+| 3 | n ≥ 100? | 2: `if n >= 100:` |
+| 4 | price = 70 | 3: `price = 70` |
+| 5 | price = 100 | 5: `price = 100` |
+| 6 | Print "Cost:", n × price | 6: `print("Cost:", n * price)` |
 
-**Answer.** One decision with the membership operator `in`. For `e` it says Yes. (The empty string is in every string, so pressing Enter alone also says "vowel": the book's trap.)
+**Answer.** The decision chooses the price (box 4 or 5); the cost is worked out once, in box 6. For 120 pairs: 120 × 70 = 8400.
 
-*It prints:* `e is a vowel`.
+*It prints:* `Cost: 8400`.
 
-*Other inputs:* K → `K is not a vowel`; U → `U is a vowel`.
+*Other inputs:* 99 → `Cost: 9900`; 100 → `Cost: 7000`.
+
+### Q21: the positive difference {#q14}
+
+*Q21 [3].* Write a program that reads two whole numbers and prints their positive difference: the larger minus the smaller. Draw its flowchart.
+
+![Flowchart of Q21: the positive difference](../../assets/images/ch09/c09-ast-q14-path.png){ width="480" }
+
+*The orange path is the input 5, 7.*
+
+```text
+ 1  a = int(input("a: "))
+ 2  b = int(input("b: "))
+ 3  if a > b:
+ 4      d = a - b
+ 5  else:
+ 6      d = b - a
+ 7  print("Positive difference:", d)
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | Input a, b | 1: `a = int(input("a: "))`; 2: `b = int(input("b: "))` |
+| 3 | a > b? | 3: `if a > b:` |
+| 4 | d = a - b | 4: `d = a - b` |
+| 5 | d = b - a | 6: `d = b - a` |
+| 6 | Print "Positive difference:", d | 7: `print("Positive difference:", d)` |
+
+**Answer.** One decision, two ways, and the print once after them: line 3 is box 3, line 4 box 4 (Yes), line 6 box 5 (No), line 7 box 6. It is the flowchart printed beside Q21 in the book. For 5 and 7, `5 > 7` is `False`, so box 5 gives 2.
+
+*It prints:* `Positive difference: 2`.
+
+*Other inputs:* 9, 4 → `Positive difference: 5`; 3, 3 → `Positive difference: 0`.
 
 ### Check yourself 9.3 (1): free delivery for 999? {#cy-free}
 

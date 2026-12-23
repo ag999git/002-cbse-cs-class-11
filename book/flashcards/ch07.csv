@@ -61,7 +61,12 @@ The id() test,"the same identity number: the same object, changed in place"
 input() returns,"a str, always"
 int(7.9),7: int() cuts off (explicit conversion can lose information)
 Implicit conversion is also called,coercion: 3 + 2.5 gives 5.5
+Exam Byte: <class 'float'> in an answer,"write that, or simply float"
 Exam Byte: int or float? Three signs,"a point (7.0), an e (1e3) or a / (10 / 5) makes a float, even when the value is whole"
 "Exam Byte: true, false, none in find the error","names, not values: NameError; correct them with the capital letter"
+"Exam Byte: len("""") and len(None)","0, and TypeError: object of type 'NoneType' has no len()"
+"Exam Byte: len([""Riya"", ""Arjun""])","2: it counts the items, not their letters"
+"Exam Byte: [1] == [1], made separately","True, but two objects with two identity numbers"
+Exam Byte: alice_list[3] = False or alice_list = [...]?,brackets on the left change one item in place (same id); a bare name moves to a new object
 Exam Byte: differentiate mutable and immutable,"basis first (changed in place, same identity?), then list, dict | int, str, tuple"
 "Exam Byte: int(""abc"") and int(None)","ValueError (right type, wrong characters) and TypeError (type cannot be converted)"

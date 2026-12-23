@@ -14,6 +14,6 @@
 | [Loops notebook](practice-colab-notebook.md) | Predict the number of iterations, then run; self-checks |
 | [Flashcards](flashcards.md) | Cards that turn over when you click them |
 | [Glossary](glossary.md) | Every word of the chapter, with its section |
-| [Exam Bytes](revise-exam-bytes.md) | The 24 Exam Bytes of the chapter: short tips on where marks are won or lost |
+| [Exam Bytes](revise-exam-bytes.md) | The 30 exam tips printed in the chapter, in one place |
 | [The whole chapter map](revise-chapter-map.md) | Concept by concept, with the key points and the common mistakes |
 

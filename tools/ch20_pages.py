@@ -528,7 +528,7 @@ EXAM = [
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 20 cheat sheet (printable A4)', 'the whole chapter'),
     ('revise-remember-it.md', 'Remember it: every memory aid of the chapter, in colour', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the 2 exam tips of the chapter', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 6 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('revise-chapter-map.md', 'The whole chapter map', 'the whole chapter'),
@@ -591,7 +591,7 @@ def p_end():
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
         ('revise-remember-it.md', 'Remember it', 'Every memory aid, in colour: Soil-Water-Air, the four Rs, Careful '
          'Doctors, People-Planet-Pocket, RAISE, Many Teachers Can Include, head to toe'),
-        ('revise-exam-bytes.md', 'Exam Bytes', 'The 2 exam tips printed in the chapter, in one place'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 6 exam tips printed in the chapter, in one place'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
         ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common mistakes'),
@@ -602,6 +602,10 @@ def p_end():
 
 def exam_bytes():
     """O-H of plan v5-1: the 2 Exam Bytes of book v5, in section order (as Chapters 6-19)."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(20)
     import re
     from ch20_common import chapter_md
     md5 = chapter_md()

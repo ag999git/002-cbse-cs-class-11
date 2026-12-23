@@ -9,7 +9,7 @@
 
 ## The Act's two jobs
 
-The Information Technology Act, 2000 begins by saying what it is for: "An Act to provide legal recognition for transactions carried out by means of electronic data interchange and other means of electronic communication, commonly referred to as electronic commerce". That is the **first job**: a contract signed online, a bill sent by email, a form filed online with a government office count in law. The **second job** is to name cyber offences and punish them. It applies "to the whole of India", and also to offences committed outside India by any person.
+The Information Technology Act, 2000 begins by saying what it is for: "An Act to provide legal recognition for transactions carried out by means of electronic data interchange and other means of electronic communication, commonly referred to as electronic commerce". That is the **first job**: a contract signed online, a bill sent by email, a form filed online with a government office count in law. The **second job** is to name cyber offences and punish them. It applies "to the whole of India", and also to an offence committed outside India, by any person, if it involves a computer or network in India.
 
 ## Digital signatures and the Certifying Authority
 

@@ -148,7 +148,7 @@
 
 **Q37.** The GNU in GNU GPL stands for (a) General Network Utility (b) GNU's Not Unix (c) Global New Unix (d) Government Network of Users *(M · 18.6)*
 
-**Answer.** (b) GNU's Not Unix. *Why:* A project, begun in 1983, to build a completely free operating system.
+**Answer.** (b) GNU's Not Unix. *Why:* A project, announced in 1983, to build a completely free operating system.
 
 **Q38.** A permissive licence lets a changed version be shared (a) only under the same licence (b) only free of cost (c) never (d) on any terms, even closed *(M · 18.6)*
 

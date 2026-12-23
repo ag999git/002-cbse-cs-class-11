@@ -103,7 +103,7 @@
 
 **Q23.** Explain the fetch–decode–execute cycle. *(M · 1.4)*
 
-**Answer.** (1) **Fetch:** the control unit brings the next instruction from RAM into a register. (2) **Decode:** it works out what the instruction means. (3) **Execute:** the instruction is carried out, for example the ALU adds two numbers. The cycle then repeats for the next instruction, millions of times a second.
+**Answer.** (1) **Fetch:** the control unit brings the next instruction from RAM into a register. (2) **Decode:** it works out what the instruction means. (3) **Execute:** the instruction is carried out, for example the ALU adds two numbers. The cycle then repeats for the next instruction, billions of times a second.
 
 **Q24.** Why does a computer need so many kinds of memory? *(M · 1.6)*
 

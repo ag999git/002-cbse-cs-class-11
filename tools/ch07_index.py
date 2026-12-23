@@ -21,7 +21,7 @@ PAGES = [  # (file, title, label, section)
     ('more-7-9-conversion.md', 'Online for 7.9: type conversion', 'More', '7.9'),
     ('practise-and-revise.md', 'Practise and revise', 'Practice', 'end of the chapter'),
     ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Practice', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes', 'Revise', '7.3, 7.4, 7.6, 7.9'),
+    ('revise-exam-bytes.md', 'Exam Bytes', 'Revise', 'the whole chapter'),
     ('revise-chapter-map.md', 'The whole chapter map (online only)', 'Revise', 'the whole chapter'),
     ('helps-why-0-1-plus-0-2.md', 'Why 0.1 + 0.2 is not 0.3', 'Helps you understand', '7.3'),
     ('sometimes-asked-big-ints-big-floats.md', 'Big ints and big floats', 'Sometimes asked', '7.3'),

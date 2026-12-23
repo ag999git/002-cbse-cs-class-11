@@ -125,7 +125,7 @@ The book prints them, in its own words and values, each with its full answer: qu
 
 **Answer.** A **tuple** for a fixed record read by position: a date `(4, 12, 2026)`, a location `(28.61, 77.21)`, the two answers of `divmod()`. A **dictionary** (Chapter 15) when each value is looked up by a name or a code: the price of each item by its code, the phone number of each friend by name.
 
-The programming problems are answered with flowcharts: problem 1 on the [14.8 page](more-14-8-partition.md#flowcharts-ncerts-programming-problem-1-user-names-and-domains-q23), problem 2 on the [14.9 page](more-14-9-programs.md#in-ncert-programming-problem-2).
+The programming problems are answered with flowcharts: problem 1 on the [14.8 page](more-14-8-partition.md#flowcharts-ncerts-programming-problem-1-user-names-and-domains-q24), problem 2 on the [14.9 page](more-14-9-programs.md#in-ncert-programming-problem-2).
 
 
 ---

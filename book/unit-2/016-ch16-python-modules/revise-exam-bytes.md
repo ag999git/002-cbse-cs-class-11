@@ -1,18 +1,34 @@
 # Revise: Exam Bytes of Chapter 16
 
-*Chapter 16 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 7 of them, with their sections.*
+*Chapter 16 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 11 of them, with their sections.*
+
+## Section 16.3: `import` takes the name, not the file
+
+`import store_info.py` stops with `ModuleNotFoundError: No module named 'store_info.py'; 'store_info' is not a package`. Write `import store_info`, without `.py`.
+
+## Section 16.4: `ceil()` and `floor()` of a whole number
+
+`math.ceil(5)` and `math.floor(5)` are both 5: there is nothing to go up or down to. `math.ceil(5.0)` is also the int 5, not 5.0.
+
+## Section 16.4: `math.sin(math.pi)` is not 0.0
+
+It prints `1.2246467991473532e-16`, a tiny float: `math.pi` is only close to π, as floats are close to their values (Chapter 7). Expect such tiny numbers in trigonometry outputs.
 
 ## Section 16.4: An int or a float
 
 `math.ceil(4.2)` is the int 5 and `math.floor(4.7)` the int 4; but `math.sqrt(16)`, `math.pow(2, 3)` and `math.fabs(-4)` are the floats 4.0, 8.0 and 4.0. When a question asks for the output, write 4.0, not 4: Python prints a float with its `.0`.
 
-## Section 16.7: `median()` sorts first
+## Section 16.6: Items on one line
 
-`statistics.median([12, 7, 15])` is 12, not 7: sorted, the list is 7, 12, 15. Sort the values on paper before you pick the middle one.
+`print(x, end="#")` puts a `#` after each item instead of a new line, so a loop prints its items side by side, `S#M#L#`. Read the `end=` and `sep=` of every `print()` before you choose an option.
 
-## Questions: `round(2.5)` is 2
+## Questions: Each function in its own module
 
-Exactly halfway, `round()` goes to the even whole number: `round(2.5)` is 2 but `round(3.5)` is 4. `math.ceil()` and `math.floor()` never do this: they always go up or down.
+After `import math`, `math.randint(1, 6)` stops with `AttributeError: module 'math' has no attribute 'randint'`: `randint()` is in `random`. Learn which module holds each name (Figure 16.1).
+
+## Questions: Give one list, not separate numbers
+
+`statistics.mean(4, 8)` stops with `TypeError: mean() takes 1 positional argument but 2 were given`; write `statistics.mean([4, 8])`. The same holds for `median()` and `mode()`.
 
 ## Questions: An empty range is an error
 
@@ -30,9 +46,4 @@ Exactly halfway, `round()` goes to the even whole number: `round(2.5)` is 2 but 
 
 After `from math import sqrt`, `math.sqrt(4)` is a `NameError`: write `sqrt(4)`.
 
-Each Exam Byte is also a card on the [flashcards page](flashcards.md). Every value on this page was checked by running Python.
-
-
----
-
-*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+Each Exam Byte is also a card on the [flashcards page](flashcards.md).

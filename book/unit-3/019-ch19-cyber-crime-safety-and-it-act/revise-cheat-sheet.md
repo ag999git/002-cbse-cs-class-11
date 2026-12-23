@@ -50,7 +50,7 @@ Three parts: **safely browsing the web**, **identity protection**, **confidentia
 
 | | |
 |---|---|
-| https lock | the line is private, not the site genuine; certificate warning: **stop** |
+| https lock | the line is private, not the site genuine (some browsers show a settings icon instead); certificate warning: **stop** |
 | Private browsing | hides you from the next user of the device only |
 | Proxy | hides your IP from the website, not from the proxy |
 | VPN | also scrambles traffic to its server |

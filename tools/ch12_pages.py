@@ -718,6 +718,10 @@ def page_challenge():
 def exam_bytes():
     """The eight Exam Bytes of book v6, in the order of the book, each fact checked by Python (Chapter 11's page is the
     model). Each byte is found by its first words, not by its position."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(12)
     t = ('# Revise: Exam Bytes of Chapter 12\n\n*Chapter 12 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all eight of them, with their sections.*\n\n')
     sec, blocks = '', []
@@ -828,7 +832,7 @@ PAGES = [  # file, title, group, section
     ('see-it-method-lab.md', 'Method lab', 'syllabus', '12.8'),
     ('more-12-9-programs.md', 'Online for 12.9: the flowcharts, nine more programs, NCERT\'s problems', 'syllabus', '12.9'),
     ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs: the sections\' and the questions\'', 'syllabus', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the eight short facts of the chapter', 'syllabus', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 10 exam tips of the chapter', 'syllabus', 'the whole chapter'),
     ('questions/index.md', 'About 250 questions with answers, by type', 'syllabus', 'the whole chapter'),
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'syllabus', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'syllabus', 'the whole chapter'),
@@ -879,7 +883,7 @@ def index():
                 ('see-it-slice-explorer.md', 'Slice explorer', 'Choose a string, a start, a stop and a step: see the characters taken'),
                 ('see-it-method-lab.md', 'Method lab', 'Choose a string and a method: see what Python gives, and why'),
                 ('practice-flowcharts-of-the-programs.md', 'Flowcharts of the programs', 'Every program of the chapter, the sections\' and the questions\': flowchart, program matched to the boxes, answer'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The eight short facts of the chapter, section by section'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 10 exam tips printed in the chapter, in one place'),
                 ('more-12-9-programs.md', 'Nine more programs', 'With their flowcharts, and NCERT\'s five problems'),
                 ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),

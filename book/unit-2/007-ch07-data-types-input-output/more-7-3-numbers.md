@@ -10,7 +10,7 @@
 
 ## Overflow and *Gangnam Style*
 
-What does overflow mean? In C and Java, an ordinary `int` is kept in a box of a fixed size, 32 bits. The largest whole number 32 bits can hold is 2 147 483 647. Add 1, and the number does not fit: it **overflows**. In Java it rolls over to −2 147 483 648, just as a scooter's km counter rolls over from 99999 to 00000 (the roll-overs of section 4.2). This really happened: in December 2014 the music video *Gangnam Style* passed 2 147 483 647 views, the most YouTube's 32-bit view counter could hold, and YouTube had to move the counter to 64 bits. Python grows an `int` as needed, so **a whole number in Python never overflows**. (A `float` can: the online page shows how.)
+What does overflow mean? In C and Java, an ordinary `int` is kept in a box of a fixed size, 32 bits. The largest whole number 32 bits can hold is 2 147 483 647. Add 1, and the number does not fit: it **overflows**. In Java it rolls over to −2 147 483 648, just as a scooter's km counter rolls over from 99999 to 00000 (the roll-overs of section 4.2). This nearly happened: in 2014 the music video *Gangnam Style* came close to 2 147 483 647 views, the most a 32-bit counter can hold, and YouTube widened its view counter to 64 bits before the video passed that number. Python grows an `int` as needed, so **a whole number in Python never overflows**. (A `float` can: the online page shows how.)
 
 ## Money is kept in paise
 

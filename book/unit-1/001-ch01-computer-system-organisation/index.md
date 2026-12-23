@@ -65,5 +65,6 @@ The online pages of Chapter 1 of *Computer Science with Python, CBSE Class XI*, 
 | [Flashcards](flashcards.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [Glossary](glossary.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 | [The whole chapter map](revise-chapter-map.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
+| [Exam Bytes: the 6 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> |
 
 The full-colour drawings of the devices and of the parts inside a computer are on the two See it pages: [the device gallery](see-it-device-gallery.md) and [inside the computer](see-it-inside-the-computer.md).

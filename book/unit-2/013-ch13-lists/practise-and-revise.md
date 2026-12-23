@@ -9,7 +9,7 @@
 | [Two names or a copy?](see-it-two-names-or-a-copy.md) | Step through short programs and see the names and the lists after every line |
 | [Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the sections and of the questions: flowchart, program matched to the boxes, screen, answer |
 | [More programs and NCERT's menu](more-13-10-programs.md) | With their flowcharts, and NCERT's programming problems |
-| [Exam Bytes](revise-exam-bytes.md) | The twelve short exam tips of the chapter, each checked by Python |
+| [Exam Bytes](revise-exam-bytes.md) | The 15 exam tips printed in the chapter, in one place |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |
 | [Lists notebook](practice-colab-notebook.md) | Positions, slices, methods, copies; fix-it cells with self-checks |

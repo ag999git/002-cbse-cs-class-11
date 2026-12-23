@@ -580,6 +580,7 @@ def revise():
                 ('glossary.md', 'Every term of the chapter, in alphabetical order, with its section'),
                 ('revise-chapter-map.md', 'The whole chapter map, section by section, with the key fact of every '
                  'concept'),
+                ('revise-exam-bytes.md', 'The 18 exam tips printed in the chapter, in one place'),
                 ('questions/index.md', 'About 300 questions with answers, by type, and the flowcharts of the printed '
                  'questions')])
     t += ('\n## Cover and recall: the one-page revision card\n\nCover the right-hand column, say the answer aloud, '
@@ -633,7 +634,8 @@ def index():
            ('explained-card-game.md', 'The card game of question Q13, in full'),
            ('revise-online.md', 'Revise online: flashcards, glossary, the whole map, cover and recall'),
            ('flashcards.md', 'Flashcards'), ('glossary.md', 'Glossary'),
-           ('revise-chapter-map.md', 'The whole chapter map')]
+           ('revise-chapter-map.md', 'The whole chapter map'),
+           ('revise-exam-bytes.md', 'Exam Bytes: the 18 exam tips of the chapter')]
     t += '## The whole chapter\n\n| Online page | Tag |\n|---|---|\n'
     for p, name in end:
         ok((CH / p).exists(), p)

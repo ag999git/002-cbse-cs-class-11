@@ -383,10 +383,11 @@ SHORT = [
     ('After `import math as m`, a student writes `math.floor(7.5)`. What happens, and what are two ways to correct it?',
      '`NameError: name \'math\' is not defined. Did you forget to import \'math\'?`: only the alias `m` is known. Write `m.floor(7.5)`, or change the first '
      'line to `import math`.', 'M', '16.2'),
-    ('A student saves a practice program as `math.py` and writes `import math` in it. What may go wrong, and how is it '
-     'cured?',
-     'Python finds the student\'s own `math.py` first (the program\'s folder is searched first), so the program imports '
-     'itself and has no real `sqrt()`. Rename the file, for example to `practice.py`.', 'M', '16.3'),
+    ('A student saves a practice program as `statistics.py` and writes `import statistics` in it. What may go wrong, and '
+     'how is it cured?',
+     'Python finds the student\'s own `statistics.py` first (the program\'s folder is searched first), so the program '
+     'imports itself and has no real `mean()`. Rename the file, for example to `practice.py`. (A file named `math.py` '
+     'does not do this on Windows: there `math` is built into Python and is found before any file.)', 'M', '16.3'),
     ('Differentiate `math.ceil()` and `math.floor()` with the values for 6.2 and −6.2.',
      '`ceil()` goes up, `floor()` goes down; both give an int. `ceil(6.2)` is 7 and `floor(6.2)` is 6; `ceil(-6.2)` is −6 '
      'and `floor(-6.2)` is −7.', 'E', '16.4'),

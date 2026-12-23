@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent.parent
-V17 = PROJECT / '01-all-chapters-of-cbse-11' / 'ch06-getting-started-with-python' / 'ch06-getting-started-with-python-v17.md'
+V17 = PROJECT / '01-all-chapters-of-cbse-11' / 'ch06-getting-started-with-python' / 'ch06-getting-started-with-python-v50.md'
 CH = ROOT / 'book' / 'unit-2' / '006-ch06-getting-started-with-python'
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch06' / 'flow'
 sys.path.insert(0, str(PROJECT / '50-tools'))

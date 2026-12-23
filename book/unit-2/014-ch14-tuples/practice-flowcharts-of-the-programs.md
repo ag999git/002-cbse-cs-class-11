@@ -13,7 +13,7 @@
 | [NCERT's circle program: a function that gives back a tuple](more-14-6-tuple-assignment.md#circle) | Section 14.6 |
 | [A loop that unpacks each record (14.7, `report.py`)](more-14-7-nested-tuples.md#report) | Section 14.7 |
 | [The mean of each row (14.7, `row_means.py`)](more-14-7-nested-tuples.md#row-means) | Section 14.7 |
-| [NCERT's problem 1: user names and domains of e-mail IDs (Q23)](more-14-8-partition.md#email) | Section 14.8 |
+| [NCERT's problem 1: user names and domains of e-mail IDs (Q24)](more-14-8-partition.md#email) | Section 14.8 |
 | [Maximum, minimum and mean (14.9, `stats.py`)](more-14-9-programs.md#stats) | Section 14.9 |
 | [Linear search (14.9, `search.py`)](more-14-9-programs.md#search) | Section 14.9 |
 | [The frequency of each item (14.9, `frequency.py`)](more-14-9-programs.md#frequency) | Section 14.9 |
@@ -723,8 +723,8 @@ Every question with a program, under the numbers of the book. In the book their 
 | [Q20: the mean and the grade](#q20) | Questions with answers |
 | [Q21: descending order, "update" the last item, count](#q21) | Questions with answers |
 | [Q22: positive and negative numbers](#q22) | Questions with answers |
-| [Q23: user names and domains of e-mail IDs](#q23) | Questions with answers |
-| [Q24: the sizes without repeats](#q24) | Questions with answers |
+| [Q23: the sizes without repeats](#q23) | Questions with answers |
+| [Q24: user names and domains of e-mail IDs](#q24) | Questions with answers |
 | [Q25: a nested tuple of marks, read from input](#q25) | Questions with answers |
 
 ### Q6: slices, len(), max() and min(), repetition {#q6}
@@ -1203,11 +1203,51 @@ Negative: 4
 
 **Answer.** Two counters start at 0, both in one tuple assignment. Each item is tested: greater than 0 adds 1 to `pos`, less than 0 adds 1 to `neg` (a 0 would be counted in neither). There are four of each.
 
-### Q23: user names and domains of e-mail IDs {#q23}
+### Q23: the sizes without repeats {#q23}
 
-*Q23 [4].* Write a program that reads how many e-mail IDs there are, then the IDs one by one, keeps them in a tuple, and makes two more tuples: one of the user names (the part before `@`) and one of the domains (the part after it). Print the three tuples.
+*Q23 [4].* A tuple holds the sizes of the shirts sold in one hour, `("M", "L", "M", "S", "L", "M")`. Write a program that copies its items into a list **without repeats**, in the order they first appear, and prints the list and the number of repeats left out.
 
-![Flowchart of Q23: user names and domains of e-mail IDs: the path of "3", "riya@shop.in", "aman@mail.com", "geet@school.org" in orange](../../assets/images/ch14/c14-web-q23-path.png){ width="480" }
+![Flowchart of Q23: the sizes without repeats: its path in orange](../../assets/images/ch14/c14-web-q23-path.png){ width="480" }
+
+*The orange path is the run of the program (it reads nothing).*
+
+```text
+ 1  sold = ("M", "L", "M", "S", "L", "M")
+ 2  once = []
+ 3  for s in sold:
+ 4      if s not in once:
+ 5          once.append(s)
+ 6  print(once)
+ 7  print(len(sold) - len(once), "repeats left out")
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | sold = ("M", "L", "M", "S", "L", "M") once = [] | 1: `sold = ("M", "L", "M", "S", "L", "M")`; 2: `once = []` |
+| 3 | Take the items of sold | 3: `for s in sold:` |
+| 4 | An item left? | 3: `for s in sold:` |
+| 5 | s = the next item | 3: `for s in sold:` |
+| 6 | s not in once? | 4: `if s not in once:` |
+| 7 | once.append(s) | 5: `once.append(s)` |
+| 8 | Print once | 6: `print(once)` |
+| 9 | Print len(sold) - len(once), "repeats left out" | 7: `print(len(sold) - len(once), "repeats left out")` |
+
+*The screen:*
+
+```text
+['M', 'L', 'S']
+3 repeats left out
+```
+
+**Answer.** `once` must grow, so it is a list. Line 4 lets each size through only the first time it is met; a size already in `once` is a repeat and is left out. The tuple has 6 items and the list 3, so 6 − 3 = 3 repeats were left out. `sold` itself is never changed.
+
+*Box note:* the line `ids = ids + (input("E-mail ID: "),)` is drawn as two boxes: the input, which the flowchart calls `e_id`, then `ids = ids + (e_id,)`. The same program is drawn on the [14.8 page](more-14-8-partition.md#email), as NCERT's programming problem 1.
+
+### Q24: user names and domains of e-mail IDs {#q24}
+
+*Q24 [4].* Write a program that reads how many e-mail IDs there are, then the IDs one by one, keeps them in a tuple, and makes two more tuples: one of the user names (the part before `@`) and one of the domains (the part after it). Print the three tuples.
+
+![Flowchart of Q24: user names and domains of e-mail IDs: the path of "3", "riya@shop.in", "aman@mail.com", "geet@school.org" in orange](../../assets/images/ch14/c14-web-q24-path.png){ width="480" }
 
 *The orange path is the run with the input "3", "riya@shop.in", "aman@mail.com", "geet@school.org".*
 
@@ -1259,46 +1299,6 @@ E-mail ID: geet@school.org
 **Answer.** Lines 2 to 4 build the tuple of IDs, one new tuple per iteration, each ID joined as a one-item tuple. Line 5 starts two empty tuples with one tuple assignment. Line 7: `partition("@")` (section 14.8) always gives three strings, so the unpacking into `user`, `at` and `dom` never fails, even for an ID without `@`. Lines 8 and 9 join each part to its own tuple.
 
 *Other inputs:* "1", "admin" → `('admin',)` / `('admin',)` / `('',)`.
-
-*Box note:* the line `ids = ids + (input("E-mail ID: "),)` is drawn as two boxes: the input, which the flowchart calls `e_id`, then `ids = ids + (e_id,)`. The same program is drawn on the [14.8 page](more-14-8-partition.md#email), as NCERT's programming problem 1.
-
-### Q24: the sizes without repeats {#q24}
-
-*Q24 [4].* A tuple holds the sizes of the shirts sold in one hour, `("M", "L", "M", "S", "L", "M")`. Write a program that copies its items into a list **without repeats**, in the order they first appear, and prints the list and the number of repeats left out.
-
-![Flowchart of Q24: the sizes without repeats: its path in orange](../../assets/images/ch14/c14-web-q24-path.png){ width="480" }
-
-*The orange path is the run of the program (it reads nothing).*
-
-```text
- 1  sold = ("M", "L", "M", "S", "L", "M")
- 2  once = []
- 3  for s in sold:
- 4      if s not in once:
- 5          once.append(s)
- 6  print(once)
- 7  print(len(sold) - len(once), "repeats left out")
-```
-
-| Box | What it does | Line of the program |
-|:-:|---|---|
-| 2 | sold = ("M", "L", "M", "S", "L", "M") once = [] | 1: `sold = ("M", "L", "M", "S", "L", "M")`; 2: `once = []` |
-| 3 | Take the items of sold | 3: `for s in sold:` |
-| 4 | An item left? | 3: `for s in sold:` |
-| 5 | s = the next item | 3: `for s in sold:` |
-| 6 | s not in once? | 4: `if s not in once:` |
-| 7 | once.append(s) | 5: `once.append(s)` |
-| 8 | Print once | 6: `print(once)` |
-| 9 | Print len(sold) - len(once), "repeats left out" | 7: `print(len(sold) - len(once), "repeats left out")` |
-
-*The screen:*
-
-```text
-['M', 'L', 'S']
-3 repeats left out
-```
-
-**Answer.** `once` must grow, so it is a list. Line 4 lets each size through only the first time it is met; a size already in `once` is a repeat and is left out. The tuple has 6 items and the list 3, so 6 − 3 = 3 repeats were left out. `sold` itself is never changed.
 
 ### Q25: a nested tuple of marks, read from input {#q25}
 

@@ -19,6 +19,8 @@
 | `{"a": 1, "b": 2} == {"b": 2, "a": 1}` | `True` |
 | `[1, 2] == [2, 1]` | `False` |
 
+
+The table was run by Python 3.12. Before Python 3.12, `d[0:1]` stops with `TypeError: unhashable type: 'slice'` instead: older school computers and answer keys may show that form, and either is accepted.
 ## Practice: `==` on more pairs
 
 Two dictionaries are equal when they hold the **same pairs**; the order in which the pairs were added does not matter. `!=` is the opposite. Two questions of recent school papers, rewritten:

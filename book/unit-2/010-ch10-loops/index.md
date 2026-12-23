@@ -26,7 +26,7 @@ The online pages of Chapter 10 of *Computer Science with Python, CBSE Class XI*.
 | [Chapter 10 cheat sheet (printable A4)](revise-cheat-sheet.md) | Revise | the whole chapter |
 | [Flashcards](flashcards.md) | Revise | the whole chapter |
 | [Glossary](glossary.md) | Revise | the whole chapter |
-| [Exam Bytes of Chapter 10](revise-exam-bytes.md) | Revise | 10.2–10.9, questions |
+| [Exam Bytes of Chapter 10](revise-exam-bytes.md) | Revise | the whole chapter |
 | [The whole chapter map](revise-chapter-map.md) | Revise | the whole chapter |
 | [Practise and revise](practise-and-revise.md) | Practice | end of the chapter |
 

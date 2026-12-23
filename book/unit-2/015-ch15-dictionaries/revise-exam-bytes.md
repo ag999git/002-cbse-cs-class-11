@@ -1,6 +1,10 @@
 # Revise: Exam Bytes of Chapter 15
 
-*Chapter 15 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 22 of them, with their sections.*
+*Chapter 15 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 25 of them, with their sections.*
+
+## Section 15.1: The key comes before the colon
+
+In `{"Cap": 299}`, `"Cap"` is the key and 299 the value: `prices["Cap"]` gives 299, but `prices[299]` looks for a key 299 and stops with `KeyError: 299`.
 
 ## Section 15.2: 1, 1.0 and True are one key
 
@@ -50,13 +54,13 @@ In Program 1, `counts[" "]` is 3: the review has three spaces. To leave them out
 
 To count each **word**, loop over `review.split()` instead of `review`: the counting line stays the same, and `"good fit good price"` gives `{'good': 2, 'fit': 1, 'price': 1}`.
 
+## Questions: `{}` is a dictionary
+
+`type({})` is `<class 'dict'>`: empty curly brackets make an empty dictionary, the same as `dict()`.
+
 ## Questions: Two empty dictionaries
 
 `{}` and `dict()` are equal, and `len({})` is 0.
-
-## Questions: Names become string keys
-
-`dict(a=1, b=2)` is `{'a': 1, 'b': 2}`: each name before `=` is turned into a string key.
 
 ## Questions: `sorted()` never gives a dictionary
 
@@ -86,13 +90,16 @@ After `d.get("Hat", 0)`, `d` is unchanged; after `d.setdefault("Hat", 0)`, `d` h
 
 `contacts.pop(name, None)` removes the name if it is there and gives `None` if it is not: no `KeyError`, no `if` needed.
 
-## Questions: Sorted, but not changed
+## Questions: `items()` gives tuples
 
-`for name in sorted(contacts):` goes through the names from A to Z; the dictionary itself keeps the order of adding.
+`for pair in d.items(): print(pair)` prints each pair with its brackets, such as `('Cap', 299)`; unpack it, `for k, v in d.items():`, to print the key and the value alone.
 
-Each Exam Byte is also a card on the [flashcards page](flashcards.md). Every value on this page was checked by running Python.
+## Questions: A list as a value is one value
 
+For `d = {"a": [1, 2, 3]}`, `len(d)` is 1, one pair, while `len(d["a"])` is 3, the items of the list.
 
----
+## Questions: `in` is quick on the keys, slow on the values
 
-*Every output and every error message on this page was made by running Python 3.12.0.*
+`"Cap" in prices` goes straight to the key, like a lookup; `299 in prices.values()` must look at the values one by one.
+
+Each Exam Byte is also a card on the [flashcards page](flashcards.md).

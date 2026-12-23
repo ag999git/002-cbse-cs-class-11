@@ -1,6 +1,6 @@
 # Revise: Exam Bytes of Chapter 18
 
-*Chapter 18 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 4 of them, with their places in the book.*
+*Chapter 18 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 5 of them, with their sections.*
 
 ## Section 18.3: Automatic, or applied for
 
@@ -18,9 +18,8 @@ Copying a program for a friend free of cost breaks its licence just as selling c
 
 An MCQ may ask what kind of software Python is: choose free and open source software (FOSS), not freeware: its code is open, not only its price zero.
 
+## Section 18.6: A public licence is not the public domain
+
+A work under CC BY still has an owner and a copyright; only CC0, or the end of the copyright term, puts a work in the public domain. An option that calls every CC work "public domain" is wrong.
+
 Each Exam Byte is also a card on the [flashcards page](flashcards.md).
-
-
----
-
-*Chapter 18 names no company, brand or app; the only software named are open-source projects (Python, Linux, LibreOffice). Every law quoted on this page was checked against its official text on 7 December 2026; this page explains the law for a student and is not legal advice.*

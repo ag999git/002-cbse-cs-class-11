@@ -325,6 +325,10 @@ def existing_pages():
 
 # ------------------------------------------------------------------ O-F Exam Bytes; the end page
 def exam_bytes():
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(7)
     t = ('# Revise: Exam Bytes of Chapter 7\n\n*Chapter 7 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all of them, with their sections.*\n\n')
     sec, n = '', 0
@@ -365,7 +369,7 @@ def end_page():
          'flashcards for the whole chapter.*\n\n')
     t += links([('questions/index.md', 'About 300 questions with answers', 'By type: multiple choice, fill in the blanks, true or false, assertion and reason, short and long answers, predict the output, find the error'),
                 ('practice-flowcharts-of-the-programs.md', 'The flowcharts of the programs', 'Every program of the chapter as a flowchart, with its line numbers, and what Python does line by line'),
-                ('revise-exam-bytes.md', 'Exam Bytes', 'The four Exam Bytes of the chapter: short tips on where marks are won or lost'),
+                ('revise-exam-bytes.md', 'Exam Bytes', 'The 9 exam tips printed in the chapter, in one place'),
                 ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page, every example run in Python'),
                 ('flashcards.md', 'Flashcards', f'{ncsv} cards that turn over when you click them (also as a file for Anki or Quizlet)'),
                 ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),

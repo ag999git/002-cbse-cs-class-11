@@ -104,7 +104,7 @@
 
 **Q26.** The IT Act applies only to offences committed inside India. *(M · 19.6)*
 
-**Answer.** False. *Why:* It also applies to such offences committed outside India.
+**Answer.** False. *Why:* It also applies to such an offence committed outside India, if it involves a computer or network in India.
 
 **Q27.** The IT Act recognises digital signatures. *(E · 19.6)*
 

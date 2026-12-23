@@ -360,6 +360,10 @@ def s68():
 
 # ================================================================= revise
 def exam_bytes():
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(6)
     t = ('# Revise: Exam Bytes of Chapter 6\n\n*Chapter 6 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all of them, with their sections.*\n\n')
     for sec, (title, text) in BYTES.items():

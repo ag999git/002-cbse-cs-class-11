@@ -22,7 +22,7 @@ The online pages of Chapter 12 of *Computer Science with Python, CBSE Class XI*,
 | [Method lab](see-it-method-lab.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.8 |
 | [Online for 12.9: the flowcharts, nine more programs, NCERT's problems](more-12-9-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | 12.9 |
 | [Flowcharts of the programs: the sections' and the questions'](practice-flowcharts-of-the-programs.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
-| [Exam Bytes: the eight short facts of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
+| [Exam Bytes: the 10 exam tips of the chapter](revise-exam-bytes.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [About 250 questions with answers, by type](questions/index.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Homework sheets (questions without answers)](homework-sheets.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |
 | [Answer key to the homework sheets](homework-answer-key.md) | <span class="syl-tag syl-tag--syllabus">In syllabus</span> | the whole chapter |

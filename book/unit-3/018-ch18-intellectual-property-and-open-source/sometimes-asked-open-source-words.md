@@ -22,7 +22,7 @@ Some school papers and books ask these; the syllabus does not name them. Learn t
 | OSS | Open Source Software | Software with open source code under an open licence |
 | FOSS | Free and Open Source Software | Software that is both free and open source |
 | FLOSS | Free/Libre and Open Source Software | The same, with "libre" (freedom) |
-| GNU | GNU's Not Unix | A project, begun in 1983, to build a completely free, Unix-like operating system |
+| GNU | GNU's Not Unix | A project, announced in 1983, to build a completely free, Unix-like operating system |
 | GPL | (GNU) General Public License | The free-software licence of the GNU project |
 | FSF | Free Software Foundation | Started in 1985; speaks for free software |
 | OSI | Open Source Initiative | Formed in 1998; checks licences against the Open Source Definition |

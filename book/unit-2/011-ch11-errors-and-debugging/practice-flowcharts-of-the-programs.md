@@ -16,8 +16,8 @@ Each link opens the flowchart on the page of its section.
 | [A class with no students (11.3): the error in the untested branch](more-11-3-run-time.md#noclass) | Section 11.3 |
 | [Three test marks added (11.4): joined, not added](more-11-4-logical.md#marks3) | Section 11.4 |
 | [Three test marks added, corrected (11.4)](more-11-4-logical.md#marks3-fixed) | Section 11.4 |
-| [Meant to add 1 to n (11.4): one short](more-11-4-logical.md#sum1n) | Section 11.4 |
-| [Meant to add 1 to n, corrected (11.4)](more-11-4-logical.md#sum1n-fixed) | Section 11.4 |
+| [Meant to add 1 + 2 + … + n (11.4): one short](more-11-4-logical.md#sum1n) | Section 11.4 |
+| [Meant to add 1 + 2 + … + n, corrected (11.4)](more-11-4-logical.md#sum1n-fixed) | Section 11.4 |
 | [One program, three mistakes (11.5): run 3, after the two names are corrected](more-11-5-three-kinds.md#three) | Section 11.5 |
 | [One program, three mistakes (11.5): all three corrected](more-11-5-three-kinds.md#three-fixed) | Section 11.5 |
 | [The mistake is on line 2 (11.6)](more-11-6-reading-errors.md#line2) | Section 11.6 |

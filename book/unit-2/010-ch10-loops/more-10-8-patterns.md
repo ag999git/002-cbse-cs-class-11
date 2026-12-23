@@ -1,6 +1,6 @@
 # Online for 10.8: nested loops, patterns, sep and end
 
-*Chapter 10 · section 10.8. A nested loop as a digital clock; how to plan any pattern; seven more patterns, each with its row rule; the print() playground for sep and end; the flowcharts of the section's programs. NCERT's two exercise patterns are printed in the book (Q26 and Q29), and so is the pyramid with its row table (10.8).*
+*Chapter 10 · section 10.8. A nested loop as a digital clock; how to plan any pattern; seven more patterns, each with its row rule; the print() playground for sep and end; the flowcharts of the section's programs. NCERT's two exercise patterns are printed in the book (Q25 and Q29), and so is the pyramid with its row table (10.8).*
 
 ## Explained: A nested loop is a digital clock
 

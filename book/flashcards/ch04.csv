@@ -59,3 +59,21 @@ Pad 0s for grouping,whole part: on the left; fraction: on the right
 Devanagari block,U+0900 to U+097F
 Bytes in UTF-8 for a Hindi letter,3
 Finding the 100th character,UTF-32: jump to byte 396; UTF-8: count from the start
+Exam Byte: base and radix,the same thing: the number of digits a system uses; decimal is also denary
+Exam Byte: bit,binary digit: one 0 or one 1; 8 bits make a byte
+"Exam Byte: (101)₂, (101)₈, (101)₁₀, (101)₁₆","5, 65, 101 and 257: write the base every time"
+Exam Byte: powers of 8 and 16 to know,"8² = 64, 8³ = 512, 8⁴ = 4096; 16² = 256, 16³ = 4096"
+Exam Byte: which system can it be?,an 8 or 9: not octal; A to F: hex; only 0s and 1s: read the subscript
+"Exam Byte: six roads, three methods","divide (decimal → base), multiply by place values (base → decimal), group the bits"
+Exam Byte: octal ↔ hex,goes through binary: neither 8 nor 16 is a power of the other
+Exam Byte: zeros still hold places,in (1011)₂ the 0 keeps the 1 on its left in the eights place
+Exam Byte: the largest number with n bits,"2ⁿ − 1: 8 bits reach 255, 7 bits 127"
+Exam Byte: one byte is …,"two hex digits: (11111111)₂ = (FF)₁₆, (10100101)₂ = (A5)₁₆"
+Exam Byte: fraction places in octal and hex,"octal ⅛, 1/64 …; hex 1/16, 1/256 …"
+Exam Byte: two workings in a fraction conversion,"division for the whole part (""read up""), multiplication for the fraction (""read down"")"
+"Exam Byte: (0.1)₂, (0.01)₂, (0.11)₂, (0.001)₂","0.5, 0.25, 0.75 and 0.125"
+Exam Byte: the point when you group bits,"stays put, between the same two groups"
+Exam Byte: the small number after the bracket,"the base, never a power: (101)₂ is 5, not 101²"
+"Exam Byte: ASCII is 7 bits, but a byte is 8","stored with a 0 in front: 'A' is 1000001, in its byte 01000001"
+Exam Byte: hex letters in an answer,"capitals, (2F)₁₆, although hex(47) gives '0x2f'"
+Exam Byte: count the bits,"octal digit 3 bits, hex digit 4: 3 octal digits fit in 9 bits, 2 hex digits in 8"

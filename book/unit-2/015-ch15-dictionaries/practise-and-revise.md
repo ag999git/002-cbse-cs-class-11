@@ -8,7 +8,7 @@
 | [Dictionary lab: the mapping explorer](see-it-mapping-explorer.md) | Choose a dictionary and an operation: see the value it gives back, the dictionary afterwards, or Python's error |
 | [Count as you go](see-it-count-as-you-go.md) | The counting dictionary drawn after each character of a word |
 | [Flowcharts of the programs](practice-flowcharts-of-the-programs.md) | Every program of the chapter, of the sections and of the questions: flowchart, program matched to the boxes, screen, other inputs |
-| [Exam Bytes](revise-exam-bytes.md) | The 22 Exam Bytes of the book, each checked by Python |
+| [Exam Bytes](revise-exam-bytes.md) | The 25 exam tips printed in the chapter, in one place |
 | [More programs on dictionaries](more-15-9-programs.md) | The five programs of section 15.9 and four more, NCERT's case study SMIS among them, with their flowcharts |
 | [Homework sheets](homework-sheets.md) | Three sheets without answers; the key on its own page |
 | [Cheat sheet (printable A4)](revise-cheat-sheet.md) | The whole chapter on one page |

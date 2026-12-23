@@ -22,7 +22,7 @@ and its largest value is:
 2147483647
 ```
 
-One more, and a 32-bit counter rolls over to −2 147 483 648 (section 7.3, the *Gangnam Style* counter).
+One more, and a 32-bit counter rolls over to −2 147 483 648 (section 7.3: YouTube widened its 32-bit view counter before *Gangnam Style* passed that number).
 
 ## A float has a largest value
 

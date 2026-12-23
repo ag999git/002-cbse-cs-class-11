@@ -219,28 +219,28 @@ Roots: 2.0 1.0
 
 *Other inputs:* "1", "2", "5" → `No real roots`; "1", "-4", "4" → `Roots: 2.0 2.0`.
 
-### Bags for 23 items (16.4, `bags.py`) {#bags}
+### Bags for 27 items (16.4, `bags.py`) {#bags}
 
-*In the book: section 16.4.* 23 items are packed in bags that hold 5 each. Print the number of bags needed, the number of full bags, and the same number of full bags with `//`.
+*In the book: section 16.4.* 27 items are packed in bags that hold 6 each. Print the number of bags needed, the number of full bags, and the same number of full bags with `//`.
 
-![Flowchart of Bags for 23 items (16.4, bags.py): its path in orange](../../assets/images/ch16/c16-web-bags-path.png){ width="480" }
+![Flowchart of Bags for 27 items (16.4, bags.py): its path in orange](../../assets/images/ch16/c16-web-bags-path.png){ width="480" }
 
 *The orange path is the run of the program (it reads nothing).*
 
 ```text
  1  import math
- 2  items = 23
- 3  print(math.ceil(items / 5))
- 4  print(math.floor(items / 5))
- 5  print(items // 5)
+ 2  items = 27
+ 3  print(math.ceil(items / 6))
+ 4  print(math.floor(items / 6))
+ 5  print(items // 6)
 ```
 
 | Box | What it does | Line of the program |
 |:-:|---|---|
-| 2 | import math items = 23 | 1: `import math`; 2: `items = 23` |
-| 3 | Print math.ceil(items / 5) | 3: `print(math.ceil(items / 5))` |
-| 4 | Print math.floor(items / 5) | 4: `print(math.floor(items / 5))` |
-| 5 | Print items // 5 | 5: `print(items // 5)` |
+| 2 | import math items = 27 | 1: `import math`; 2: `items = 27` |
+| 3 | Print math.ceil(items / 6) | 3: `print(math.ceil(items / 6))` |
+| 4 | Print math.floor(items / 6) | 4: `print(math.floor(items / 6))` |
+| 5 | Print items // 6 | 5: `print(items // 6)` |
 
 *The screen:*
 
@@ -250,7 +250,7 @@ Roots: 2.0 1.0
 4
 ```
 
-**Answer.** A program without a loop or a decision is one straight column. `ceil(4.6)` is 5 bags needed; `floor(4.6)` and `23 // 5` are both 4 full bags.
+**Answer.** A program without a loop or a decision is one straight column. `ceil(4.5)` is 5 bags needed; `floor(4.5)` and `27 // 6` are both 4 full bags.
 
 ## Explained: More programs with `math`, with their flowcharts
 

@@ -36,6 +36,11 @@ if x = 5:,a SyntaxError: compare with ==
 Leap year order,"% 400, then % 100, then % 4"
 Divisible: test first,"d == 0, before n % d"
 Largest of three: start with,big = a (not 0)
-Exam Byte: else if is not elif,Python has no else if on one line: write elif
-"Exam Byte: int(""4.5"")",ValueError: int() refuses a decimal point; use float()
-Exam Byte: if member == True:,"works, but if member: is the form to write"
+Exam Byte: int(input()) and 12.5,ValueError: read a price or percentage with float(input())
+Exam Byte: a name set only in the if block,"when the condition is false, print(pay) is NameError: give it a value in every branch"
+Exam Byte: else if,C and Java; in Python it is SyntaxError: expected ':' (write elif)
+Exam Byte: if member == True:,the same as if member: when member is True or False; both correct
+Exam Byte: flowchart to program,each diamond an if or elif line with a colon; its Yes boxes the indented block
+Exam Byte: indent on paper,"each block clearly to the right, the same distance for every line"
+Exam Byte: before you hand in,"check every colon: each if, elif and else line ends with :"
+Exam Byte: the exits of a diamond,"label both, Yes and No: an unlabelled arrow can lose a mark"

@@ -66,4 +66,22 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Devanagari block</div><div class="b">U+0900 to U+097F</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Bytes in UTF-8 for a Hindi letter</div><div class="b">3</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Finding the 100th character</div><div class="b">UTF-32: jump to byte 396; UTF-8: count from the start</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: base and radix</div><div class="b">the same thing: the number of digits a system uses; decimal is also denary</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: bit</div><div class="b">binary digit: one 0 or one 1; 8 bits make a byte</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: (101)₂, (101)₈, (101)₁₀, (101)₁₆</div><div class="b">5, 65, 101 and 257: write the base every time</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: powers of 8 and 16 to know</div><div class="b">8² = 64, 8³ = 512, 8⁴ = 4096; 16² = 256, 16³ = 4096</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: which system can it be?</div><div class="b">an 8 or 9: not octal; A to F: hex; only 0s and 1s: read the subscript</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: six roads, three methods</div><div class="b">divide (decimal → base), multiply by place values (base → decimal), group the bits</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: octal ↔ hex</div><div class="b">goes through binary: neither 8 nor 16 is a power of the other</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: zeros still hold places</div><div class="b">in (1011)₂ the 0 keeps the 1 on its left in the eights place</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the largest number with n bits</div><div class="b">2ⁿ − 1: 8 bits reach 255, 7 bits 127</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: one byte is …</div><div class="b">two hex digits: (11111111)₂ = (FF)₁₆, (10100101)₂ = (A5)₁₆</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: fraction places in octal and hex</div><div class="b">octal ⅛, 1/64 …; hex 1/16, 1/256 …</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: two workings in a fraction conversion</div><div class="b">division for the whole part (&quot;read up&quot;), multiplication for the fraction (&quot;read down&quot;)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: (0.1)₂, (0.01)₂, (0.11)₂, (0.001)₂</div><div class="b">0.5, 0.25, 0.75 and 0.125</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the point when you group bits</div><div class="b">stays put, between the same two groups</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the small number after the bracket</div><div class="b">the base, never a power: (101)₂ is 5, not 101²</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: ASCII is 7 bits, but a byte is 8</div><div class="b">stored with a 0 in front: &#x27;A&#x27; is 1000001, in its byte 01000001</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: hex letters in an answer</div><div class="b">capitals, (2F)₁₆, although hex(47) gives &#x27;0x2f&#x27;</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: count the bits</div><div class="b">octal digit 3 bits, hex digit 4: 3 octal digits fit in 9 bits, 2 hex digits in 8</div></div>
 </div>

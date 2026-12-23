@@ -13,7 +13,7 @@ In Class XI, `store_info.py` holds **values**. In Class XII, a module also holds
 ```text
  1  # The store's settings and its rules
  2  import math
- 3  BAG_SIZE = 5
+ 3  BAG_SIZE = 6
  4  DELIVERY_CHARGE = 49
  5  prices = {"T-shirt": 499, "Jeans": 1299, "Cap": 299}
  6  
@@ -33,7 +33,7 @@ A program in the same folder imports the module and calls its functions with the
 
 ```text
  1  import store_info
- 2  print(store_info.bags_needed(23))
+ 2  print(store_info.bags_needed(27))
  3  print(store_info.bill("Cap", 2))
 ```
 
@@ -44,7 +44,7 @@ A program in the same folder imports the module and calls its functions with the
 647
 ```
 
-`bags_needed(23)` gives 5, as `bags.py` did; `bill("Cap", 2)` gives 299 × 2 + 49 = 647.
+`bags_needed(27)` gives 5, as `bags.py` did; `bill("Cap", 2)` gives 299 × 2 + 49 = 647.
 
 ## Two modules Class XII uses for files
 
@@ -58,4 +58,4 @@ Both come with Python, like `math`: `import pickle`, `import csv`.
 
 ---
 
-*Every output and every error message on this page was made by running Python 3.12.7; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*
+*Every output and every error message on this page was made by running Python 3.12.0; every run of a program that uses `random` was made with a seed, so that it can be checked: your own runs will differ.*

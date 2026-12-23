@@ -53,7 +53,7 @@ BOXES = [
     ]),
     ('Cyber safety (19.5)', [
         ('t', 'Three parts: <b>safely browsing the web</b>, <b>identity protection</b>, <b>confidentiality</b>.'),
-        ('tab', [('https lock', 'the line is private, not the site genuine; certificate warning: <b>stop</b>'),
+        ('tab', [('https lock', 'the line is private, not the site genuine (some browsers show a settings icon instead); certificate warning: <b>stop</b>'),
                  ('Private browsing', 'hides you from the next user of the device only'),
                  ('Proxy', 'hides your IP from the website, not from the proxy'),
                  ('VPN', 'also scrambles traffic to its server'),

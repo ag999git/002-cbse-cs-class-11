@@ -263,7 +263,7 @@ Sold most: M 4
 
 ### A number in words (15.9, `words.py`) {#words}
 
-*In the book: section 15.9.* Read a number and print it in words, digit by digit: 876 is "Eight Seven Six" (Program 5).
+*In the book: section 15.9.* Read a number and print it in words, digit by digit: 876 is "Eight Seven Six" (Program 4).
 
 ![Flowchart of A number in words (15.9, words.py): the path of "876" in orange](../../assets/images/ch15/c15-web-words-path.png){ width="480" }
 

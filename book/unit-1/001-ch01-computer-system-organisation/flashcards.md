@@ -60,4 +60,10 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Volatile</div><div class="b">loses its contents when the power goes off (1.6).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Von Neumann architecture</div><div class="b">the plan of a computer whose one memory holds both the program and its data (1.5).</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Word size</div><div class="b">the number of bits a processor works on at a time, such as 64 bits (1.4).</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a comparison such as 7 &gt; 5: ALU or control unit?</div><div class="b">the ALU (logic, like every sum); the control unit calculates nothing</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a touchscreen is …</div><div class="b">both an input and an output device (so is a headset with a microphone)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: memory, fastest to slowest</div><div class="b">registers → cache → RAM → secondary storage; faster is smaller and costlier</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: BIOS</div><div class="b">Basic Input/Output System: the start-up program, kept in ROM (today flash)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: volatile or non-volatile?</div><div class="b">RAM and cache lose their contents: volatile; ROM, hard disk, SSD, pen drive: non-volatile</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: show the working</div><div class="b">2 GB = 2 × 1024 MB = 2048 MB: each step, and the unit</div></div>
 </div>

@@ -77,15 +77,15 @@ With `split()` the number of pieces depends on the string, so unpacking it can f
 ValueError: not enough values to unpack (expected 2, got 1)
 ```
 
-## Flowcharts: NCERT's programming problem 1, user names and domains (Q23)
+## Flowcharts: NCERT's programming problem 1, user names and domains (Q24)
 
-The book prints this problem as **Q23**: the program reads the count, then each ID. NCERT's hint is `split()`; `partition("@")` does the job in one line for each ID and never fails. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
+The book prints this problem as **Q24**: the program reads the count, then each ID. NCERT's hint is `split()`; `partition("@")` does the job in one line for each ID and never fails. Each program is drawn box by box, with the path of one input in orange, a table of which box is which line, the screen, and what other inputs give. Every run of a flowchart was compared with the real program run by Python.
 
-### NCERT's problem 1: user names and domains of e-mail IDs (Q23) {#email}
+### NCERT's problem 1: user names and domains of e-mail IDs (Q24) {#email}
 
-*NCERT's programming problem 1, printed as Q23.* Read how many e-mail IDs there are, then the IDs one by one, into a tuple. Make two more tuples: one of the user names (the part before `@`) and one of the domains (the part after it). Print all three tuples.
+*NCERT's programming problem 1, printed as Q24.* Read how many e-mail IDs there are, then the IDs one by one, into a tuple. Make two more tuples: one of the user names (the part before `@`) and one of the domains (the part after it). Print all three tuples.
 
-![Flowchart of NCERT's problem 1: user names and domains of e-mail IDs (Q23): the path of "3", "riya@shop.in", "aman@mail.com", "geet@school.org" in orange](../../assets/images/ch14/c14-web-email-path.png){ width="480" }
+![Flowchart of NCERT's problem 1: user names and domains of e-mail IDs (Q24): the path of "3", "riya@shop.in", "aman@mail.com", "geet@school.org" in orange](../../assets/images/ch14/c14-web-email-path.png){ width="480" }
 
 *The orange path is the run with the input "3", "riya@shop.in", "aman@mail.com", "geet@school.org".*
 

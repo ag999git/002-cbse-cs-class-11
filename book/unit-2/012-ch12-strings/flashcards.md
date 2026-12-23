@@ -45,12 +45,14 @@ Click a card to turn it over. Say the meaning aloud first, then check. Download 
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">&quot;-5&quot;.isdigit()</div><div class="b">False</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">&quot;123&quot;.islower()</div><div class="b">False: no letters</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">After s.upper(), s is</div><div class="b">unchanged: write s = s.upper()</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the immutable types so far</div><div class="b">int, float, bool, str, tuple; list and dict are mutable</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: how many characters in s[a:b]?</div><div class="b">b - a (step 1): &quot;COMPUTER&quot;[2:6] is MPUT, 4 characters</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;Computer&quot;[::-1] and [::-2]</div><div class="b">&#x27;retupmoC&#x27; and &#x27;rtpo&#x27;</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: s[::-1] and s[::-2]</div><div class="b">the string reversed; every second character from the end</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: ch = … in for ch in s:</div><div class="b">changes only ch: build a new string to change it</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: print(&quot;Hi&quot;) or the shell</div><div class="b">Hi without quotes; the shell shows &#x27;Hi&#x27;: answer with what print() shows</div></div>
 <div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;5&quot;.upper() == &quot;5&quot; and &quot;5&quot;.isupper()</div><div class="b">True and False: test a capital with isupper()</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: print(&quot;Hi&quot;) or the shell?</div><div class="b">print() shows Hi; the shell shows &#x27;Hi&#x27;; write what print() shows</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: ord(&quot;AB&quot;)</div><div class="b">TypeError: ord() takes one character; chr() one whole number</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: a variable named str</div><div class="b">allowed, but then str(5) gives TypeError: &#x27;str&#x27; object is not callable</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: not there: find() and index()</div><div class="b">find() gives -1; index() gives ValueError: substring not found</div></div>
-<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: the last character</div><div class="b">s[-1] or s[len(s) - 1]; s[len(s)] is IndexError</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;7&quot;  2 and &quot;7&quot; + &quot;1&quot;</div><div class="b">&quot;77&quot; and &quot;71&quot;: convert first, int(&quot;7&quot;)  2 is 14</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: ord(&quot;AB&quot;)</div><div class="b">TypeError: ord() expected a character, but string of length 2 found</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: &quot;Online&quot;.startswith(&quot;on&quot;)</div><div class="b">False: use s.lower().startswith(&quot;on&quot;)</div></div>
+<div class="fc" onclick="this.classList.toggle('on')"><div class="f">Exam Byte: capital, small letter or digit</div><div class="b">elif: the kinds cannot overlap, Python stops at the first true test</div></div>
 </div>

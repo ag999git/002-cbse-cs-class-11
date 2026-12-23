@@ -13,7 +13,7 @@ Every word explained in the chapter, in alphabetical order, with the section of 
 - **FOSS (free and open source software)**: software that is both free and open source; also FLOSS (18.5).
 - **Free software**: software that gives every user the freedom to run, study, change and share it (18.5).
 - **Freeware**: software you may use free of cost, but whose source code is closed (18.5).
-- **GNU ("GNU's Not Unix")**: a project, begun in 1983, to build a completely free, Unix-like operating system; its licence is the GNU GPL (18.6).
+- **GNU ("GNU's Not Unix")**: a project, announced in 1983, to build a completely free, Unix-like operating system; its licence is the GNU GPL (18.6).
 - **GPL (GNU General Public License)**: a free-software licence whose changed versions, when shared, must stay under the GPL (18.6).
 - **Intellectual property**: a creation of the mind, such as a work, an invention or a brand (18.1).
 - **IPR (intellectual property rights)**: the rights the law gives the owner of intellectual property (18.1).

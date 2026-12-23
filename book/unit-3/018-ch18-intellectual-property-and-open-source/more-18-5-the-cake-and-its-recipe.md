@@ -19,7 +19,7 @@
 
 ## Two groups, one kind of software
 
-- The **Free Software Foundation** (FSF), started in 1985, speaks of **freedom**: the four freedoms of the book (run, study and change, share, share your changes). Its GNU project, begun in 1983, set out to build a completely free operating system.
+- The **Free Software Foundation** (FSF), started in 1985, speaks of **freedom**: the four freedoms of the book (run, study and change, share, share your changes). Its GNU project, announced in 1983, set out to build a completely free operating system.
 - The **Open Source Initiative** (OSI), formed in 1998, the year the term "open source" was created, speaks of **better software made together** in the open, and checks which licences meet its Open Source Definition (Sometimes asked page).
 - Most programs meet both, so they are called **FOSS** or **FLOSS**.
 

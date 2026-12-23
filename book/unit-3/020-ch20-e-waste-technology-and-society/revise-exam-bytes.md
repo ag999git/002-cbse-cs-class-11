@@ -1,6 +1,6 @@
 # Revise: Exam Bytes of Chapter 20
 
-*Chapter 20 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are both of them, by the section of the book they belong to.*
+*Chapter 20 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 6 of them, with their sections.*
 
 ## Section 20.3: Not ability
 
@@ -10,9 +10,20 @@ In every gender question, say that the gap is one of **opportunity and encourage
 
 Define it (a safe and comfortable workplace), then say how it affects health: good posture and breaks prevent eye strain and neck, back and wrist pain.
 
+## Questions: Name the substances
+
+In an e-waste answer, name the toxic substances: lead, mercury and cadmium. "Harmful chemicals" alone earns less than the names.
+
+## Questions: Assistive or accessible
+
+Assistive technology is an extra device or program that one user needs (a screen reader, a Braille keyboard); accessibility is a feature built into a device, an app or a place for everyone (large text, captions, a ramp).
+
+## Questions: Refurbished is reuse
+
+A phone repaired, cleaned and sold again at a lower price is refurbished: it counts as reuse, not recycling, because the gadget itself is used again.
+
+## Questions: Small things are e-waste too
+
+A charger, a cable, earphones, a battery or a toy with a battery inside is e-waste: it goes to the collection box or a registered recycler, never the dustbin.
+
 Each Exam Byte is also a card on the [flashcards page](flashcards.md).
-
-
----
-
-*Chapter 20 names no company, brand or app. Every fact from outside the book on this page was checked on 8 December 2026 against its official text: the E-Waste (Management) Rules, 2022 (Gazette of India), the Central Pollution Control Board, the Press Information Bureau, CBSE Circular Acad-59/2026, the Rights of Persons with Disabilities Act, 2016, the World Health Organization and NCERT. This page explains them for a student and is not legal advice.*

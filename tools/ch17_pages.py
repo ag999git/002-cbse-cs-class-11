@@ -39,7 +39,8 @@ YOU, SRV, NAME = '198.51.100.23', '203.0.113.25', 'www.weather.example'
 def p_17_1():
     steps = [
         ('You connect', f'Your phone joins the mobile network or the home Wi-Fi. The **ISP** (Internet Service Provider) '
-         f'gives the connection an **IP address**, here `{YOU}`: four numbers, each from 0 to 255, joined by dots. '
+         f'gives the connection an **IP address**, here `{YOU}`: four numbers, each from 0 to 255, joined by dots (the older form, IPv4; the newer IPv6 '
+         'addresses are longer). '
          'Nothing has been asked yet, but the ISP has already noted which customer got which address, and when.',
          'The ISP\'s record: this customer, this address, from this time.'),
         ('The name becomes a number', f'You typed a name, `{NAME}`, but packets travel by numbers. Your phone asks the '
@@ -727,7 +728,7 @@ EXAM = [
     ('homework-sheets.md', 'Homework sheets (questions without answers)', 'the whole chapter'),
     ('homework-answer-key.md', 'Answer key to the homework sheets', 'the whole chapter'),
     ('revise-cheat-sheet.md', 'Chapter 17 cheat sheet (printable A4)', 'the whole chapter'),
-    ('revise-exam-bytes.md', 'Exam Bytes: the 8 exam tips of the chapter', 'the whole chapter'),
+    ('revise-exam-bytes.md', 'Exam Bytes: the 7 exam tips of the chapter', 'the whole chapter'),
     ('flashcards.md', 'Flashcards', 'the whole chapter'),
     ('glossary.md', 'Glossary', 'the whole chapter'),
     ('practise-and-revise.md', 'Practise and revise', 'end of the chapter'),
@@ -804,7 +805,7 @@ def p_end():
         ('see-it-etiquette-check.md', 'Etiquette check', 'Thirty messages and posts: which etiquette is kept or broken?'),
         ('homework-sheets.md', 'Homework sheets', 'Three sheets without answers; the key on its own page'),
         ('revise-cheat-sheet.md', 'Cheat sheet (printable A4)', 'The whole chapter on one page'),
-        ('revise-exam-bytes.md', 'Exam Bytes', 'The 8 exam tips printed in the chapter, in one place'),
+        ('revise-exam-bytes.md', 'Exam Bytes', 'The 7 exam tips printed in the chapter, in one place'),
         ('flashcards.md', 'Flashcards', 'Cards that turn over when you click them'),
         ('glossary.md', 'Glossary', 'Every word of the chapter, with its section'),
         ('revise-chapter-map.md', 'The whole chapter map', 'Concept by concept, with the key points and the common '
@@ -953,6 +954,10 @@ def book_v8():
 
 def exam_bytes():
     """O-H of plan v8-1: the 8 Exam Bytes of book v8, in the order of the book, with their sections."""
+    # 23 Dec 2026: the page is now made from the printed v50 by the shared tools/exam_bytes_v50.py (website plan
+    # website-update-for-v50-plan-v1.md, W1 and W2 approved); the code below made the page of the earlier version.
+    import exam_bytes_v50
+    return exam_bytes_v50.build(17)
     md8 = book_v8()
     t = ('# Revise: Exam Bytes of Chapter 17\n\n*Chapter 17 · Revise. The book prints short exam tips in boxes marked '
          '**Exam Byte**: where marks are won or lost. Here are all 8 of them, with their places in the book.*\n\n')
