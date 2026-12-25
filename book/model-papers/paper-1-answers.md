@@ -578,6 +578,6 @@ Megha is testing this logic circuit with the inputs X = 0, Y = 1 and Z = 0. Answ
 
 ![The circuit](../assets/images/model-papers/mp1-q37-circuit.png){ width="420" }
 
-## Papers 2 and 3
+## Papers 2 to 5
 
-Two more annual papers in the same pattern, each with every answer under a "Show the answer" button and a printable PDF: [Model paper 2](paper-2.md) · [Model paper 3](paper-3.md).
+Four more annual papers in the same pattern, each with every answer under a "Show the answer" button and a printable PDF: [Model paper 2](paper-2.md) · [Model paper 3](paper-3.md) · [Model paper 4](paper-4.md) · [Model paper 5](paper-5.md).

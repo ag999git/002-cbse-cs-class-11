@@ -739,4 +739,4 @@ A clothing store keeps each staff member's sales of the week in a dictionary, wi
 
 ## The other papers
 
-[Model paper 1: answers and marking points](paper-1-answers.md) · [Model paper 2](paper-2.md)
+[Model paper 1: answers and marking points](paper-1-answers.md) · [Model paper 2](paper-2.md) · [Model paper 4](paper-4.md) · [Model paper 5](paper-5.md)
