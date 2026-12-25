@@ -338,6 +338,7 @@ plugins:
         'q/2006.md': 'unit-3/020-ch20-e-waste-technology-and-society/more-20-5-health-and-ergonomics.md'
         'q/2007.md': 'unit-3/020-ch20-e-waste-technology-and-society/questions/index.md'
         'q/2008.md': 'unit-3/020-ch20-e-waste-technology-and-society/practise-and-revise.md'
+        'q/2401.md': 'model-papers/paper-1-answers.md'
         'unit-2/006-ch06-getting-started-with-python/step-install-python-vscode-jupyter.md': 'get-started/install-python.md'
         'unit-2/006-ch06-getting-started-with-python/step-five-tools-one-program.md': 'get-started/index.md'
         'unit-2/006-ch06-getting-started-with-python/explained-where-does-my-code-run.md': 'get-started/where-does-my-code-run.md'
