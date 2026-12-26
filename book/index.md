@@ -14,4 +14,4 @@ This is the online companion of the book *Computer Science with Python, CBSE Cla
 - **Flashcards** and a **glossary** for every chapter;
 - **Notebooks**: Python programs you can run in Google Colab, in your browser.
 
-Every QR code in the book opens a page of this site.
+Every QR code in the book opens a page of this site. Without a phone? [QR codes, section by section](qr/index.md) lists them all, so you can open each page from any computer.
