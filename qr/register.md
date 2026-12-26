@@ -283,6 +283,11 @@ of the codes in the chapters are all made from this table by `tools/qr_build.py`
 | 2006 | Online | More on 20.5 | 20.5 | **Online for 20.5.** | unit-3/020-ch20-e-waste-technology-and-society/more-20-5-health-and-ergonomics.md |
 | 2007 | Practice | Questions by type | Questions | All are 1 mark each | unit-3/020-ch20-e-waste-technology-and-society/questions/index.md |
 | 2008 | Practice | Practise, revise | End | **Revise online:** | unit-3/020-ch20-e-waste-technology-and-society/practise-and-revise.md |
+| 2101 | Online | More on 21.1 | 21.1 | **Online for 21.1.** | practical/021-practical-file/workbook/index.md |
+| 2102 | Online | More on 21.5 | 21.5 | **Online for 21.5.** | practical/021-practical-file/file-template.md |
+| 2103 | Online | More on 21.6 | 21.6 | **Online for 21.6.** | practical/021-practical-file/workbook/index.md |
+| 2201 | Online | More on 22.2 | 22.2 | **Online for 22.2.** | practical/022-project-guide/index.md |
+| 2301 | Online | More on Chapter 23 | Chapter 23 | **Online for Chapter 23.** | practical/023-viva-question-bank/index.md |
 | 2401 | Answers | Paper 1 answers | App C | **Online · Answers.** | model-papers/paper-1-answers.md |
 
 **Retired IDs** (never printed; never reuse them): 0307 (memory palace of Chapter 3; removed 26 Nov 2026, when memory palaces were put on hold for the whole book).
