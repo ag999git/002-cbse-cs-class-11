@@ -88,9 +88,9 @@ The ASCII code of `A` is 65. What is the ASCII code of `E`?
 
 Which of these adds to your **active** digital footprint?
 
-(a) A website records your IP address
-(b) You post a review of a jacket you bought
-(c) A shopping app stores cookies on your phone
+(a) A website records your IP address  
+(b) You post a review of a jacket you bought  
+(c) A shopping app stores cookies on your phone  
 (d) An app records your location in the background
 
 **Answer.** **(b).** An active footprint is the data you share **on purpose**: the review. The other three are collected **without your doing anything**: they make the passive footprint.
@@ -99,9 +99,9 @@ Which of these adds to your **active** digital footprint?
 
 Which statement describes open-source software?
 
-(a) Its source code is available, and may be changed and shared
-(b) It is free to use, but its source code is kept secret
-(c) It can be used only after buying a licence
+(a) Its source code is available, and may be changed and shared  
+(b) It is free to use, but its source code is kept secret  
+(c) It can be used only after buying a licence  
 (d) It can be used only for a trial period
 
 **Answer.** **(a).** Open-source software makes its **source code** available, and its licence lets anyone study, change and share it. (b) is freeware, (c) proprietary software, (d) a trial version.
@@ -148,9 +148,9 @@ print(stock.pop("M"), len(stock))
 
 What is the right way to get rid of an old mobile phone that cannot be repaired?
 
-(a) Throw it in the household dustbin
-(b) Burn it to get the metals out
-(c) Give it to a registered e-waste collector or recycler
+(a) Throw it in the household dustbin  
+(b) Burn it to get the metals out  
+(c) Give it to a registered e-waste collector or recycler  
 (d) Bury it in the ground
 
 **Answer.** **(c).** A **registered recycler** recovers the materials safely. Burning, burying or the dustbin let lead, mercury and other harmful substances into the air, soil and water.
@@ -427,12 +427,12 @@ for ch in "SUMMER":
 
 **Answer.** (i) **`SUER`**. `continue` skips the rest of the body for that character only: both `M`s are not printed, and the loop goes on with the next character (`break` would have ended the loop at the first `M`, printing only `SU`). *(1)*
 
-(ii) ```python
-w = input("Enter a word: ")
-new = ""
-for ch in w:
-    if ch not in new:
-        new = new + ch
+(ii) ```python  
+w = input("Enter a word: ")  
+new = ""  
+for ch in w:  
+    if ch not in new:  
+        new = new + ch  
 print(new)
 ```
 
@@ -466,14 +466,14 @@ The four corrections *(1 each)*: `int(...)` round `input()` (a string cannot be 
 
 (b) Write a program that reads a whole number and prints how many of its digits are even (for 40962: 4). [2]
 
-**Answer.** (a) ```python
-n = int(input("How many items? "))
-prices = []
-for i in range(n):
-    prices.append(float(input("Price: ")))
-for i in range(len(prices)):
-    if prices[i] < 500:
-        prices[i] = prices[i] + prices[i] * 10 / 100
+**Answer.** (a) ```python  
+n = int(input("How many items? "))  
+prices = []  
+for i in range(n):  
+    prices.append(float(input("Price: ")))  
+for i in range(len(prices)):  
+    if prices[i] < 500:  
+        prices[i] = prices[i] + prices[i] * 10 / 100  
 print(prices)
 ```
 
@@ -524,14 +524,14 @@ With grace marks: (67, 50, 83, 50, 95, 41)
 
 Answer each in one line (1 mark each). [4]
 
-(i) Ishaan writes every message in the class group in CAPITAL LETTERS. Which etiquette is he ignoring, and why?
-(ii) True or false: before forwarding a viral health message, you should check it with a reliable source.
-(iii) A school has 30 old monitors that no longer work. What should it do with them?
+(i) Ishaan writes every message in the class group in CAPITAL LETTERS. Which etiquette is he ignoring, and why?  
+(ii) True or false: before forwarding a viral health message, you should check it with a reliable source.  
+(iii) A school has 30 old monitors that no longer work. What should it do with them?  
 (iv) Give one habit that avoids neck pain when you use a laptop for long.
 
-**Answer.** (i) Communication etiquette (**be polite**): capitals read as **shouting**.
-(ii) **True**: be **reliable**; forwarding unchecked messages spreads false news.
-(iii) Give them to a **registered e-waste collector or recycler** (not the dustbin, not burning).
+**Answer.** (i) Communication etiquette (**be polite**): capitals read as **shouting**.  
+(ii) **True**: be **reliable**; forwarding unchecked messages spreads false news.  
+(iii) Give them to a **registered e-waste collector or recycler** (not the dustbin, not burning).  
 (iv) Use it on a table with the **screen near eye level** (and take short breaks). *(1 mark each.)*
 
 ## Section E
@@ -540,8 +540,8 @@ Answer each in one line (1 mark each). [4]
 
 A clothing store keeps its stock in a dictionary. Write a program that:
 
-(a) reads the code, name and quantity in stock of n items into a dictionary, with the code as the key and `[name, quantity]` as the value; *(2)*
-(b) prints the names of the items with fewer than 5 in stock, to be reordered; *(1)*
+(a) reads the code, name and quantity in stock of n items into a dictionary, with the code as the key and `[name, quantity]` as the value; *(2)*  
+(b) prints the names of the items with fewer than 5 in stock, to be reordered; *(1)*  
 (c) reads a code and prints that item's name and quantity, or `Not found`. *(2)* [5]
 
 **Answer.** ```python
@@ -569,7 +569,7 @@ Checked with J01 Denim jacket 3, T07 Linen shirt 12, S22 Running shoes 4: (b) pr
 
 Megha is testing this logic circuit with the inputs X = 0, Y = 1 and Z = 0. Answer each part (1 mark each). [5]
 
-(i) What is the output of gate 1?   (ii) Of gate 2?   (iii) Of gate 3?   (iv) What is the final output F?
+(i) What is the output of gate 1?   (ii) Of gate 2?   (iii) Of gate 3?   (iv) What is the final output F?  
 (v) Write the expression for F, and use De Morgan's law to show that F = (X + Y + Z)'.
 
 **Answer.** (i) Gate 1 is OR: 0 + 1 = **1**. (ii) Gate 2 is NOT: (1)' = **0**. (iii) Gate 3 is NOT: Z' = (0)' = **1**. (iv) Gate 4 is AND: 0 · 1 = **0**.
@@ -578,6 +578,6 @@ Megha is testing this logic circuit with the inputs X = 0, Y = 1 and Z = 0. Answ
 
 ![The circuit](../assets/images/model-papers/mp1-q37-circuit.png){ width="420" }
 
-## Papers 2 to 5
+## Papers 2 to 5, and the half-yearly papers
 
-Four more annual papers in the same pattern, each with every answer under a "Show the answer" button and a printable PDF: [Model paper 2](paper-2.md) · [Model paper 3](paper-3.md) · [Model paper 4](paper-4.md) · [Model paper 5](paper-5.md).
+Four more annual papers in the same pattern, each with every answer under a "Show the answer" button and a printable PDF: [Model paper 2](paper-2.md) · [Model paper 3](paper-3.md) · [Model paper 4](paper-4.md) · [Model paper 5](paper-5.md). For the half-yearly examination: [Half-yearly paper 1](half-yearly-1.md) (Chapters 1 to 11) · [Half-yearly paper 2](half-yearly-2.md) (Chapters 1 to 12).
