@@ -1,0 +1,8 @@
+title: "Practical workbook"
+nav:
+  - index.md
+  - p01-welcome-message.md
+  - p03-largest-smallest-of-three.md
+  - p04-pattern-of-stars.md
+  - p12-armstrong-number.md
+  - p20-swap-even-odd-locations.md

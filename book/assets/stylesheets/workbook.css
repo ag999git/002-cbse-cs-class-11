@@ -1,0 +1,12 @@
+/* The practical workbook (workbook.js). */
+.wb-label { display: block; font-weight: 600; margin: 0.9em 0 0.25em; }
+.wb-box, .wb-field, .wb-date { width: 100%; box-sizing: border-box; font: inherit; padding: 0.4em 0.5em;
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: 3px;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.wb-date { width: auto; }
+.wb-code { font-family: var(--md-code-font-family, Consolas, monospace); font-size: 0.85em; tab-size: 4; white-space: pre; }
+.wb-box:focus, .wb-field:focus { outline: 2px solid #C55A11; }
+.wb-status { color: var(--md-default-fg-color--light); font-style: italic; }
+.wb-aim { border-left: 4px solid #C55A11; padding: 0.1em 0.9em; background: rgba(197, 90, 17, 0.07); }
+.wb-check { display: block; margin: 0.6em 0; }
+.wb-bar .md-button { margin: 0.2em 0.3em 0.2em 0; cursor: pointer; }

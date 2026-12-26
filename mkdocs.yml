@@ -27,7 +27,9 @@ extra:
 extra_css:
   - assets/stylesheets/extra.css
   - assets/stylesheets/syllabus-markers.css
+  - assets/stylesheets/workbook.css
 extra_javascript:
+  - assets/javascripts/workbook.js
   - assets/javascripts/ch03-logic.js
   - assets/javascripts/ch04-numbase.js
   - assets/javascripts/ch05-dryrun.js
