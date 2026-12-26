@@ -1429,7 +1429,9 @@ print(new)
 **Python**
 
 ```python
-L = eval(input())
+L = []
+for w in input().split():
+    L.append(int(w))
 big = L[0]
 small = L[0]
 i = 1
@@ -1472,7 +1474,7 @@ print('Largest ' + str(big) + ', smallest ' + str(small))
 
 **Output:** Largest 9, smallest 1
 
-*Note:* The list is typed as [4, 9, 1, 7]. Items are counted from 0, so the first item is L[0].
+*Note:* Items are counted from 0, so the first item is L[0]. The numbers are typed on one line with spaces, 4 9 1 7; `split()` cuts the line into words and `int()` turns each word into a number (Chapter 13, section 13.9).
 
 *Tested on 4 inputs: the flowchart and the Python gave the expected answer every time.*
 
@@ -1503,7 +1505,9 @@ print('Largest ' + str(big) + ', smallest ' + str(small))
 **Python**
 
 ```python
-L = eval(input())
+L = []
+for w in input().split():
+    L.append(int(w))
 i = 0
 while i + 1 < len(L):
     t = L[i]
@@ -1535,7 +1539,7 @@ print(L)
 
 **Output:** [2, 1, 4, 3, 5]
 
-*Note:* i jumps by 2 (0, 2, 4 …), so each pair is swapped once. With an odd number of items, the last one stays.
+*Note:* i jumps by 2 (0, 2, 4 …), so each pair is swapped once. With an odd number of items, the last one stays. The numbers are typed on one line with spaces, 1 2 3 4 5.
 
 *Tested on 4 inputs: the flowchart and the Python gave the expected answer every time.*
 
@@ -1573,7 +1577,9 @@ print(L)
 **Python**
 
 ```python
-L = eval(input())
+L = []
+for w in input().split():
+    L.append(int(w))
 x = int(input())
 i = 0
 pos = -1
@@ -1615,7 +1621,7 @@ else:
 
 **Output:** 1 found at position 2
 
-*Note:* The search stops at the first match (pos is no longer −1). This is the one-by-one search of section 5.8.
+*Note:* The search stops at the first match (pos is no longer −1). This is the one-by-one search of section 5.8. The numbers are typed on one line with spaces, 4 9 1 7; `split()` cuts the line into words and `int()` turns each word into a number (Chapter 13, section 13.9).
 
 *Tested on 4 inputs: the flowchart and the Python gave the expected answer every time.*
 

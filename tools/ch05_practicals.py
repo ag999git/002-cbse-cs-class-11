@@ -39,6 +39,7 @@ def add(num, slug, title, words, steps, ref, cases, walk, note='', types=None):
 
 
 R = random.Random(5)
+TYPED = (' The numbers are typed on one line with spaces, 4 9 1 7; `split()` cuts the line into words and `int()` turns each word into a number (Chapter 13, section 13.9).')
 
 # 1 ---------------------------------------------------------------- welcome message
 add(1, 'welcome', 'Display a welcome message', 'Input a welcome message and display it.',
@@ -289,7 +290,7 @@ add(19, 'list-largest-smallest', 'The largest and the smallest in a list', 'Find
                               ('do', 'i = i + 1')]),
      ('out', "'Largest ' + str(big) + ', smallest ' + str(small)", {'text': 'Print big, small'})],
     ref_minmax, [([4, 9, 1, 7],), ([5],), ([-2, -8, -1],), ([3, 3, 3],)], [[4, 9, 1, 7]],
-    'The list is typed as [4, 9, 1, 7]. Items are counted from 0, so the first item is L[0].')
+    'Items are counted from 0, so the first item is L[0].' + TYPED)
 
 
 def ref_swap(L):
@@ -307,7 +308,8 @@ add(20, 'list-swap', 'Swap the items at even and odd places', 'Input a list of n
                                   ('do', 'i = i + 2')]),
      ('out', 'L')],
     ref_swap, [([1, 2, 3, 4, 5, 6],), ([10, 20, 30],), ([7],), ([],)], [[1, 2, 3, 4, 5]],
-    'i jumps by 2 (0, 2, 4 …), so each pair is swapped once. With an odd number of items, the last one stays.')
+    'i jumps by 2 (0, 2, 4 …), so each pair is swapped once. With an odd number of items, the last one stays.'
+    ' The numbers are typed on one line with spaces, 1 2 3 4 5.')
 
 
 def ref_search(L, x):
@@ -323,7 +325,7 @@ add(21, 'list-search', 'Search for an item in a list', 'Input a list / tuple of 
      ('if', 'pos == -1', [('out', "str(x) + ' not found'", {'text': 'Print "not found"'})],
       [('out', "str(x) + ' found at position ' + str(pos)", {'text': 'Print "found at" pos'})])],
     ref_search, [([4, 9, 1, 7], 1), ([4, 9, 1, 7], 5), ([3, 3], 3), ([], 2)], [[4, 9, 1, 7], 1],
-    'The search stops at the first match (pos is no longer −1). This is the one-by-one search of section 5.8.')
+    'The search stops at the first match (pos is no longer −1). This is the one-by-one search of section 5.8.' + TYPED)
 
 
 def ref_dict(n, *rows):
