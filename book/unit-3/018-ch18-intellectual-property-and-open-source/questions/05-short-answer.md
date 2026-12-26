@@ -70,9 +70,9 @@
 
 **Answer.** BY (credit the creator), SA (share adaptations alike), NC (non-commercial use only), ND (no adaptations).
 
-**Q18.** What is copyleft? [1] *(M · 18.6)*
+**Q18.** A software house changes a program licensed under the GPL and sells the changed version to a school. What must it give the school with the program, and what may the school then do with it? [2] *(H · 18.6)*
 
-**Answer.** Using copyright to keep a work free: shared changed versions must carry the same freedoms, as under the GPL.
+**Answer.** The source code of the changed version, under the same GPL. The school may then run, study, change and share it, because copyleft keeps every shared changed version free; selling it is allowed.
 
 **Q19.** What must a company do to use an Apache-licensed library in its closed app? [2] *(H · 18.6)*
 

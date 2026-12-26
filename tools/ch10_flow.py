@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent.parent
 CH = PROJECT / '01-all-chapters-of-cbse-11' / 'ch10-loops'
-MD = (CH / 'ch10-loops-v50.md').read_text(encoding='utf-8')   # 23 Dec 2026: book v50 (Q25 and Q26 swapped; v9, v8, v7, v4 before)
+MD = (CH / 'ch10-loops-v51.md').read_text(encoding='utf-8')   # 26 Dec 2026: book v51; 23 Dec 2026: book v50 (Q25 and Q26 swapped; v9, v8, v7, v4 before)
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch10'
 IMG.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(PROJECT / '50-tools'))

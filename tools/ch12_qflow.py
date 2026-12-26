@@ -141,6 +141,12 @@ Q = [
      'Line 1 is drawn as two boxes: the input box, then `s = s.strip()`, which makes the new string without spaces at '
      'the ends. A space takes the No arrow of all three decisions: it is not counted. The words are the spaces plus 1, '
      'worked out once after the loop, in the last line; this works when the words are separated by single spaces.'),
+    # 26 Dec 2026 (website for v51, W3): Q24, new in print in v51.
+    ('q24', 'Q24 [3]', 'Without using `split()`, write a program that reads a full name and prints its initials: for '
+     '`riya kumari sharma` it prints `R. K. S.`',
+     'A word starts at position 0 and after every space. The box before the loop takes the first letter; inside the loop '
+     'the decision asks whether the character **before** position `i` is a space, and only a Yes adds `name[i]` as a '
+     'capital with a dot. A one-word name never takes the Yes arrow: `Aman` gives `A.`'),
 ]
 
 LINKED = [('each', '12.7', 'more-12-7-traversing.md'), ('pos-for', '12.7', 'more-12-7-traversing.md'),
@@ -196,7 +202,7 @@ def build():
        or F.run_py(items['q23'].program, ['My 2 Cats Sleep'])[0].endswith('Capitals: 3\nSmall letters: 8\nDigits: 1\nWords: 4\n'))
     ok(F.run_py(items['cy-even'].program, [])[0] == 'S\nI\nT\n')
     # every program of the book is drawn: 15 short programs + 14 of 12.7 and 12.9 + 16 questions (13 more are online only)
-    ok((len(F.DEMOS), len(LINKED), len(Q), len(items)) == (15, 14, 16, 58), (len(F.DEMOS), len(LINKED), len(Q), len(items)))
+    ok((len(F.DEMOS), len(LINKED), len(Q), len(items)) == (15, 14, 17, 59), (len(F.DEMOS), len(LINKED), len(Q), len(items)))
     write('practice-flowcharts-of-the-programs.md', t)
     old = D / 'practice-question-flowcharts.md'
     if old.exists():

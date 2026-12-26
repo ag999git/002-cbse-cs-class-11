@@ -317,8 +317,11 @@ SHORT = [
      'it is open source, whatever the price.', 'E', '18.5', 2),
     ('What are the four elements of Creative Commons licences?', 'BY (credit the creator), SA (share adaptations alike), '
      'NC (non-commercial use only), ND (no adaptations).', 'E', '18.6', 2),
-    ('What is copyleft?', 'Using copyright to keep a work free: shared changed versions must carry the same freedoms, '
-     'as under the GPL.', 'M', '18.6', 1),
+    # 26 Dec 2026 (website for v51, W2): "What is copyleft?" became printed Q20 in v51; replaced by an applied item.
+    ('A software house changes a program licensed under the GPL and sells the changed version to a school. What must '
+     'it give the school with the program, and what may the school then do with it?', 'The source code of the changed '
+     'version, under the same GPL. The school may then run, study, change and share it, because copyleft keeps every '
+     'shared changed version free; selling it is allowed.', 'H', '18.6', 2),
     ('What must a company do to use an Apache-licensed library in its closed app?', 'Give a copy of the licence, keep '
      'the original copyright and other notices, and mark the files it changed.', 'H', '18.6', 2),
     ('Expand: FOSS, FLOSS, GNU, CC.', 'Free and Open Source Software; Free/Libre and Open Source Software; GNU\'s Not '

@@ -2,10 +2,6 @@
 
 *Chapter 13 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 15 of them, with their sections.*
 
-## Start of the chapter: Four programs to know well
-
-The syllabus names them: the maximum, minimum and mean of a list, linear search, and the frequency of each item. They are Programs 1 to 3 of section 13.10, and the papers ask them for 3 or 4 marks.
-
 ## Section 13.2: `L[len(L)]` is always an `IndexError`
 
 The last position is `len(L) - 1`, one less than the count, and `L[-len(L)]` is the first item: for `cart`, `cart[2]` and `cart[-3]`.
@@ -38,13 +34,17 @@ It gives nothing back, so `x = del L[0]` stops the program with `SyntaxError: in
 
 For a table `marks`, `len(marks)` counts the **rows** and `len(marks[0])` the items of row 0; `marks[1][2]` is row 1, item 2, never column 1, row 2.
 
-## Section 13.10: A search that stops, and one that does not
+## Section 13.10: Four programs to know well
 
-With `break`, a linear search ends at the **first** match, as `index()` does: 15 is found at position 2 of `[12, 7, 15, 9, 15, 4, 11]`. Without `break`, every item is looked at, and a program can print every position where the value appears (2 and 4), as Q27 does.
+The syllabus names them: the maximum, minimum and mean of a list, linear search, and the frequency of each item. They are Programs 1 to 3 of section 13.10, and the papers ask them for 3 or 4 marks.
 
 ## Section 13.10: A mean needs `/`, not `//`
 
 `73 / 7` is 10.428…, but `73 // 7` is 10: a mean worked out with `//` loses its decimal part.
+
+## Section 13.10: A search that stops, and one that does not
+
+With `break`, a linear search ends at the **first** match, as `index()` does: 15 is found at position 2 of `[12, 7, 15, 9, 15, 4, 11]`. Without `break`, every item is looked at, and a program can print every position where the value appears (2 and 4), as Q27 does.
 
 ## Questions: Even and odd positions
 

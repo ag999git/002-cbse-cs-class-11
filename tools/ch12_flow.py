@@ -276,6 +276,8 @@ def items():
                              ('Q23', 'Q23: capitals, small letters, digits and words', [['ABC def 12']])):
         typed = fence_input(lab)
         add(lab.lower(), title, block(lab), [typed] + more, lab, 'Q')
+    # 26 Dec 2026 (website for v51, W3): Q24, new in print in v51 (label initials.py).
+    add('q24', 'Q24: the initials of a full name', block('initials.py'), [fence_input('initials.py'), ['Aman']], 'Q24', 'Q')
     return ITEMS
 
 

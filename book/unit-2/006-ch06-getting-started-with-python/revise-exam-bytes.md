@@ -6,7 +6,7 @@
 
 Python is slower than C and C++, because it translates each statement while the program runs. For school programs the difference is too small to notice; for very heavy work, Python programs call ready-made modules written in C.
 
-## Section 6.1: Your Python may say it a little differently
+## Section 6.2: Your Python may say it a little differently
 
 Every output in this book was made with Python 3.12. A later Python may word an error message slightly differently; the name of the error, such as `SyntaxError`, stays the same.
 

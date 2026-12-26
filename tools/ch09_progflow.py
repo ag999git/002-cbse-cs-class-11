@@ -21,7 +21,7 @@ import ch09_flow as F  # noqa: E402
 import ch09_qflow as QF  # noqa: E402
 from ch09_common import checks, code, head, ok, write  # noqa: E402
 
-V9 = (F.CH / 'ch09-conditional-statements-v50.md').read_text(encoding='utf-8')
+V9 = (F.CH / 'ch09-conditional-statements-v51.md').read_text(encoding='utf-8')   # 26 Dec 2026: book v51 (website for v51, W3)
 QTEXT = {k: (lab, q, a) for k, lab, q, a in QF.Q}
 
 

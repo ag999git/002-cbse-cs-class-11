@@ -24,7 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT.parent.parent
-V17 = PROJECT / '01-all-chapters-of-cbse-11' / 'ch07-data-types-input-output' / 'ch07-data-types-input-output-v17.md'
+# 26 Dec 2026 (website for v51, W3): read the printed v51 (v17 + the v50 corrections + Q25-Q27); the name V17 is kept.
+V17 = PROJECT / '01-all-chapters-of-cbse-11' / 'ch07-data-types-input-output' / 'ch07-data-types-input-output-v51.md'
 CH = ROOT / 'book' / 'unit-2' / '007-ch07-data-types-input-output'
 IMG = ROOT / 'book' / 'assets' / 'images' / 'ch07' / 'flow'
 sys.path.insert(0, str(PROJECT / '50-tools'))
@@ -194,10 +195,14 @@ def chart(n, prog, sts, res):
     return p, w, h
 
 
-def says(names):
+def says(names, text=''):
+    # 26 Dec 2026 (website for v51): never print id() numbers (rule of 30 Nov): they differ on every run.
     parts = []
     for k, (r, t) in names.items():
-        parts.append(f'`{k}` is tied to `{r}` ({t})')
+        if 'id(' in text and t == 'int':
+            parts.append(f'`{k}` is tied to an identity number ({t}; it differs on every run, so the book never prints it)')
+        else:
+            parts.append(f'`{k}` is tied to `{r}` ({t})')
     return '; '.join(parts)
 
 
@@ -233,7 +238,7 @@ def walk_rows(sts, res, comments):
             elif kind == 'import':
                 what = 'Loads the module, so its names can be used'
             elif ev['tied']:
-                what = says(ev['tied'])
+                what = says(ev['tied'], text)
             else:
                 what = 'Runs; no name changes'
         code = ' '.join(x.strip() for x in text.split('\n')).replace('|', '\\|')
@@ -250,8 +255,9 @@ SEC_TITLE = {'7.1': 'Functions: what they are and how to call one', '7.2': "Why 
 
 def build():
     progs = programs()
-    ok(len(progs) == 21, len(progs))
-    ok(sum(p['sec'] != 'Q' for p in progs) == 17 and sum(p['sec'] == 'Q' for p in progs) == 4)
+    # v51 (26 Dec 2026): 23 programs, Q26 (age.py) and Q27 added after the four question programs of v17
+    ok(len(progs) == 23, len(progs))
+    ok(sum(p['sec'] != 'Q' for p in progs) == 17 and sum(p['sec'] == 'Q' for p in progs) == 6)
     IMG.mkdir(parents=True, exist_ok=True)
     for f in IMG.glob('c07-prog-*.png'):
         f.unlink()

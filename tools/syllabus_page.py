@@ -7,7 +7,7 @@ with every section number linked to its chapter's home page. Run that script fir
 import glob, os, re, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SRC = os.path.join(REPO, '..', '..', '01-all-chapters-of-cbse-11', 'front-matter', 'syllabus-to-chapters-v1.md')
+SRC = os.path.join(REPO, '..', '..', '01-all-chapters-of-cbse-11', 'front-matter', 'syllabus-to-chapters-v3.md')   # 26 Dec 2026: v3 (the marks, the examination at a glance; website for v51, W4)
 OUT = os.path.join(REPO, 'book', 'syllabus-and-chapters.md')
 
 CH = {}
@@ -43,6 +43,9 @@ for line in lines:
         line = f'- **[{m.group(1)}.{m.group(2)}]({CH[int(m.group(1))]})** {m.group(3)}'
     out.append(line)
 text = '\n'.join(out) + '\n'
+# 26 Dec 2026 (W4): Model paper 1 linked to its online page
+assert text.count('so does Model paper 1 at the end') == 1
+text = text.replace('so does Model paper 1 at the end', 'so does [Model paper 1](model-papers/paper-1-answers.md) at the end')
 # checks: every row kept, every link target exists, no internal codes
 assert text.count('\n| ') == src.count('\n| ') - 0, 'rows lost'
 for t in re.findall(r'\]\(([^)]+)\)', text):

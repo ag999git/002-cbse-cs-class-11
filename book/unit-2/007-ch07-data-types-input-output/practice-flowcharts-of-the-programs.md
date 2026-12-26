@@ -247,7 +247,7 @@ False True
 |:-:|---|---|
 | 1 | `sales = 45` | `sales` is tied to `45` (int) |
 | 2 | `last_week = sales` | `last_week` is tied to `45` (int) |
-| 3 | `first_id = id(sales)` | `first_id` is tied to `140719025868600` (int) |
+| 3 | `first_id = id(sales)` | `first_id` is tied to an identity number (int; it differs on every run, so the book never prints it) |
 | 4 | `sales = 50` | `sales` is tied to `50` (int) |
 | 5 | `print(sales, last_week)` | Prints `50 45` |
 | 6 | `print(id(sales) == first_id, id(last_week) == first_id)` | Prints `False True` |
@@ -279,8 +279,8 @@ True True
 |:-:|---|---|
 | 1 | `alice_list = ["Alice", 45, 48250.75, True]` | `alice_list` is tied to `['Alice', 45, 48250.75, True]` (list) |
 | 2–3 | `alice_dict = {"name": "Alice", "sales": 45, "amount": 48250.75, "full_time": True}` | `alice_dict` is tied to `{'name': 'Alice', 'sales': 45, 'amount': 48250.75, 'full_time': True}` (dict) |
-| 4 | `list_id = id(alice_list)` | `list_id` is tied to `1637230105408` (int) |
-| 5 | `dict_id = id(alice_dict)` | `dict_id` is tied to `1637230231360` (int) |
+| 4 | `list_id = id(alice_list)` | `list_id` is tied to an identity number (int; it differs on every run, so the book never prints it) |
+| 5 | `dict_id = id(alice_dict)` | `dict_id` is tied to an identity number (int; it differs on every run, so the book never prints it) |
 | 6 | `alice_list[3] = False` | `alice_list` is tied to `['Alice', 45, 48250.75, False]` (list) |
 | 7 | `alice_dict["sales"] = 50` | `alice_dict` is tied to `{'name': 'Alice', 'sales': 50, 'amount': 48250.75, 'full_time': True}` (dict) |
 | 8 | `print(alice_list[3], alice_dict["sales"])` | Prints `False 50` |
@@ -646,7 +646,69 @@ True
 | Line | The box | What Python does |
 |:-:|---|---|
 | 1 | `cart = ["shirt", "jeans"]` | `cart` is tied to `['shirt', 'jeans']` (list) |
-| 2 | `first_id = id(cart)` | `first_id` is tied to `2588633846592` (int) |
+| 2 | `first_id = id(cart)` | `first_id` is tied to an identity number (int; it differs on every run, so the book never prints it) |
 | 3 | `cart[1] = "belt"` | `cart` is tied to `['shirt', 'belt']` (list) |
 | 4 | `print(cart)` | Prints `['shirt', 'belt']` |
 | 5 | `print(id(cart) == first_id)` | Prints `True` |
+
+### Q26 age.py { #p22 }
+
+<div class="grid2" markdown>
+<div markdown>
+
+```python linenums="1"
+born = int(input("Year of birth: "))
+now = int(input("This year: "))
+age = now - born
+print("Age this year:", age)
+```
+
+**Output:**
+
+```text
+Year of birth: 2009
+This year: 2026
+Age this year: 17
+```
+
+</div>
+<div markdown>
+
+![The flowchart of Q26 age.py](../../assets/images/ch07/flow/c07-prog-22.png){ width="452" }
+
+</div>
+</div>
+
+| Line | The box | What Python does |
+|:-:|---|---|
+| 1 | `born = int(input("Year of birth: "))` | `born` is tied to `2009` (int) |
+| 2 | `now = int(input("This year: "))` | `now` is tied to `2026` (int) |
+| 3 | `age = now - born` | `age` is tied to `17` (int) |
+| 4 | `print("Age this year:", age)` | Prints `Age this year: 17` |
+
+### Q27 { #p23 }
+
+```python linenums="1"
+jacket = {"name": "jacket", "size": "L", "price": 1499}
+jacket["price"] = 1299
+jacket["colour"] = "black"
+print(jacket["price"])
+print(jacket)
+```
+
+**Output:**
+
+```text
+1299
+{'name': 'jacket', 'size': 'L', 'price': 1299, 'colour': 'black'}
+```
+
+![The flowchart of Q27](../../assets/images/ch07/flow/c07-prog-23.png){ width="452" }
+
+| Line | The box | What Python does |
+|:-:|---|---|
+| 1 | `jacket = {"name": "jacket", "size": "L", "price": 1499}` | `jacket` is tied to `{'name': 'jacket', 'size': 'L', 'price': 1499}` (dict) |
+| 2 | `jacket["price"] = 1299` | `jacket` is tied to `{'name': 'jacket', 'size': 'L', 'price': 1299}` (dict) |
+| 3 | `jacket["colour"] = "black"` | `jacket` is tied to `{'name': 'jacket', 'size': 'L', 'price': 1299, 'colour': 'black'}` (dict) |
+| 4 | `print(jacket["price"])` | Prints `1299` |
+| 5 | `print(jacket)` | Prints `{'name': 'jacket', 'size': 'L', 'price': 1299, 'colour': 'black'}` |

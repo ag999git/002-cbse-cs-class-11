@@ -1,8 +1,8 @@
 # Revise: Exam Bytes of Chapter 5
 
-*Chapter 5 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 18 of them, with their sections.*
+*Chapter 5 · Revise. The book prints short exam tips in boxes marked **Exam Byte**: where marks are won or lost. Here are all 18 of them: the 17 printed in the book, with their sections, and 1 more that is online only (the book had no room for it on the page).*
 
-## Section 5.1: Input is the data, not the device
+## Section 5.2: Input is the data, not the device
 
 **Input is the data, not the device:** in an algorithm, the input is the marks or the PIN, not the keyboard; the output is the result, not the screen.
 
@@ -10,25 +10,33 @@
 
 **Finite means it stops:** an algorithm may have many steps, but every path must reach Stop; "keep asking for the PIN" with no limit is not an algorithm.
 
-## Section 5.3: Input, process, output first
-
-**Input, process, output first:** name what goes in, the work to be done and what comes out; the steps then follow from these three.
-
-## Section 5.3: Euclid in one rule
-
-**Euclid in one rule:** divide the larger number by the smaller, then each divisor by its remainder, until the remainder is 0; the last divisor is the GCD.
-
-## Section 5.4: Oval or rounded rectangle
-
-**Oval or rounded rectangle:** both are accepted for Start and Stop; draw the same shape in both places.
-
-## Section 5.4: Three blocks, other names
-
-**Three blocks, other names:** sequence (sequential), selection (selective, decision, branching), repetition (iterative, loop).
-
 ## Section 5.5: Arrows with heads
 
 **Arrows with heads:** an arrow without a head does not show which box comes next; draw a head on every flow line.
+
+## Section 5.5: Counted or conditional loop
+
+If the number of rounds is known before the loop starts (n terms), it is counted; if it stops on a value typed in (until 0), it is conditional.
+
+## Section 5.5: Check before dividing
+
+**Check before dividing:** before dividing by a count, test that it is not 0 (the trap of W7).
+
+## Section 5.5: Euclid in one rule
+
+**Euclid in one rule:** divide the larger number by the smaller, then each divisor by its remainder, until the remainder is 0; the last divisor is the GCD.
+
+## Section 5.5: Oval or rounded rectangle
+
+**Oval or rounded rectangle:** both are accepted for Start and Stop; draw the same shape in both places.
+
+## Section 5.5: Three blocks, other names
+
+**Three blocks, other names:** sequence (sequential), selection (selective, decision, branching), repetition (iterative, loop).
+
+## Section 5.5: Input, process, output first
+
+**Input, process, output first:** name what goes in, the work to be done and what comes out; the steps then follow from these three.
 
 ## Section 5.5: Even or odd
 
@@ -50,14 +58,6 @@
 
 Euclid's method keeps the remainder of each division; the quotient is never used.
 
-## Section 5.5: Counted or conditional loop
-
-If the number of rounds is known before the loop starts (n terms), it is counted; if it stops on a value typed in (until 0), it is conditional.
-
-## Section 5.5: Check before dividing
-
-**Check before dividing:** before dividing by a count, test that it is not 0 (the trap of W7).
-
 ## Section 5.6: Keywords in capitals, the rest in plain words
 
 In `INPUT marks` and `IF marks ≥ 33 THEN PRINT "Pass"` the capitals show each step at a glance; the examiner looks for them.
@@ -70,7 +70,9 @@ If a path from a diamond goes back up to an earlier box, the diamond controls a 
 
 "Input n (the number of terms)" or "total = 0 (the sum so far)" shows the examiner your plan, and costs only a few words.
 
-## Questions: Answer in the form asked
+## Online only (not in the printed book)
+
+### Questions: Answer in the form asked
 
 "Write an algorithm" wants numbered steps in simple English; "write pseudocode" wants keywords (INPUT, IF … THEN … ELSE); "draw a flowchart" wants boxes. One form in place of another can lose marks.
 

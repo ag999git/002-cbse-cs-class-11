@@ -6,6 +6,8 @@ This table lists every line of the CBSE Computer Science (083) syllabus for Clas
 
 **Why the order is sometimes different.** This book never uses an idea before it has explained it. So functions and data types come before operators (Chapters 7 and 8), and errors come after loops (Chapter 11), when you have programs long enough to go wrong.
 
+**The marks.** Theory 70 marks: Unit I 10, Unit II 45, Unit III 15. Practical 30 marks: lab test 12, report file 7, project 8, viva voce 3. Total 100.
+
 | Syllabus (CBSE 2026–27) | In this book | NCERT |
 |---|---|:-:|
 | **Unit I: Computer Systems and Organisation (10 marks)** | | |
@@ -104,3 +106,15 @@ These sections are not named in the syllabus. Each is in the book because it exp
 - **[15.8](unit-2/015-ch15-dictionaries/index.md)** Records as values: a dictionary whose values are lists or dictionaries.
 - **[15.10](unit-2/015-ch15-dictionaries/index.md)** Dictionary or list?: when to choose which.
 - **[20.5](unit-3/020-ch20-e-waste-technology-and-society/index.md)** Health and ergonomics: NCERT 11.7, Impact on Health.
+
+## The examination at a glance
+
+The theory paper has 70 marks and 3 hours; the school sets it. Many schools follow the pattern below, and so does [Model paper 1](model-papers/paper-1-answers.md) at the end of the book: 37 questions in five sections, with a choice inside seven of them.
+
+| Section | Questions | Marks | Practise with these questions in the book |
+|:-:|:-:|:-:|---|
+| A | 1–21 | 21 × 1 = 21 | Multiple choice, fill in the blanks, true or false, assertion and reason, one-line predict the output |
+| B | 22–28 | 7 × 2 = 14 | Short answers, predict the output, evaluate, convert, differentiate, a short program or flowchart |
+| C | 29–31 | 3 × 3 = 9 | A program (often a pattern with nested loops), a longer predict the output, a case on cyber safety |
+| D | 32–35 | 4 × 4 = 16 | Programs on strings, lists and tuples; correct the code and underline each correction; a case |
+| E | 36–37 | 2 × 5 = 10 | A program on a dictionary of records; a logic circuit, with De Morgan's law |

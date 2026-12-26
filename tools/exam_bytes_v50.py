@@ -65,7 +65,14 @@ def count(n):
 
 
 def build(n):
-    """Write the chapter's revise-exam-bytes.md; return the number of bytes."""
+    """Since 26 Dec 2026 (website for v51, W1): the page is made from v51 by exam_bytes_v51.build(), which marks the
+    bytes v51 no longer prints; the v50 page writer stays below as build_v50()."""
+    import exam_bytes_v51
+    return exam_bytes_v51.build(n)
+
+
+def build_v50(n):
+    """Write the chapter's revise-exam-bytes.md from v50 (23 Dec 2026); return the number of bytes."""
     B = blocks(n)
     assert B, n
     t = (f'# Revise: Exam Bytes of Chapter {n}\n\n*Chapter {n} · Revise. The book prints short exam tips in boxes '
@@ -82,7 +89,7 @@ if __name__ == '__main__':
     todo = [int(a) for a in sys.argv[1:]] or list(range(1, 21))
     total = 0
     for n in todo:
-        k = build(n)
+        k = build_v50(n)
         total += k
         print(f'Chapter {n}: {k} Exam Bytes')
     print('total', total)

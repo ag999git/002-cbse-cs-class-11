@@ -591,6 +591,7 @@ Every question with a program, under the numbers of the book, the Check yourself
 | [Q20: words that start with a capital](#q20) | Q20 [3] |
 | [Q21: strong or weak password](#q21) | Q21 [3] |
 | [Q23: capitals, small letters, digits and words](#q23) | Q23 [4] |
+| [Q24: the initials of a full name](#q24) | Q24 [3] |
 
 ### Check yourself 12.7 (1): the characters at even positions {#cy-even}
 
@@ -1251,6 +1252,45 @@ Words: 4
 **Answer.** Line 1 is drawn as two boxes: the input box, then `s = s.strip()`, which makes the new string without spaces at the ends. A space takes the No arrow of all three decisions: it is not counted. The words are the spaces plus 1, worked out once after the loop, in the last line; this works when the words are separated by single spaces.
 
 *Other inputs:* "ABC def 12" → `Capitals: 3` / `Small letters: 3` / `Digits: 2` / `Words: 3`.
+
+### Q24: the initials of a full name {#q24}
+
+*Q24 [3].* Without using `split()`, write a program that reads a full name and prints its initials: for `riya kumari sharma` it prints `R. K. S.`
+
+![Flowchart of Q24: the initials of a full name: the path of "riya kumari sharma" in orange](../../assets/images/ch12/c12-web-q24-path.png){ width="480" }
+
+*The orange path is the run with the input "riya kumari sharma".*
+
+```text
+ 1  name = input("Full name: ")
+ 2  initials = name[0].upper() + "."
+ 3  for i in range(1, len(name)):
+ 4      if name[i - 1] == " ":
+ 5          initials = initials + " " + name[i].upper() + "."
+ 6  print(initials)
+```
+
+| Box | What it does | Line of the program |
+|:-:|---|---|
+| 2 | Input name | 1: `name = input("Full name: ")` |
+| 3 | initials = name[0].upper() + "." | 2: `initials = name[0].upper() + "."` |
+| 4 | i = 1 | 3: `for i in range(1, len(name)):` |
+| 5 | i < len(name)? | 3: `for i in range(1, len(name)):` |
+| 6 | name[i - 1] == " "? | 4: `if name[i - 1] == " ":` |
+| 7 | initials = initials + " " + name[i].upper() + "." | 5: `initials = initials + " " + name[i].upper() + "."` |
+| 8 | i = i + 1 | 3: `for i in range(1, len(name)):` |
+| 9 | Print initials | 6: `print(initials)` |
+
+*The screen for "riya kumari sharma":*
+
+```text
+Full name: riya kumari sharma
+R. K. S.
+```
+
+**Answer.** A word starts at position 0 and after every space. The box before the loop takes the first letter; inside the loop the decision asks whether the character **before** position `i` is a space, and only a Yes adds `name[i]` as a capital with a dot. A one-word name never takes the Yes arrow: `Aman` gives `A.`
+
+*Other inputs:* "Aman" → `A.`.
 
 
 ---
