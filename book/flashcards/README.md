@@ -24,5 +24,6 @@ Flashcards help you remember the words of each chapter. Read the word on the fro
 | 18 Intellectual Property and Open Source | [53 flashcards](../unit-3/018-ch18-intellectual-property-and-open-source/flashcards.md) | [ch18.csv](ch18.csv) |
 | 19 Cyber Crime, Cyber Safety, Malware and the IT Act | [56 flashcards](../unit-3/019-ch19-cyber-crime-safety-and-it-act/flashcards.md) | [ch19.csv](ch19.csv) |
 | 20 E-waste, Technology and Society | [41 flashcards](../unit-3/020-ch20-e-waste-technology-and-society/flashcards.md) | [ch20.csv](ch20.csv) |
+| 23 Viva Question Bank | [194 flashcards](../practical/023-viva-question-bank/flashcards.md) | [ch23-viva.csv](ch23-viva.csv) |
 
 **Using the download.** Each CSV file has two columns, front and back. In Anki: *File → Import*, choose the file, and set the separator to comma. In Quizlet: *Create → Import*, and paste the file's text.

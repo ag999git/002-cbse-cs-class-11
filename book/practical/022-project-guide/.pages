@@ -1,1 +1,7 @@
 title: "Project Guide"
+nav:
+  - index.md
+  - worked-project.md
+  - model-report.md
+  - report-template.md
+  - twelve-ideas.md

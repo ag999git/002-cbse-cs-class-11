@@ -1,1 +1,5 @@
 title: "Viva Question Bank"
+nav:
+  - index.md
+  - viva-bank.md
+  - flashcards.md

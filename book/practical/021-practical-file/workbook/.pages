@@ -2,7 +2,37 @@ title: "Practical workbook"
 nav:
   - index.md
   - p01-welcome-message.md
+  - p02-larger-smaller-of-two.md
   - p03-largest-smallest-of-three.md
   - p04-pattern-of-stars.md
+  - p05-pattern-of-numbers.md
+  - p06-pattern-of-letters.md
+  - p07-series-1.md
+  - p08-series-2.md
+  - p09-series-3.md
+  - p10-series-4.md
+  - p11-perfect-number.md
   - p12-armstrong-number.md
+  - p13-palindrome-number.md
+  - p14-prime-or-composite.md
+  - p15-fibonacci.md
+  - p16-gcd-and-lcm.md
+  - p17-count-characters.md
+  - p18-palindrome-string.md
+  - p19-largest-smallest-in-list.md
   - p20-swap-even-odd-locations.md
+  - p21-search.md
+  - p22-marks-above-75.md
+  - m01-leap-year.md
+  - m02-grade.md
+  - m03-factorial.md
+  - m04-sum-and-reverse-of-digits.md
+  - m05-count-words.md
+  - m06-frequency-in-a-list.md
+  - m07-count-each-character.md
+  - m08-guess-the-number.md
+  - k01-case-price-list.md
+  - k02-case-order-id.md
+  - k03-case-footfall.md
+  - k04-case-sizes.md
+  - k05-case-staff.md

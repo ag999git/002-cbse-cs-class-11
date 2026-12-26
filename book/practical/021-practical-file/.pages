@@ -1,1 +1,7 @@
 title: "Practical File"
+nav:
+  - index.md
+  - workbook
+  - predict
+  - file-template.md
+  - for-teachers.md
