@@ -761,4 +761,4 @@ Write a program that reads the prices of n items into a tuple `T` (as whole numb
 
 ## The other papers
 
-[Model paper 1: answers and marking points](paper-1-answers.md) · [Model paper 3](paper-3.md) · [Model paper 4](paper-4.md) · [Model paper 5](paper-5.md)
+[Model paper 1: answers and marking points](paper-1-answers.md) · [Model paper 3](paper-3.md) · [Model paper 4](paper-4.md) · [Model paper 5](paper-5.md) · [Half-yearly paper 1](half-yearly-1.md) · [Half-yearly paper 2](half-yearly-2.md)

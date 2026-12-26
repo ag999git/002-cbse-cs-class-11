@@ -829,4 +829,4 @@ A store's app keeps its orders in a dictionary, with the order ID as the key and
 
 ## The other papers
 
-[Model paper 1: answers and marking points](paper-1-answers.md) · [Model paper 2](paper-2.md) · [Model paper 3](paper-3.md) · [Model paper 5](paper-5.md)
+[Model paper 1: answers and marking points](paper-1-answers.md) · [Model paper 2](paper-2.md) · [Model paper 3](paper-3.md) · [Model paper 5](paper-5.md) · [Half-yearly paper 1](half-yearly-1.md) · [Half-yearly paper 2](half-yearly-2.md)
